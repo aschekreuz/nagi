@@ -1,0 +1,375 @@
+/* Paired and individual lists share the same counters. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
+  background: none !important;
+  border: 0 !important;
+  align-self: stretch;
+  min-height: 0;
+  height: auto !important;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  &::before,
+  &::after {
+    content: none !important;
+  }
+  & > .c-lists-info {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: var(--m-gap) !important;
+    background: none !important;
+    overflow: visible !important;
+    scroll-snap-type: none;
+    min-height: 0;
+    height: auto !important;
+    padding: 0;
+    margin: 0;
+    &::scroll-button(*) {
+      display: none !important;
+      content: none !important;
+    }
+    &::before,
+    &::after {
+      content: none !important;
+    }
+    & > .b-stats_bar {
+      flex: 1 1 min(100%, 405px);
+      position: static;
+      pointer-events: auto !important;
+      visibility: visible;
+      opacity: 1 !important;
+      transform: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: stretch;
+      gap: 12px;
+      box-sizing: border-box;
+      min-width: 0;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      height: auto !important;
+      padding: clamp(12px, 1.25vw, 18px) !important;
+      background: var(--m-card);
+      border: 1px solid var(--m-line);
+      border-radius: var(--pg-card-radius);
+      margin: 0;
+      &::before,
+      &::after,
+      & > .bar {
+        display: none !important;
+        content: none !important;
+      }
+      & > .title {
+        display: flex !important;
+        position: static !important;
+        box-sizing: border-box;
+        inset: auto;
+        gap: 8px;
+        align-items: center;
+        justify-content: flex-start;
+        align-self: flex-start;
+        width: fit-content;
+        height: auto !important;
+        min-height: 0;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+        border: 0 !important;
+        font: 710 16px/1.35 var(--font-main);
+        color: var(--m-text) !important;
+        text-transform: none;
+        text-indent: 0;
+        letter-spacing: -0.02em;
+        overflow: visible;
+        transform: none;
+      }
+      & > .title::before {
+        content: '';
+        position: static;
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        background: var(--m-accent);
+        mask: var(--pg-i-screen) center/contain no-repeat;
+      }
+      &.manga > .title::before {
+        mask-image: var(--pg-i-book);
+      }
+      & > .title::after {
+        content: none !important;
+      }
+      & > .title:hover {
+        color: var(--m-accent) !important;
+      }
+      & > .stat_names {
+        container: nagi-status / inline-size;
+        justify-content: center;
+        display: flex !important;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: clamp(3px, 1vw, 5px);
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        position: static;
+        padding: 0 !important;
+        margin: 0 !important;
+        visibility: visible;
+        opacity: 1;
+        &::before,
+        &::after {
+          content: none !important;
+        }
+        & > .stat_name[data-type] {
+          order: 0;
+          display: block !important;
+          float: none;
+          flex: 1 1 0;
+          width: auto;
+          min-width: 0;
+          margin: 0;
+          padding: 0;
+          border: 0 !important;
+          background: none;
+          visibility: visible;
+          opacity: 1;
+          &::before,
+          &::after,
+          & > a::before,
+          & > a::after,
+          & .size::before,
+          & .size::after {
+            content: none !important;
+            display: none !important;
+          }
+          & > a {
+            box-sizing: border-box;
+            display: flex !important;
+            flex-direction: column-reverse;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            height: 100% !important;
+            min-height: 58px !important;
+            padding: 7px 2px !important;
+            margin: 0;
+            background: var(--m-raised);
+            color: var(--m-muted) !important;
+            border: 0;
+            border-radius: min(7px, var(--m-radius));
+            text-align: center;
+            white-space: normal;
+            font: 560 clamp(10px, 2.21cqw, 12px)/1.35 var(--font-main) !important;
+            text-decoration: none;
+            letter-spacing: -0.035em;
+            overflow-wrap: anywhere;
+            opacity: 1 !important;
+          }
+          & > a .size {
+            display: block;
+            color: var(--n-status, var(--m-text));
+            font: 730 19px/1.13 var(--font-main);
+            font-variant-numeric: tabular-nums;
+            opacity: 1 !important;
+          }
+          &[data-type*='watching'] {
+            --n-status: var(--m-accent);
+          }
+          &[data-type='planned'] {
+            --n-status: var(--m-alt);
+          }
+          &[data-type='completed'] {
+            --n-status: var(--m-positive);
+          }
+          &[data-type='dropped'] {
+            --n-status: var(--m-alert);
+          }
+          & > a:is(:hover, :focus-visible) {
+            box-shadow: inset 0 0 0 1px var(--m-accent);
+            color: var(--m-text) !important;
+          }
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info {
+    gap: 12px !important;
+  }
+}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  gap: 10px 6px;
+  & > .title {
+    align-self: center;
+    max-width: 100%;
+    white-space: normal;
+  }
+  & > .compatibility {
+    display: flex !important;
+    position: static;
+    align-items: center;
+    justify-content: end;
+    grid-column: 2;
+    grid-row: 1;
+    float: none;
+    margin: 0;
+    padding: 0;
+    gap: 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    text-align: right;
+    font: 550 12px/1.35 var(--font-main);
+    color: var(--m-muted);
+  }
+  /* The own-profile link has no compatibility result. Private lists may
+     have a text-only result with no link and no numeric rate. */
+  & > .compatibility:not(:has(.text, .rate)) {
+    display: none !important;
+  }
+  & > .compatibility > :is(a, .link-replacement) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 20px;
+    background: var(--n-tint);
+    color: var(--m-accent);
+    padding: 4px 9px;
+    font: inherit;
+    line-height: 16px;
+    text-decoration: none;
+    &::before {
+      content: '';
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background: currentColor;
+      mask: var(--pg-i-heart) center/contain no-repeat;
+    }
+    & .rate {
+      color: inherit;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      &::before {
+        content: none;
+      }
+      &::after {
+        content: '%';
+        float: none;
+        padding: 0;
+        color: inherit;
+        font-weight: inherit;
+      }
+    }
+    & .text {
+      font-weight: 600;
+      color: var(--m-text);
+    }
+    & .text + .text {
+      display: none;
+    }
+    &:has(.rate) .text {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+  & > .compatibility a:is(:hover, :focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--m-accent);
+  }
+  & > .title {
+    grid-area: 1/1;
+  }
+  & > .stat_names {
+    grid-column: 1/-1;
+  }
+  & > .stat_names > .stat_name[data-type] > a {
+    min-height: 62px !important;
+  }
+}
+/* Keep all enabled counters in a single row. The original label stays in the link. */
+@container nagi-status (max-width:439px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-head
+    > .c-info
+    > .c-lists-info
+    > .b-stats_bar {
+    &.manga > .stat_names > .stat_name[data-type][data-type*='watching'] {
+      --short: 'Читаю';
+    }
+    & > .stat_names > .stat_name[data-type] {
+      flex: 1 1 0;
+      &[data-type='planned'] {
+        --short: 'Планы';
+      }
+      &[data-type*='watching'] {
+        --short: 'Смотрю';
+      }
+      &[data-type='completed'] {
+        --short: 'Готово';
+      }
+      &[data-type='on_hold'] {
+        --short: 'Пауза';
+      }
+      &[data-type='dropped'] {
+        --short: 'Брошено';
+      }
+      & > a {
+        display: flex !important;
+        flex-direction: column;
+        gap: 4px;
+        min-height: 54px !important;
+        padding: 5px 0 !important;
+        line-height: 0 !important;
+        font-size: 0 !important;
+        letter-spacing: 0;
+        & .size {
+          order: -1;
+          font-size: clamp(15px, 5cqw, 18px);
+        }
+        &::after {
+          content: var(--short) !important;
+          display: block !important;
+          position: static;
+          width: auto;
+          height: auto;
+          font: 600 clamp(8.7px, 3.04cqw, 11px)/1.2 var(--font-main);
+          letter-spacing: -0.025em;
+          white-space: nowrap;
+          color: inherit;
+          background: none;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-head
+    > .c-info
+    > .c-lists-info
+    > .b-stats_bar {
+    & > .title {
+      font-size: 14px;
+      gap: 6px;
+      align-self: center;
+    }
+    & > .compatibility {
+      font-size: 12px;
+    }
+  }
+}

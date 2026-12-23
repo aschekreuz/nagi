@@ -1,0 +1,456 @@
+/* Keep the original account controls and their per-section icons. */
+body:is(.p-profiles-edit, .p-profiles-update) .l-page {
+  --settings-field: var(--m-page);
+  --settings-line: var(--m-line);
+  --settings-accent: var(--m-accent);
+  --settings-selected: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
+  --settings-selected-line: color-mix(in srgb, var(--m-accent) 50%, var(--m-line));
+  & .block:has(> .edit-page) > .b-options-floated {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    float: none;
+    line-height: 1.35;
+    & > a {
+      height: auto;
+      line-height: 1.35;
+      text-align: start;
+      overflow-wrap: anywhere;
+    }
+    & > a:is(.selected, :hover, :focus-visible) {
+      color: var(--m-accent);
+      background: var(--settings-selected);
+    }
+    & > a::after {
+      content: none;
+    }
+  }
+  & .edit-page {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+@media (min-width: 768px) {
+  body:is(.p-profiles-edit, .p-profiles-update)
+    .l-page
+    .block:has(> .edit-page)
+    > .b-options-floated {
+    top: var(--n-settings-top, 8px);
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+body#profiles_show.p-profiles-show .l-page .profile-content {
+  &
+    > :is(
+      .block:has(
+        > [data-dynamic='topic'],
+        > .b-comments,
+        > .b-topic,
+        > #comments-head,
+        > .subheadline a[href$='/feed']
+      ),
+      .b-comments,
+      .b-topic,
+      [data-dynamic='topic']
+    ) {
+    --n-feed-space: clamp(12px, 1.6vw, 20px);
+    --n-feed-cap: min(var(--n-feed-height), max(320px, calc(100dvh - 96px)));
+    @media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+      --n-feed-cap: min(
+        var(--n-feed-height),
+        max(320px, calc(100dvh - 124px - env(safe-area-inset-bottom, 0px)))
+      );
+    }
+    flex-direction: column;
+    align-self: start;
+    max-height: var(--n-feed-cap);
+    min-height: 0;
+    overflow: visible;
+    & > .subheadline,
+    & > #comments-head {
+      flex: none;
+    }
+    /* Shiki can place the editor beside the topic, or inside it. */
+    & > :is(.b-topic, [data-dynamic='topic']):has(> .b-comments):not(.hidden, [hidden]) {
+      display: flex;
+      flex-flow: column nowrap;
+      min-height: 0;
+      flex: auto;
+      overflow: visible;
+    }
+    &:is(.b-comments),
+    & > .b-comments,
+    & > :is(.b-topic, [data-dynamic='topic']) > .b-comments {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--n-stroke) transparent;
+      scrollbar-gutter: stable;
+      padding-inline-end: 8px;
+      scroll-padding-block: 10px;
+    }
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--n-feed-space);
+    background: var(--m-card);
+    border: 1px solid var(--m-line);
+    border-radius: var(--pg-card-radius);
+    & > .subheadline {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      border-bottom: 1px solid var(--m-line);
+      background: none;
+      padding: 0 0 13px;
+      margin: 0;
+      color: var(--m-text);
+      font: 730 18px/1.3 var(--font-main);
+      text-transform: none;
+    }
+    & > .subheadline::before {
+      content: '';
+      flex: none;
+      position: static;
+      width: 18px;
+      height: 18px;
+      background: var(--m-accent);
+      mask: var(--pg-i-chat) center/contain no-repeat;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    & > .subheadline > a {
+      font: inherit;
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      width: auto;
+      color: inherit;
+      text-decoration: none;
+    }
+    & > .subheadline > a::before,
+    & > .subheadline > a::after,
+    & > .subheadline::after {
+      display: none !important;
+      content: none !important;
+    }
+    & > .subheadline > a:hover {
+      color: var(--m-accent);
+    }
+    & > .b-topic,
+    & > .b-comments,
+    & .b-comments {
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      border: none;
+      background: none;
+    }
+    & .b-comments:focus-visible {
+      outline: 1px solid var(--n-stroke);
+      outline-offset: 2px;
+    }
+    & .b-comments > .b-comment {
+      border: 0;
+      border-bottom: 1px solid var(--m-line);
+      padding: 16px 0;
+      margin: 0;
+      min-width: 0;
+    }
+    & .b-comments > .b-comment:last-child {
+      border-bottom: 0;
+    }
+    & .editor-container .b-shiki_editor .controls {
+      margin-block: 0 6px;
+    }
+    & .editor-container .b-shiki_editor .body {
+      margin-block: 0;
+    }
+    & .editor-container {
+      flex: none;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 0 0;
+      box-sizing: border-box;
+      border-top: 1px solid var(--m-line);
+    }
+    & .editor-container > .subheadline {
+      font: 670 14px/1.4 var(--font-main);
+      color: var(--m-text);
+      text-transform: none;
+      border: 0;
+      background: none;
+      margin: 0 0 10px;
+      padding: 0;
+    }
+    & :is(.b-shiki_editor, .b-shiki_editor-v2) {
+      margin: 0;
+      min-width: 0;
+      max-width: 100%;
+      background: none;
+    }
+    & .editor-controls {
+      background: var(--m-raised);
+      color: var(--m-muted);
+      border: 1px solid var(--m-line);
+      border-radius: 7px 7px 0 0;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      height: auto;
+      flex-wrap: wrap;
+    }
+    & :is(.b-shiki_editor, .b-shiki_editor-v2) textarea:not(.CodeMirror textarea) {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      padding: 12px;
+      border: 1px solid var(--m-line);
+      background: var(--m-page);
+      color: var(--m-text);
+      border-radius: 0 0 7px 7px;
+      min-height: 58px;
+      height: clamp(58px, calc(var(--n-feed-cap) * 0.14), 92px);
+      max-height: clamp(58px, calc(var(--n-feed-cap) * 0.27), 200px);
+      overflow: auto;
+      font: 500 14px/1.55 var(--font-main);
+      resize: vertical;
+    }
+    & .b-buttons {
+      margin: 8px 0 0;
+    }
+    & .b-button {
+      background: var(--m-accent);
+      border: 0;
+      color: var(--m-on);
+      font: 650 13px/1.3 var(--font-main);
+      border-radius: 6px;
+      padding: 8px 14px;
+    }
+  }
+}
+body:is(.p-messages, .p-messages-index, .p-messages-notifications, .p-messages-news) .l-page {
+  & .block:has(.b-message) > .b-options-floated,
+  & .b-options-floated:has(> a[href*='/messages/']) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: static;
+    float: none;
+    clear: both;
+    width: auto;
+    height: auto;
+    gap: 5px;
+    margin: 0 0 14px;
+    padding: 0;
+    line-height: 1.5;
+    & > a {
+      font: 600 13px/1.4 var(--font-main);
+      color: var(--m-muted);
+      padding: 7px 11px;
+      background: var(--m-card);
+      border-radius: 6px;
+    }
+    & > a:is(.selected, :hover) {
+      color: var(--m-accent);
+      background: var(--m-raised);
+    }
+    & > a::after {
+      content: none;
+    }
+  }
+  & .b-message {
+    clear: both;
+    padding: 0;
+    margin: 0 0 10px;
+    border: none;
+  }
+  & .b-message > .inner {
+    box-sizing: border-box;
+    margin: 0;
+    padding: clamp(12px, 1.5vw, 19px);
+    border: 1px solid var(--m-line);
+    border-radius: var(--pg-card-radius);
+    background: var(--m-card);
+  }
+}
+body:is(#profiles_show, .p-messages, .p-messages-index, .p-messages-notifications, .p-messages-news)
+  .l-page
+  :is(.b-comments .b-comment, .b-message)
+  > .inner {
+  --n-offset: 48px;
+  min-width: 0;
+  position: relative;
+  & > header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+    margin: 0;
+    padding-block: 0;
+    padding-inline-start: 0;
+    box-sizing: border-box;
+  }
+  & > header > :is(.linkeable, a):has(> img) {
+    display: block;
+    position: static;
+    flex: 0 0 36px;
+    margin: 0;
+    padding: 0;
+    float: none;
+    width: 36px;
+    height: 36px;
+  }
+  & > header img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    float: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  & > header > .name-date {
+    display: flex;
+    gap: 4px 12px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    min-width: 0;
+    float: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.4;
+  }
+  & > header .name {
+    color: var(--m-accent);
+    font: 680 14px/1.4 var(--font-main);
+    overflow-wrap: anywhere;
+  }
+  & > header :is(.time, time) {
+    color: var(--m-muted);
+    font: 500 12px/1.4 var(--font-main);
+    margin: 0;
+  }
+  & > .body {
+    font: 500 14px/1.6 var(--font-main);
+    color: var(--m-text);
+    margin: 0 0 0 var(--n-offset) !important;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  & > .body img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 540px) {
+  body:is(
+      #profiles_show,
+      .p-messages,
+      .p-messages-index,
+      .p-messages-notifications,
+      .p-messages-news
+    )
+    .l-page
+    :is(.b-comments .b-comment, .b-message)
+    > .inner
+    > .body {
+    margin: 9px 0 0 !important;
+  }
+}
+body#user_rates_index.p-user_rates-index .list-groups > header[class*='status-'] {
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 9px;
+  & .b-options-floated.collapse {
+    order: 1;
+    float: none;
+    position: static;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+  }
+  & .subheadline {
+    margin: 0;
+    min-width: 0;
+  }
+
+  & .action {
+    background: none;
+    border: none;
+    color: var(--m-accent);
+    padding: 3px;
+    font: 550 12px/1.5 var(--font-main);
+    cursor: pointer;
+  }
+  & .action:hover {
+    text-decoration: underline;
+  }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: row;
+  & .subheadline {
+    grid-area: 1/1;
+    justify-self: start;
+  }
+  & .collapse {
+    grid-column: 2;
+    justify-self: end;
+  }
+  & .collapsed {
+    grid-column: 1/-1;
+  }
+  & > a[name]:empty {
+    position: absolute;
+  }
+  &:first-child > a[name]::scroll-button(*) {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+@media (max-width: 1023px) {
+  body .l-page:has(.menu-slide-inner > .l-menu) .menu-toggler {
+    position: fixed;
+    inset: var(--pg-rail-toggle-top) max(4px, env(safe-area-inset-right)) auto auto;
+    margin: 0;
+    width: var(--pg-side-width);
+    height: var(--pg-side-height);
+    z-index: 1001;
+  }
+  body .l-page:has(.menu-slide-inner > .l-menu) .menu-toggler > .toggler {
+    background-color: var(--m-card);
+    pointer-events: auto;
+  }
+  body#user_rates_index.p-user_rates-index .list-groups > header[class*='status-'] .subheadline {
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-height: 575px), (max-width: 500px) {
+  body#profiles_show.p-profiles-show .l-page .profile-content {
+    & .editor-container > .subheadline {
+      display: none;
+    }
+    & .editor-container .editor-controls {
+      gap: 9px;
+      padding: 7px 9px;
+    }
+  }
+}

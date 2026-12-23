@@ -1,0 +1,51 @@
+{
+  "home": ["p-dashboards p-dashboards-show", "dashboards_show"],
+  "anime": ["p-animes_collection p-animes_collection-index", "animes_collection_index"],
+  "top": ["p-animes_collection p-animes_collection-index", "animes_collection_index"],
+  "manga": ["p-animes_collection p-animes_collection-index", "animes_collection_index"],
+  "ranobe": ["p-animes_collection p-animes_collection-index", "animes_collection_index"],
+  "forum": ["p-topics p-topics-index", "topics_index"],
+  "collections": ["p-collections p-collections-index", "collections_index"],
+  "tierlists": ["p-animes p-animes-show p-db_entries p-db_entries-show", ""],
+  "critiques": ["p-topics p-topics-index", "topics_index"],
+  "articles": ["p-articles p-articles-index", "articles_index"],
+  "users": ["p-users p-users-index", "users_index"],
+  "reco": ["p-recommendations", ""],
+  "contests": ["p-contests p-contests-index", "contests_index"],
+  "calendar": ["p-pages p-pages-ongoings", "pages_ongoings"],
+  "info": ["p-pages p-pages-about", "pages_about"],
+  "socials": ["p-topics p-topics-show", "topics_show"],
+  "site_rules": ["p-topics p-topics-show", "topics_show"],
+  "mangaList": ["p-user_rates p-user_rates-index p-profiles p-profiles-index", "user_rates_index"],
+  "mangaTitle": [
+    "p-mangas p-mangas-show p-db_entries p-db_entries-show p-animes p-animes-show",
+    "mangas_show"
+  ],
+  "novelTitle": [
+    "p-ranobe p-ranobe-show p-db_entries p-db_entries-show p-animes p-animes-show",
+    "ranobe_show"
+  ],
+  "favourites": ["p-profiles p-profiles-favorites", "profiles_favorites"],
+  "achievements": ["p-achievements p-achievements-index p-profiles p-profiles-index", ""],
+  "history": ["p-user_histories p-user_histories-index", "user_histories_index"],
+  "friends": ["p-profiles p-profiles-friends", "profiles_friends"],
+  "myClubs": ["p-profiles p-profiles-clubs", "profiles_clubs"],
+  "characters": [
+    "p-characters p-characters-index p-db_entries p-db_entries-index p-people p-people-index",
+    "characters_index"
+  ],
+  "people": ["p-people p-people-index p-db_entries p-db_entries-index", "people_index"],
+  "related": ["p-animes p-animes-related p-db_entries p-db_entries-related", "animes_related"],
+  "staff": ["p-animes p-animes-staff p-db_entries p-db_entries-staff", "animes_staff"],
+  "chronology": [
+    "p-animes p-animes-chronology p-db_entries p-db_entries-chronology",
+    "animes_chronology"
+  ],
+  "clubs": ["p-clubs p-clubs-index", "clubs_index"],
+  "title": ["p-animes p-animes-show p-db_entries p-db_entries-show", "animes_show"],
+  "list": ["p-user_rates p-user_rates-index p-profiles p-profiles-index", "user_rates_index"],
+  "franchise": [
+    "p-animes p-animes-franchise p-db_entries p-db_entries-franchise",
+    "animes_franchise"
+  ]
+}

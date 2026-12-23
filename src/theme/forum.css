@@ -1,0 +1,529 @@
+/* Target the forum index only. Leave topic pages and editor tools to the site. */
+body.p-topics.p-topics-index .l-page:has(.b-forum) {
+  --forum-inset: clamp(14px, 1.8vw, 22px);
+  & > div > header.head > h1::before {
+    mask-image: var(--pg-i-chat);
+  }
+  & > div > header.head .b-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+    margin-top: 7px;
+    font: 550 12px/1.5 var(--font-main);
+    color: var(--m-muted);
+  }
+  & .b-hot_topics-v2 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    justify-content: start;
+    padding: 10px 0;
+    margin: 0 0 18px;
+    height: auto;
+    white-space: nowrap;
+    max-width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--m-line);
+    background: none;
+    & > :is(.subject, .b-link) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+      font: 610 13px/1.5 var(--font-main);
+      margin: 0;
+      color: var(--m-muted);
+    }
+    & > .subject {
+      color: var(--m-accent);
+      background: var(--n-tint);
+      border-radius: 5px;
+      padding: 4px 8px;
+    }
+    & a:hover {
+      color: var(--m-accent);
+    }
+    & > .b-link {
+      white-space: nowrap;
+      max-width: min(76vw, 290px);
+      text-indent: 0;
+    }
+    & > .b-link span:last-child {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    & .poster {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 4px;
+      position: static;
+    }
+  }
+  & .menu-slide-inner > .l-menu {
+    min-width: 0;
+    box-sizing: border-box;
+    & > :is(.b-forums, .clubs, .sticky-topics) {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 14px;
+      background: var(--m-card);
+      border: 1px solid var(--m-line);
+      border-radius: var(--pg-card-radius);
+      & > .subheadline {
+        font: 710 16px/1.4 var(--font-main);
+        margin: 0 0 10px;
+        color: var(--m-text);
+      }
+      & > .subheadline a {
+        color: inherit;
+      }
+    }
+    & .b-forums .create-topic {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0 0 12px;
+      border: 0;
+      background: var(--m-accent);
+      color: var(--m-on);
+      font: 730 14px/1.35 var(--font-main);
+      border-radius: var(--pg-card-radius);
+      text-decoration: none;
+      &::before {
+        content: '';
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        background: currentColor;
+        mask: var(--pg-i-plus) center/contain no-repeat;
+      }
+      &:hover {
+        background: var(--m-hover);
+      }
+    }
+    & .b-forums .forum {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      padding: 0 6px;
+      min-width: 0;
+      min-height: 36px;
+      border-radius: 6px;
+      &:first-of-type {
+        margin-top: 0;
+      }
+      &:has(+ .special):is(.common) {
+        border-bottom: 1px solid var(--m-line);
+        padding-bottom: 7px;
+        margin-bottom: 7px;
+        border-radius: 0;
+      }
+      &::before,
+      &::after {
+        content: none;
+      }
+      & .topics {
+        order: 1;
+        margin: 0;
+        float: none;
+        color: var(--m-muted);
+        font: 550 11px/1.3 var(--font-main);
+        white-space: nowrap;
+      }
+      & .link-with-input {
+        flex: 1;
+        min-width: 0;
+        white-space: normal;
+        overflow: visible;
+      }
+      & a.link {
+        display: block;
+        color: var(--m-text);
+        font: 600 13px/1.4 var(--font-main);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding-block: 8px;
+      }
+      &:is(:hover, :focus-within, .selected) {
+        background: var(--n-tint);
+        & a.link {
+          color: var(--m-accent);
+          text-decoration: none;
+        }
+      }
+    }
+    & .block2.clubs ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    & .block2.clubs li.entry,
+    & .sticky-topics a.topic {
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      padding: 9px 0;
+      border: 0;
+      border-top: 1px solid var(--m-line);
+      color: var(--m-text);
+      font: 650 13px/1.5 var(--font-main);
+      overflow-wrap: anywhere;
+      & .image-name {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      & img {
+        float: none;
+        position: static;
+        flex: none;
+        width: 26px;
+        height: 26px;
+        object-fit: cover;
+        border-radius: 5px;
+        margin: 0;
+      }
+      & .title {
+        display: block;
+        color: var(--m-text);
+        font: inherit;
+        white-space: normal;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      &:hover .title {
+        color: var(--m-accent);
+      }
+      & :is(.misc, .notice) {
+        display: block;
+        font: 500 12px/1.45 var(--font-main);
+        color: var(--m-muted);
+        margin: 4px 0 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+  @media (min-width: 1024px) {
+    & .menu-slide-inner:has(> .l-content + .l-menu) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(254px, 22vw, 284px);
+      gap: clamp(16px, 2vw, 24px);
+      align-items: start;
+      &::before,
+      &::after {
+        display: none;
+      }
+      & > .l-menu {
+        width: auto;
+        position: sticky;
+        top: var(--n-settings-top, 12px);
+        max-height: calc(100dvh - var(--n-settings-top, 12px) - 12px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+    }
+  }
+  @media (max-width: 1023px) {
+    & .menu-slide-inner:has(> .l-content + .l-menu) {
+      display: block;
+    }
+    & .menu-slide-inner > .l-menu > .b-forums {
+      padding-right: 44px;
+    }
+    & .menu-slide-inner > .l-content {
+      float: none;
+      width: 100%;
+      margin: 0;
+    }
+  }
+  & .b-forum {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    & > .b-topic.b-topic-preview {
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      margin: 0 0 18px;
+      background: var(--m-card);
+      border-radius: var(--pg-card-radius);
+      border: 1px solid var(--m-line);
+      padding: 0;
+      &:focus-within {
+        border-color: var(--n-stroke);
+      }
+      & > .inner:not(.is-editing, .is-moderating) {
+        margin: 0;
+        padding: var(--forum-inset);
+        background: transparent;
+        border: 0;
+        min-width: 0;
+        & > header {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 40px;
+          height: auto;
+          padding: 0 30px 0 0;
+          margin: 0 0 10px;
+          overflow: visible;
+          &::before,
+          &::after {
+            content: none;
+          }
+          & > .poster {
+            position: static;
+            display: block;
+            flex: none;
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            float: none;
+          }
+          & > .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+          }
+          & > .name-date {
+            display: block;
+            margin: 0;
+            padding: 0;
+            float: none;
+            min-width: 0;
+            max-width: 100%;
+            height: auto;
+            white-space: normal;
+            line-height: 1.45;
+            & .status-tags {
+              display: inline;
+              float: none;
+              margin: 0;
+            }
+            & .b-anime_status_tag:not(.hidden) {
+              margin: 0 7px 3px 0;
+              vertical-align: middle;
+              border-radius: 5px;
+            }
+            & .name {
+              display: inline;
+              white-space: normal;
+              overflow: visible;
+              overflow-wrap: anywhere;
+              font: 730 clamp(16px, 1.6vw, 19px)/1.4 var(--font-main);
+              letter-spacing: -0.02em;
+              color: var(--m-text);
+            }
+            & .name:hover {
+              color: var(--m-accent);
+            }
+          }
+        }
+        & > .b-status-line {
+          display: flex;
+          align-items: center;
+          gap: 6px 12px;
+          flex-wrap: wrap;
+          width: auto;
+          max-width: 100%;
+          height: auto;
+          border: 0;
+          padding: 0;
+          margin: 10px 0 12px;
+          font: 550 12px/1.45 var(--font-main);
+          color: var(--m-muted);
+          & .section {
+            float: none;
+            min-width: 0;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            color: inherit;
+            line-height: 1.5;
+          }
+          & .section.main {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+          }
+          & .section.main > * {
+            margin: 0;
+          }
+          & .comments {
+            font-weight: 680;
+            color: var(--m-accent);
+          }
+          & .section.created_at {
+            margin-left: auto;
+          }
+          & .section.about {
+            white-space: normal;
+            overflow-wrap: anywhere;
+          }
+          & time {
+            color: var(--m-muted);
+            font: inherit;
+          }
+        }
+        & > .body {
+          min-width: 0;
+          max-width: 100%;
+          padding: 0;
+          margin: 0;
+          overflow-wrap: anywhere;
+          color: var(--m-text);
+          font: 500 14px/1.65 var(--font-main);
+          & .body-inner {
+            margin: 0;
+            max-width: 100%;
+            min-width: 0;
+          }
+          & :is(img, video, iframe) {
+            max-width: 100%;
+          }
+        }
+        & > footer:empty {
+          display: none;
+        }
+        & > .buttons {
+          right: 10px;
+          top: 10px;
+        }
+      }
+      & > .b-comments {
+        margin: 0;
+        padding: 0 var(--forum-inset);
+        min-width: 0;
+        background: color-mix(in srgb, var(--m-page) 34%, var(--m-card));
+        border-radius: 0 0 var(--pg-card-radius) var(--pg-card-radius);
+        border: 0;
+        & :is(.comments-loader, .comments-expander, .comments-hider, .comments-collapser) {
+          padding: 10px 6px;
+          margin: 0;
+          background: none;
+          border: 0;
+          border-top: 1px solid var(--m-line);
+          color: var(--m-accent);
+          font: 620 13px/1.4 var(--font-main);
+          text-align: left;
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+        & > .b-comment {
+          margin: 0;
+          border: 0;
+          border-top: 1px solid var(--m-line);
+          padding: 14px 0;
+          min-width: 0;
+          & > .inner > header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0;
+            margin: 0 0 6px;
+            &::before,
+            &::after {
+              content: none;
+            }
+            & > .linkeable {
+              display: block;
+              position: static;
+              float: none;
+              flex: none;
+              width: 32px;
+              height: 32px;
+              margin: 0;
+            }
+            & > .linkeable img {
+              display: block;
+              position: static;
+              float: none;
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              object-fit: cover;
+              margin: 0;
+            }
+            & > .name-date {
+              position: static;
+              padding: 0;
+              margin: 0;
+              white-space: normal;
+            }
+            & > .name-date .name {
+              font: 680 13px/1.5 var(--font-main);
+            }
+            & > .name-date .time {
+              font: 500 12px/1.45 var(--font-main);
+              color: var(--m-muted);
+            }
+
+            min-height: 24px;
+            padding-right: 24px;
+          }
+          & > .inner > header .name-date {
+            min-width: 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+          }
+          & > .inner > .body {
+            margin: 0;
+            padding: 0;
+            font: 490 14px/1.56 var(--font-main);
+            overflow-wrap: anywhere;
+          }
+        }
+      }
+      & > .editor-container {
+        padding-inline: var(--forum-inset);
+      }
+      & > .editor-container:empty {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        & > .inner:not(.is-editing, .is-moderating) > header {
+          align-items: flex-start;
+          gap: 9px;
+          & > .poster {
+            width: 34px;
+            height: 34px;
+          }
+        }
+        & > .inner:not(.is-editing, .is-moderating) > .b-status-line {
+          font-size: 11px;
+        }
+        & > .inner .body {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

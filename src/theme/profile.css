@@ -1,0 +1,273 @@
+/* Native text and geometry survive Shikimori's external URL rewriting. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    position: absolute;
+    display: block;
+    box-sizing: border-box;
+    pointer-events: none;
+    user-select: none;
+    opacity: 1;
+  }
+  &::after {
+    content: 'Nagi  2.6' !important;
+    box-sizing: border-box;
+    width: 92px;
+    text-align: right;
+    bottom: 8px;
+    right: 10px;
+    font: 750 13px/18px var(--font-main);
+    letter-spacing: -0.3px;
+    color: var(--m-accent);
+    background: var(--stamp-bg, transparent);
+    border-radius: 6px;
+    padding: 3px 7px 3px 28px;
+    z-index: 1;
+  }
+  &::before {
+    content: '' !important;
+    z-index: 2;
+    top: calc(100% - 29px);
+    right: 54px;
+    width: 36px;
+    height: 36px;
+    transform: scale(0.5);
+    transform-origin: top left;
+    background: var(--m-accent);
+    clip-path: path(
+      'M2 19a16 16 0 0 1 32 0c-6 2-9-5-16-2C12 20 9 23 2 19Zm0 4c7 4 11 0 16-2 7-3 10 5 16 2v4c-6 2-10-5-16-2-6 3-10 5-16 2Zm4 8c5 1 8-1 12-2 4-2 7 0 12 2-7 6-17 6-24 0Z'
+    );
+  }
+  & header.head {
+    max-width: 100%;
+    min-width: 0;
+  }
+  & header.head h1 {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show .profile-head > .c-brief {
+    min-height: 160px;
+    padding: clamp(16px, 3vw, 32px);
+    --profile-avatar-size: 80px;
+    & header.head {
+      padding-block: 10px;
+    }
+  }
+}
+body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
+  & > .lifetime,
+  & > .activity {
+    padding: var(--n-chart-pad) min(var(--n-chart-pad), 3.6vw) !important;
+    min-height: 0 !important;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  & > .lifetime > .bar {
+    display: flex !important;
+    width: 100%;
+    height: 10px;
+    min-height: 10px;
+    mask-image: none !important;
+    background: var(--m-line);
+    overflow: hidden;
+    border-radius: 4px;
+    margin: 12px 0 7px;
+    & > .cuts {
+      display: none !important;
+    }
+    & > .first,
+    & > .third {
+      display: block;
+      float: none;
+      position: static;
+      height: 100%;
+      min-height: 100%;
+    }
+    & > .first {
+      background: var(--m-accent) !important;
+    }
+    & > .third {
+      background: transparent !important;
+    }
+  }
+  & > .activity .graph {
+    display: flex !important;
+    align-items: stretch;
+    gap: clamp(1px, 0.23vw, 4px);
+    height: var(--n-chart-height) !important;
+    min-height: var(--n-chart-height) !important;
+    min-width: 0;
+    max-width: 100%;
+    background: transparent;
+    overflow: visible;
+    margin: 9px 0 0 !important;
+    & > .line {
+      flex: 1 1 0;
+      display: block;
+      min-width: 0;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      float: none;
+      position: relative;
+    }
+    & .bar-container {
+      display: flex;
+      align-items: flex-end;
+      height: 100% !important;
+      width: 100%;
+      min-width: 0;
+      position: static;
+      margin: 0;
+      padding: 0;
+    }
+    & .bar-container > .bar {
+      width: 100%;
+      min-height: 2px;
+      max-height: 100%;
+      display: block;
+      position: relative;
+      bottom: auto;
+      margin: 0;
+      padding: 0;
+      background: var(--m-accent) !important;
+      border-radius: 3px 3px 1px 1px;
+      opacity: 0.83;
+    }
+    & .bar-container > .bar:hover {
+      opacity: 1;
+    }
+    & :is(.x_label, .value) {
+      display: none;
+    }
+    &:empty::before {
+      content: 'Нет данных об активности';
+      color: var(--m-muted);
+      font: 500 12px/1.5 var(--font-main);
+      align-self: center;
+    }
+  }
+}
+/* Shikimori renders two activity graphs in the same container. */
+body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
+  & > .activity .graph:has(.line) ~ .graph,
+  & > .activity .graph:empty:has(~ .graph .line),
+  & > .activity .graph:empty ~ .graph:empty {
+    display: none !important;
+  }
+  & > .lifetime .times {
+    display: flex;
+    align-items: start;
+    gap: 2px;
+    justify-content: space-between;
+    & .time {
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      width: auto;
+      flex: 0 1 auto;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      overflow: visible;
+    }
+  }
+}
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left
+    > .lifetime
+    .times
+    .time {
+    font-size: clamp(10px, 2.77vw, 12px);
+    max-width: 22%;
+  }
+}
+
+body#profiles_show.p-profiles-show .l-page .profile-content > .about {
+  grid-area: auto / 1 / auto / -1;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(14px, 1.7vw, 20px);
+  border: 1px solid var(--m-line);
+  border-radius: var(--pg-card-radius);
+  background: var(--m-card);
+  color: var(--m-text);
+  font: 500 clamp(14px, 1.2vw, 15px)/1.7 var(--font-main);
+  overflow-wrap: anywhere;
+  &:empty {
+    display: none;
+  }
+  & > .subheadline:first-child {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0 0 12px;
+    gap: 10px;
+    border: 0;
+    background: none;
+    color: var(--m-text);
+    font: 740 18px/1.4 var(--font-main);
+    letter-spacing: -0.02em;
+    &::before {
+      content: '';
+      width: 19px;
+      height: 19px;
+      flex: none;
+      margin: 0;
+      background: var(--m-accent);
+      mask: var(--pg-i-user) center/contain no-repeat;
+    }
+  }
+  & > :is(p, .b-text_with_paragraphs) {
+    margin: 0;
+    line-height: inherit;
+  }
+  & > p + p {
+    margin-top: 0.65em;
+  }
+  & :is(img, iframe, video) {
+    max-width: 100%;
+  }
+  & pre {
+    overflow: auto;
+    max-width: 100%;
+  }
+  & a:not([class]) {
+    color: var(--m-accent);
+    text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    :is(
+      .profile-head > .c-info,
+      .profile-content .cc-2 > .c-left,
+      .profile-content .c-right > .cc-2a
+    )::after {
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--m-line);
+    border-radius: 6px;
+    background: var(--m-raised) var(--pg-bg-swipe) center/17px no-repeat;
+    right: 12px;
+  }
+  body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left::after {
+    margin-block-start: 12px;
+  }
+}

@@ -1,0 +1,80 @@
+/* One swipe surface for the whole pair. Names wrap within each page. */
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .c-right
+    > .cc-2a:has(> .c-column > .cc-friends):has(> .c-column > .b-clubs) {
+    display: grid;
+    grid-template-columns: repeat(2, 100%);
+    grid-template-rows: auto;
+    padding: 0;
+    gap: 0;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    &::after {
+      content: '';
+      display: block;
+      grid-area: 1/1/2/3;
+      position: sticky;
+      right: 10px;
+      justify-self: end;
+      align-self: start;
+      z-index: 1;
+      margin: 12px 0 0;
+    }
+    & > .c-column:has(> .cc-friends, > .b-clubs) {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 10px;
+      grid-area: 1/1;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      border: none;
+      padding: 12px;
+      &:has(> .b-clubs) {
+        grid-column: 2;
+      }
+      & > .subheadline {
+        min-height: 20px;
+        padding-right: 32px;
+      }
+      @media (min-width: 360px) {
+        & > .b-clubs:has(> .b-club + .b-club) > .b-club:has(> a[title]) {
+          max-width: calc(50% - 4px);
+          & > a {
+            min-height: 44px;
+          }
+          & > a::after {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-height: 1.35;
+            white-space: normal;
+            overflow-wrap: anywhere;
+          }
+        }
+      }
+      & > :is(.cc-friends, .b-clubs) {
+        flex-wrap: wrap;
+        align-content: start;
+        justify-content: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 142px;
+        scroll-snap-type: none;
+        &::scroll-button(*) {
+          display: none;
+          content: none;
+        }
+      }
+    }
+  }
+}

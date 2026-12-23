@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nagi-open {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  body .l-top_menu-v2 .menu-dropdown:is(.active, [open]) > .submenu {
+    animation: nagi-open 0.16s ease-out;
+  }
+  body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info {
+    scroll-behavior: smooth;
+  }
+  body .l-page :is(.stat_name > a, .reco-act, .b-user > a, .b-club > a, .b-news_wall-topic) {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      color 0.18s,
+      box-shadow 0.18s;
+  }
+  @media (hover: hover) {
+    body .l-page :is(.image-cutter, .news_wall .poster, .reco-tile-poster) {
+      overflow: hidden;
+    }
+    body .l-page :is(.image-cutter, .news_wall .poster, .reco-tile-poster) img {
+      transition: scale 0.25s ease-out !important;
+    }
+    body
+      .l-page
+      :is(.cover, .b-news_wall-topic, .reco-tile):hover
+      :is(.image-cutter, .poster, .reco-tile-poster)
+      img {
+      scale: 1.04;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+/* Each native child becomes an independently ordered profile grid item. */
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
+  display: contents;
+  container-type: normal;
+  container-name: none;
+  & > .c-column:has(> .cc-friends, > .b-clubs) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    padding: 15px 16px;
+    box-sizing: border-box;
+    background: var(--m-card);
+    border: 1px solid var(--m-line);
+    border-radius: var(--pg-card-radius);
+    & + .c-column {
+      border: 1px solid var(--m-line);
+    }
+    & > .subheadline {
+      font-size: 16px;
+    }
+    & > :is(.cc-friends, .b-clubs) {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 8px;
+      scroll-padding-inline: 1px;
+    }
+    & > :is(.cc-friends, .b-clubs) > :is(.b-user, .b-club) > a {
+      min-height: 42px;
+    }
+    & > :is(.cc-friends, .b-clubs) > :is(.b-user, .b-club) > a img {
+      width: 33px;
+      height: 33px;
+    }
+  }
+}

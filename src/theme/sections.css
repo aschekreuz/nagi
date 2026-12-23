@@ -1,0 +1,560 @@
+/* Shared gallery rules for database, airing schedule, favorites and the dashboard. */
+body:is(
+    .p-dashboards-show,
+    .p-animes_collection-index,
+    .p-pages-ongoings,
+    .p-characters-index,
+    .p-people-index,
+    .p-profiles-favorites
+  )
+  .l-page {
+  & :is(.cc-entries, .cc-favourites, .fc-ongoings, .cc-8) .b-catalog_entry > .cover {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--m-text);
+    min-width: 0;
+    background: none;
+    cursor: pointer;
+  }
+  & .b-catalog_entry .cover .image-decor {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 9px;
+    padding: 0;
+  }
+  & .b-catalog_entry .cover .image-cutter {
+    position: relative;
+    display: block;
+    aspect-ratio: 160/226;
+    overflow: hidden;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    border-radius: var(--pg-card-radius);
+    background: var(--m-card);
+  }
+  & .b-catalog_entry .image-cutter picture {
+    display: contents;
+  }
+  & .b-catalog_entry .cover .image-cutter img {
+    position: static;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+  }
+  & .b-catalog_entry .cover .title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    padding: 0;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    position: static;
+    text-align: start;
+    color: var(--m-text);
+    font: 680 14px/1.35 var(--font-main);
+    height: auto;
+  }
+  & .b-catalog_entry .cover:hover .title {
+    color: var(--m-accent);
+  }
+  & .b-catalog_entry .cover > .misc,
+  & .b-catalog_entry .calendar-episode {
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    flex-wrap: wrap;
+    font: 500 12px/1.35 var(--font-main);
+    color: var(--m-muted);
+    margin: 5px 0 0;
+    white-space: normal;
+  }
+  & .b-catalog_entry .cover .collection_score {
+    display: block;
+    position: absolute;
+    inset: 7px 7px auto auto;
+    z-index: 2;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    opacity: 1;
+  }
+  & .b-catalog_entry .cover .collection_score_marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    background: var(--m-card);
+    color: var(--m-score);
+    border: 1px solid var(--m-line);
+    border-radius: 5px;
+    padding: 3px 6px;
+    font: 700 12px/1.3 var(--font-main);
+  }
+  & .b-catalog_entry .b-top_place {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    z-index: 2;
+    background: var(--m-card);
+    color: var(--m-accent);
+    padding: 3px 5px;
+    border-radius: 4px;
+  }
+}
+body:is(
+    .p-animes_collection-index,
+    .p-pages-ongoings,
+    .p-characters-index,
+    .p-people-index,
+    .p-profiles-favorites
+  )
+  .l-page {
+  & :is(.cc-entries, .cc-favourites, .cc-8.b-search-results) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr));
+    gap: 22px 14px;
+    margin: 0 0 var(--m-gap);
+    padding: 0;
+    &::before,
+    &::after {
+      content: none;
+    }
+    & > .b-catalog_entry {
+      float: none;
+      width: auto !important;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
+body:is(
+    .p-animes_collection-index,
+    .p-topics,
+    .p-pages,
+    .p-collections-index,
+    .p-clubs-index,
+    .p-users-index,
+    .p-people-index,
+    .p-articles-index,
+    .p-contests-index,
+    .p-characters-index
+  )
+  .l-page {
+  & > div > header.head > h1 {
+    font: 760 clamp(23px, 3vw, 32px)/1.28 var(--font-main);
+    color: var(--m-text);
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    margin: 0 0 16px;
+  }
+  & :is(.menu-slide-inner, .l-content, .l-menu, .b-search-results) {
+    min-width: 0;
+  }
+  & .l-menu > .b-menu-line {
+    display: block;
+    padding: 7px 0;
+  }
+  & .b-top_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  & :is(.b-top_tabs, .c-filters .b-list) > a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding: 3px 9px;
+    font: 600 13px/1.4 var(--font-main);
+    color: var(--m-muted);
+    background: var(--m-card);
+    border-radius: var(--pg-chip-radius);
+  }
+  & :is(.b-top_tabs, .c-filters .b-list) > a:is(:hover, .selected) {
+    color: var(--m-accent);
+    background: var(--m-raised);
+  }
+}
+body:is(
+    .p-animes_collection-index,
+    .p-topics,
+    .p-collections-index,
+    .p-db_entries-show:has(.b-collection-topic):not(:has(.b-db_entry)),
+    .p-articles-index,
+    .p-users-index,
+    .p-people-index,
+    .p-characters-index,
+    .p-contests-index,
+    .p-pages,
+    .p-clubs-index,
+    .p-user_histories-index,
+    .p-achievements-index,
+    .p-profiles-favorites
+  )
+  .l-page {
+  max-width: 1160px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding-inline: clamp(12px, 3vw, 32px);
+  & .headline,
+  & .subheadline {
+    border: 0;
+    background: none;
+    color: var(--m-text);
+    font: 710 17px/1.4 var(--font-main);
+    margin: 14px 0;
+    padding: 0;
+    text-transform: none;
+  }
+  & .b-topic > .inner,
+  & .b-message > .inner,
+  & .b-search-results > .b-user.detailed,
+  & .contest,
+  & .edit-page {
+    padding: clamp(12px, 1.8vw, 20px);
+    background: var(--m-card);
+    border: 1px solid var(--m-line);
+    border-radius: var(--pg-card-radius);
+    margin: 0 0 12px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+  & .b-topic > .inner > header,
+  & .b-message header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--m-text);
+    margin: 0 0 10px;
+  }
+  & .b-topic > .inner > header > :is(.linkeable, .poster) img,
+  & .b-message header img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    margin: 0;
+    float: none;
+    border-radius: 50%;
+  }
+  & .b-topic > .inner > header .name {
+    font: 710 16px/1.4 var(--font-main);
+    color: var(--m-text);
+  }
+  & .b-topic > .inner > .body,
+  & .b-message .body {
+    font: 500 14px/1.6 var(--font-main);
+    color: var(--m-text);
+  }
+  & .b-topic > .inner > .b-status-line {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--m-muted);
+    font-size: 12px;
+    margin: 12px 0 0;
+  }
+  & .b-user_history-line {
+    border-bottom: 1px solid var(--m-line);
+    font: 500 14px/1.5 var(--font-main);
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+  }
+  & .b-user_history-line time {
+    margin-left: auto;
+    color: var(--m-muted);
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  & .b-user_history-line .id {
+    color: var(--m-muted);
+  }
+  & .b-achievement .progress {
+    height: 6px;
+    border-radius: 3px;
+    width: 100%;
+    background: var(--m-line);
+    overflow: hidden;
+  }
+  & .b-achievement .progress .bar {
+    background: var(--m-accent);
+    height: 100%;
+  }
+  & .cc-achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 12px;
+  }
+  & .cc-achievements > .b-achievement {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    background: var(--m-card);
+    border-radius: var(--pg-card-radius);
+  }
+  & .cc-achievements .c-about {
+    flex: 1;
+    min-width: 0;
+  }
+  & .cc-achievements .c-image {
+    width: 62px;
+    flex: none;
+  }
+  & .b-achievement .c-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  & .b-user.detailed .image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+  }
+  & .b-user.detailed .image-name {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+  }
+  & .b-clubs.index > .b-club {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  & .b-club .logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  & .b-club .name-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  & .edit-page .b-input {
+    display: grid;
+    margin-bottom: 14px;
+  }
+  & .edit-page .b-input input {
+    max-width: 100%;
+    display: block;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--m-line);
+    background: var(--m-page);
+    color: var(--m-text);
+  }
+}
+@media (min-width: 768px) {
+  body:is(
+      .p-animes_collection-index,
+      .p-topics,
+      .p-collections-index,
+      .p-db_entries-show:has(.b-collection-topic):not(:has(.b-db_entry)),
+      .p-db_entries-related,
+      .p-db_entries-staff,
+      .p-db_entries-chronology
+    )
+    .l-page
+    .menu-slide-inner:has(> .l-content + .l-menu) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(170px, 21vw, 240px);
+    gap: var(--m-gap);
+    width: auto;
+    & > .l-content,
+    & > .l-menu {
+      width: auto;
+      min-width: 0;
+      float: none;
+      margin: 0;
+    }
+    & > .l-menu {
+      align-self: start;
+      padding: 14px;
+      background: var(--m-card);
+      border-radius: var(--pg-card-radius);
+    }
+  }
+}
+@media (max-width: 767px) {
+  body:is(
+      .p-animes_collection-index,
+      .p-pages-ongoings,
+      .p-characters-index,
+      .p-people-index,
+      .p-profiles-favorites
+    )
+    .l-page
+    :is(.cc-entries, .cc-favourites, .cc-8.b-search-results) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 116px), 1fr));
+    gap: 16px 10px;
+  }
+}
+body.p-animes_collection-index .l-page {
+  & .b-collection-filters .c-ms-field {
+    margin-block: 12px;
+  }
+  & .b-collection-filters .c-ms-title {
+    font: 600 13px/1.5 var(--font-main);
+    color: var(--m-muted);
+    margin-bottom: 5px;
+  }
+  & .b-collection-filters .c-filter-select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--m-line);
+    border-radius: var(--pg-chip-radius);
+    background: var(--m-page);
+    color: var(--m-text);
+    padding: 6px;
+    font: 550 13px/1.5 var(--font-main);
+  }
+  & .b-collection-filters .b-list .entry {
+    display: block;
+    padding: 4px 0;
+    color: var(--m-accent);
+    font-size: 13px;
+  }
+  & .b-collection-filters .subheadline {
+    font: 700 17px/1.4 var(--font-main);
+    margin: 12px 0;
+  }
+  & .b-collection-filters .block {
+    margin-bottom: 20px;
+  }
+  & .b-pager {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  & .b-pager > a {
+    color: var(--m-accent);
+    background: var(--m-card);
+    padding: 4px 9px;
+    border-radius: 5px;
+  }
+}
+body .l-page .b-collection-topic .collection-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-block: 6px;
+  max-width: 100%;
+  margin: 0;
+  &::before,
+  &::after {
+    content: none;
+  }
+  & > .b-catalog_entry {
+    display: block;
+    min-width: 0;
+    flex: 0 0 clamp(68px, 8.5vw, 110px);
+    margin: 0;
+    float: none;
+  }
+  & .cover {
+    display: block;
+  }
+  & .image-decor,
+  & .image-cutter {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  & .image-cutter img {
+    border-radius: var(--pg-card-radius);
+    width: 100%;
+    aspect-ratio: 160/226;
+    position: static;
+    object-fit: cover;
+    height: auto;
+  }
+  & .title {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    height: auto;
+    margin-top: 6px;
+    color: var(--m-text);
+    font: 600 12px/1.5 var(--font-main);
+  }
+}
+body .l-page .menu-slide-inner > .l-menu a.b-menu-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 7px 8px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border-radius: var(--pg-chip-radius);
+  color: var(--m-text);
+  &:is(:hover, :focus-visible) {
+    color: var(--m-accent);
+    background: var(--m-raised);
+  }
+}
+
+/* Reuse the decoded poster even when an older --poster link no longer loads.
+   The original backdrop remains available in browsers without SVG filters. */
+@media (max-width: 620px) {
+  body:is(.p-animes-show, .p-mangas-show, .p-ranobe-show)
+    .l-page
+    > div:has(> header.head):has(> .menu-slide-outer .c-image .c-poster img) {
+    & > header.head :is(h1, h2, .notice, .b-breadcrumbs) {
+      position: relative;
+      z-index: 1;
+    }
+    & .l-content > .block > .b-db_entry > .c-image .c-poster {
+      /* Inner .b-image can clip the filtered pixels, so composite on the outside. */
+      filter: var(--pg-poster-ambient);
+      & img {
+        filter: none;
+      }
+      clip-path: inset(-5px calc(50% - 50vw + 5px) -95px round 10px);
+    }
+  }
+}

@@ -1,0 +1,418 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  BookOpen,
+  Check,
+  ChevronDown,
+  Copy,
+  Download,
+  FileDown,
+  FileUp,
+  SlidersHorizontal,
+  Eye,
+  Undo2,
+  Redo2,
+  RotateCcw,
+  X,
+  ExternalLink,
+} from 'lucide-react'
+import { useEditor } from './ui/useEditor'
+import { Controls } from './ui/Controls'
+import { Workspace } from './ui/Workspace'
+import { buildTheme } from './theme/source'
+import { primary, pages, directory, pageLabel, contentTab, type Page, type Tool } from './ui/tools'
+
+import { defaults, restoreSettings } from './theme/model'
+import { clipboard, download } from './ui/files'
+import './ui/editor.css'
+import { localFonts } from './fonts/local'
+const typefaces = document.createElement('style')
+typefaces.textContent = localFonts
+document.head.append(typefaces)
+
+function Brand() {
+  return (
+    <div className="brand">
+      <svg width="35" height="35" viewBox="0 1 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M2 19a16 16 0 0 1 32 0c-6 2-9-5-16-2C12 20 9 23 2 19Zm0 4c7 4 11 0 16-2 7-3 10 5 16 2v4c-6 2-10-5-16-2-6 3-10 5-16 2Zm4 8c5 1 8-1 12-2 4-2 7 0 12 2-7 6-17 6-24 0Z" />
+      </svg>
+      Nagi<small className="build-number">2.6</small>
+      <span>Конструктор тем</span>
+    </div>
+  )
+}
+function Modal({
+  title,
+  close,
+  children,
+}: {
+  title: string
+  close: () => void
+  children: ReactNode
+}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    ref.current?.showModal()
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close()
+      }}
+    >
+      <div className="dialog-content">
+        <div className="dialog-title">
+          <h2>{title}</h2>
+          <button className="icon-btn" title="Закрыть" onClick={close}>
+            <X size={20} />
+          </button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+function App() {
+  const editor = useEditor()
+  const { s, change } = editor
+  const [menu, setMenu] = useState(false)
+  const [dialog, setDialog] = useState<'help' | 'reset' | 'directory' | null>(null)
+  const [message, setMessage] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [full, setFull] = useState(false)
+  const [code, setCode] = useState(false)
+  const [selected, setDevice] = useState<number>()
+  const [automatic, setAutomatic] = useState(0)
+  const device = selected ?? automatic
+  const [moving, setMoving] = useState(false)
+
+  const [mobilePreview, setMobilePreview] = useState(true)
+  const [page, setPage] = useState<Page>('profile')
+  const [tool, setTool] = useState<Tool>('palette')
+  const [focus, setFocus] = useState<{ field: string }>()
+  const [compare, setCompare] = useState(false)
+  const [comparing, setComparing] = useState(s)
+  const isOriginal = compare && comparing === s
+  function compareTo(v: boolean) {
+    setCompare(v)
+    setComparing(s)
+  }
+  function inspect(t: Tool, field?: string) {
+    setTool(t)
+    setFocus(field ? { field } : undefined)
+    setMobilePreview(false)
+    setCode(false)
+    if (t === 'home') setPage('home')
+    if (t === 'content' && !contentTab(page)) setPage('list')
+    if (['avatar', 'blocks', 'cover', 'layouts'].includes(t)) setPage('profile')
+  }
+  function navigate(id: Page) {
+    setPage(id)
+    setCode(false)
+    setMobilePreview(true)
+    if (id === 'profile' && (tool === 'content' || tool === 'home')) setTool('blocks')
+    if (id === 'home') setTool('home')
+    else if (id !== 'profile' && tool !== 'palette')
+      setTool(contentTab(id) ? 'content' : 'interface')
+    setFocus(undefined)
+  }
+
+  const menuRef = useRef<HTMLDivElement>(null)
+  const importRef = useRef<HTMLInputElement>(null)
+  const timer = useRef<number>(undefined)
+  function notify(msg: string) {
+    clearTimeout(timer.current)
+    setMessage(msg)
+    timer.current = window.setTimeout(() => {
+      setMessage('')
+      setCopied(false)
+    }, 3000)
+  }
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!menuRef.current?.contains(e.target as Node)) setMenu(false)
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === 'Escape' && !dialog) {
+        if (menu) setMenu(false)
+        else if (full) setFull(false)
+        else if (isOriginal) setCompare(false)
+        else setMobilePreview(true)
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [menu, dialog, full, isOriginal])
+  async function copy() {
+    const ok = await clipboard(buildTheme(s))
+    setCopied(ok)
+    setDialog(null)
+    if (ok) notify('CSS скопирован')
+    else {
+      setCode(true)
+      setMobilePreview(true)
+      notify('Выделите весь код и скопируйте вручную')
+    }
+  }
+  return (
+    <div
+      className="app"
+
+      data-mobile={mobilePreview ? 'preview' : 'settings'}
+    >
+      <header className="top">
+        <Brand />
+        <nav className="pages">
+          {(Object.keys(primary) as Page[]).map((id) => {
+            const [name, Icon] = pages[id]
+            return (
+              <button key={id} onClick={() => navigate(id)} aria-pressed={id === page}>
+                <Icon size={17} />
+                {name}
+              </button>
+            )
+          })}
+          <button
+            className="all-pages"
+            title="Все разделы"
+            aria-pressed={!(page in primary)}
+            onClick={() => setDialog('directory')}
+          >
+            {page in primary ? 'Ещё' : <span>{pageLabel(page)}</span>}
+            <ChevronDown size={14} />
+          </button>
+        </nav>
+        <div className="actions">
+          <button
+            className="icon-btn undo"
+            disabled={!editor.canUndo}
+            title="Отменить (Ctrl + Z)"
+            onClick={editor.undo}
+          >
+            <Undo2 size={18} />
+          </button>
+          <button
+            className="icon-btn redo"
+            disabled={!editor.canRedo}
+            title="Повторить (Ctrl + Shift + Z)"
+            onClick={editor.redo}
+          >
+            <Redo2 size={18} />
+          </button>
+          <i />
+          <button
+            className="icon-btn guide"
+            title="Как установить"
+            onClick={() => setDialog('help')}
+          >
+            <BookOpen size={18} />
+            <span>Установка</span>
+          </button>
+          <i />
+          <div ref={menuRef} className="file-menu">
+            <button
+              className="download"
+              title="Скачать или загрузить"
+              aria-expanded={menu}
+              onClick={() => setMenu(!menu)}
+            >
+              <Download size={18} />
+            </button>
+            {menu && (
+              <div className="dropdown">
+                <button
+                  onClick={() => {
+                    download('nagi.css', buildTheme(s))
+                    setMenu(false)
+                  }}
+                >
+                  <Download />
+                  Скачать CSS
+                </button>
+                <button
+                  onClick={() => {
+                    download('nagi.json', JSON.stringify(s, null, 2))
+                    setMenu(false)
+                  }}
+                >
+                  <FileDown />
+                  Сохранить настройки
+                </button>
+                <button
+                  onClick={() => {
+                    importRef.current?.click()
+                    setMenu(false)
+                  }}
+                >
+                  <FileUp />
+                  Импорт CSS или JSON
+                </button>
+              </div>
+            )}
+            <input
+              type="file"
+              ref={importRef}
+              hidden
+              accept=".json,.css,application/json,text/css"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                if (!file) return
+                e.target.value = ''
+                try {
+                  if (file.size > 2050000) throw Error()
+                  change(restoreSettings(await file.text()))
+                  notify('Настройки загружены')
+                } catch {
+                  notify('Выберите CSS или JSON, сохранённый в Nagi')
+                }
+              }}
+            />
+          </div>
+          <button className="primary copy" onClick={copy}>
+            {copied ? <Check size={17} /> : <Copy size={17} />}
+            <span>{copied ? 'Скопировано' : 'Скопировать CSS'}</span>
+            <b>CSS</b>
+          </button>
+        </div>
+      </header>
+      <Controls
+        device={device}
+        setDevice={setDevice}
+        arrange={() => {
+          setCompare(false)
+          setCode(false)
+          setMobilePreview(true)
+          setMoving(true)
+        }}
+        tool={tool}
+        focus={focus}
+        page={page}
+        select={inspect}
+        navigate={setPage}
+        close={() => setMobilePreview(true)}
+        editor={editor}
+        reset={() => setDialog('reset')}
+      />
+      <Workspace
+        device={device}
+        setDevice={setDevice}
+        setAutomatic={setAutomatic}
+        moving={moving}
+        setMoving={setMoving}
+        change={change}
+        compare={isOriginal}
+        compareTo={compareTo}
+        page={page}
+        inspect={inspect}
+        navigate={navigate}
+        s={s}
+        copy={copy}
+        full={full}
+        expand={() => setFull(!full)}
+        code={code}
+        toggle={setCode}
+      />
+      <nav className="mobile-tabs">
+        <button aria-pressed={!mobilePreview} onClick={() => setMobilePreview(false)}>
+          <SlidersHorizontal />
+          Настройки
+        </button>
+        <button aria-pressed={mobilePreview} onClick={() => setMobilePreview(true)}>
+          <Eye />
+          Предпросмотр
+        </button>
+      </nav>
+      {dialog === 'directory' && (
+        <Modal title="Все разделы" close={() => setDialog(null)}>
+          <div className="directory">
+            {directory.map(([name, ids]) => (
+              <section key={name}>
+                <h3>{name}</h3>
+                {ids.map((id) => (
+                  <button
+                    key={id}
+                    aria-pressed={id === page}
+                    onClick={() => {
+                      navigate(id)
+                      setDialog(null)
+                    }}
+                  >
+                    {pageLabel(id)}
+                  </button>
+                ))}
+              </section>
+            ))}
+          </div>
+        </Modal>
+      )}
+      {dialog === 'reset' && (
+        <Modal title="Сбросить настройки?" close={() => setDialog(null)}>
+          <p>
+            Вернуть исходные настройки с тёмной «Сакурой» и убрать обложку? Сброс можно отменить.
+          </p>
+          <div className="dialog-actions">
+            <button onClick={() => setDialog(null)}>Отмена</button>
+            <button
+              className="primary"
+              onClick={() => {
+                change(defaults)
+                setDialog(null)
+                notify('Настройки сброшены')
+              }}
+            >
+              Сбросить
+            </button>
+          </div>
+        </Modal>
+      )}
+      {dialog === 'help' && (
+        <Modal title="Как установить Nagi" close={() => setDialog(null)}>
+          <ol>
+            <li>
+              Настройте тему и нажмите «Скопировать CSS». В буфере обмена будет весь стиль вместе с
+              обложкой.
+            </li>
+            <li>
+              Войдите на{' '}
+              <a href="https://shikimori.io/" target="_blank" rel="noreferrer">
+                Shikimori <ExternalLink size={13} />
+              </a>{' '}
+              и откройте «Настройки» → «Внешний вид сайта».
+            </li>
+            <li>
+              Сохраните копию старого CSS. Замените код в поле стилей и сохраните изменения на
+              сайте.
+            </li>
+          </ol>
+          <p>
+            В примере используются условные данные. На сайте вы увидите свои тайтлы и аватар.
+            Доступность блоков зависит от настроек профиля и версии Shikimori.
+          </p>
+          <p>
+            Настройки сборщика хранятся в текущем браузере. Для переноса откройте меню «Скачать или
+            загрузить» и выберите «Сохранить настройки». На другом устройстве откройте то же меню,
+            нажмите «Импорт CSS или JSON» и выберите сохранённый файл
+            <code> nagi.json</code>.
+          </p>
+          <div className="dialog-actions">
+            <button className="primary" onClick={copy}>
+              <Copy size={16} />
+              Скопировать CSS
+            </button>
+          </div>
+        </Modal>
+      )}
+      <div className={message ? 'toast visible' : 'toast'} role="status">
+        {message}
+      </div>
+    </div>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)

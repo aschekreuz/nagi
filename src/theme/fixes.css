@@ -1,0 +1,166 @@
+/* A private/empty collection must not leave a phantom grid item on row four. */
+body#profiles_show.p-profiles-show .l-page .profile-content {
+  &:not(:has(.cc-favourites))::before,
+  &:not(:has(> .achievements))::after {
+    display: none;
+    content: none;
+  }
+}
+/* Fit each menu to its items and cap tall menus one row earlier. */
+body .l-top_menu-v2 .menu-dropdown:is(.main, .profile) > .submenu {
+  height: auto !important;
+  max-height: min(
+    calc(var(--nav-menu-height) - var(--nav-row-height)),
+    calc(100dvh - var(--top-menu-height) - 25px)
+  ) !important;
+  overscroll-behavior: contain;
+}
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  body .l-top_menu-v2 .menu-dropdown:is(.main, .profile) > .submenu {
+    max-height: min(
+      calc(var(--nav-menu-height) - var(--nav-row-height)),
+      calc(100dvh - var(--nav-mobile-height, 58px) - 16px - env(safe-area-inset-top, 0px))
+    ) !important;
+  }
+}
+body
+  .l-top_menu-v2
+  .menu-dropdown:is(.main, .profile)
+  > .submenu
+  > a:is(
+    .icon-top,
+    .icon-tierlists,
+    .icon-site_rules,
+    .icon-articles,
+    .icon-anime_list,
+    .icon-manga_list,
+    .icon-favourites,
+    .icon-clubs,
+    .icon-collections,
+    .icon-critiques,
+    .icon-friends,
+    .icon-other
+  )::before {
+  content: '';
+  display: block;
+  width: 17px;
+  height: 17px;
+  mask: var(--pg-glyph, var(--pg-i-list)) center/contain no-repeat;
+  background: var(--m-accent);
+  clip-path: none;
+}
+body .l-top_menu-v2 .menu-dropdown > .submenu {
+  & .icon-top::before,
+  & .icon-favourites::before {
+    --pg-glyph: var(--pg-i-star);
+  }
+  & .icon-site_rules::before {
+    --pg-glyph: var(--pg-i-shield);
+  }
+  & .icon-articles::before {
+    --pg-glyph: var(--pg-i-pencil);
+  }
+  & .icon-tierlists::before {
+    --pg-glyph: var(--pg-i-list);
+  }
+  & .icon-anime_list::before {
+    --pg-glyph: var(--pg-i-screen);
+  }
+  & .icon-manga_list::before {
+    --pg-glyph: var(--pg-i-book);
+  }
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-content .cc-2 > .c-left:not(:has(> .lifetime, > .activity)),
+  & .profile-content .c-right > .cc-2a:not(:has(.cc-friends, .b-clubs)) {
+    display: none !important;
+  }
+  & .profile-content .cc-2 > .c-left > :is(.lifetime, .activity):only-child {
+    border-radius: var(--pg-card-radius);
+    border: 1px solid var(--line);
+  }
+  & .profile-content .cc-2 > .c-left > .lifetime .title .value {
+    overflow-wrap: anywhere;
+  }
+  & .profile-content .c-right > .cc-2a > .c-column {
+    min-width: 0;
+  }
+  & .profile-content .c-right > .cc-2a > .c-column:only-child {
+    grid-column: 1/-1;
+  }
+  & .profile-head .c-brief > .avatar {
+    margin: 0;
+    max-width: var(--profile-avatar-size);
+  }
+  & .profile-head .c-brief > .avatar > img {
+    max-width: 100%;
+    object-fit: cover;
+  }
+  & .profile-head .c-brief header.head {
+    flex: 1;
+    min-width: 0;
+  }
+  & .profile-head .c-history .entry a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 768px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left:has(> .activity):has(> .lifetime) {
+    align-self: stretch;
+  }
+}
+/* Avoid unwanted borders and blank cells when only one social column remains. */
+body#profiles_show.p-profiles-show
+  .l-page
+  .profile-content
+  .c-right
+  > .cc-2a:not(:has(.cc-friends):has(.b-clubs))
+  > .c-column:has(:is(.b-clubs, .cc-friends)) {
+  grid-column: 1/-1;
+}
+@media (min-width: 768px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left:has(> .lifetime):has(> .activity)
+    > .activity {
+    min-width: 0;
+  }
+}
+
+/* Shikimori's default light-mode tokens also reach dynamically inserted headings. */
+html[data-color-mode],
+body {
+  --headline-color: var(--m-text);
+  --headline-background-color: var(--m-card);
+  --headline-border-color: var(--m-line);
+  --headline-arrow-color: var(--m-accent);
+  --link-color: var(--m-accent);
+  --link-hover-color: var(--m-hover);
+  --link-active-color: var(--m-accent);
+  --icon-color: var(--m-muted);
+  --n-logo-bg: color-mix(in srgb, var(--m-accent) 46%, white);
+}
+body.p-topics-index .l-page header.head :is(h1, h2),
+body.p-topics-index .l-page header.head h1 :is(a, span) {
+  color: var(--m-text) !important;
+  -webkit-text-fill-color: currentColor;
+}
+body .l-page .b-show_more,
+body .l-page .list-groups .summary .stat-value {
+  color: var(--m-accent);
+}
+body .l-page .b-user.detailed .history .line .event,
+body .l-page .b-user.moderation .history .line .event,
+body.p-user_rates-index .l-page .list-groups .summary.lines {
+  color: var(--m-muted);
+}
+body .l-page :is(.block2.clubs .image-name img, .b-club img.logo) {
+  background-color: var(--n-logo-bg);
+}

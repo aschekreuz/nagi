@@ -1,0 +1,49 @@
+/* Public profile defaults. Keep the native dimensions and mobile rules. */
+html,
+body {
+  background-color: var(--m-page);
+  color: var(--m-text);
+}
+body .l-page {
+  font-family: var(--font-main);
+}
+body#profiles_show.p-profiles-show .profile-head .c-brief {
+  background-color: var(--m-header);
+  background-size: cover;
+  & header.head {
+    min-width: 0;
+    max-width: 100%;
+  }
+  & header.head h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 440px) {
+  body#profiles_show.p-profiles-show .profile-head .c-brief {
+    column-gap: 12px;
+    padding-inline: 12px;
+    & header.head h1 {
+      font-size: clamp(17px, 5.4vw, 23px);
+    }
+  }
+}
+body .l-page :is(.b-rate .score-value, .reco-score, td [data-field='score']) {
+  color: var(--m-score);
+}
+@container pg-library style(--pg-cards:on) {
+  body#user_rates_index.p-user_rates-index table.b-table.list-lines > tbody.entries {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr)) !important;
+    gap: 12px !important;
+    & > tr.user_rate {
+      border-radius: var(--m-radius);
+      padding: 14px 6px;
+    }
+    & > tr.user_rate > td.name > a::before {
+      display: none !important;
+    }
+    & > tr.user_rate > td.name > a {
+      grid-template-rows: 3em;
+      font-size: 15px;
+    }
+  }
+}

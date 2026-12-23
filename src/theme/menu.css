@@ -1,0 +1,118 @@
+body {
+  --n-overlay: color-mix(in srgb, var(--m-card) 93%, transparent);
+  --n-tint: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
+  --n-stroke: color-mix(in srgb, var(--m-accent) 42%, var(--m-card));
+  --pg-primary-fg: var(--m-on);
+  --pg-focus: var(--m-accent);
+}
+body .l-top_menu-v2,
+body .l-top_menu-v2 .menu-dropdown {
+  --nav-hover-bg: var(--n-tint);
+  --nav-hover-fg: var(--m-accent);
+  --nav-surface: var(--m-card);
+}
+body .l-top_menu-v2 .menu-dropdown:is(.main, .profile) > .submenu,
+body .l-top_menu-v2 .global-search .search-results,
+body .b-popup_menu,
+body .b-list_switchers .dropdown,
+body .ac_results {
+  background: var(--m-card) !important;
+  color: var(--m-text);
+  border: 1px solid var(--m-line);
+  box-shadow: 0 10px 28px #0002;
+  & .legend {
+    color: var(--m-muted);
+    background: transparent;
+    border-color: var(--m-line);
+  }
+  & a,
+  & li {
+    color: var(--m-text);
+    border-color: var(--m-line);
+  }
+  & a:is(:hover, :focus-visible, .selected),
+  & li:is(:hover, .ac_over) {
+    color: var(--m-accent) !important;
+    background: var(--n-tint) !important;
+  }
+  & a::before {
+    color: var(--m-accent);
+  }
+}
+body .l-page select,
+body option {
+  background-color: var(--m-card);
+  color: var(--m-text);
+  border-color: var(--m-line);
+}
+@media (max-width: 767px) {
+  body .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
+    background: var(--pg-fab-bg);
+    color: var(--m-accent);
+  }
+}
+
+body .l-top_menu-v2 .menu-dropdown:is(.main, .profile) > .submenu > .legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 680;
+  letter-spacing: 0.02em;
+  color: var(--n-legend-ink, var(--m-muted));
+  background: var(--n-legend-bg, transparent);
+  border: 0;
+  border-radius: 6px;
+  &::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--n-legend-line, var(--m-line));
+  }
+}
+
+html::selection,
+body::selection,
+body *::selection {
+  background-color: var(--m-accent) !important;
+  color: var(--m-on) !important;
+  text-shadow: none;
+}
+body .l-page :is(input, textarea, [contenteditable='true']) {
+  caret-color: var(--m-accent);
+  accent-color: var(--m-accent);
+}
+body .l-page .CodeMirror .CodeMirror-selected {
+  background: var(--n-tint) !important;
+}
+body .l-page .CodeMirror-focused .CodeMirror-selected {
+  background: var(--n-stroke) !important;
+}
+body#profiles_show.p-profiles-show .l-page .lifetime .times .time.checked {
+  color: var(--m-accent);
+}
+body .l-page :is(.b-comment, .b-message) .name-date a.name {
+  color: var(--m-accent);
+}
+
+@media (max-width: 1023px) {
+  body .l-page.menu-expanded .menu-toggler > .toggler::after {
+    content: 'Назад';
+    font: 600 10px/1.2 var(--font-main);
+  }
+  body {
+    --pg-side-width: 40px;
+    --pg-side-height: 76px;
+  }
+  body .l-page .menu-toggler > .toggler,
+  body .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
+    color: var(--m-accent);
+    background: var(--pg-fab-bg);
+    backdrop-filter: blur(8px);
+    border-color: var(--m-line);
+    border-radius: max(9px, var(--pg-card-radius));
+    &:is(:active, :focus-visible) {
+      background: var(--n-tint);
+      border-color: var(--n-stroke);
+    }
+  }
+}

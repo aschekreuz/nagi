@@ -1,0 +1,101 @@
+.mori-move {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+  font:
+    600 13px/1.35 Manrope,
+    sans-serif;
+}
+.mori-move > span {
+  position: absolute;
+  left: -5000px;
+}
+.mori-slot {
+  box-sizing: border-box;
+  position: absolute;
+  outline: 1px dashed #f5a9b7;
+  border-radius: var(--m-radius);
+  background: #14131929;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.mori-slot > div {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  border-radius: 8px;
+  background: #27232b;
+  box-shadow: 0 2px 14px #0005;
+  border: 1px solid #efacb6;
+  color: #f5ebe9;
+  overflow: hidden;
+}
+.mori-slot button {
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  min-width: 32px;
+  height: 32px;
+  border: 0;
+  border-left: 1px solid #50454d;
+  padding: 0 6px;
+  color: inherit;
+  font: inherit;
+}
+.mori-slot button:disabled {
+  opacity: 0.35;
+  cursor: auto;
+}
+.mori-slot button:first-child {
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+  color: #f7b6be;
+  padding-right: 11px;
+}
+.mori-slot button:enabled:is(:focus-visible, :hover) {
+  background: #59404c;
+  color: #fff;
+}
+.mori-slot[data-source='true'] {
+  opacity: 0.6;
+}
+.mori-slot[data-target] {
+  background: #f6acbd25;
+  outline: 2px solid #f5a9b7;
+}
+.mori-slot[data-target]::before {
+  content: '';
+  position: absolute;
+  inset: -3px 0 auto;
+  height: 5px;
+  border-radius: 5px;
+  background: #ffa8b7;
+}
+.mori-slot[data-target='after']::before {
+  inset: auto 0 -3px;
+}
+.mori-move > b {
+  position: absolute;
+  background: #f6a8b4;
+  color: #23171e;
+  padding: 7px 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px #0005;
+}
+@media (pointer: coarse) {
+  .mori-slot button {
+    height: 40px;
+    min-width: 40px;
+  }
+}
