@@ -1,0 +1,55 @@
+import { defaults, type Settings } from './model.ts'
+import { settingRules } from './compile.ts'
+import { profileRows } from './rows.ts'
+import { surfaces } from './surfaces.ts'
+
+// These paths are part of the installed CSS. Keep them stable across releases.
+// Shikimori fetches top-level imports only, so every file must be self-contained.
+export const site = 'https://aschekreuz.github.io/nagi/'
+const baseRules = new Set(settingRules(defaults).filter(Boolean))
+const standardLayout = profileRows(defaults)
+export function assets(read: (name: string) => string) {
+  const common = [
+    surfaces(read('core')),
+    ...[
+      'design',
+      'fixes',
+      'home',
+      'sections',
+      'profile',
+      'community',
+      'clubs',
+      'forum',
+      'cards',
+      'social',
+      'menu',
+      'recommendations',
+    ].map(read),
+    ...baseRules,
+  ]
+  return {
+    'theme.css': common.join('\n'),
+    'search.css': read('dock'),
+    'gallery.css': read('expanded'),
+    'split.css': read('splitContacts'),
+    'swipe.css': read('swipeContacts'),
+    'motion.css': read('motion'),
+    'tabs.css': read('grouped'),
+    'layout.css': standardLayout,
+  }
+}
+export type Stylesheets = ReturnType<typeof assets>
+export function plan(s: Settings) {
+  const files: (keyof Stylesheets)[] = ['theme.css']
+  if (s.searchMode === 'В меню') files.push('search.css')
+  if (s.extrasMode === 'Карточки') files.push('gallery.css')
+  if (s.contacts === 'Раздельно') files.push('split.css')
+  else if (s.friends && s.clubs) files.push('swipe.css')
+  if (s.motion) files.push('motion.css')
+  if (s.grouping === 'Вкладки' && s.hideAnime !== 31 && s.hideManga !== 31) files.push('tabs.css')
+  const layout = profileRows(s)
+  const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))
+  if (layout === standardLayout) files.push('layout.css')
+  else custom.push(layout)
+  return { files, custom: custom.join('\n') }
+}

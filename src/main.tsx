@@ -19,7 +19,7 @@ import {
 import { useEditor } from './ui/useEditor'
 import { Controls } from './ui/Controls'
 import { Workspace } from './ui/Workspace'
-import { buildTheme } from './theme/source'
+import { buildTheme, type Format } from './theme/source'
 import { primary, pages, directory, pageLabel, contentTab, type Page, type Tool } from './ui/tools'
 
 import { defaults, restoreSettings } from './theme/model'
@@ -36,7 +36,7 @@ function Brand() {
       <svg width="35" height="35" viewBox="0 1 36 36" fill="currentColor" aria-hidden="true">
         <path d="M2 19a16 16 0 0 1 32 0c-6 2-9-5-16-2C12 20 9 23 2 19Zm0 4c7 4 11 0 16-2 7-3 10 5 16 2v4c-6 2-10-5-16-2-6 3-10 5-16 2Zm4 8c5 1 8-1 12-2 4-2 7 0 12 2-7 6-17 6-24 0Z" />
       </svg>
-      Nagi<small className="build-number">2.6</small>
+      Nagi<small className="build-number">2.7</small>
       <span>Конструктор тем</span>
     </div>
   )
@@ -83,7 +83,12 @@ function App() {
   const [message, setMessage] = useState('')
   const [copied, setCopied] = useState(false)
   const [full, setFull] = useState(false)
-  const [code, setCode] = useState(false)
+  const [code, showCode] = useState(false)
+  const [format, setFormat] = useState<Format>('linked')
+  function setCode(open: boolean) {
+    if (!open) setFormat('linked')
+    showCode(open)
+  }
   const [selected, setDevice] = useState<number>()
   const [automatic, setAutomatic] = useState(0)
   const device = selected ?? automatic
@@ -150,12 +155,13 @@ function App() {
       document.removeEventListener('keydown', escape)
     }
   }, [menu, dialog, full, isOriginal])
-  async function copy() {
-    const ok = await clipboard(buildTheme(s))
+  async function copy(mode: Format = format) {
+    const ok = await clipboard(buildTheme(s, mode))
     setCopied(ok)
     setDialog(null)
-    if (ok) notify('CSS скопирован')
+    if (ok) notify(mode === 'linked' ? 'CSS с автообновлением скопирован' : 'Полный CSS скопирован')
     else {
+      setFormat(mode)
       setCode(true)
       setMobilePreview(true)
       notify('Выделите весь код и скопируйте вручную')
@@ -228,6 +234,7 @@ function App() {
             {menu && (
               <div className="dropdown">
                 <button
+                  aria-description="С автообновлением"
                   onClick={() => {
                     download('nagi.css', buildTheme(s))
                     setMenu(false)
@@ -235,6 +242,18 @@ function App() {
                 >
                   <Download />
                   Скачать CSS
+                  <small aria-hidden="true">С автообновлением</small>
+                </button>
+                <button
+                  aria-description="Без обновлений"
+                  onClick={() => {
+                    download('nagi-full.css', buildTheme(s, 'snapshot'))
+                    setMenu(false)
+                  }}
+                >
+                  <FileDown />
+                  Полный CSS
+                  <small aria-hidden="true">Без обновлений</small>
                 </button>
                 <button
                   onClick={() => {
@@ -275,7 +294,13 @@ function App() {
               }}
             />
           </div>
-          <button className="primary copy" onClick={copy}>
+          <button
+            className="primary copy"
+            title={
+              format === 'linked' ? 'Скопировать CSS с автообновлением' : 'Скопировать полный CSS'
+            }
+            onClick={() => copy()}
+          >
             {copied ? <Check size={17} /> : <Copy size={17} />}
             <span>{copied ? 'Скопировано' : 'Скопировать CSS'}</span>
             <b>CSS</b>
@@ -313,7 +338,9 @@ function App() {
         inspect={inspect}
         navigate={navigate}
         s={s}
-        copy={copy}
+        copy={() => copy()}
+        format={format}
+        setFormat={setFormat}
         full={full}
         expand={() => setFull(!full)}
         code={code}
@@ -374,11 +401,13 @@ function App() {
       )}
       {dialog === 'help' && (
         <Modal title="Как установить Nagi" close={() => setDialog(null)}>
+          <p className="update-note">
+            <strong>Обновления с GitHub</strong>
+            Установите тему один раз. Shikimori загружает стили Nagi по ссылкам, а ваши настройки
+            остаются в вашем CSS. Из-за кеша сайта обновления могут появляться с задержкой.
+          </p>
           <ol>
-            <li>
-              Настройте тему и нажмите «Скопировать CSS». В буфере обмена будет весь стиль вместе с
-              обложкой.
-            </li>
+            <li>Настройте тему и нажмите «Скопировать CSS» внизу этого окна.</li>
             <li>
               Войдите на{' '}
               <a href="https://shikimori.io/" target="_blank" rel="noreferrer">
@@ -387,22 +416,24 @@ function App() {
               и откройте «Настройки» → «Внешний вид сайта».
             </li>
             <li>
-              Сохраните копию старого CSS. Замените код в поле стилей и сохраните изменения на
-              сайте.
+              Сохраните копию старого CSS. Замените его целиком, чтобы строки <code>@import</code>{' '}
+              стояли в самом начале. Сохраните изменения.
             </li>
           </ol>
           <p>
-            В примере используются условные данные. На сайте вы увидите свои тайтлы и аватар.
-            Доступность блоков зависит от настроек профиля и версии Shikimori.
+            Замените код повторно, только если изменили свои настройки в сборщике. Чтобы
+            зафиксировать текущую версию, скачайте «Полный CSS» в меню загрузки.
           </p>
-          <p>
-            Настройки сборщика хранятся в текущем браузере. Для переноса откройте меню «Скачать или
-            загрузить» и выберите «Сохранить настройки». На другом устройстве откройте то же меню,
-            нажмите «Импорт CSS или JSON» и выберите сохранённый файл
-            <code> nagi.json</code>.
-          </p>
+          <details>
+            <summary>Как перенести настройки из старой версии</summary>
+            <p>
+              В меню «Скачать или загрузить» выберите «Импорт CSS или JSON». Откройте сохранённый
+              файл Nagi и скопируйте новый код. Для переноса на другое устройство выберите
+              «Сохранить настройки» и импортируйте <code>nagi.json</code> там.
+            </p>
+          </details>
           <div className="dialog-actions">
-            <button className="primary" onClick={copy}>
+            <button className="primary" onClick={() => copy('linked')}>
               <Copy size={16} />
               Скопировать CSS
             </button>

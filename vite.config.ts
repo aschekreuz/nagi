@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import { assets } from './src/theme/publish.ts'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { viteSingleFile } from 'vite-plugin-singlefile'
@@ -6,7 +7,17 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
-    viteSingleFile(),
+    viteSingleFile({ inlinePattern: ['**/*.js', '**/style-*.css'] }),
+    {
+      name: 'nagi-stylesheets',
+      enforce: 'post',
+      generateBundle() {
+        const styles = assets((name) => readFileSync('src/theme/' + name + '.css', 'utf8'))
+        for (const [fileName, source] of Object.entries(styles))
+          this.emitFile({ type: 'asset', fileName, source })
+        this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
+      },
+    },
     {
       name: 'license-notices',
       transformIndexHtml(html) {

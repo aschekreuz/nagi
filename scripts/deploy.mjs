@@ -1,0 +1,64 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { setTimeout as wait } from 'node:timers/promises'
+import { assets, site } from '../src/theme/publish.ts'
+import { refresh } from './refresh.mjs'
+
+const git = (args, input) => execFileSync('git', args, { input, encoding: 'utf8' }).trim()
+const styles = assets((name) => readFileSync('src/theme/' + name + '.css', 'utf8'))
+const files = ['index.html', '.nojekyll', ...Object.keys(styles)]
+const version = JSON.parse(readFileSync('package.json', 'utf8')).version
+const bytes = (file) => readFileSync('dist/' + file)
+git(['fetch', 'origin', 'gh-pages'])
+const parent = git(['rev-parse', 'FETCH_HEAD'])
+const existing = git(['ls-tree', '--name-only', parent]).split('\n')
+if (existing.some((file) => !files.includes(file)))
+  throw Error('Refusing to remove existing Pages files')
+const entries = files.map((file) => {
+  const hash = git(['hash-object', '-w', '--stdin'], bytes(file))
+  return '100644 blob ' + hash + '\t' + file + '\n'
+})
+const tree = git(['mktree'], entries.join(''))
+const changed = git(['diff', '--name-only', parent, tree]).split('\n').filter(Boolean)
+if (!changed.length) {
+  console.log('Pages is up to date.')
+  process.exit(0)
+}
+const commit = git([
+  'commit-tree',
+  tree,
+  '-p',
+  parent,
+  '-m',
+  'Deploy Nagi ' + version + ' to GitHub Pages',
+])
+git(['push', 'origin', commit + ':refs/heads/gh-pages'])
+
+// Never invalidate an import while the previous bytes are served by Pages.
+const pending = new Set(changed.filter((file) => file !== '.nojekyll'))
+for (let attempt = 0; pending.size && attempt < 36; attempt++) {
+  await wait(10000)
+  for (const file of pending) {
+    try {
+      const response = await fetch(site + file, {
+        cache: 'no-cache',
+        signal: AbortSignal.timeout(12000),
+      })
+      if (!response.ok || !bytes(file).equals(Buffer.from(await response.arrayBuffer()))) break
+      pending.delete(file)
+      console.log('Verified', site + file)
+    } catch {
+      break
+    }
+  }
+}
+if (pending.size) throw Error('Publication not verified for ' + [...pending].join(', '))
+const links = await refresh(
+  changed.filter((file) => file.endsWith('.css') && existing.includes(file)),
+)
+if (links.length) {
+  console.warn(
+    'Published. Finish the cache refresh on Shikimori for these stylesheets:\n' + links.join('\n'),
+  )
+  process.exitCode = 1
+}

@@ -1,27 +1,14 @@
-import swipeContacts from './swipeContacts.css?raw'
-import grouped from './grouped.css?raw'
-import social from './social.css?raw'
-import splitContacts from './splitContacts.css?raw'
-import menu from './menu.css?raw'
-import motion from './motion.css?raw'
-import recommendations from './recommendations.css?raw'
-import clubs from './clubs.css?raw'
-import forum from './forum.css?raw'
-import community from './community.css?raw'
 import fonts from '../fonts/urls.json'
-import detail from './profile.css?raw'
-import dashboard from './home.css?raw'
-import sections from './sections.css?raw'
-import fixes from './fixes.css?raw'
-import base from './core.css?raw'
-import { surfaces } from './surfaces'
-const core = surfaces(base)
-import design from './design.css?raw'
-import cards from './cards.css?raw'
-import dock from './dock.css?raw'
-import expanded from './expanded.css?raw'
-import { overrides } from './compile'
 import type { Settings } from './model'
+import { assets, plan, site } from './publish'
+
+const sources = import.meta.glob<string>('./*.css', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+const sheets = assets((name) => sources['./' + name + '.css'])
+const core = sheets['theme.css']
 
 // Only the embedded SVGs used as non-mask backgrounds require recoloring.
 const icons = Array.from(
@@ -43,29 +30,6 @@ function iconRules(accent: string) {
     '}\n'
   )
 }
-export const previewBase = core.replace(/^@font-face.*$/gm, '') + design
-export function changes(s: Settings) {
-  return (
-    fixes +
-    dashboard +
-    sections +
-    detail +
-    community +
-    clubs +
-    forum +
-    (s.searchMode === 'В меню' ? dock : '') +
-    (s.extrasMode === 'Карточки' ? expanded : '') +
-    (s.accent === '#eea5b1' ? '' : iconRules(s.accent)) +
-    cards +
-    social +
-    (s.contacts === 'Раздельно' ? splitContacts : s.friends && s.clubs ? swipeContacts : '') +
-    menu +
-    recommendations +
-    (s.motion ? motion : '') +
-    (s.grouping === 'Вкладки' && s.hideAnime !== 31 && s.hideManga !== 31 ? grouped : '') +
-    overrides(s)
-  )
-}
 function fontCSS(s: Settings) {
   if (s.font === 'Manrope' || !(s.font in fonts)) return ''
   return (
@@ -83,14 +47,28 @@ function fontCSS(s: Settings) {
       .join('\n') + '\n'
   )
 }
-export function buildTheme(s: Settings) {
-  return (
-    fontCSS(s) +
-    core +
-    design +
-    changes(s) +
-    '\n/* Nagi:2 ' +
-    JSON.stringify(s.coverData ? { ...s, coverData: '@embedded' } : s).replaceAll('*', '\\u002a') +
-    ' */\n'
+export const previewBase = core.replace(/^@font-face.*$/gm, '')
+
+function resolve(s: Settings) {
+  const { files, custom } = plan(s)
+  const icons = s.accent === '#eea5b1' ? '' : iconRules(s.accent)
+  return { files, overrides: icons + custom }
+}
+export function changes(s: Settings) {
+  const { files, overrides } = resolve(s)
+  return [...files.slice(1).map((file) => sheets[file]), overrides].join('\n')
+}
+
+export type Format = 'linked' | 'snapshot'
+export function buildTheme(s: Settings, format: Format = 'linked') {
+  const { files, overrides } = resolve(s)
+  const css = files.map((file) =>
+    format === 'linked' ? '@import url("' + site + file + '");' : sheets[file],
   )
+  // Without a media rule Shikimori wraps the local CSS in a desktop-only query.
+  const local = fontCSS(s) + overrides
+  if (local) css.push('@media all {\n' + local + '\n}')
+  const meta = JSON.stringify(s.coverData ? { ...s, coverData: '@embedded' } : s)
+  css.push('/* Nagi:2 ' + meta.replaceAll('*', '\\u002a') + ' */\n')
+  return css.join('\n')
 }

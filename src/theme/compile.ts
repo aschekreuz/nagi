@@ -5,7 +5,7 @@ import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 import { mix, luminance } from './color.ts'
 export { mix, luminance, contrast } from './color.ts'
 import { statuses, statsShown } from './model.ts'
-export function overrides(s: Settings) {
+export function settingRules(s: Settings) {
   const cover = s.coverData || normalizeURL(s.cover)
   const font =
     s.font === 'Системный'
@@ -67,7 +67,6 @@ body{
 }`,
   ]
   const profile = 'body#profiles_show.p-profiles-show '
-  const brief = profile + '.profile-head .c-brief'
   const pages = 'body:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .l-page '
   const list = 'body.p-user_rates-index table.b-table.list-lines '
   const reco = 'body.p-recommendations .reco '
@@ -219,6 +218,9 @@ body{
   if (!s.titleCast) hide(pages + ':is(.c-characters,.cc-characters,.block:has(>.cc-characters))')
   if (!s.recoGenres) hide(reco + '.reco-genres')
   if (!s.recoHints) hide(reco + '.reco-legend')
-  rules.push(profileRows(s), variants(s))
-  return rules.join('\n')
+  rules.push(variants(s))
+  return rules
+}
+export function overrides(s: Settings) {
+  return [...settingRules(s), profileRows(s)].join('\n')
 }

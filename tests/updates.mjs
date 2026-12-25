@@ -1,0 +1,122 @@
+import { chromium } from 'playwright-core'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { defaults, restoreSettings, schemes } from '../src/theme/model.ts'
+import { site } from '../src/theme/publish.ts'
+
+const read = (file) => readFileSync('dist/' + file, 'utf8')
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+})
+try {
+  const page = await browser.newPage({ permissions: ['clipboard-read', 'clipboard-write'] })
+  await page.route('**/*', (route) =>
+    route.request().url() === site
+      ? route.fulfill({ contentType: 'text/html', body: read('index.html') })
+      : route.abort(),
+  )
+  await page.goto(site)
+  const css = page.getByLabel('Код CSS', { exact: true })
+  const format = page.getByLabel('Формат CSS')
+  const profile = await browser.newPage({ viewport: { width: 390, height: 850 } })
+  let release = 'first'
+  await profile.route('**/*', (route) => {
+    const url = route.request().url()
+    if (!url.startsWith(site)) return route.abort()
+    const file = url.slice(site.length)
+    const update = file === 'theme.css' ? 'body{--release:' + release + '}' : ''
+    return route.fulfill({
+      headers: { 'cache-control': 'no-store' },
+      contentType: 'text/css',
+      body: read(file) + update,
+    })
+  })
+  for (const settings of [
+    defaults,
+    {
+      ...defaults,
+      ...schemes[5],
+      cover: 'https://demo.test/banner.jpg',
+      font: 'Inter',
+      feedHeight: 720,
+    },
+    {
+      ...defaults,
+      searchMode: 'В меню',
+      extrasMode: 'Карточки',
+      motion: false,
+      grouping: 'Два списка',
+      contacts: 'Раздельно',
+      hideManga: 31,
+      comments: false,
+      coverData: 'data:image/jpeg;base64,/9j/AAAA',
+    },
+  ]) {
+    await page.locator('.file-menu input').setInputFiles({
+      name: 'project.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(settings)),
+    })
+    await page.getByText('Настройки загружены').waitFor()
+    await page.locator('[title="Код CSS"]').click()
+    const linked = await css.inputValue()
+    assert.ok(linked.startsWith('@import url("' + site + 'theme.css");'))
+    assert.ok(linked.length < 19000)
+    assert.deepEqual(restoreSettings(linked), settings)
+    const expanded = linked.replace(/^@import url\("(.+)"\);$/gm, (_, url) => {
+      assert.ok(url.startsWith(site))
+      assert.match(url.slice(site.length), /^[a-z]+\.css$/)
+      const module = read(url.slice(site.length))
+      assert.doesNotMatch(module, /@import|Nagi:2 |demo\.test|data:image\/jpeg/)
+      return module
+    })
+    await format.selectOption('snapshot')
+    const snapshot = await css.inputValue()
+    assert.ok(snapshot === expanded, 'Inlining all linked files must exactly match the snapshot')
+    assert.deepEqual(restoreSettings(snapshot), settings)
+    await page.locator('.code-view button').last().click()
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())) === snapshot)
+    await page.locator('[title="Просмотр"]').click()
+    await page.locator('.copy').click()
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())) === linked)
+    for (release of ['first', 'next']) {
+      await profile.goto('about:blank')
+      await profile.setContent(
+        '<!doctype html><style>' +
+          linked +
+          '</style><body class="p-profiles-show" id="profiles_show"><div class="l-page"><div class="profile-head"><div class="c-brief"></div></div></div></body>',
+      )
+      const [version, accent, height, cover] = await profile.evaluate(() => {
+        const value = (name) => getComputedStyle(document.body).getPropertyValue(name).trim()
+        return [
+          value('--release'),
+          value('--m-accent'),
+          value('--n-feed-height'),
+          getComputedStyle(document.querySelector('.c-brief')).backgroundImage,
+        ]
+      })
+      assert.equal(version, release)
+      assert.equal(accent, settings.accent)
+      assert.equal(height, settings.feedHeight + 'px')
+      if (settings.cover || settings.coverData)
+        assert.ok(cover.includes(settings.coverData || settings.cover))
+    }
+    await page.reload()
+  }
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.locator('[title="Код CSS"]').click()
+    const bar = page.locator('.code-view > div')
+    assert.ok(
+      await bar.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      'Toolbar overflow at ' + width,
+    )
+    await page.locator('.guide').click()
+    await page.locator('dialog .primary').click()
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())).startsWith('@import'))
+    await page.reload()
+  }
+  console.log('Linked CSS, snapshots, round trips, upgrades and mobile controls passed')
+} finally {
+  await browser.close()
+}

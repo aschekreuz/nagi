@@ -17,7 +17,7 @@ import {
   SplitSquareHorizontal,
 } from 'lucide-react'
 import { Canvas, type Inspect } from '../preview/Canvas'
-import { buildTheme, changes } from '../theme/source'
+import { buildTheme, type Format } from '../theme/source'
 
 import { defaults, type Settings } from '../theme/model'
 import { download } from './files'
@@ -27,37 +27,45 @@ const devices = [
   ['Планшет', Tablet],
   ['Телефон', Smartphone],
 ] as const
-function CodeView({ s, copy }: { s: Settings; copy: () => void }) {
-  const [whole, setWhole] = useState(true)
-  const css = useMemo(() => buildTheme(s), [s])
-  const text = whole ? css : changes(s)
+function CodeView({
+  s,
+  copy,
+  format,
+  setFormat,
+}: Pick<Props, 's' | 'copy' | 'format' | 'setFormat'>) {
+  const text = useMemo(() => buildTheme(s, format), [s, format])
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     if (ref.current) ref.current.scrollTop = 0
-  }, [whole])
+  }, [format])
   return (
     <section className="code-view">
       <div>
         <select
-          aria-label="Раздел CSS"
-          value={whole ? 'all' : 'changes'}
-          onChange={(e) => setWhole(e.target.value === 'all')}
+          aria-label="Формат CSS"
+          value={format}
+          onChange={(e) => setFormat(e.target.value as Format)}
         >
-          <option value="all">Весь CSS</option>
-          <option value="changes">Правила настроек</option>
+          <option value="linked">С автообновлением</option>
+          <option value="snapshot">Полный CSS</option>
         </select>
         <span>{Math.ceil(new Blob([text]).size / 1024)} КБ</span>
         <button
           className="icon-btn"
-          title="Скачать весь CSS"
-          onClick={() => download('nagi.css', css)}
+          title="Скачать выбранный CSS"
+          onClick={() => download(format === 'linked' ? 'nagi.css' : 'nagi-full.css', text)}
         >
           <Download size={17} />
         </button>
-        <button className="icon-btn" title="Скопировать весь CSS" onClick={copy}>
+        <button className="icon-btn" title="Скопировать выбранный CSS" onClick={copy}>
           <Copy size={17} />
         </button>
       </div>
+      <p className="code-hint">
+        {format === 'linked'
+          ? 'Shikimori загрузит тему с GitHub. Оставьте строки @import в начале кода.'
+          : 'Копия текущей версии. Изменения темы на GitHub на неё не повлияют.'}
+      </p>
       <textarea
         aria-label="Код CSS"
         ref={ref}
@@ -84,6 +92,8 @@ type Props = {
   page: Page
   full: boolean
   expand: () => void
+  format: Format
+  setFormat: (value: Format) => void
   copy: () => void
   code: boolean
   toggle: (v: boolean) => void
@@ -104,6 +114,8 @@ export function Workspace({
   full,
   expand,
   copy,
+  format,
+  setFormat,
   code,
   toggle,
   compare,
@@ -196,7 +208,7 @@ export function Workspace({
       </div>
       <div ref={wrap} className="canvas">
         {code ? (
-          <CodeView s={s} copy={copy} />
+          <CodeView s={s} copy={copy} format={format} setFormat={setFormat} />
         ) : (
           <div
             className={'screen' + (compare ? ' compare' : '')}
