@@ -1,0 +1,285 @@
+/* Expanded collections use the native links and image wrappers. */
+body#profiles_show.p-profiles-show .l-page {
+  --m-inset: clamp(12px, 1.7vw, 20px);
+  & .profile-head > .c-history,
+  & .profile-content .c-right > .block:has(.cc-favourites),
+  & .profile-content > .achievements {
+    align-self: stretch;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: var(--pg-card-radius);
+    background: var(--paper);
+    padding: var(--m-inset);
+    min-width: 0;
+    margin: 0;
+    & > .subheadline {
+      padding: 0;
+      margin: 0 0 10px;
+      border: 0;
+      & > a {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        border: 0;
+        font: 750 clamp(16px, 1.65vw, 19px)/1.35 var(--font-main);
+        min-height: 25px;
+        color: var(--m-text);
+      }
+      & > a:hover {
+        color: var(--rose);
+      }
+      & > a::before {
+        margin: 0;
+        flex-shrink: 0;
+      }
+    }
+  }
+  & .profile-head > .c-history {
+    & .entry {
+      border-color: var(--m-line);
+      min-width: 0;
+    }
+    & .entry:first-child {
+      border-top: 0;
+    }
+    & .entry:last-child {
+      padding-bottom: 0;
+    }
+    & .entry .title {
+      font-weight: 680;
+    }
+  }
+}
+body#profiles_show.p-profiles-show .l-page .profile-content {
+  & .c-right > .block:has(.cc-favourites),
+  & > .achievements {
+    container: gallery / inline-size;
+    & > .subheadline > a {
+      font: 740 17px/1.35 var(--font-main);
+      min-height: 24px;
+    }
+    & > .subheadline > a::after {
+      margin-inline-start: auto;
+    }
+  }
+  & .c-right > .block .cc-favourites {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    align-content: start;
+    min-width: 0;
+    margin: 16px 0 0;
+    padding: 0;
+    overflow: visible;
+    &::before,
+    &::after {
+      display: none;
+    }
+    & > .c-column {
+      display: block;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      float: none;
+      margin: 0;
+      padding: 0;
+    }
+    & > .c-column:nth-child(n + 6) {
+      display: none;
+    }
+    & :is(.cover, .image-decor, .image-cutter) {
+      display: block;
+      position: relative;
+      box-sizing: border-box;
+      height: auto;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    & .image-cutter {
+      aspect-ratio: 5/7;
+      overflow: hidden;
+      border-radius: min(8px, var(--m-radius));
+      background: var(--m-raised);
+    }
+    /* The native <picture> must fill the ratio box, even before a lazy image loads. */
+    & .image-cutter picture,
+    & .image-cutter img {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    & .cover[title]::after {
+      content: attr(title);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 8px;
+      font: 580 12px/1.5 var(--font-main);
+      color: var(--m-muted);
+    }
+    & .cover:hover::after {
+      color: var(--m-accent);
+    }
+    & .cover .misc {
+      display: none;
+    }
+  }
+  & > .achievements > .cc-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+    min-width: 0;
+    margin: 14px 0 0;
+    &::before,
+    &::after {
+      display: none;
+    }
+    & > .c-column {
+      display: block;
+      box-sizing: border-box;
+      min-width: 0;
+      width: auto;
+      max-width: none;
+      float: none;
+      margin: 0;
+      padding: 8px 11px;
+      background: color-mix(in srgb, var(--m-raised) 64%, var(--m-card));
+      border-radius: 8px;
+    }
+    & .header {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 0 0 7px;
+      line-height: 1.35;
+    }
+    & .header .title {
+      font: 660 13px/1.4 var(--font-main);
+      color: var(--m-text);
+      float: none;
+    }
+    & .header .size {
+      font: 590 11px/1.35 var(--font-main);
+      color: var(--m-accent);
+      margin: 0;
+      float: none;
+    }
+    & :is(.cc-achievements, .cc-authors, .cc-franchises) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      &::before,
+      &::after {
+        display: none;
+      }
+      & > * {
+        display: block;
+        flex: 0 1 43px;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: 1;
+        width: auto;
+        height: auto;
+        float: none;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      & > :nth-child(n + 4) {
+        display: none;
+      }
+      & :is(.c-image, .inner, .inner a) {
+        display: block;
+        position: relative;
+        inset: auto;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        border: 0;
+        overflow: visible;
+      }
+      & .border {
+        display: none;
+      }
+      & .b-achievement::before,
+      & .b-achievement::after,
+      & .b-achievement .inner::after,
+      & .b-achievement .inner a::after {
+        content: none !important;
+      }
+      & img {
+        position: static;
+        display: block;
+        box-sizing: border-box;
+        aspect-ratio: 1;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--m-line);
+        border-radius: 9px;
+      }
+      & a:hover img {
+        border-color: var(--m-accent);
+      }
+    }
+  }
+}
+@container gallery (max-width:385px) {
+  body#profiles_show.p-profiles-show .l-page .profile-content {
+    & .c-right > .block .cc-favourites {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      & > .c-column:nth-child(n + 4) {
+        display: none;
+      }
+    }
+    & > .achievements > .cc-2 {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      & > .c-column {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      & .header {
+        margin: 0;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      & :is(.cc-achievements, .cc-authors, .cc-franchises) {
+        width: 49%;
+        gap: 5px;
+      }
+    }
+  }
+}
+@container gallery (min-width:720px) {
+  body#profiles_show.p-profiles-show .l-page .profile-content {
+    & .c-right > .block .cc-favourites {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      & > .c-column:nth-child(-n + 8) {
+        display: block;
+      }
+    }
+    & > .achievements > .cc-2 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

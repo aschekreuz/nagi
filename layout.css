@@ -1,0 +1,44 @@
+@media (min-width:768px){
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {order:-40;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {order:-36;grid-row:auto;grid-column:1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {order:-34;grid-row:auto;grid-column:2;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-history {order:-32;grid-row:auto;grid-column:1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {order:-30;grid-row:auto;grid-column:2;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .block:has(.cc-favourites) {order:-28;grid-row:auto;grid-column:1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content > .achievements {order:-26;grid-row:auto;grid-column:2;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content>.about{order:-25}body#profiles_show.p-profiles-show .l-page .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]) {order:-24;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-content){& .profile-head > .c-brief{grid-column:1 / -1;}
+&:not(:has(.profile-content .c-right>.cc-2a :is(.cc-friends,.b-clubs))){& .profile-head > .c-info{grid-column:1 / -1;}}
+&:not(:has(.profile-head > .c-info)){& .profile-content .c-right > .cc-2a{grid-column:1 / -1;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    &>.c-column:has(:is(.cc-friends,.b-clubs)){grid-area:auto;min-width:0;}
+    &>.c-column:only-child{grid-column:1/-1}
+   }}
+&:not(:has(.profile-content .cc-2>.c-left>:is(.lifetime,.activity))){& .profile-head > .c-history{grid-column:1 / -1;
+    &>div:has(>.entry){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--m-gap);min-width:0}
+    &>div>.entry{width:auto;min-width:0;padding:6px 0;margin:0;border-top:0;overflow-wrap:anywhere}
+    & .entry :is(.title,.misc){white-space:normal;overflow-wrap:anywhere}
+   }}
+&:not(:has(.profile-head > .c-history)){& .profile-content .cc-2 > .c-left{grid-column:1 / -1;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m-gap);align-items:stretch;
+    &>:is(.activity,.lifetime){border:1px solid var(--line);border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}
+    &:not(:has(>.lifetime))>.activity,&:not(:has(>.activity))>.lifetime{grid-column:1/-1}
+   }}
+&:not(:has(.profile-content > .achievements)){& .profile-content .c-right > .block:has(.cc-favourites){grid-column:1 / -1;}}
+&:not(:has(.profile-content .c-right .cc-favourites)){& .profile-content > .achievements{grid-column:1 / -1;}}
+& .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]){grid-column:1 / -1;}
+@supports not selector(::scroll-button(inline-start)){& .profile-head > .c-info{grid-column:1 / -1;}& .profile-content .c-right > .cc-2a{grid-column:1 / -1;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    &>.c-column:has(:is(.cc-friends,.b-clubs)){grid-area:auto;min-width:0;}
+    &>.c-column:only-child{grid-column:1/-1}
+   }}}}
+@media (max-width:767px){
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {order:-40;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {order:-38;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {order:-36;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {order:-34;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-history {order:-32;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .block:has(.cc-favourites) {order:-30;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content > .achievements {order:-28;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content>.about{order:-27}body#profiles_show.p-profiles-show .l-page .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]) {order:-26;grid-row:auto;grid-column:1 / -1;min-width:0;}
+}
