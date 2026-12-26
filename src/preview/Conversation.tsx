@@ -212,12 +212,15 @@ function Message({
             <a className="name" data-jump="profile">
               {name}
             </a>
-            <span className="time">
-              <time>{time}</time>
-            </span>
+            {!(open && typeof children === 'object') && (
+              <span className="time">
+                <time>{time}</time>
+              </span>
+            )}
             {open && (
               <a
                 href="#dialog"
+                aria-label={'Перейти к диалогу с ' + name}
                 className="to_dialog"
                 onClick={(e) => {
                   e.preventDefault()

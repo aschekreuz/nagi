@@ -1,4 +1,4 @@
-import brand from './nagi.svg?inline'
+import graphic from './nagi.svg?raw'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -24,7 +24,7 @@ import { Controls } from './ui/Controls'
 import { Workspace } from './ui/Workspace'
 import { buildTheme, type Format } from './theme/source'
 import { PageDirectory } from './ui/PageDirectory'
-import { primary, pages, pageLabel, contentTab, type Page, type Tool } from './ui/tools'
+import { primary, pages, pageLabel, type Page, type Tool } from './ui/tools'
 
 import { luminance, mix } from './theme/color'
 import { defaults, restoreSettings } from './theme/model'
@@ -35,7 +35,16 @@ const typefaces = document.createElement('style')
 typefaces.textContent = localFonts
 document.head.append(typefaces)
 
-function Brand() {
+function Brand({ disc, glint }: { disc: string; glint: string }) {
+  const svg = graphic.replace(
+    /<style>[\s\S]*?<\/style>/,
+    '<style>g{fill:' + disc + '}.glint{fill:' + glint + '}</style>',
+  )
+  const brand = 'data:image/svg+xml,' + encodeURIComponent(svg)
+  useEffect(() => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel=icon]')
+    if (icon) icon.href = brand
+  }, [brand])
   return (
     <div className="brand">
       <img src={brand} width="35" height="35" alt="" />
@@ -114,17 +123,15 @@ function App() {
     setMobilePreview(false)
     setCode(false)
     if (t === 'home') setPage('home')
-    if (t === 'content' && !contentTab(page)) setPage('list')
     if (['avatar', 'blocks', 'cover', 'layouts'].includes(t)) setPage('profile')
   }
   function navigate(id: Page) {
     setPage(id)
     setCode(false)
     setMobilePreview(true)
-    if (id === 'profile' && (tool === 'content' || tool === 'home')) setTool('blocks')
+    if (id === 'profile' && (tool === 'home' || tool === 'interface')) setTool('blocks')
     if (id === 'home') setTool('home')
-    else if (id !== 'profile' && tool !== 'palette')
-      setTool(contentTab(id) ? 'content' : 'interface')
+    else if (id !== 'profile' && tool !== 'palette') setTool('interface')
     setFocus(undefined)
   }
 
@@ -178,7 +185,10 @@ function App() {
       data-mobile={mobilePreview ? 'preview' : 'settings'}
     >
       <header className="top">
-        <Brand />
+        <Brand
+          disc={accent}
+          glint={luminance(s.positive) > 0.32 ? s.positive : mix(s.positive, '#ffffff', 0.6)}
+        />
         <nav className="pages">
           {(Object.keys(primary) as Page[]).map((id) => {
             const [name, Icon] = pages[id]
@@ -320,9 +330,7 @@ function App() {
         }}
         tool={tool}
         focus={focus}
-        page={page}
         select={inspect}
-        navigate={setPage}
         close={() => setMobilePreview(true)}
         editor={editor}
         reset={() => setDialog('reset')}

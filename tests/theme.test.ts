@@ -73,7 +73,7 @@ test('Imports only read validated settings', () => {
     { hideAnime: 32 },
     { stats: 'false' },
     { height: -1 },
-    { font: 'url(x)' },
+    { coverTone: 'url(x)' },
     { cover: 'javascript:void(0)' },
   ])
     assert.throws(() => parseSettings(JSON.stringify({ ...defaults, ...bad })))
@@ -152,8 +152,8 @@ test('Desktop and phone orders are independent even before the first phone edit'
   const desktop = { ...defaults, ...move(defaults, false, 'badges', 'banner') }
   assert.deepEqual(orderFor(desktop, true), orderFor(defaults, true))
   assert.equal(orderFor(desktop, false)[0], 'badges')
-  const s = { ...desktop, ...move(desktop, true, 'social', 'banner'), stats: false }
-  assert.equal(visibleGroups(s, true)[0], 'social')
+  const s = { ...desktop, ...move(desktop, true, 'friends', 'banner'), stats: false }
+  assert.equal(visibleGroups(s, true)[0], 'friends')
   assert.equal(visibleGroups(s, false)[0], 'badges')
   assert.ok(!visibleGroups(s, true).includes('stats'))
   assert.deepEqual(parseSettings(JSON.stringify(s)), s)
@@ -210,7 +210,7 @@ test('Every combination of hidden profile widgets preserves order and full rows'
         assert.deepEqual(rows.flat(), visibleGroups(s, false))
         for (const row of rows) {
           assert.ok(row.length === 1 || row.length === 2)
-          if (row.includes('stats') && row.length === 2) assert.ok(row.includes('social'))
+          if (row.includes('stats')) assert.equal(row.length, 1)
           if (row.includes('banner') || row.includes('comments')) assert.equal(row.length, 1)
           if (row.includes('history') && row.length > 1) assert.ok(!row.includes('social'))
         }
@@ -272,9 +272,10 @@ test('Legacy projects append comments and ignore the old signature switch', () =
 test('New profiles group lists by default but older projects keep their layout', () => {
   assert.equal(defaults.searchMode, 'Сбоку')
   assert.equal(defaults.grouping, 'Вкладки')
-  assert.deepEqual(desktopRows(defaults).slice(0, 3), [
+  assert.deepEqual(desktopRows(defaults).slice(0, 4), [
     ['banner'],
-    ['stats', 'social'],
+    ['stats'],
+    ['friends', 'clubs'],
     ['history', 'activity'],
   ])
   const old = parseSettings(
@@ -295,17 +296,18 @@ test('New profiles group lists by default but older projects keep their layout',
   }
 })
 
-test('Joined and split contacts can round-trip old, desktop and touch layouts', () => {
+test('Legacy social slots become independent items on desktop and touch', () => {
   const legacy = {
     ...defaults,
+    mobileHeight: undefined,
     contacts: undefined,
     order: 'banner,stats,social,history,activity,favorites,badges,comments',
     feedHeight: 540,
   }
   const parsed = parseSettings(JSON.stringify(legacy))
   assert.equal(parsed.feedHeight, 820)
-  assert.equal(parsed.contacts, 'Вместе')
-  const split = { ...parsed, contacts: 'Раздельно' as const }
+  assert.ok(!('contacts' in parsed))
+  const split = parsed
   assert.deepEqual(orderFor(split, false).slice(2, 4), ['friends', 'clubs'])
   const desktop = { ...split, ...move(split, false, 'clubs', 'activity') }
   const both = { ...desktop, ...move(desktop, true, 'friends', 'banner') }
@@ -313,9 +315,8 @@ test('Joined and split contacts can round-trip old, desktop and touch layouts', 
   assert.equal(orderFor(both, true)[0], 'friends')
   assert.deepEqual(parseSettings(JSON.stringify(both)), both)
   const merged = { ...both, contacts: 'Вместе' as const }
-  assert.equal(orderFor(merged, false).join(), legacy.order)
-  assert.equal(orderFor(merged, true)[0], 'social')
-  assert.deepEqual(orderFor({ ...merged, contacts: 'Раздельно' }, false), orderFor(both, false))
+  assert.deepEqual(orderFor(merged, false), orderFor(both, false))
+  assert.equal(orderFor(merged, true)[0], 'friends')
   assert.ok(!visibleGroups({ ...both, clubs: false }, true).includes('clubs'))
   assert.throws(() => parseSettings(JSON.stringify({ ...both, order: legacy.order + ',friends' })))
 })
@@ -370,5 +371,25 @@ test('Cover shading can be switched off, made uniform or restored from old setti
   assert.equal(overlay(50, 0), 'linear-gradient(90deg,#17141b80 0%,#17141b80 36%,#17141b80 74%)')
   assert.equal(overlay(0, 100), 'linear-gradient(90deg,#17141bff 0%,#17141bc1 36%,#17141b00 74%)')
   assert.equal(overlay(100, 100), overlay(100, 0))
+  const prior = {
+    ...defaults,
+    contacts: 'Вместе',
+    socialMode: 'Портреты',
+    listMode: 'Плитки',
+    extrasMode: 'По шаблону',
+    homeSize: 'Мелкие',
+    font: 'Inter',
+    gradientEnabled: undefined,
+    coverTone: undefined,
+    coverGradient: 0,
+    coverDim: 100,
+  }
+  const migrated = parseSettings(JSON.stringify(prior))
+  assert.equal(migrated.gradientEnabled, false)
+  assert.equal(migrated.coverDim, 55)
+  assert.equal(migrated.socialMode, 'С именами')
+  for (const key of ['font', 'homeSize', 'listMode', 'contacts']) assert.ok(!(key in migrated))
+  assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverGradient: 10 })))
+  assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverDim: 56 })))
   assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverDim: 101 })))
 })

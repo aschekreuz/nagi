@@ -133,29 +133,7 @@ body#user_rates_index.p-user_rates-index .l-page {
       padding: 0;
       margin: 0;
       justify-self: end;
-      & .b-list_switchers {
-        display: flex;
-        align-items: center;
-        gap: 3px;
-        padding: 3px;
-        background: var(--m-card);
-        border: 0;
-        border-radius: var(--n-lib-radius);
-      }
       & .switcher {
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        box-sizing: border-box;
-        width: 35px;
-        height: 32px;
-        margin: 0;
-        padding: 0;
-        opacity: 1;
-        border: 0;
-        border-radius: min(10px, var(--n-lib-radius));
-        background: transparent;
-        color: var(--m-muted);
         &::before {
           content: '';
           display: block;
@@ -167,11 +145,6 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
         &.posters::before {
           mask-image: var(--pg-i-grid);
-        }
-        &:hover,
-        &.selected {
-          background: var(--n-tint);
-          color: var(--m-accent);
         }
       }
     }

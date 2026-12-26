@@ -1,4 +1,4 @@
-import { expanded, groups, profileRows } from './rows.ts'
+import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 
@@ -7,9 +7,31 @@ export { mix, luminance, contrast } from './color.ts'
 import { statuses, statsShown } from './model.ts'
 // Composite the left shade over the uniform tint in a single CSS layer.
 // Round the two alphas separately to retain the original ef/ca/55 stops.
-function coverOverlay({ coverDim, coverGradient }: Settings) {
+export function coverOverlay({ coverDim, coverGradient, gradientEnabled, coverTone }: Settings) {
+  const gradient = gradientEnabled ? coverGradient : 0
+  if (coverTone === 'Осветление') {
+    // Precompose the shadow over white so custom backgrounds still have three layers.
+    const tint = coverDim / 100
+    function lightStop(weight: number) {
+      const shadow = (gradient * weight) / 100
+      const alpha = shadow + (1 - shadow) * tint
+      const rgb = [23, 20, 27].map((v) =>
+        Math.round((v * shadow + 255 * tint * (1 - shadow)) / (alpha || 1)),
+      )
+      return 'rgba(' + rgb.join(',') + ',' + alpha.toFixed(3) + ')'
+    }
+    return (
+      'linear-gradient(90deg,' +
+      lightStop(1) +
+      ' 0%,' +
+      lightStop(0.76) +
+      ' 36%,' +
+      lightStop(0) +
+      ' 74%)'
+    )
+  }
   const base = Math.ceil((255 * coverDim) / 100)
-  const shade = ((255 - base) * coverGradient) / 100
+  const shade = ((255 - base) * gradient) / 100
   const stop = (weight: number) =>
     '#17141b' + (base + Math.floor(shade * weight)).toString(16).padStart(2, '0')
   return `linear-gradient(90deg,${stop(1)} 0%,${stop(0.76)} 36%,${stop(0)} 74%)`
@@ -17,15 +39,7 @@ function coverOverlay({ coverDim, coverGradient }: Settings) {
 
 export function settingRules(s: Settings) {
   const cover = s.coverData || normalizeURL(s.cover)
-  const font =
-    s.font === 'Системный'
-      ? 'system-ui,sans-serif'
-      : '"' +
-        s.font +
-        '",' +
-        (s.font === 'Georgia' || s.font === 'Source Serif 4'
-          ? 'Georgia,serif'
-          : 'system-ui,sans-serif')
+  const font = '"Manrope",system-ui,sans-serif'
   const root = keys.map((k) => '--m-' + k + ':' + s[k] + ';').join('\n')
   // Even when a neutral color matches Sakura, replace its pink fallbacks.
   const original = keys.every((k) => s[k] === defaults[k])
@@ -45,8 +59,8 @@ export function settingRules(s: Settings) {
  --m-raised:${mix(s.card, s.text, 0.065)};
  --m-hover:${mix(s.accent, s.text, 0.35)};
  --m-on:${luminance(s.accent) > 0.18 ? '#101413' : '#ffffff'};
- --n-disc:${luminance(s.card) > 0.18 ? '#171B1F' : '#F2F4F5'};
- --n-glint:${luminance(s.card) > 0.18 ? '#14999F' : '#79E5E5'};
+ --n-disc:var(--m-accent);
+ --n-glint:var(--m-positive);
  --n-feed-height:${s.feedHeight}px;
  --m-gap:${s.gap}px;
  --m-radius:${s.radius}px;
@@ -76,9 +90,7 @@ body{
 }`,
   ]
   const profile = 'body#profiles_show.p-profiles-show '
-  const pages = 'body:is(.p-animes-show,.p-mangas-show,.p-ranobe-show) .l-page '
   const list = 'body.p-user_rates-index table.b-table.list-lines '
-  const reco = 'body.p-recommendations .reco '
   function rule(selector: string, content: string) {
     rules.push(selector + ' { ' + content + ' }')
   }
@@ -99,9 +111,7 @@ body{
         'background-image:' +
         coverOverlay(s) +
         ',var(--profile-cover,none),radial-gradient(ellipse at 86% 28%,#704456,#3e3046 43%,#211b24 76%)!important;' +
-        'background-size:cover,' +
-        (s.coverFit === 'Вместить' ? 'contain' : 'cover') +
-        ',cover!important;' +
+        'background-size:cover!important;' +
         'background-position:center,50% ' +
         s.position +
         '%,center!important;background-repeat:no-repeat!important;--stamp-bg:color-mix(in srgb,var(--m-card) 86%,transparent);',
@@ -140,13 +150,7 @@ body{
     homeUpdates: '.v2>.block2:has(.db-updates)',
   }))
     if (!s[key as keyof Settings]) hide(home + selector)
-  rule(
-    home + '.v2',
-    '--n-poster:' +
-      { Мелкие: 86, Средние: 112, Крупные: 165 }[s.homeSize] +
-      'px;' +
-      (s.homeSize === 'Мелкие' ? '--n-cap:107px;' : ''),
-  )
+  rule(home + '.v2', '--n-poster:112px;')
   rule('body#profiles_show.p-profiles-show', '--n-chart-pad:16px;--n-chart-height:62px;')
   const info = profile + '.l-page .profile-head > .c-info'
   if (!statsShown(s)) hide(info)
@@ -207,16 +211,6 @@ body{
         profile +
         '.profile-content:not(:has(> .achievements))::after',
     )
-  if (expanded(s, false) !== expanded(s, true)) {
-    const media = expanded(s, false) ? '(max-width:767px)' : '(min-width:768px)'
-    rules.push(
-      '@media ' +
-        media +
-        '{' +
-        profile +
-        '.l-page .profile-content{--n-gallery:none;--n-gallery-margin:0px;--n-gallery-pad:10px 18px;}}',
-    )
-  }
   if (!s.activity && !s.lifetime)
     hide(profile + '.l-page .profile-content .cc-2>.c-left:has(.lifetime,.activity):is(.c-left)')
   else if (!s.activity || !s.lifetime) {
@@ -233,28 +227,12 @@ body{
       'body *,body *::before,body *::after',
       'transition-duration:0s !important; animation-duration:0.01ms !important; scroll-behavior:auto !important;',
     )
-  if (s.listMode !== 'Авто')
-    rule(
-      'body#user_rates_index.p-user_rates-index .list-groups',
-      '--pg-cards:' + (s.listMode === 'Плитки' ? 'on' : 'off') + ' !important;',
-    )
   // A manga row may omit volumes. Reserve only the columns Shikimori sent.
   rules.push(
     '@media(max-width:620px){@container off (min-width:0px){' +
       list +
-      'tbody.entries>tr.user_rate:has(>td.num:nth-child(3 of td.num):last-child){grid-template-columns:repeat(' +
-      (s.listScores ? 3 : 2) +
-      ',minmax(0,1fr))}}}',
+      'tbody.entries>tr.user_rate:has(>td.num:nth-child(3 of td.num):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}}',
   )
-  if (!s.listNotes) hide(list + 'tr.user_rate td.name .rate-text')
-  if (!s.listScores)
-    hide(list + ':is(td,th):is(:has([data-field="score"]),[data-order="rate_score"])')
-  if (!s.titleDescription) hide(pages + '.b-db_entry>.c-description')
-  if (!s.titleReviews)
-    hide(pages + ':is(.b-reviews_navigation,.b-review-topic,.block:has(>.b-reviews_navigation))')
-  if (!s.titleCast) hide(pages + ':is(.c-characters,.cc-characters,.block:has(>.cc-characters))')
-  if (!s.recoGenres) hide(reco + '.reco-genres')
-  if (!s.recoHints) hide(reco + '.reco-legend')
   rules.push(variants(s))
   return rules
 }

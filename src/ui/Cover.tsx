@@ -1,3 +1,4 @@
+import { coverOverlay } from '../theme/compile'
 import { useEffect, useRef, useState } from 'react'
 import { Link2, Trash2, ImagePlus } from 'lucide-react'
 import { normalizeURL } from '../theme/model'
@@ -164,7 +165,7 @@ export function Cover({ s, change }: Editor) {
       </div>
       {hasCover && (
         <>
-          <div className="cover-frame">
+          <div className="cover-frame" style={{ position: 'relative' }}>
             {!broken && (
               <img
                 key={retry + (s.coverData || s.cover)}
@@ -175,7 +176,18 @@ export function Cover({ s, change }: Editor) {
                 onLoad={() => setBroken(false)}
                 style={{
                   objectPosition: '50% ' + s.position + '%',
-                  objectFit: s.coverFit === 'Вместить' ? 'contain' : 'cover',
+                  objectFit: 'cover',
+                }}
+              />
+            )}
+            {!broken && (
+              <span
+                aria-hidden
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: coverOverlay(s),
+                  pointerEvents: 'none',
                 }}
               />
             )}

@@ -5,9 +5,13 @@ const icon = (content: string, wide = false) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 ${wide ? 90 : 64}" fill="none" stroke="#1b302c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${content}</svg>`,
   )
 // Small paper-cut motifs make the samples distinguishable without external artwork.
-export const avatar = icon(
-  '<mask id="lake"><g stroke="none" fill="white"><path d="M0 0h64v64H0z"/><circle cx="32" cy="27" r="15" fill="black"/><path d="M2 41q9-10 15-6l10-7 12 9 10-5 15 7v16H0z"/></g><path stroke-width="1.5" stroke="black" d="M8 40q9-3 19 0t21 0l8-1m-39 6q9-2 17 0t13 0m-22 5h14"/><path stroke="white" stroke-width="1.4" d="m27 20 4 2 4-3"/></mask><path stroke="none" fill="#211e27" mask="url(#lake)" d="M0 0h64v64H0z"/>',
-)
+export const lake = (tint: string) =>
+  icon(
+    '<rect x="3" y="3" width="58" height="58" fill="' +
+      tint +
+      '" stroke="none"/><mask id="lake"><g stroke="none" fill="white"><path d="M0 0h64v64H0z"/><circle cx="32" cy="27" r="15" fill="black"/><path d="M2 41q9-10 15-6l10-7 12 9 10-5 15 7v16H0z"/></g><path stroke-width="1.5" stroke="black" d="M8 40q9-3 19 0t21 0l8-1m-39 6q9-2 17 0t13 0m-22 5h14"/><path stroke="white" stroke-width="1.4" d="m27 20 4 2 4-3"/></mask><path stroke="none" fill="#211e27" mask="url(#lake)" d="M0 0h64v64H0z"/>',
+  )
+export const avatar = lake('#cfeaf2')
 const motifs = [
   '<path d="m16 45 14-22 9 12 5-7 8 17zm22-23a4 4 0 1 0 8 0 4 4 0 0 0-8 0"/>',
   '<path d="M13 21q10-2 19 3 8-5 19-3v25q-11-3-19 2-9-5-19-2zm19 3v23"/>',
@@ -61,21 +65,51 @@ const drawing = (size: string, content: string) =>
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}">${content}</svg>`,
   )
+// The demo's six scenes stand in for Shikimori's 2:1 award illustrations.
 export function awardArt(i: number) {
-  const [ink, mid, lite] = inks[i % inks.length]
+  const [ink, mid, light] = inks[i % inks.length]
+  const pine =
+    '<path d="M0 0 -7 18 -4 17 -10 28 -6 27 -12 39 -1 36 -1 46 1 46 1 36 12 39 5 27 9 28 3 17 7 18Z"/>'
+  const seats = Array.from(
+    { length: 11 },
+    (_, n) => '<rect x="' + (n * 16 - 7) + '" width="14" height="14" rx="4"/>',
+  ).join('')
+  const trainWindows = Array.from(
+    { length: 14 },
+    (_, n) => '<rect x="' + (n * 7 + 25) + '" y="41" width="5" height="5" rx=".8"/>',
+  ).join('')
+  const scenes = [
+    `<path fill="${light}" d="M0 41 117 8V57L0 44Z" opacity=".22"/><rect x="46" y="9" width="84" height="43" rx="1" fill="${ink}"/><rect x="48" y="11" width="80" height="39" fill="${mid}"/>
+    <circle cx="92" cy="31" r="15" fill="${light}"/><path fill="${ink}" d="M48 30 68 42 76 37 92 44 117 31 130 40V52H48Z"/>
+    <path d="M0 0H30Q29 19 14 35L24 69H0ZM160 0H138Q137 25 151 36L138 70H160Z" fill="${ink}"/>
+    <g fill="${ink}" transform="translate(0 58)">${seats}</g>
+    <g fill="${mid}" transform="translate(8 65)">${seats}</g>
+    <g fill="${ink}" transform="translate(0 68)">${seats}</g>`,
+    `<circle cx="108" cy="29" r="19" fill="${light}"/>
+    <path fill="${mid}" d="M0 45 38 25 68 40 95 33 118 44 160 23V80H0Z"/>
+    <g fill="${ink}"><path d="M14 49 24 39H123L135 49Z"/><path d="M0 51H160V56H0ZM18 55H22V80H18ZM72 55H76V80H72ZM128 55H132V80H128Z"/>
+    <path d="M0 70Q40 55 82 66T160 62V80H0Z"/></g><g fill="${light}">${trainWindows}</g>
+    <path stroke="${light}" opacity=".6" d="M85 70h56m-60 5h35m-16-3h28m-68-8h32"/>`,
+    `<circle cx="61" cy="37" r="29" fill="${light}"/><circle cx="67" cy="31" r="28" fill="${ink}"/>
+    <g fill="${light}"><path d="M140 7 84 39 98 28Z"/><path d="M57 16q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/></g>
+    <path fill="${ink}" d="M0 51 24 41 59 59 85 48 94 52 131 28 160 38V80H0Z"/>
+    <g transform="translate(23 24)" fill="${ink}">${pine}</g><g transform="translate(145 10) scale(1.3)" fill="${ink}">${pine}</g>`,
+    `<circle cx="82" cy="42" r="27" fill="${light}"/>
+    <path fill="${mid}" d="M0 40 30 33 76 54 100 48 126 36 160 48V80H0Z"/>
+    <g fill="${ink}"><path d="M0 46Q75 77 160 47V80H0Z"/><path d="M50 19Q82 26 114 19L110 25Q82 31 54 25ZM56 30H108V33H56ZM62 24H67L64 68H59ZM97 24H102L105 68H100ZM80 26H84V32H80Z"/>
+    <g transform="translate(26 11) scale(1.4)">${pine}</g><g transform="translate(141 24)">${pine}</g></g><path stroke="${light}" d="M75 64H89M70 69H94M62 75H102"/>`,
+    `<circle cx="111" cy="27" r="20" fill="${light}"/><path fill="${mid}" d="M0 47 43 21 91 56 160 32V80H0Z"/><path fill="${ink}" d="M0 28 36 52 77 41 116 58 160 47V80H0Z"/><path fill="${light}" d="m43 21 14 10-7-1-2 4-5-5-14 1Z"/><g transform="translate(24 8) scale(1.6)" fill="${ink}">${pine}</g>`,
+    `<circle cx="66" cy="47" r="28" fill="${light}"/><path fill="${ink}" d="M0 41H10V26H22V54H29V22L39 15 49 22V54H87V37H99V30H112V44H124V13H136V48H142V20H160V80H0Z"/><path stroke="${light}" stroke-width="5" stroke-dasharray="4 2" d="M29 30H49M29 38H49M142 32H160M90 42H110M125 21H135M125 28H135"/><path stroke="${mid}" d="M4 13Q70 46 152 6" fill="none"/>`,
+  ]
   return drawing(
     '160 80',
     `<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${ink}"/><stop offset="1" stop-color="${mid}"/></linearGradient></defs>
- <rect width="160" height="80" fill="url(#sky)"/>
- <g fill="${lite}"><circle cx="80" cy="39" r="31" opacity=".17"/><circle cx="80" cy="39" r="26"/>
- <path d="M25 14q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6m111 17q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
- <circle cx="129" cy="12" r="1"/><circle cx="45" cy="30" r=".75"/><circle cx="35" cy="16" r=".75"/></g>
- <path fill="${mid}" d="M0 37Q48 62 91 56T160 30V80H0Z"/>
- <path fill="${ink}" d="M0 39 15 54l8-6 19 14 26 5 39-9 12-9 6 4 22-17 13 8v36H0Z"/>
- <path stroke="${lite}" opacity=".6" d="M8 70h56m8 0h31m-60 5h35m15-3h28m-68-8h32"/>
- <g fill="none" stroke="${ink}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(57 16) scale(.72)">${motifs[(i + 2) % motifs.length]}</g>`,
+    <rect width="160" height="80" fill="url(#sky)"/>
+    <g fill="${light}"><circle cx="123" cy="7" r=".7"/><circle cx="16" cy="18" r="1.2"/><circle cx="39" cy="12" r="1"/><circle cx="81" cy="19" r="1"/><circle cx="24" cy="24" r=".7"/><circle cx="120" cy="22" r=".8"/></g>
+    ${scenes[i % scenes.length]}`,
   )
 }
+
 export function portrait(i: number) {
   const [ink, mid, lite] = inks[i % inks.length]
   const hair = [

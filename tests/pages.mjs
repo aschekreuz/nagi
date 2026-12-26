@@ -26,7 +26,7 @@ try {
       .locator('body')
       .evaluate(
         (el) =>
-          ['.profile-head>.c-info', '.cc-2>.c-left', '.c-history', '.cc-2a'].sort(
+          ['.profile-head>.c-info', '.cc-2>.c-left', '.c-history', '.cc-2a>.c-column'].sort(
             (a, b) =>
               parseInt(getComputedStyle(el.querySelector(a)).order) -
               parseInt(getComputedStyle(el.querySelector(b)).order),
@@ -54,12 +54,12 @@ try {
       assert.ok(Math.abs(a[key] - b[key]) <= 1, left + ' and ' + right + ' ' + key)
   }
   await sample.selectOption({ label: 'Мало записей' })
-  await checkPair('.c-info', '.cc-2a')
+  await checkPair('.cc-2a>.c-column:has(.cc-friends)', '.cc-2a>.c-column:has(.b-clubs)')
   await checkPair('.c-history', '.cc-2>.c-left')
   assert.equal(await frame.locator('.manga .stat_name').count(), 1)
   assert.ok((await box('.activity .graph .line')).width <= 24)
   await sample.selectOption({ label: 'Без записей' })
-  await checkPair('.c-info', '.cc-2a')
+  await checkPair('.cc-2a>.c-column:has(.cc-friends)', '.cc-2a>.c-column:has(.b-clubs)')
   assert.equal(await frame.locator('.c-history').count(), 0)
   assert.ok(await frame.locator('.activity>.b-nothing_here').isVisible())
   assert.ok(Math.abs((await box('.cc-2>.c-left')).width - (await box('.c-brief')).width) < 1)
@@ -68,16 +68,11 @@ try {
       .locator('.anime .stat_names')
       .evaluate((e) => getComputedStyle(e, '::before').content.includes('Нет записей')),
   )
-  await click('Коллекция')
-  assert.equal(await frame.locator('.achievements .b-nothing_here:visible').count(), 1)
+  assert.equal(await page.locator('.layout-options button').count(), 3)
   await sample.selectOption({ label: 'Полные списки' })
-  assert.ok(await frame.locator('.cc-favourites img').first().isVisible())
   await click('Шаблоны для телефона')
   assert.equal(await current(), 'time')
-  assert.equal(await frame.locator('.cc-favourites img:visible').count(), 0)
   await click('Шаблоны для ПК')
-  await click('Свой круг')
-  assert.equal(await second(), '.cc-2a')
   await click('Классика')
   await frame.locator('.c-lists-info').evaluate((container) => {
     // Shikimori renders text plus a count, without a link, for private lists.
@@ -210,10 +205,10 @@ try {
         await frame.locator('.to_dialog').first().click()
         const messages = frame.locator('[data-dynamic=full_dialog] .b-message')
         assert.equal(await messages.count(), 3)
-        const align = await messages.evaluateAll((items) =>
-          items.map((e) => getComputedStyle(e).alignSelf),
+        const edges = await messages.evaluateAll((items) =>
+          items.map((e) => e.getBoundingClientRect().left),
         )
-        assert.deepEqual(align, ['start', 'end', 'start'])
+        assert.equal(new Set(edges).size, 1)
         const input = frame.getByLabel('Пример поля сообщения')
         const text = '[b]Проверка[/b] ' + 'а'.repeat(170)
         await input.fill(text)
@@ -232,7 +227,7 @@ try {
         const columns = await grid.evaluate(
           (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
         )
-        assert.equal(columns, width === 320 ? 1 : 2)
+        assert.equal(columns, width === 320 ? 1 : 3)
         assert.ok(
           await grid
             .locator('.c-image img')

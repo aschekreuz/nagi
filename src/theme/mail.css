@@ -9,9 +9,10 @@ body:is(
     .p-messages-notifications
   )
   .l-page {
-  --n-mail-pad: clamp(12px, 1.9vw, 22px);
+  --n-mail-pad: clamp(16px, 1.9vw, 24px);
   width: 100%;
-  max-width: 956px;
+  max-width: 1190px;
+  --action-room: 185px;
   margin-inline: auto;
   padding-inline: clamp(12px, 2.4vw, 25px);
   box-sizing: border-box;
@@ -71,14 +72,6 @@ body:is(
       }
       &:nth-child(3) {
         --nav-symbol: var(--pg-i-bell);
-      }
-      &.selected {
-        background: var(--n-tint);
-        color: var(--m-accent);
-      }
-      &:hover {
-        background: var(--m-raised);
-        color: var(--m-text);
       }
       & .brackets {
         display: inline-grid;
@@ -156,179 +149,319 @@ body:is(
     background: var(--m-card);
     border-radius: var(--m-radius);
   }
-  & :is(.b-dialog, .b-message):not([hidden], .hidden) {
+  /* The action strip lives next to the heading. It must never become
+     a float that narrows the text or a code sample when Shikimori shows it. */
+  & :is(.b-dialog, .b-message):not(.hidden, [hidden]) {
     display: flow-root;
-    clear: both;
     position: relative;
-    background: var(--m-card);
+    clear: both;
     min-width: 0;
     box-sizing: border-box;
+    margin: 0;
     padding: var(--n-mail-pad);
-    margin: 0 0 9px;
     border: 0;
-    border-radius: var(--m-radius);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     & > .inner {
-      --n-face: 46px;
+      --n-face: 44px;
       --n-indent: calc(var(--n-face) + 15px);
-      margin: 0;
+      position: relative;
       min-height: var(--n-face);
-      background: none;
-      border: none;
+      min-width: 0;
+      margin: 0;
       padding: 0;
-      & > header .name-date a.name {
-        font-size: 15px;
-      }
-      & > header .name-date > .time {
-        font-size: 12px;
+      border: 0;
+      background: none;
+      & > header {
+        padding-right: var(--action-room);
+        min-height: 24px;
+        & .name-date a.name {
+          font-size: 15px;
+          letter-spacing: -0.015em;
+        }
+        & .name-date :is(.time, time) {
+          font-size: 12px;
+        }
       }
       & > .body {
         color: var(--m-text);
+        & pre,
+        & .b-code {
+          max-width: 100%;
+          box-sizing: border-box;
+          border: 0;
+          background: var(--m-page);
+          color: var(--m-text);
+          overflow: auto;
+          padding: 12px 14px;
+          border-radius: var(--n-key-radius);
+          font:
+            500 13px/1.6 ui-monospace,
+            monospace;
+        }
+        & code:not(pre code) {
+          background: var(--m-raised);
+          color: var(--m-alt);
+          border-radius: 5px;
+          padding: 2px 4px;
+          overflow-wrap: anywhere;
+          white-space: pre-wrap;
+        }
       }
     }
+    &:not(.aside-expanded) > .inner:not(.is-moderating, .is-editing) {
+      & > .item-mobile::before,
+      & > aside.buttons .main-controls > :is(.item-reply, .item-delete)::before {
+        content: '';
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        background: currentColor;
+        mask: var(--mail-icon, var(--pg-i-more)) center/contain no-repeat;
+      }
+      & > aside.buttons .main-controls > .item-reply {
+        --mail-icon: var(--pg-i-reply);
+      }
+      & > aside.buttons .main-controls > .item-delete {
+        --mail-icon: var(--pg-i-trash);
+      }
+      & > aside:is(.buttons, .markers) {
+        position: absolute;
+        float: none;
+        inset: 0 0 auto auto;
+        padding: 0;
+        margin: 0;
+        max-width: var(--action-room);
+      }
+      & > aside.markers {
+        inset: 0 auto auto -10px;
+        & > .b-new_marker {
+          display: block;
+          width: 10px;
+          height: 10px;
+          cursor: pointer;
+          box-sizing: border-box;
+          padding: 0;
+          margin: 0;
+          background: var(--m-accent);
+          border-radius: 50%;
+          box-shadow: 0 0 0 3px var(--m-card);
+          &::before,
+          &::after {
+            content: none;
+          }
+          &.off {
+            opacity: 0;
+          }
+        }
+      }
+      & > aside.markers > .b-new_marker.off:hover {
+        opacity: 0.65;
+      }
+    }
+    &.aside-expanded > .inner > header {
+      padding-right: 0;
+    }
     &:has(> .inner > .markers > .b-new_marker.active:not(.off)) {
-      background: color-mix(in srgb, var(--m-accent) 6%, var(--m-card));
       & > .inner > header .name-date a.name {
         color: var(--m-accent);
       }
-      & > .inner > header img {
-        outline: 2px solid var(--m-accent);
-        outline-offset: 3px;
+      & > .inner > header .linkeable {
+        box-shadow:
+          0 0 0 3px var(--m-card),
+          0 0 0 5px var(--m-accent);
       }
-    }
-    & > .inner > .markers > .b-new_marker.off {
-      margin: 0;
-      padding: 0;
-    }
-    & > .inner > .markers > .b-new_marker {
-      margin: 4px 5px;
-      padding: 4px;
-      box-sizing: border-box;
-      &::before {
-        color: var(--m-accent);
-      }
-    }
-    & .body a.b-link:hover {
-      text-decoration: underline;
     }
   }
-  & .b-dialog {
-    &:is(:hover, :focus-within) {
-      background: color-mix(in srgb, var(--m-accent) 9%, var(--m-card));
+  & :is(.block:has(> .b-dialog), .b-comments:has(> .b-message)) {
+    margin: 0;
+    min-width: 0;
+    background: var(--m-card);
+    border-radius: calc(var(--m-radius) + 4px);
+    & > :is(.b-dialog, .b-message):first-child {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+    & > :is(.b-dialog, .b-message):last-child {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+  }
+  & .b-dialog:not(.hidden, [hidden]) {
+    --action-room: 86px;
+    & + .b-dialog::before {
+      content: '';
+      position: absolute;
+      inset: 0 var(--n-mail-pad) auto calc(var(--n-mail-pad) + 59px);
+      background: color-mix(in srgb, var(--m-text) 8%, transparent);
+      height: 1px;
     }
     & > .inner > header > .name-date > .to_dialog {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: var(--m-accent);
+      justify-content: center;
+      gap: 6px;
+      float: none;
+      min-height: 32px;
+      min-width: 35px;
+      box-sizing: border-box;
+      margin: -4px 0 -4px auto;
+      padding: 5px 10px 5px 13px;
       font-size: 0;
       line-height: 1;
-      min-width: 28px;
-      min-height: 24px;
-      margin: 0 0 0 auto;
-      padding: 0;
+      color: var(--m-accent);
+      background: var(--n-key-fill);
+      border: 0;
+      border-radius: var(--n-key-radius);
       text-decoration: none;
       &::before {
         content: 'В диалог';
-        font: 650 12px/1.4 var(--font-main);
+        font: 680 12px/1.4 var(--font-main);
       }
       &::after {
         content: '';
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
         mask: var(--pg-i-chevron-right) center/contain no-repeat;
         background: currentColor;
       }
       &:hover {
-        color: var(--m-hover);
+        background: var(--m-accent);
+        color: var(--m-on);
       }
     }
     & > .inner > .body {
       color: var(--m-muted);
     }
-    & .body > .b-message {
+    & > .inner > .body > .b-message {
       padding: 0;
       margin: 0;
-      background: none;
       min-height: 0;
       & > .inner {
-        --n-face: 20px;
-        --n-indent: 27px;
+        --n-face: 18px;
+        --n-indent: 25px;
         min-height: 0;
         & > header {
-          display: flex;
-          align-items: center;
-          gap: 7px;
-          min-height: 21px;
+          min-height: 20px;
+          padding-right: 0;
         }
-        & > header .name-date {
+        & > header > .name-date {
           display: flex;
           align-items: baseline;
+          gap: 2px 10px;
         }
-        & > header .name-date .name {
+        & > header > .name-date > .time {
+          display: inline;
+        }
+        & > header .name-date a.name {
           font-size: 12px;
-          color: var(--m-accent);
+          color: var(--m-alt);
         }
         & > .body {
-          font-size: 13px;
-          margin: 4px 0 0 !important;
+          font-size: 14px;
+          color: var(--m-muted);
+          margin: 3px 0 0 !important;
         }
       }
     }
   }
+  /* A continuous thread with one reading edge. The native marker is an
+     incoming-message hint, never a condition for moving a message. */
   & [data-dynamic='full_dialog'] {
-    --bubble: color-mix(in srgb, var(--m-accent) 13%, var(--m-card));
+    min-width: 0;
     & > .b-comments {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 0 0 20px;
-      padding: 3px 0 8px;
+      padding-block: 6px;
       & > .b-message {
-        clear: none;
-        width: fit-content;
-        max-width: min(86%, 70ch);
-        margin: 0;
-        align-self: start;
-        padding: 15px 19px;
-        border-radius: var(--m-radius) var(--m-radius) var(--m-radius) 4px;
+        padding-block: 16px;
         & > .inner {
-          --n-face: 32px;
-          --n-indent: 43px;
-          min-height: 34px;
-          & > header .name-date {
-            align-items: baseline;
-            padding-right: 24px !important;
-          }
-          & > header .name-date a.name {
-            font-size: 13px;
-          }
-          & > header .name-date .time {
-            font-size: 11px;
-          }
+          --n-face: 36px;
+          --n-indent: 51px;
         }
-        /* Shiki omits the read toggle on your own sent messages. */
-        &:has(> .inner:not(.broken) > .markers:empty):has(> .inner > header img) {
-          align-self: end;
-          background: var(--bubble);
-          border-radius: var(--m-radius) var(--m-radius) 4px var(--m-radius);
-          & > .inner > header .name-date a.name {
-            color: var(--m-accent);
-          }
+        &:has(+ .b-message)::after {
+          content: '';
+          position: absolute;
+          inset: 62px auto -6px calc(var(--n-mail-pad) + 17px);
+          width: 2px;
+          border-radius: 2px;
+          background: color-mix(in srgb, var(--m-text) 12%, transparent);
+          pointer-events: none;
         }
-        &:has(.is-editing, .is-moderating, .aside-expanded),
-        &.aside-expanded {
-          width: 100%;
-          max-width: 100%;
+        & > .inner > header > .name-date > a.name {
+          color: var(--m-alt);
+        }
+        & > .inner:has(> .markers > .b-new_marker) > header > .name-date > a.name {
+          color: var(--m-accent);
+        }
+        & > .inner > .body {
+          line-height: 1.68;
+        }
+        & > .inner > header .linkeable img {
+          background: var(--n-logo-bg);
         }
       }
     }
     & > .editor-container {
+      margin-top: 14px;
+      padding: var(--n-mail-pad);
       box-sizing: border-box;
       background: var(--m-card);
-      padding: var(--n-mail-pad);
-      border-radius: var(--m-radius);
+      border-radius: calc(var(--m-radius) + 4px);
+      &:focus-within {
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-accent) 48%, transparent);
+      }
     }
   }
+  & .b-comments > .b-message:has(> .inner > .markers > .b-new_marker.active:not(.off)) {
+    background: linear-gradient(100deg, var(--n-tint), transparent 80%);
+  }
+  @media (min-width: 900px) {
+    & :is(div, section):has(> .b-options-floated.mobile-phone_portrait > a[href*='/dialogs']) {
+      display: grid;
+      grid-template-columns: clamp(195px, 19vw, 230px) minmax(0, 1fr);
+      gap: 0 clamp(20px, 3vw, 36px);
+      align-items: start;
+      & > * {
+        grid-column: 2;
+        min-width: 0;
+      }
+      & > header.head {
+        grid-column: 1/-1;
+      }
+      & > .b-options-floated.mobile-phone_portrait {
+        grid-area: 2/1 / span 5;
+        margin: 0;
+        position: sticky;
+        top: calc(var(--top-menu-height, 44px) + 18px);
+        display: grid;
+        grid-template-columns: 100%;
+        background: transparent;
+        padding: 0;
+        gap: 5px;
+        & > a {
+          justify-content: start;
+          font-weight: 690;
+          min-height: 49px;
+          padding: 9px 14px;
+          gap: 12px;
+          & .brackets {
+            margin-inline-start: auto;
+          }
+        }
+      }
+      & > .subheadline {
+        margin-top: 8px;
+      }
+    }
+  }
+  @media (max-width: 1023px) {
+    --action-room: 46px;
+    & .b-dialog:not(.hidden, [hidden]) {
+      --action-room: 42px;
+    }
+  }
+
   @media (max-width: 600px) {
     & .b-options-floated:has(> a[href*='/dialogs'], > a[href*='/messages/']) {
       margin-bottom: 15px;
@@ -348,36 +481,44 @@ body:is(
         min-width: 16px;
       }
     }
-    & :is(.b-dialog, .b-message) > .inner {
+    & :is(.b-dialog, .b-message):not(.hidden, [hidden]) > .inner {
       --n-face: 35px;
       --n-indent: 46px;
+      & > header {
+        min-height: 37px;
+      }
       & > header .name-date a.name {
         font-size: 14px;
       }
       & > header .name-date .time {
         font-size: 11px;
       }
-      & > header .name-date > .to_dialog {
-        margin: 4px 0 0;
-        display: flex;
-        justify-content: start;
-      }
     }
-    & .b-dialog > .inner > header .name-date {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1px 9px;
+    & .b-dialog:not(.hidden, [hidden]) > .inner > header > .name-date {
+      display: block;
+      padding-right: 42px !important;
       & > .to_dialog {
+        position: absolute;
+        inset: 0 var(--action-room) auto auto;
+        padding: 0;
         margin: 0;
-        flex-basis: 100%;
+        gap: 0;
+        width: 36px;
+        height: 36px;
+        &::before {
+          content: none;
+        }
+        &::after {
+          width: 18px;
+          height: 18px;
+        }
       }
     }
-    & [data-dynamic='full_dialog'] > .b-comments > .b-message {
-      max-width: 94%;
-      padding: 12px 14px;
-      & > .inner > header .name-date {
-        padding: 0 !important;
-      }
+    & [data-dynamic='full_dialog'] > .b-comments > .b-message:has(+ .b-message)::after {
+      content: none;
+    }
+    & .subheadline:not(.editor-container *) .misc-links {
+      margin-left: 0;
     }
   }
 }

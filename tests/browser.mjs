@@ -103,10 +103,13 @@ try {
   assert.equal(snapshots.size, 30)
   assert.equal(selections.size, 30)
   assert.equal(bars.size, 30)
-  await click('Маскот')
+  const beforeLogo = await page.locator('.brand img').getAttribute('src')
+  await click('Полюс')
+  assert.notEqual(await page.locator('.brand img').getAttribute('src'), beforeLogo)
+  assert.equal(await css('body', '--n-disc'), await css('body', '--m-accent'))
   const surface = await css('body', '--m-page')
   const ink = await css('body', '--m-accent')
-  await click('Основа · OLED')
+  await click('Основа · Тушь')
   assert.equal(await css('body', '--m-page'), '#000000')
   assert.equal(await css('body', '--m-accent'), ink)
   await click('Основа · По схеме')
@@ -139,7 +142,10 @@ try {
   await page.locator('.pick').click()
   const about = frame.locator('.profile-content>.about')
   const bioToggle = page.getByRole('switch', { name: 'Обо мне', exact: true })
+  if ((await page.locator('[data-tool=blocks] .section').getAttribute('aria-expanded')) === 'false')
+    await tool('blocks')
   const gallery = page.locator('[data-option=extrasMode] select')
+  if (!(await gallery.isVisible())) await page.locator('[data-tool=blocks] summary').click()
   await gallery.selectOption('Карточки')
   const postersVisible = async () => {
     const sizes = await frame
@@ -242,6 +248,16 @@ try {
   await page.locator('#feedHeight').fill('820')
   console.log('Status geometry, group tabs, compatibility and comment scroll passed')
   await frame.locator('.c-brief .avatar img').click()
+  const imageSel = '.c-brief .avatar img'
+  assert.equal(await css(imageSel, 'box-shadow'), 'none')
+  await page.getByRole('switch', { name: 'Рамка аватара' }).click()
+  assert.notEqual(await css(imageSel, 'box-shadow'), 'none')
+  const radii = new Set()
+  for (const shape of await page.locator('.shape-grid button').all()) {
+    await shape.click()
+    radii.add(await css(imageSel, 'border-radius'))
+  }
+  assert.equal(radii.size, 6)
   await page.locator('#avatarSize').fill('98')
   assert.equal(await css('.c-brief .avatar img', 'width'), '98px')
   await page.locator('.comparison').click()
@@ -262,12 +278,31 @@ try {
     /^linear-gradient.*img\.test.*radial-gradient/,
   )
   const initialShade = await css('.c-brief', 'background-image')
-  await page.locator('#coverGradient').fill('0')
+  await page.locator('#coverGradient').fill('72')
+  assert.notEqual(await css('.c-brief', 'background-image'), initialShade)
+  await page.locator('[data-tool=cover] summary').click()
+  const desktopHeight = await height()
+  await page.locator('#mobileHeight').fill('245')
+  assert.equal(await height(), desktopHeight)
+  await click('Телефон')
+  await page.waitForTimeout(300)
+  assert.equal(await height(), 245)
+  await click('Компьютер')
+  await page.waitForTimeout(300)
+  assert.equal(await height(), desktopHeight)
+  const gradientToggle = page.getByRole('switch', { name: 'Градиент под именем' })
+  await gradientToggle.click()
+  assert.equal(await page.locator('#coverGradient').count(), 0)
   const uniformShade = await css('.c-brief', 'background-image')
   assert.notEqual(uniformShade, initialShade)
   await page.locator('#coverDim').fill('0')
   assert.notEqual(await css('.c-brief', 'background-image'), uniformShade)
   assert.match(await getFile('Скачать CSS'), /#17141b00 0%,#17141b00 36%,#17141b00 74%/)
+  await gradientToggle.click()
+  await page.getByLabel('Свет и тень').selectOption('Осветление')
+  await page.locator('#coverDim').fill('25')
+  assert.match(await css('.c-brief', 'background-image'), /255, 255, 255/)
+  await page.getByLabel('Свет и тень').selectOption('Затемнение')
   for (const key of ['coverDim', 'coverGradient'])
     await page.locator('[data-option="' + key + '"] button').click()
   assert.equal(await css('.c-brief', 'background-image'), initialShade)
@@ -338,8 +373,7 @@ try {
   }
   await click('Готово')
   await tool('blocks')
-  const contacts = page.locator('[data-option=contacts] select')
-  await contacts.selectOption('Раздельно')
+  assert.equal(await page.locator('[data-option=contacts]').count(), 0)
   assert.equal(await css('.c-right>.cc-2a', 'display'), 'contents')
   await click('Порядок блоков')
   await drag('clubs', 'friends')
@@ -349,8 +383,6 @@ try {
   )
   await click('Вернуть порядок')
   await click('Готово')
-  await contacts.selectOption('Вместе')
-  assert.notEqual(await css('.c-right>.cc-2a', 'display'), 'contents')
   await click('Порядок блоков')
   await drag('stats', 'banner')
   assert.ok(Number(await css('.c-info', 'order')) < Number(await css('.c-brief', 'order')))
@@ -387,13 +419,11 @@ try {
     await css('.c-brief', 'background-image'),
     /^linear-gradient.*img\.test.*radial-gradient/,
   )
-  await tool('content')
+  assert.equal(await page.locator('[data-tool=content]').count(), 0)
   await go(1)
-  await page.getByLabel('Вид списка').selectOption('Плитки')
-  assert.equal(await css('.entries', 'display'), 'grid')
+  assert.ok(await frame.locator('.entries').first().isVisible())
   await go(2)
-  await page.getByRole('switch', { name: 'Персонажи' }).click()
-  assert.equal(await css('.c-characters', 'display'), 'none')
+  assert.ok(await frame.locator('.c-characters').first().isVisible())
   await go(3)
   await frame.locator('.reco-act-skip').click()
   assert.equal(await frame.locator('.reco-card-name').innerText(), 'Тайтл 02')
@@ -453,13 +483,14 @@ try {
     }
     if (width === 390) {
       await tool('blocks')
+      if (!(await gallery.isVisible())) await page.locator('[data-tool=blocks] summary').click()
       await gallery.selectOption('Карточки')
       await postersVisible()
       for (const [name, sel] of [
         ['Время за аниме и мангой', '.cc-2>.c-left'],
         ['График активности', '.cc-2>.c-left'],
-        ['Друзья', '.c-right>.cc-2a'],
-        ['Клубы', '.c-right>.cc-2a'],
+        ['Друзья', '.cc-2a .b-clubs'],
+        ['Клубы', '.cc-2a .cc-friends'],
       ]) {
         const control = page.getByRole('switch', { name, exact: true })
         await control.click()

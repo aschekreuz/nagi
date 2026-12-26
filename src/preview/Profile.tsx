@@ -1,6 +1,7 @@
 import { ProfileFeed } from './Conversation'
 import { useSample } from './Sample'
-import { avatar, pic, poster, titles, badge } from './data'
+import { mix } from '../theme/color'
+import { lake, pic, poster, titles, badge } from './data'
 
 const events = [
   ['Тайтл 01', 'Просмотрено 3 эпизода', 'Сегодня'],
@@ -187,7 +188,7 @@ function Social() {
   )
 }
 
-export function Profile() {
+export function Profile({ accent }: { accent: string }) {
   const sample = useSample()
   const name = 'Пользователь'
   return (
@@ -196,7 +197,7 @@ export function Profile() {
         <Recent />
         <div className="c-brief" data-edit="cover">
           <div className="avatar">
-            <img alt={name} src={avatar} data-edit="avatar" />
+            <img alt={name} src={lake(mix(accent, '#ffffff', 0.4))} data-edit="avatar" />
           </div>
           <header className="head misc" data-edit="avatar">
             <h1 className="aliases">{name}</h1>

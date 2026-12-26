@@ -14,7 +14,7 @@
     background: var(--m-card) !important;
     border: 0 !important;
     --tab-corner: min(10px, var(--m-radius));
-    --tab-on: color-mix(in srgb, var(--m-accent) 12%, var(--m-card));
+    --tab-on: var(--n-key-fill);
     --tab-width: calc(50% - var(--inset) - 3px);
     border-radius: var(--pg-card-radius);
     padding: calc(var(--inset) + 43px) var(--inset) var(--inset) !important;

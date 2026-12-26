@@ -1,4 +1,4 @@
-import { defaults, type Settings } from './model.ts'
+import { avatarShapes, defaults, type Settings } from './model.ts'
 
 /** Keep the original theme’s own breakpoints until a control explicitly overrides an element. */
 export function variants(s: Settings) {
@@ -13,10 +13,28 @@ export function variants(s: Settings) {
   const history = '.profile-head .c-history .entry'
   const social = '.profile-content .c-right > .cc-2a'
   if (s.height !== defaults.height)
-    style(brief, 'min-height:' + s.height + 'px;padding-block:clamp(10px,1.6vw,18px)')
+    style(
+      '.l-page ' + brief,
+      'min-height:' + s.height + 'px;padding-block:clamp(10px,1.6vw,18px)',
+      '(min-width:768px)',
+    )
+  if (s.mobileHeight !== defaults.mobileHeight)
+    style(
+      '.l-page ' + brief,
+      'min-height:' + s.mobileHeight + 'px;padding-block:12px',
+      '(max-width:767px)',
+    )
   if (s.avatarSize !== defaults.avatarSize)
-    style(brief, '--profile-avatar-size:min(' + s.avatarSize + 'px,21vw)')
-  if (s.shape === 'Квадрат') style(brief + ' >.avatar>img', 'border-radius:var(--m-radius)')
+    style('.l-page ' + brief, '--profile-avatar-size:min(' + s.avatarSize + 'px,21vw)')
+  const radius = avatarShapes[s.shape]
+  style(
+    '.l-page ' + brief + ' >.avatar>img',
+    'border-radius:' +
+      radius +
+      '!important;border:none!important;outline:none!important;box-shadow:' +
+      (s.avatarFrame ? '0 0 0 3px var(--m-header),0 0 0 5px var(--m-accent)' : 'none') +
+      '!important',
+  )
   if (s.gap !== defaults.gap)
     style('.l-page > div:has(>.profile-head + .profile-content)', 'gap:var(--m-gap)!important')
   if (s.radius !== defaults.radius) {
@@ -47,28 +65,6 @@ export function variants(s: Settings) {
     `,
     )
   }
-  // A pair of galleries fits beside the tabs when each gallery has room
-  // for three portraits. Narrower columns keep the headings above the items.
-  if (
-    s.friends &&
-    s.clubs &&
-    s.contacts === 'Вместе' &&
-    [s.socialMode, s.clubMode].some((mode) => mode === 'Список' || mode === 'Портреты')
-  ) {
-    style(
-      '.l-page ' + social,
-      `
-      grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr));
-      grid-auto-rows:auto;column-gap:12px;
-      &>.c-column:has(>.cc-friends,>.b-clubs){
-        grid-area:auto;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;
-        padding-block:14px;min-width:0;
-        &>.subheadline{grid-area:1/1}
-        &>:is(.cc-friends,.b-clubs){grid-area:2/1;align-self:start;max-height:138px}
-      }`,
-      '(min-width:768px)',
-    )
-  }
   for (const [container, mode] of [
     ['.cc-friends', s.socialMode],
     ['.b-clubs', s.clubMode === 'Как друзья' ? s.socialMode : s.clubMode],
@@ -87,22 +83,21 @@ export function variants(s: Settings) {
       ${item}>a:is([title],a)::after{display:none!important}
     `,
       )
-    if (mode === 'Портреты' || mode === 'Список') {
+    if (mode === 'Список') {
       style(
         group,
         'grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;padding-block:14px;&>.subheadline{grid-area:auto}',
       )
-      const portraits = mode === 'Портреты'
       style(
         items,
         `
         display:grid;grid-area:auto;align-self:stretch;
-        grid-template-columns:repeat(${portraits ? 'auto-fill' : 'auto-fit'},minmax(min(100%,${portraits ? '68px' : '160px'}),1fr));
-        gap:6px;max-height:${portraits ? '182px' : '158px'};overflow:auto;align-content:start;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
+        gap:6px;max-height:158px;overflow:auto;align-content:start;
         ${item}{min-width:0;width:100%;max-width:100%!important}
-        ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:${portraits ? '6px 2px' : '6px 9px'};flex-direction:${portraits ? 'column' : 'row'};background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
-        ${item}>a img{width:${portraits ? '42px' : '32px'};height:${portraits ? '42px' : '32px'}}
-        ${item}>a[title]::after{max-width:100%!important;white-space:nowrap!important;display:block!important;font-size:${portraits ? '11px' : '12px'}}
+        ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:6px 9px;flex-direction:row;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
+        ${item}>a img{width:32px;height:32px}
+        ${item}>a[title]::after{max-width:100%!important;white-space:nowrap!important;display:block!important;font-size:12px}
         &>.b-nothing_here{grid-column:1/-1}
       `,
       )
@@ -120,13 +115,6 @@ export function variants(s: Settings) {
         '))',
       'display:none!important',
     )
-  if (s.friends !== s.clubs && s.contacts === 'Вместе')
-    style(
-      '.l-page .profile-content .c-right>.cc-2a:not(:has(' +
-        (s.friends ? '.cc-friends' : '.b-clubs') +
-        '))',
-      'display:none!important',
-    )
   if (!s.lifetime || !s.activity) {
     style(
       '.l-page .profile-content .cc-2>.c-left:has(>.lifetime):has(>.activity)',
@@ -134,10 +122,5 @@ export function variants(s: Settings) {
       '(max-width:767px)',
     )
   }
-  if (s.friends !== s.clubs && s.contacts === 'Вместе')
-    style(
-      '.l-page .profile-content .c-right>.cc-2a',
-      'grid-template-columns:minmax(0,1fr);&>.c-column:has(:is(.cc-friends,.b-clubs)){grid-column:1/-1;border:0!important;padding-inline:0!important}',
-    )
   return additions.join('\n')
 }

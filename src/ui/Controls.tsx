@@ -1,13 +1,12 @@
 import { Layouts } from './Layouts'
 import { Cover } from './Cover'
-import { orderFor, visibleGroups } from '../theme/rows'
 import { Palette } from './Palette'
 import { StatusCards } from './StatusCards'
-import { Fonts } from './Fonts'
 import { FromCover } from './FromCover'
 import { useEffect, useRef, useState } from 'react'
 import { CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
 import {
+  avatarShapes,
   schemeOf,
   customColors,
   defaults,
@@ -20,7 +19,7 @@ import {
   type Settings,
 } from '../theme/model'
 import { contrast } from '../theme/compile'
-import { contentTab, tools, type Tool, type Page } from './tools'
+import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
 
 type Props = {
@@ -32,8 +31,6 @@ type Props = {
   tool: Tool
   select: (id: Tool, field?: string) => void
   focus?: { field: string }
-  page: Page
-  navigate: (page: Page) => void
   close: () => void
 }
 function Swatch({ field, s, change }: { field: Color } & Editor) {
@@ -78,23 +75,10 @@ export function Controls({
   tool,
   select,
   focus,
-  page,
-  navigate,
   close,
 }: Props) {
   const { s, change, saved } = editor
   const preset = defaults
-  const desktop = visibleGroups(s, false)
-  const separated =
-    desktop.includes('stats') &&
-    desktop.includes('social') &&
-    Math.abs(desktop.indexOf('stats') - desktop.indexOf('social')) > 1
-  function groupLists() {
-    const order = orderFor(s, false)
-    order.splice(order.indexOf('social'), 1)
-    order.splice(order.indexOf('stats') + 1, 0, 'social')
-    change({ order: order.join() })
-  }
   const wrap = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = wrap.current!
@@ -106,6 +90,8 @@ export function Controls({
       '[data-tool="' + tool + '"] [data-option="' + focus?.field + '"]',
     )
     const target = item ?? el.querySelector<HTMLElement>('[data-tool="' + tool + '"]')
+    const details = item?.closest('details')
+    if (details) details.open = true
     if (target) el.scrollTop = target.offsetTop - (item ? 80 : 0)
     if (item)
       item.animate([{ backgroundColor: '#51333f' }, { backgroundColor: 'transparent' }], {
@@ -229,7 +215,6 @@ export function Controls({
                   )}
                   {id === 'home' && (
                     <>
-                      {choice('homeSize', 'Размер постеров')}
                       {switches(
                         'homeHot',
                         'homeShows',
@@ -246,32 +231,50 @@ export function Controls({
                       <Cover {...editor} />
                       {!s.cover && !s.coverData && switches('horizon')}
                       {(s.cover || s.coverData) && <FromCover {...editor} />}
-                      {slider('height', 'Высота шапки')}
+                      {slider('height', 'Высота на компьютере')}
                       {(s.cover || s.coverData) && (
                         <>
-                          {slider('coverGradient', 'Градиент', '%')}
-                          {slider('coverDim', 'Затемнение', '%')}
-                          <p>
-                            Градиент усиливает тень под ником слева. Затемнение действует на всю
-                            обложку.
-                          </p>
-                          {choice('coverFit', 'Масштаб')}
                           {slider('position', 'Кадр по вертикали', '%')}
-                          {slider('mobileY', 'Кадр на телефоне', '%')}
-                          <p>Сдвиг виден, когда изображение обрезается сверху или снизу.</p>
+                          {s.gradientEnabled && slider('coverGradient', 'Градиент', '%')}
+                          {choice('coverTone', 'Свет и тень')}
+                          {slider('coverDim', s.coverTone, '%')}
+                          <p>При 0% яркость изображения остаётся исходной.</p>
                         </>
                       )}
+                      <details className="seed-box">
+                        <summary>Дополнительно</summary>
+                        {slider('mobileHeight', 'Высота на телефоне')}
+                        {(s.cover || s.coverData) && (
+                          <>
+                            {slider('mobileY', 'Кадр на телефоне', '%')}
+                            {switches('gradientEnabled')}
+                          </>
+                        )}
+                      </details>
                     </>
                   )}
                   {id === 'avatar' && (
                     <>
-                      {choice('shape', 'Форма аватара')}
+                      <div
+                        className="shape-grid"
+                        data-option="shape"
+                        role="group"
+                        aria-label="Форма аватара"
+                      >
+                        {options.shape.map((shape) => (
+                          <button
+                            key={shape}
+                            aria-label={shape}
+                            aria-pressed={s.shape === shape}
+                            onClick={() => change({ shape })}
+                          >
+                            <span aria-hidden style={{ borderRadius: avatarShapes[shape] }} />
+                            {shape === 'Скруглённый квадрат' ? 'Скруглённый' : shape}
+                          </button>
+                        ))}
+                      </div>
                       {slider('avatarSize', 'Размер аватара')}
-
-                      <p>
-                        Подпись в углу шапки принимает акцентный цвет темы. Аватар уменьшается на
-                        узких экранах.
-                      </p>
+                      {switches('avatarFrame')}
                     </>
                   )}
                   {id === 'blocks' && (
@@ -283,25 +286,21 @@ export function Controls({
                           ? 'На телефоне листайте списки свайпом, как время и активность. На компьютере выберите вкладку кликом или наведением.'
                           : 'У каждого списка своя карточка. На телефоне они идут друг под другом.'}
                       </p>
-                      {s.grouping === 'Вкладки' && separated && (
-                        <button className="link" onClick={groupLists}>
-                          На ПК поставить контакты рядом со списками
-                        </button>
-                      )}
                       {switches('stats')}
-                      {s.stats && <StatusCards {...editor} />}
+                      {(s.stats || s.favorites || s.achievements) && (
+                        <details className="seed-box">
+                          <summary>Карточки</summary>
+                          {s.stats && <StatusCards {...editor} />}
+                          {(s.favorites || s.achievements) &&
+                            choice('extrasMode', 'Избранное и награды')}
+                        </details>
+                      )}
                       {slider('gap', 'Между блоками')}
                       {s.history && choice('historyMode', 'История')}
                       {(s.friends || s.clubs) && (
                         <>
-                          {choice('contacts', 'Друзья и клубы')}
                           {s.friends && choice('socialMode', 'Вид друзей')}
                           {s.clubs && choice('clubMode', 'Вид клубов')}
-                          <p>
-                            {s.contacts === 'Раздельно'
-                              ? 'В «Порядке блоков» друзей и клубы можно перемещать по отдельности.'
-                              : 'Друзья и клубы занимают одну карточку. На телефоне переключайте их свайпом.'}
-                          </p>
                         </>
                       )}
                       {switches('history', 'lifetime', 'activity')}
@@ -313,8 +312,6 @@ export function Controls({
                       )}
                       <h3 className="legend-title">Общение и коллекции</h3>
                       {switches('friends', 'clubs', 'favorites', 'achievements')}
-                      {(s.favorites || s.achievements) &&
-                        choice('extrasMode', 'Избранное и награды')}
                       {switches('about', 'comments')}
                       {s.about && (
                         <p>
@@ -352,7 +349,9 @@ export function Controls({
                   )}
                   {id === 'interface' && (
                     <>
-                      <Fonts {...editor} />
+                      <div className="row">
+                        Шрифт <b>Manrope</b>
+                      </div>
                       {slider('radius', 'Скругление карточек')}
                       {choice('menuLabels', 'Заголовки меню')}
                       <p>Оформление групп в меню «Разделы» и в меню профиля.</p>
@@ -366,46 +365,6 @@ export function Controls({
                         Закреплённое меню остаётся у верхнего края при прокрутке. На телефоне меню
                         находится внизу.
                       </p>
-                    </>
-                  )}
-                  {id === 'content' && (
-                    <>
-                      <div className="tabs">
-                        {(['list', 'title', 'reco'] as Page[]).map((p, i) => (
-                          <button
-                            key={p}
-                            aria-pressed={p === contentTab(page)}
-                            onClick={() => navigate(p)}
-                          >
-                            {['Список', 'Тайтл', 'Подбор'][i]}
-                          </button>
-                        ))}
-                      </div>
-                      {contentTab(page) === 'list' && (
-                        <>
-                          {choice('listMode', 'Вид списка')}
-                          {switches('listScores', 'listNotes')}
-                          <p>
-                            «Таблица» и «Плитки» меняют вид строк списка. Для обложек выберите
-                            значок сетки рядом с поиском на Shikimori.
-                          </p>
-                        </>
-                      )}
-                      {contentTab(page) === 'title' && (
-                        <>
-                          {switches('titleDescription', 'titleCast', 'titleReviews')}
-                          <p>Выберите разделы для страницы аниме или манги.</p>
-                        </>
-                      )}
-                      {page === 'reco' && (
-                        <>
-                          {switches('recoGenres', 'recoHints')}
-                          <p>
-                            Кнопки в примере переключают условные тайтлы. На вашем сайте
-                            рекомендации зависят от профиля.
-                          </p>
-                        </>
-                      )}
                     </>
                   )}
                 </div>

@@ -188,9 +188,7 @@ export function List({ manga = false }: { manga?: boolean }) {
                   ))}
                 </div>
               </div>
-              <div className="subheadline" data-edit="content">
-                Список {manga ? 'манги' : 'аниме'}
-              </div>
+              <div className="subheadline">Список {manga ? 'манги' : 'аниме'}</div>
               <div className="b-collection_search">
                 <div className="field">
                   <input
@@ -212,7 +210,7 @@ export function List({ manga = false }: { manga?: boolean }) {
                   )}
                 </div>
               </div>
-              <div className="list-groups" data-edit="content">
+              <div className="list-groups">
                 {!results.length && <p className="b-nothing_here">Ничего не найдено</p>}
                 {sequence.map((tab) => {
                   const entries = results.filter((row) => row.tab === tab)

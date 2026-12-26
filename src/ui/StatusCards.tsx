@@ -4,7 +4,7 @@ export function StatusCards({ s, change }: Editor) {
   return (
     <div className="status-cards" data-option="statusCards">
       <div>
-        <strong>Карточки</strong>
+        <strong>Статусы</strong>
         <b>Аниме</b>
         <b>Манга</b>
       </div>

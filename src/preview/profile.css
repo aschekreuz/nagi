@@ -179,9 +179,8 @@ body[data-editing] :is([data-edit], [data-edit] input) {
 .demo-root :is(.entry:nth-child(3n), .b-club, .b-catalog_entry:nth-child(3n)) img {
   background-color: color-mix(in srgb, var(--m-alt) 42%, #eee);
 }
-.demo-root .l-top_menu-v2 .menu-dropdown.profile img,
 .demo-root .profile-head .c-brief .avatar img {
-  background-color: color-mix(in srgb, var(--m-accent) 57%, white) !important;
+  background: transparent !important;
 }
 .demo-root .cc-achievements img {
   width: 100%;

@@ -59,7 +59,7 @@ async function check(engine, executablePath) {
       '.c-brief',
       '.profile-head>.c-info',
       '.anime>.stat_names',
-      '.cc-2a',
+      '.cc-2a>.c-column',
       '.c-history',
       '.lifetime',
     ])
@@ -97,13 +97,9 @@ async function check(engine, executablePath) {
     assert.equal(await sunPixels(), 0, 'Landscape overlaps the legacy cover')
     await banner.evaluate((el) => el.style.removeProperty('--profile-cover'))
     const panel = by('.profile-head>.c-info')
-    const social = await by('.cc-2a').boundingBox()
+    const social = await by('.cc-2a>.c-column').boundingBox()
     const box = await panel.boundingBox()
-    assert.equal(
-      Math.round(box.y),
-      Math.round(social.y),
-      'Grouped lists and contacts must share the same row',
-    )
+    assert.ok(social.y >= box.y + box.height && Math.abs(2 * social.width - box.width) < 32)
     const visible = (selector) =>
       by(selector).evaluate((el) => {
         const r = el.getBoundingClientRect()
@@ -142,29 +138,65 @@ async function check(engine, executablePath) {
         .evaluate((el) => el.click())
       await record(label, selectors)
     }
+    async function checkHover(selector) {
+      const row = by(selector)
+      await row.evaluate((el) => {
+        const inner = el.querySelector('.inner')
+        const d = el.ownerDocument
+        const actions = d.createElement('aside')
+        actions.className = 'buttons'
+        actions.innerHTML = '<div style="width:72px;height:36px">•••</div>'
+        inner.prepend(actions)
+        const style = d.createElement('style')
+        style.textContent =
+          '.inner>aside.buttons{display:none}.inner:hover>aside.buttons{display:block}'
+        d.head.prepend(style)
+        inner
+          .querySelector('.body')
+          .append(' Длинная строка для проверки переноса текста.'.repeat(9))
+      })
+      const geometry = () =>
+        row.evaluate((el) =>
+          [el, el.querySelector('header'), el.querySelector('.body'), el.nextElementSibling].map(
+            (x) => {
+              const { width, height, x: left, y } = x.getBoundingClientRect()
+              return [left, y, width, height]
+            },
+          ),
+        )
+      await row.scrollIntoViewIfNeeded()
+      await page.mouse.move(0, 0)
+      const before = await geometry()
+      await row.locator('.body').first().hover()
+      assert.ok(await row.locator('aside.buttons').isVisible())
+      assert.deepEqual(await geometry(), before)
+    }
+    await checkHover('.b-dialog')
     await by('.to_dialog').click()
     await record('dialog', ['[data-dynamic=full_dialog] .b-message', '.b-shiki_editor textarea'])
+    await checkHover('.b-message')
     await page.addInitScript(
       ({ release, defaults }) => {
         localStorage.setItem(
           'nagi:' + release,
-          JSON.stringify({ ...defaults, listMode: 'Плитки', grouping: 'Два списка' }),
+          JSON.stringify({ ...defaults, grouping: 'Два списка' }),
         )
       },
       { release, defaults },
     )
     await page.reload()
-    await record('separate', ['.c-brief', '.anime>.stat_names', '.manga>.stat_names', '.cc-2a'])
+    await record('separate', [
+      '.c-brief',
+      '.anime>.stat_names',
+      '.manga>.stat_names',
+      '.cc-2a>.c-column',
+    ])
     await page.locator('.pages button').nth(1).click()
-    await record('tiles', ['.entries', '.user_rate'])
-    assert.equal(
-      await by('.entries').evaluate((e) => e.ownerDocument.defaultView.getComputedStyle(e).display),
-      'grid',
-    )
+    await record('native-list', ['.entries', '.user_rate'])
     console.log(
       engine.name(),
       browser.version(),
-      'profile, keyboard, table, title, cast, achievements, mail and tiles passed',
+      'profile, keyboard, table, title, cast, achievements, mail and hover stability passed',
     )
     return measurements
   } finally {

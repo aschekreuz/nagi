@@ -31,13 +31,8 @@ export const blocks = {
   clubs: 'Клубы',
   favorites: 'Избранное',
   achievements: 'Достижения',
-  listScores: 'Оценки',
-  listNotes: 'Заметки',
-  titleDescription: 'Описание',
-  titleCast: 'Персонажи',
-  titleReviews: 'Отзывы',
-  recoGenres: 'Фильтр жанров',
-  recoHints: 'Подсказки к действиям',
+  gradientEnabled: 'Градиент под именем',
+  avatarFrame: 'Рамка аватара',
   horizon: 'Пейзаж Nagi',
   motion: 'Анимации',
   sticky: 'Закрепить меню на компьютере',
@@ -48,34 +43,29 @@ export const ranges = {
   height: [96, 300],
   position: [0, 100],
   mobileY: [0, 100],
-  coverGradient: [0, 100],
-  coverDim: [0, 100],
+  mobileHeight: [128, 260],
+  coverGradient: [68, 96],
+  coverDim: [0, 55],
   gap: [8, 28],
   feedHeight: [320, 1200],
   hideAnime: [0, 31],
   hideManga: [0, 31],
 } as const
+export const avatarShapes = {
+  Круг: '50%',
+  'Скруглённый квадрат': '27%',
+  Арка: '50% 50% 14% 14%',
+  Лепесток: '48% 15%',
+  Капля: '50% 50% 12% 50%',
+  Квадрат: '5%',
+} as const
 export const options = {
-  font: [
-    'Manrope',
-    'Onest',
-    'Golos Text',
-    'Inter',
-    'Commissioner',
-    'Nunito Sans',
-    'Source Serif 4',
-    'Системный',
-    'Georgia',
-  ],
-  coverFit: ['Заполнить', 'Вместить'],
-  homeSize: ['Мелкие', 'Средние', 'Крупные'],
-  shape: ['Круг', 'Квадрат'],
-  listMode: ['Авто', 'Таблица', 'Плитки'],
+  shape: Object.keys(avatarShapes) as (keyof typeof avatarShapes)[],
+  coverTone: ['Затемнение', 'Осветление'],
   historyMode: ['С обложками', 'Только текст', 'Хронология'],
-  contacts: ['Вместе', 'Раздельно'],
-  socialMode: ['С именами', 'Аватары', 'Портреты', 'Список'],
-  clubMode: ['Как друзья', 'С именами', 'Аватары', 'Портреты', 'Список'],
-  extrasMode: ['По шаблону', 'Ссылки', 'Карточки'],
+  socialMode: ['С именами', 'Аватары', 'Список'],
+  clubMode: ['Как друзья', 'С именами', 'Аватары', 'Список'],
+  extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
   grouping: ['Вкладки', 'Два списка'],
@@ -105,25 +95,59 @@ export function statsShown(s: Settings) {
   return s.stats && (s.hideAnime !== 31 || s.hideManga !== 31)
 }
 type Scheme = Record<Color, string> & { scheme: string }
-export const families = [
-  ['Сакура', '#eea5b1', '#983c58'],
-  ['Сумерки', '#bcaaf1', '#6545a0'],
-  ['Лёд', '#97c3f4', '#295c99'],
-  ['Мята', '#87d5bc', '#156551'],
-  ['Янтарь', '#e6b778', '#875219'],
-  ['Вишня', '#f18c9a', '#a62c46'],
-  ['Прибой', '#75ccdf', '#12627b'],
-  ['Хвоя', '#adc992', '#43652f'],
-  ['Лён', '#d6bba1', '#805236'],
-  ['Графит', '#bfc9d7', '#465767'],
-  ['Ирис', '#dfaaf1', '#843d89'],
-  ['Терракота', '#f3ac8e', '#984327'],
-] as const
-// Art-directed palettes use their own paper, ink and status colours.
+// Each pair specifies the three surfaces, ink, caption and all semantic accents.
 const editions: Record<string, [string, string]> = {
-  Маскот: [
-    '0d0e10 1c1e22 24272d f7f8fb b6bbc5 64e6e2 bddacc b9bfe2 f2a9ac f5d3a0',
-    'eff1f4 ffffff e0e7eb 17181d 4e5660 006865 35614e 534985 993550 7a4e1b',
+  Сакура: [
+    '101013 19191e 211b24 f2eeee b8b2ba eea5b1 b1ccbf c2b6d5 e7a2ad e7bfbb',
+    'f3f4f6 ffffff f0e8ed 23232c 5b5e6d 983c58 286854 645192 993b51 80521f',
+  ],
+  Сумерки: [
+    '13121c 1e1d2b 262438 f4f2ff b7b5ca bcaaf1 97d4eb fbb98b f79aa9 f6d79d',
+    'f0eff9 fcfbff e5e2f4 201d33 57546b 6545a0 225d78 934724 9b2949 80501a',
+  ],
+  Лёд: [
+    '030609 11171b 1c2429 ffffff bbc5cb f9fcff a7bac5 d1d9df e1b9be f1f4f5',
+    'e8edf0 ffffff dce4e9 060b10 46515b 09131b 445567 303840 702d3f 252e37',
+  ],
+  Мята: [
+    '0c1514 152422 1e302d edfff7 abc6be 87d5bc f2cd90 92c9fc f59c9d f7d4a2',
+    'edf6f1 fbfffc dbeee4 142921 425c51 156551 83511e 325788 942c43 744621',
+  ],
+  Янтарь: [
+    '181510 242019 322a20 fcf4e8 c2b9a8 f4bd64 9bd6ce ddc5fb f8a4a3 f1d389',
+    'f8f2e8 fffefa eee3cf 302715 635741 875219 1a6055 5a4982 923e3b 76440e',
+  ],
+  Вишня: [
+    '190e15 281822 361d27 fff1f4 d0b2bd ff839c b7da9c ffcc86 ffb1ab f6c490',
+    'fff0f2 fffbfc f5dfe6 331322 674450 a62c46 455f20 8b490e 912634 83460f',
+  ],
+  Прибой: [
+    '08131d 102331 142e3f e8f8ff adc9da 70d4ec a4ebbf ffaa91 fca6bf fdd195',
+    'eaf3f9 f9fdff d8e8f4 122436 44586d 12627b 27623e 943d29 913555 75430d',
+  ],
+  Хвоя: [
+    '101810 1a241b 233225 f4f8e9 b4c7b7 b9dd89 7ed7be f3bba4 f6aaa5 fadc90',
+    'eff4e8 fcfff9 e3ecdb 202b18 4b5c45 43652f 16625d 8e4430 943337 72511b',
+  ],
+  Лён: [
+    '171514 24201e 2d2a27 f8f3ed cabcb2 e9c6a3 accdb6 b1c5e1 f1a5a4 ebca94',
+    'f4f0e9 fefdf9 eae3d8 261f19 605348 805236 355f49 375772 973e39 6e4a16',
+  ],
+  Графит: [
+    '000000 101010 1b1b1b ffffff c7c7c7 ffffff d0d0d0 aaaaaa f2aeae e0e0e0',
+    'f0f0f0 ffffff e4e4e4 000000 434343 000000 282828 555555 7c2538 202020',
+  ],
+  Ирис: [
+    '18111c 241a2c 30213b fbf0ff cbb5d6 e8a5fc 94ddd6 f4cf78 f8a6b0 f7d9ae',
+    'f7effa fffbff eedff4 271832 654c6e 843d89 1d605f 805316 93344e 755110',
+  ],
+  Терракота: [
+    '1c1310 2b1d19 382720 fff2eb d3b5a8 ffab85 a9d5a4 aecbff ff989a f9cd84',
+    'faf0eb fffbf9 f1e0d6 361f14 664d41 984327 405f34 335687 942f45 7b4514',
+  ],
+  Полюс: [
+    '090e17 141d2a 19283c f5f8ff b6c3d7 6eebdb cedd70 a3b2ff ff989d f7cb89',
+    'ecf2fa ffffff dfe8f3 111729 465572 00645e 506100 3d49a3 9f3045 754612',
   ],
   Киото: [
     '171314 251f20 312425 fff3e1 cab9ae ff9d87 b6d3ac cfb2e3 f29aa8 f9cf85',
@@ -177,12 +201,9 @@ export function makeScheme(scheme: string, seed: string, light: boolean): Scheme
         }),
   }
 }
-export const schemes = [
-  ...families.flatMap(([n, d, l]) => [makeScheme(n, d, false), makeScheme(n, l, true)]),
-  ...Object.entries(editions).flatMap(([name, pair]) =>
-    pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
-  ),
-]
+export const schemes = Object.entries(editions).flatMap(([name, pair]) =>
+  pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
+)
 export const isLight = (s: Pick<Settings, 'page'>) => luminance(s.page) > 0.45
 export const customName = 'Генератор'
 export const pack = (theme: Record<Color, string>) => keys.map((k) => theme[k].slice(1)).join('')
@@ -197,7 +218,6 @@ const author = {
   searchMode: 'Сбоку',
   grouping: 'Вкладки',
   menuLabels: 'Подложка',
-  contacts: 'Вместе',
   feedHeight: 820,
   height: 208,
   avatarSize: 112,
@@ -205,7 +225,7 @@ const author = {
   historyMode: 'С обложками',
   socialMode: 'С именами',
   clubMode: 'Как друзья',
-  extrasMode: 'По шаблону',
+  extrasMode: 'Ссылки',
 } as const
 export const defaults: Settings = {
   ...(Object.fromEntries(Object.keys(blocks).map((k) => [k, k !== 'sticky'])) as Record<
@@ -213,15 +233,14 @@ export const defaults: Settings = {
     boolean
   >),
   ...author,
+  avatarFrame: false,
   ...schemes[0],
   shape: 'Круг',
-  font: 'Manrope',
+  mobileHeight: 160,
+  coverTone: 'Затемнение',
   radius: 15,
-  listMode: 'Авто',
   cover: '',
   coverData: '',
-  coverFit: 'Заполнить',
-  homeSize: 'Средние',
   order: '',
   mobileOrder: '',
   generated: '',
@@ -276,14 +295,30 @@ export function parseSettings(raw: string): Settings {
   if (o.hideManga === undefined) o.hideManga = 0
   if (o.grouping === undefined) o.grouping = o.template === 'Оригинал' ? 'Вкладки' : 'Два списка'
   if (o.menuLabels === undefined) o.menuLabels = defaults.menuLabels
-  if (o.feedHeight === undefined || (o.contacts === undefined && o.feedHeight === 540))
+  if (
+    o.feedHeight === undefined ||
+    (o.contacts === undefined && o.mobileHeight === undefined && o.feedHeight === 540)
+  )
     o.feedHeight = defaults.feedHeight
-  if (o.contacts === undefined) o.contacts = defaults.contacts
+  if (o.extrasMode === 'По шаблону') o.extrasMode = 'Ссылки'
+  if (o.socialMode === 'Портреты') o.socialMode = 'С именами'
+  if (o.clubMode === 'Портреты') o.clubMode = 'С именами'
+  if (o.scheme === 'Маскот') o.scheme = 'Полюс'
+  if (
+    o.gradientEnabled === undefined &&
+    Number.isInteger(o.coverGradient) &&
+    o.coverGradient >= 0 &&
+    o.coverGradient <= 100
+  ) {
+    o.gradientEnabled = o.coverGradient !== 0
+    o.coverGradient = Math.min(96, Math.max(68, o.coverGradient || defaults.coverGradient))
+  }
+  if (o.coverTone === undefined && Number.isInteger(o.coverDim) && o.coverDim <= 100)
+    o.coverDim = Math.min(55, o.coverDim)
   if (o.partner === undefined) o.partner = ''
   if (typeof o.partner !== 'string' || (o.partner && !/^[a-f0-9]{60}$/i.test(o.partner)))
     throw Error()
 
-  if (o.listMode === 'Как в v45') o.listMode = 'Авто'
   if (o.scheme === 'Перигей') o.scheme = 'Сакура'
   for (const key of [
     'about',
@@ -294,9 +329,11 @@ export function parseSettings(raw: string): Settings {
     'homeNews',
     'homeCommunity',
     'homeUpdates',
-    'homeSize',
+    'mobileHeight',
+    'avatarFrame',
+    'gradientEnabled',
     'horizon',
-    'coverFit',
+    'coverTone',
     'clubMode',
     'coverGradient',
     'coverDim',

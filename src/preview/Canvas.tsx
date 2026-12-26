@@ -342,7 +342,7 @@ export function Canvas({ s, page, inspect, navigate, editing, arranging, change,
               <Menu name="Профиль" signed={signed} setSigned={setSigned} />
               <section className="l-page">
                 {page === 'profile' ? (
-                  <Profile />
+                  <Profile accent={s.accent} />
                 ) : page === 'list' || page === 'mangaList' ? (
                   <List manga={page === 'mangaList'} />
                 ) : page === 'title' || page === 'mangaTitle' || page === 'novelTitle' ? (

@@ -15,11 +15,10 @@ export const tools = {
   palette: ['Цветовая схема', Palette],
   layouts: ['Шаблоны профиля', LayoutTemplate],
   cover: ['Обложка', Image],
-  avatar: ['Профиль', UserRound],
+  avatar: ['Аватар', UserRound],
   blocks: ['Блоки профиля', PanelsTopLeft],
   interface: ['Шрифт и вид', ALargeSmall],
   home: ['Главная страница', House],
-  content: ['Аниме и манга', Library],
 } as const
 export type Tool = keyof typeof tools | 'closed'
 export const primary = {
@@ -112,8 +111,3 @@ export const directory: [string, Page[]][] = [
 ]
 export const pageLabel = (id: Page) =>
   id === 'list' ? 'Список аниме' : id === 'title' ? 'Тайтл аниме' : pages[id][0]
-export function contentTab(id: Page) {
-  if (id === 'list' || id === 'mangaList') return 'list'
-  if (['title', 'mangaTitle', 'novelTitle'].includes(id)) return 'title'
-  if (id === 'reco') return 'reco'
-}

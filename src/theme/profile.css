@@ -315,9 +315,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   & > .avatar > img {
     padding: 0;
     border: 0;
-    box-shadow:
-      0 0 0 4px var(--m-header),
-      0 0 0 5px var(--n-stroke);
+    box-shadow: none;
   }
   & header.head h1 {
     font-weight: 710;

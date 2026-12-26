@@ -21,22 +21,77 @@ export function Palette({ openCover, ...editor }: Editor & { openCover: () => vo
     if (s.scheme !== customName) setSeed(s.accent)
   }, [s.scheme, s.accent])
   const current = schemeOf(s)
+  // Ink and captions change with the surface. Keep semantic accent roles intact.
   const bases = [
-    { name: 'По схеме', page: current.page, card: current.card, header: current.header },
+    {
+      name: 'По схеме',
+      page: current.page,
+      card: current.card,
+      header: current.header,
+      text: current.text,
+      muted: current.muted,
+    },
     ...(light
       ? [
-          { name: 'Бумага', page: '#f2eadc', card: '#fffdf7', header: '#ece1d1' },
-          { name: 'Фарфор', page: '#e7edf5', card: '#fbfcff', header: '#dee7f2' },
-          { name: 'Мел', page: '#efefef', card: '#ffffff', header: '#e4e4e4' },
+          {
+            name: 'Снег',
+            page: '#e9edf0',
+            card: '#ffffff',
+            header: '#dce4e9',
+            text: '#091926',
+            muted: '#415566',
+          },
+          {
+            name: 'Шёлк',
+            page: '#f2eee9',
+            card: '#fffcf6',
+            header: '#ede4da',
+            text: '#2c2117',
+            muted: '#624932',
+          },
+          {
+            name: 'Тушь',
+            page: '#eeeeee',
+            card: '#ffffff',
+            header: '#e5e5e5',
+            text: '#000000',
+            muted: '#4a4a4a',
+          },
         ]
       : [
-          { name: 'Кофе', page: '#171310', card: '#251e1a', header: '#2e2521' },
-          { name: 'Ночь', page: '#0c1020', card: '#171e31', header: '#1c263d' },
-          { name: 'OLED', page: '#000000', card: '#101012', header: '#18181c' },
+          {
+            name: 'Снег',
+            page: '#080f17',
+            card: '#151f2a',
+            header: '#202e3d',
+            text: '#f7fdff',
+            muted: '#a6c2d9',
+          },
+          {
+            name: 'Шёлк',
+            page: '#191514',
+            card: '#251e1d',
+            header: '#322623',
+            text: '#fff6e8',
+            muted: '#d5b9a2',
+          },
+          {
+            name: 'Тушь',
+            page: '#000000',
+            card: '#101010',
+            header: '#1c1c1c',
+            text: '#ffffff',
+            muted: '#bcbcbc',
+          },
         ]),
   ]
   const baseIndex = bases.findIndex(
-    (b) => b.page === s.page && b.card === s.card && b.header === s.header,
+    (b) =>
+      b.page === s.page &&
+      b.card === s.card &&
+      b.header === s.header &&
+      b.text === s.text &&
+      b.muted === s.muted,
   )
   const custom =
     current.accent !== s.accent || current.alt !== s.alt || current.positive !== s.positive
@@ -79,7 +134,10 @@ export function Palette({ openCover, ...editor }: Editor & { openCover: () => vo
             return (
               <button key={p.scheme} aria-pressed={selected} onClick={() => change(p)}>
                 <span aria-hidden="true">
-                  {[p.accent, p.alt, p.positive].map((color, index) => (
+                  {(['Лёд', 'Графит'].includes(p.scheme)
+                    ? [p.text, p.muted, light ? p.card : p.page]
+                    : [p.accent, p.alt, p.positive]
+                  ).map((color, index) => (
                     <i key={index} style={{ background: color }} />
                   ))}
                 </span>
@@ -90,21 +148,22 @@ export function Palette({ openCover, ...editor }: Editor & { openCover: () => vo
           })}
       </div>
       <div className="base-tones" role="group" aria-label="Основа палитры">
-        <span>
-          Основа <small>{bases[baseIndex]?.name ?? 'Своя'}</small>
-        </span>
-        {bases.map(({ name, page, card, header }, i) => (
+        <strong>Основа</strong>
+        {bases.map(({ name, page, card, header, text, muted }, i) => (
           <button
             type="button"
             key={name}
             aria-pressed={i === baseIndex}
             title={name}
             aria-label={'Основа · ' + name}
-            onClick={() => change({ page, card, header })}
+            onClick={() => change({ page, card, header, text, muted })}
           >
-            <i style={{ background: page }}>
-              <i style={{ background: card }} />
-            </i>
+            <span aria-hidden>
+              {[page, muted, text].map((tone, i) => (
+                <i key={i} style={{ background: tone }} />
+              ))}
+            </span>
+            {name}
           </button>
         ))}
       </div>

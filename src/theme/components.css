@@ -1,0 +1,110 @@
+/* One set of interactive controls, irrespective of the page around them. */
+body {
+  --n-key-radius: min(12px, var(--m-radius));
+  --n-key-height: 38px;
+  --n-key-fill: color-mix(in srgb, var(--m-accent) 13%, var(--m-card));
+  --n-key-ink: var(--m-accent);
+  @media (max-width: 600px) {
+    --n-key-height: 42px;
+  }
+}
+body .l-page {
+  &
+    :is(
+      .b-button:not(.is-error, .red, .cancel, .disabled),
+      .b-shiki_editor input[type='submit'],
+      .b-shiki_editor-v2 button[type='submit'],
+      .editor-container button[type='submit']
+    ) {
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: var(--n-key-height);
+    padding: 8px 16px;
+    border: 0;
+    border-radius: var(--n-key-radius);
+    background: var(--m-accent);
+    color: var(--m-on);
+    font: 730 13px/1.4 var(--font-main);
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: none;
+    box-shadow: none;
+    &:enabled,
+    &:is(a, span, div) {
+      cursor: pointer;
+    }
+    &:not(:disabled, .disabled):hover {
+      background: var(--m-hover);
+      color: var(--m-on);
+    }
+    &:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+  }
+  &
+    :is(.b-comments, .editor-container, .b-shiki_editor, .b-shiki_editor-v2)
+    :is(.b-button, button[type='submit'], input[type='submit']):not(.hidden) {
+    display: inline-flex;
+  }
+  & :is(.b-show_more, .b-comments .comments-loader, .b-comments > .b-postloader) {
+    box-sizing: border-box;
+    border: none;
+    border-radius: var(--n-key-radius);
+    background: var(--m-raised);
+    color: var(--m-muted);
+    font: 650 13px/1.5 var(--font-main);
+    text-align: center;
+    padding: 10px 15px;
+    &:hover {
+      background: var(--n-key-fill);
+      color: var(--n-key-ink);
+    }
+  }
+  & :is(.subheadline, .subheadline-buttons) .b-list_switchers {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    background: var(--m-card);
+    border: 0;
+    border-radius: var(--n-key-radius);
+    & .switcher {
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-sizing: border-box;
+      float: none;
+      min-width: 35px;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      opacity: 1;
+      border: 0;
+      border-radius: min(10px, var(--n-key-radius));
+      background: transparent;
+      color: var(--m-muted);
+    }
+  }
+  &
+    :is(
+      .b-list_switchers .switcher,
+      .b-options-floated.mobile-phone_portrait:has(> a[href*='/dialogs'])
+        > a:is([href*='/dialogs'], [href*='/messages/'])
+    ) {
+    &:hover {
+      background: var(--m-raised);
+      color: var(--m-text);
+    }
+    &:is(.selected, [aria-current='page']) {
+      background: var(--n-key-fill);
+      color: var(--n-key-ink);
+    }
+  }
+  & :is(a, button, .switcher, .b-button, input[type='submit']):focus-visible {
+    outline: 2px solid var(--m-accent);
+    outline-offset: 3px;
+  }
+}

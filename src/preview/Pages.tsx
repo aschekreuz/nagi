@@ -6,7 +6,7 @@ const synopsis =
 export function Title({ type }: { type: string }) {
   const [review, setReview] = useState(0)
   return (
-    <div data-edit="content">
+    <div>
       <header className="head">
         <h1>Тайтл 01</h1>
         <div className="b-breadcrumbs">{type} / Фэнтези</div>
@@ -84,7 +84,7 @@ export function Title({ type }: { type: string }) {
                     </div>
                   </div>
                 </div>
-                <div className="c-description" data-edit="content" data-field="titleDescription">
+                <div className="c-description">
                   <div className="subheadline">Описание</div>
                   <div className="block">
                     <div className="description-current">
@@ -96,7 +96,7 @@ export function Title({ type }: { type: string }) {
                 </div>
               </div>
             </div>
-            <div className="c-characters" data-edit="content" data-field="titleCast">
+            <div className="c-characters">
               <div className="subheadline">Персонажи</div>
               <div className="cc">
                 {['Хару', 'Аои', 'Рин', 'Сора'].map((name, i) => (
@@ -113,7 +113,7 @@ export function Title({ type }: { type: string }) {
                 ))}
               </div>
             </div>
-            <div className="block" data-edit="content" data-field="titleReviews">
+            <div className="block">
               <div className="subheadline">Отзывы</div>
               <div className="b-reviews_navigation">
                 <div className="navigation-container">
@@ -160,7 +160,7 @@ export function Recommendations({ signed }: { signed: boolean }) {
   const [index, setIndex] = useState(0)
   if (!signed)
     return (
-      <div className="reco" data-edit="content">
+      <div className="reco">
         <header className="reco-hero">
           <h1>Рекомендации аниме</h1>
         </header>
@@ -188,12 +188,12 @@ export function Recommendations({ signed }: { signed: boolean }) {
   const options = titles.filter((t) => genre === 'Все' || genre === t[2])
   const [id, name, category, episodes, score] = options[index % options.length]
   return (
-    <div className="reco" data-edit="content">
+    <div className="reco">
       <div className="reco-hero">
         <h1>Рекомендации</h1>
         <div className="reco-hero-sub">Подборка аниме</div>
       </div>
-      <div className="reco-genres" data-edit="content" data-field="recoGenres">
+      <div className="reco-genres">
         <div className="reco-genres-head">
           <h2>Жанры</h2>
         </div>
@@ -252,7 +252,7 @@ export function Recommendations({ signed }: { signed: boolean }) {
           </button>
         ))}
       </div>
-      <div className="reco-legend" data-edit="content" data-field="recoHints">
+      <div className="reco-legend">
         {[
           'Исключить из подбора',
           'Пропустить без оценки',

@@ -2,8 +2,6 @@ import { pageLabel, tools, type Page } from '../ui/tools'
 const hints: Record<string, string> = {
   sticky: 'Меню',
   menuLabels: 'Заголовки меню',
-  recoGenres: 'Жанры',
-  recoHints: 'Подсказки к действиям',
   historyMode: 'История',
   lifetime: 'Время за аниме и мангой',
   activity: 'Активность',
@@ -20,9 +18,6 @@ const hints: Record<string, string> = {
   homeNews: 'Новости',
   homeCommunity: 'Контент и обсуждения',
   homeUpdates: 'Обновления аниме',
-  titleDescription: 'Описание',
-  titleCast: 'Персонажи',
-  titleReviews: 'Отзывы',
 }
 export function actionFor(el: Element, editing: boolean) {
   const card = editing && el.closest('.stat_name')

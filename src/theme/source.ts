@@ -1,5 +1,4 @@
 import { revision } from './release'
-import fonts from '../fonts/urls.json'
 import type { Settings } from './model'
 import { assets, plan, site } from './publish'
 
@@ -31,23 +30,6 @@ function iconRules(accent: string) {
     '}\n'
   )
 }
-function fontCSS(s: Settings) {
-  if (s.font === 'Manrope' || !(s.font in fonts)) return ''
-  return (
-    Object.entries(fonts[s.font as keyof typeof fonts])
-      .map(
-        ([weight, url]) =>
-          '@font-face{font-family:"' +
-          s.font +
-          '";font-weight:' +
-          weight +
-          ';font-display:swap;src:url("' +
-          url +
-          '") format("truetype")}',
-      )
-      .join('\n') + '\n'
-  )
-}
 export const previewBase = core.replace(/^@font-face.*$/gm, '')
 
 function resolve(s: Settings) {
@@ -67,7 +49,7 @@ export function buildTheme(s: Settings, format: Format = 'linked') {
     format === 'linked' ? '@import url("' + site + file + revision + '");' : sheets[file],
   )
   // Without a media rule Shikimori wraps the local CSS in a desktop-only query.
-  const local = fontCSS(s) + overrides
+  const local = overrides
   if (local) css.push('@media all {\n' + local + '\n}')
   const meta = JSON.stringify(s.coverData ? { ...s, coverData: '@embedded' } : s)
   css.push('/* Nagi:2 ' + meta.replaceAll('*', '\\u002a') + ' */\n')

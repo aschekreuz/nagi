@@ -23,7 +23,7 @@ const original = (Object.keys(groups) as Group[]).filter(
 const separate = original.flatMap((id) => (id === 'social' ? ['friends', 'clubs'] : [id]))
 // Keep full orders, including hidden blocks. A preset only changes one device.
 export const layouts = [
-  { id: 'classic', name: 'Классика', note: 'Списки рядом с общением', order: original },
+  { id: 'classic', name: 'Классика', note: 'Сначала списки и контакты', order: original },
   {
     id: 'time',
     name: 'Время сверху',
@@ -35,18 +35,6 @@ export const layouts = [
     name: 'Дневник',
     note: 'Последние записи в один ряд',
     order: ['banner', 'history', 'activity', 'stats', 'social', 'favorites', 'badges', 'comments'],
-  },
-  {
-    id: 'gallery',
-    name: 'Коллекция',
-    note: 'Витрина постеров и наград',
-    order: ['banner', 'favorites', 'badges', 'stats', 'social', 'history', 'activity', 'comments'],
-  },
-  {
-    id: 'circle',
-    name: 'Свой круг',
-    note: 'Друзья и клубы над лентой',
-    order: ['banner', 'social', 'comments', 'stats', 'history', 'activity', 'favorites', 'badges'],
   },
 ] as const satisfies readonly { id: string; name: string; note: string; order: readonly Group[] }[]
 type Layout = (typeof layouts)[number]
@@ -73,11 +61,8 @@ export function selectedLayout(s: Settings, mobile: boolean) {
     (layout) => orderFor({ ...s, ...applyLayout(s, mobile, layout) }, mobile).join() === current,
   )
 }
-export function expanded(s: Settings, mobile: boolean) {
-  return (
-    s.extrasMode === 'Карточки' ||
-    (s.extrasMode === 'По шаблону' && selectedLayout(s, mobile)?.id === 'gallery')
-  )
+export function expanded(s: Settings) {
+  return s.extrasMode === 'Карточки'
 }
 
 export function validOrder(raw: unknown) {
@@ -95,13 +80,10 @@ function savedOrder(s: Settings, mobile: boolean): Group[] {
   return [...layoutOrder(defaultLayout(mobile), s, mobile)]
 }
 // A legacy order stores a single social slot. A split order stores both cards.
-// Switching modes keeps each saved layout intact until the next drag.
 export function orderFor(s: Settings, mobile: boolean): Group[] {
-  const saved = savedOrder(s, mobile)
-  if (s.contacts === 'Раздельно')
-    return saved.flatMap<Group>((id) => (id === 'social' ? ['friends', 'clubs'] : [id]))
-  const joined = saved.map((id) => (id === 'friends' || id === 'clubs' ? 'social' : id))
-  return [...new Set(joined)]
+  return savedOrder(s, mobile).flatMap<Group>((id) =>
+    id === 'social' ? ['friends', 'clubs'] : [id],
+  )
 }
 export function visibleGroups(s: Settings, mobile: boolean) {
   const visible = {
@@ -144,19 +126,15 @@ function position(id: Group, index: number, column: string) {
 // a single link should never share a row with an entire timeline.
 export function desktopRows(s: Settings) {
   const preset = selectedLayout(s, false)?.id
-  const paired = s.grouping === 'Вкладки'
-  const showcase = expanded(s, false)
-  const collection = showcase ? (preset === 'gallery' ? 'wide' : 'collection') : 'strip'
-  const sizes: Record<
-    Group,
-    'wide' | 'strip' | 'panel' | 'feature' | 'collection' | 'summary' | 'contact'
-  > = {
+  const showcase = expanded(s)
+  const collection = showcase ? 'collection' : 'strip'
+  const sizes: Record<Group, 'wide' | 'strip' | 'panel' | 'feature' | 'collection' | 'contact'> = {
     banner: 'wide',
     comments: 'wide',
     friends: 'contact',
     clubs: 'contact',
-    stats: paired ? 'summary' : 'wide',
-    social: paired ? 'summary' : s.clubs && s.friends ? 'wide' : 'strip',
+    stats: 'wide',
+    social: 'wide',
     history: preset === 'history' ? 'wide' : 'feature',
     activity: s.lifetime && s.activity ? 'feature' : 'panel',
     favorites: collection,
@@ -168,8 +146,7 @@ export function desktopRows(s: Settings) {
     const id = ids[i],
       next = ids[i + 1]
     const pair = next && sizes[id] !== 'wide' && sizes[id] === sizes[next]
-    // Give a pair of collection links priority over an isolated contact row.
-    if (pair && !(id === 'social' && sizes[id] === 'strip' && sizes[ids[i + 2]] === 'strip')) {
+    if (pair) {
       rows.push([id, next])
       i++
     } else rows.push([id])
@@ -193,15 +170,6 @@ function full(id: Group, s: Settings) {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m-gap);align-items:stretch;
     &>:is(.activity,.lifetime){border:0;border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}
     &:not(:has(>.lifetime))>.activity,&:not(:has(>.activity))>.lifetime{grid-column:1/-1}
-   `
-        : '',
-    social:
-      s.friends && s.clubs
-        ? `
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    &>.c-column:has(:is(.cc-friends,.b-clubs)){grid-area:auto;min-width:0;}
-    ${selectedLayout(s, false)?.id === 'circle' ? '&>.c-column:has(:is(.cc-friends,.b-clubs)){grid-template-columns:minmax(0,1fr);gap:10px;padding-block:17px;&>:is(.cc-friends,.b-clubs){grid-area:2/1;justify-content:start;}}' : ''}
-    &>.c-column:only-child{grid-column:1/-1}
    `
         : '',
   }

@@ -1,10 +1,9 @@
-import fonts from './urls.json'
-const files = import.meta.glob('./*.woff2', {
+const files = import.meta.glob('./manrope-*.woff2', {
   eager: true,
   query: '?inline',
   import: 'default',
 }) as Record<string, string>
-export const localFonts = Object.keys(fonts)
+export const localFonts = ['Manrope']
   .flatMap((name) =>
     ['latin', 'cyrillic'].map((lang) => {
       const path = './' + name.toLowerCase().replaceAll(' ', '-') + '-' + lang + '.woff2'

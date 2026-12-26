@@ -35,7 +35,15 @@ export function assets(read: (name: string) => string) {
       'mail',
       'achievements',
       'characters',
+      'components',
     ].map(read),
+    // Typed attr() isn't available in all browsers. The site gives whole percentages.
+    '.p-achievements .cc-achievements{' +
+      Array.from(
+        { length: 101 },
+        (_, p) => '&>[data-progress="' + p + '"]{--completion:' + p + '%}',
+      ).join('') +
+      '}',
     ...baseRules,
   ]
   return {
@@ -43,7 +51,8 @@ export function assets(read: (name: string) => string) {
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'split.css': read('splitContacts'),
-    'swipe.css': read('swipeContacts'),
+    // Previously installed layouts may still request this URL.
+    'swipe.css': read('splitContacts'),
     'motion.css': read('motion'),
     'tabs.css': read('grouped'),
     'layout.css': standardLayout,
@@ -53,9 +62,8 @@ export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['theme.css']
   if (s.searchMode === 'В меню') files.push('search.css')
-  if (expanded(s, false) || expanded(s, true)) files.push('gallery.css')
-  if (s.contacts === 'Раздельно') files.push('split.css')
-  else if (s.friends && s.clubs) files.push('swipe.css')
+  if (expanded(s)) files.push('gallery.css')
+  files.push('split.css')
   if (s.motion) files.push('motion.css')
   if (s.grouping === 'Вкладки' && s.hideAnime !== 31 && s.hideManga !== 31) files.push('tabs.css')
   const layout = profileRows(s)

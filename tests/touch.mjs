@@ -20,7 +20,7 @@ try {
   await page.waitForTimeout(400)
 
   const boxes = await f.locator('body').evaluate((el) =>
-    ['.c-brief', '.cc-2>.c-left', '.c-info', '.c-right>.cc-2a'].map((sel) => {
+    ['.c-brief', '.cc-2>.c-left', '.c-info'].map((sel) => {
       const item = el.querySelector(sel)
       const hint = getComputedStyle(item, '::after')
       return [
@@ -38,9 +38,13 @@ try {
     assert.deepEqual(item.slice(2), boxes[1].slice(2))
     assert.notEqual(item[4], 'none')
   }
+  const cards = await f
+    .locator('.cc-2a>.c-column')
+    .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().y))
+  assert.ok(cards[1] > cards[0])
   const cdp = await page.context().newCDPSession(page)
   const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
-  for (const selector of ['.c-lists-info', '.c-right>.cc-2a', '.cc-2>.c-left']) {
+  for (const selector of ['.c-lists-info', '.cc-2>.c-left']) {
     const list = f.locator(selector)
     await list.evaluate((el) => el.scrollIntoView({ block: 'center' }))
     await page.waitForTimeout(280)

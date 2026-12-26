@@ -70,8 +70,6 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
                         classic: 'Сначала списки и контакты',
                         time: 'График сразу под обложкой',
                         history: 'Последние записи наверху',
-                        gallery: 'Постеры и награды наверху',
-                        circle: 'Контакты и лента наверху',
                       }[layout.id]
                     : layout.id === 'classic' && s.grouping === 'Два списка'
                       ? 'Сначала оба списка'
@@ -84,17 +82,8 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
         })}
       </div>
       <div className="layout-info" aria-live="polite">
-        {active
-          ? active.id === 'gallery' && s.extrasMode === 'Ссылки'
-            ? 'Включите «По шаблону» в блоках профиля, чтобы раскрыть витрину.'
-            : 'По умолчанию — ' + base.name
-          : 'Свой порядок'}
+        {active ? 'По умолчанию — ' + base.name : 'Свой порядок'}
       </div>
-      {active?.id === 'gallery' && s.extrasMode === 'Ссылки' && (
-        <button className="link" onClick={() => change({ extrasMode: 'По шаблону' })}>
-          Раскрыть витрину по шаблону
-        </button>
-      )}
       <button className="manual-order" onClick={arrange}>
         <Move size={15} />
         Переместить блоки

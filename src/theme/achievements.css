@@ -78,26 +78,8 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     & > .subheadline-buttons {
       grid-area: 1/2;
       & .b-list_switchers {
-        display: flex;
-        gap: 3px;
         float: none;
         margin: 0;
-      }
-      & .switcher {
-        display: grid;
-        place-items: center;
-        float: none;
-        min-width: 31px;
-        height: 32px;
-        margin: 0;
-        color: var(--m-muted);
-        border-radius: var(--pg-chip-radius);
-        background: var(--m-card);
-        &.selected,
-        &:hover {
-          color: var(--medal);
-          background: var(--m-raised);
-        }
       }
     }
     & > :is(.cc, .cc-achievements, .cc-authors) {
@@ -117,7 +99,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
   & :is(.cc-achievements, .cc-authors, .c-franchises .cc) {
     display: grid;
     gap: clamp(10px, 1.3vw, 16px);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
     min-width: 0;
     margin: 0;
     width: 100%;
@@ -138,12 +120,12 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     width: auto;
     border: 0;
     filter: none;
-    &.level-0:not(:hover),
-    &.unavailable:not(:hover) {
+    &.level-0,
+    &.unavailable {
       filter: none;
       & img {
-        filter: saturate(0.34);
-        opacity: 0.64;
+        filter: saturate(0.6);
+        opacity: 0.82;
       }
     }
     & .c-image {
@@ -183,104 +165,132 @@ body.p-achievements:not(.p-profiles-show) .l-page {
   }
   & .cc-achievements > .b-achievement:not(.is-badge) {
     --stripe: var(--medal);
-    display: grid;
-    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) auto;
-    grid-template-areas: 'art title ratio' 'art hint hint' 'art bar bar' 'copy copy copy';
-    grid-template-rows: auto auto auto 1fr;
-    align-items: center;
-    gap: 6px 12px;
-    padding: clamp(13px, 1.6vw, 20px);
-    background:
-      radial-gradient(
-        ellipse at 4% 0%,
-        color-mix(in srgb, var(--stripe) 9%, transparent),
-        transparent 65%
-      ),
-      var(--m-card);
-    border-radius: var(--m-radius);
-    &:has(.title:hover, .c-image a:hover) {
-      background-color: var(--m-raised);
-    }
+    --paper-tint: color-mix(in srgb, var(--m-card) 94%, var(--stripe));
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: calc(var(--m-radius) + 3px);
+    padding: 0;
+    background: linear-gradient(160deg, var(--paper-tint), var(--m-card) 95%);
+    &::before,
     &::after {
       content: none;
+    }
+    &:nth-child(3n + 2) {
+      --stripe: var(--m-alt);
+    }
+    &:nth-child(3n) {
+      --stripe: var(--m-positive);
     }
     &[data-progress='100'] {
       --stripe: var(--m-positive);
     }
     & > .c-image {
-      grid-area: art;
-      align-self: start;
+      order: -1;
+      flex: none;
+      border-radius: inherit;
+      border-end-end-radius: 0;
+      border-end-start-radius: 0;
+      overflow: hidden;
+      background: var(--m-raised);
+      & .inner a :is(img, .no-image) {
+        border-radius: 0;
+      }
     }
     & > .c-about {
-      display: contents;
+      margin: 0;
+      padding: 19px 18px 17px;
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      height: auto;
+      float: none;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex: 1;
       & .title {
-        grid-area: title;
-        font: 750 16px/1.28 var(--font-main);
-        letter-spacing: -0.024em;
+        display: block;
+        position: static;
+        float: none;
+        margin: 0 40px 0 0;
+        font: 780 18px/1.26 var(--font-main);
+        letter-spacing: -0.03em;
         color: var(--m-text);
         border: 0;
         overflow-wrap: anywhere;
         white-space: normal;
-        text-wrap: pretty;
+        text-wrap: balance;
         &:hover {
           color: var(--stripe);
         }
       }
       & .percent {
-        grid-area: ratio;
-        align-self: start;
-        color: var(--stripe);
-        font: 800 14px/1.5 var(--font-main);
+        position: absolute;
+        inset: -28px 13px auto auto;
+        display: grid;
+        place-items: center;
+        width: 51px;
+        height: 51px;
+        margin: 0;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--m-card);
+        color: var(--m-text);
+        box-shadow: 0 0 0 4px var(--m-card);
+        font: 800 13px/1 var(--font-main);
+        letter-spacing: -0.045em;
         font-variant-numeric: tabular-nums;
+        &::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: conic-gradient(var(--stripe) var(--completion, 0%), var(--m-line) 0);
+          mask: radial-gradient(
+            closest-side,
+            transparent calc(100% - 4.5px),
+            black calc(100% - 3.5px)
+          );
+        }
       }
       & .hint {
-        grid-area: hint;
-        align-self: start;
-        color: var(--m-muted);
-        font: 600 12px/1.4 var(--font-main);
-        margin: 0;
+        display: block;
+        color: var(--stripe);
+        font: 680 12px/1.5 var(--font-main);
+        margin: 5px 0 0;
         overflow-wrap: anywhere;
       }
       & .text {
-        grid-area: copy;
-        align-self: start;
         color: var(--m-muted);
-        font: 500 13px/1.56 var(--font-main);
-        margin: 6px 0 0;
+        font: 500 13px/1.53 var(--font-main);
+        margin: 11px 0 15px;
         overflow-wrap: anywhere;
         text-wrap: pretty;
       }
       & .progress {
-        grid-area: bar;
-        margin: 0;
-        height: 6px;
+        order: 1;
+        margin: auto 0 0;
+        height: 5px;
         width: 100%;
         background: var(--m-line);
-        border-radius: 6px;
+        border-radius: 4px;
         overflow: hidden;
+        mask: repeating-linear-gradient(
+          90deg,
+          black 0 calc(10% - 3px),
+          transparent calc(10% - 3px) 10%
+        );
         & .bar {
           background: var(--stripe);
           height: 100%;
-          border-radius: 6px;
           max-width: 100%;
+          border: 0;
+          border-radius: 0;
         }
-      }
-    }
-    @media (max-width: 480px) {
-      grid-template-columns: minmax(0, 35%) minmax(0, 1fr) auto;
-      grid-template-areas: 'art title title' 'art hint hint' 'ratio bar bar' 'copy copy copy';
-      & > .c-about .percent {
-        justify-self: center;
-      }
-      gap: 4px 10px;
-      & > .c-about .title {
-        font-size: 15px;
-      }
-      & > .c-about .text {
-        margin-top: 0;
-      }
-      & > .c-image {
-        align-self: center;
       }
     }
   }
@@ -296,8 +306,13 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       width: auto;
       min-width: 0;
       max-width: none;
-      padding: 0;
-      border-radius: var(--pg-control-radius);
+      padding: 0 0 12px;
+      border-radius: var(--m-radius);
+      background: var(--m-card);
+      & .c-image {
+        overflow: hidden;
+        border-radius: inherit;
+      }
       & > :is(img, .no-image) {
         order: -1;
         display: block;
@@ -319,7 +334,8 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         width: 100%;
         min-width: 0;
         margin: 0;
-        padding: 0 2px;
+        padding: 2px 12px;
+        box-sizing: border-box;
         font: 650 13px/1.4 var(--font-main);
         white-space: normal;
         overflow-wrap: anywhere;
@@ -350,7 +366,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         pointer-events: none;
         opacity: 1;
         font: 750 11px/1.45 var(--font-main);
-        border-radius: 5px;
+        border-radius: 20px;
         width: auto;
         height: auto;
         padding: 1px 5px;
