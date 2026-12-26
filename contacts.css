@@ -1,0 +1,92 @@
+body#profiles_show.p-profiles-show
+  .l-page
+  .profile-content
+  .c-right
+  > .cc-2a:has(> .c-column > .cc-friends):has(> .c-column > .b-clubs) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-auto-rows: auto;
+  padding: 10px 12px;
+  gap: 0;
+  container-type: normal;
+  & > .c-column:has(> .cc-friends, > .b-clubs) {
+    grid-area: 1/1;
+    position: static;
+    pointer-events: none;
+    padding: 0 !important;
+    gap: 0;
+    & > .subheadline {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      pointer-events: auto;
+      justify-content: center;
+      width: calc(50% - 3px);
+      height: 34px;
+      background: transparent;
+      color: var(--m-muted);
+      border-radius: var(--n-key-radius);
+      & a {
+        display: flex;
+        align-items: center;
+      }
+    }
+    &:has(> .b-clubs) > .subheadline {
+      margin-left: auto;
+    }
+    & > :is(.cc-friends, .b-clubs) {
+      visibility: hidden;
+      padding-block: 5px;
+    }
+    & > :is(.cc-friends, .b-clubs)::scroll-button(*) {
+      display: none !important;
+    }
+  }
+  &:not(:has(> .c-column:last-child:is(:hover, :focus-within))) > .c-column:first-child,
+  & > .c-column:last-child:is(:hover, :focus-within) {
+    & > .subheadline {
+      background: var(--n-key-fill);
+      color: var(--m-accent);
+    }
+    & > :is(.cc-friends, .b-clubs) {
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+  @media (hover: none) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: 0;
+    & > .c-column:has(> .cc-friends, > .b-clubs) {
+      padding-inline: 12px !important;
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      pointer-events: auto;
+      & > .subheadline {
+        background: var(--n-key-fill);
+        color: var(--m-accent);
+        margin: 0;
+        width: 100%;
+        justify-content: space-between;
+        padding-inline: 10px;
+        box-sizing: border-box;
+      }
+      & > .subheadline::after {
+        content: 'Клубы →';
+        font-size: 12px;
+        color: var(--m-muted);
+      }
+      &:last-child > .subheadline::after {
+        content: '← Друзья';
+        order: -1;
+      }
+      & > :is(.cc-friends, .b-clubs) {
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
+  }
+}

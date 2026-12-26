@@ -171,7 +171,13 @@
           grid-area: 2/1;
           font: 650 12px/1.4 var(--font-main) !important;
           min-width: 0;
-          width: auto;
+          width: fit-content !important;
+          justify-self: start;
+          align-self: center;
+          flex-flow: row nowrap !important;
+          text-decoration: none !important;
+          transform: none !important;
+          white-space: nowrap;
           max-width: 100% !important;
           text-indent: 0 !important;
           overflow-wrap: anywhere;
@@ -179,8 +185,14 @@
           gap: 6px;
         }
         & > .title::before {
-          width: 15px;
-          height: 15px;
+          content: '' !important;
+          display: block !important;
+          position: static !important;
+          inset: auto !important;
+          flex: 0 0 15px !important;
+          margin: 0 !important;
+          width: 15px !important;
+          height: 15px !important;
         }
         & > .title:hover {
           color: var(--m-accent) !important;
