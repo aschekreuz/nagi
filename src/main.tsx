@@ -185,7 +185,10 @@ function App() {
       data-mobile={mobilePreview ? 'preview' : 'settings'}
     >
       <header className="top">
-        <Brand disc={accent} glint={mix(accent, '#16161b', 0.42)} />
+        <Brand
+          disc={accent}
+          glint={luminance(s.positive) > 0.32 ? s.positive : mix(s.positive, '#ffffff', 0.6)}
+        />
         <nav className="pages">
           {(Object.keys(primary) as Page[]).map((id) => {
             const [name, Icon] = pages[id]

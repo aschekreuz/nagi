@@ -36,7 +36,7 @@ try {
     defaults,
     {
       ...defaults,
-      ...schemes.find((s) => s.scheme === 'Маскот'),
+      ...schemes.find((s) => s.scheme === 'Полюс'),
       socialMode: 'Аватары',
       clubMode: 'Список',
       historyMode: 'Хронология',

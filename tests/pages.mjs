@@ -227,7 +227,7 @@ try {
         const columns = await grid.evaluate(
           (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
         )
-        assert.equal(columns, width === 320 ? 1 : 2)
+        assert.equal(columns, width === 320 ? 1 : 3)
         assert.ok(
           await grid
             .locator('.c-image img')
@@ -361,7 +361,7 @@ try {
     }
     for (const [group, count] of [
       ['main', 17],
-      ['profile', 10],
+      ['profile', 9],
     ]) {
       await frame.locator('.' + group + ' .submenu-triangle').click()
       const menu = frame.locator('.' + group + ' .submenu')

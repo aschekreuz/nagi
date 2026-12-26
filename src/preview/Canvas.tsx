@@ -248,17 +248,9 @@ function Menu({
             <div className="legend" data-edit="interface" data-field="menuLabels">
               Аккаунт
             </div>
-            {(
-              [
-                'profile',
-                'list',
-                'mangaList',
-                'mail',
-                'achievements',
-                'myClubs',
-                'settings',
-              ] as Page[]
-            ).map(link)}
+            {(['list', 'mangaList', 'mail', 'achievements', 'myClubs', 'settings'] as Page[]).map(
+              link,
+            )}
             <div className="legend" data-edit="interface" data-field="menuLabels">
               Сайт
             </div>

@@ -60,7 +60,7 @@ export function settingRules(s: Settings) {
  --m-hover:${mix(s.accent, s.text, 0.35)};
  --m-on:${luminance(s.accent) > 0.18 ? '#101413' : '#ffffff'};
  --n-disc:var(--m-accent);
- --n-glint:${mix(s.accent, s.card, 0.42)};
+ --n-glint:var(--m-positive);
  --n-feed-height:${s.feedHeight}px;
  --m-gap:${s.gap}px;
  --m-radius:${s.radius}px;

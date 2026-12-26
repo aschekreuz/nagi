@@ -172,3 +172,37 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     }
   }
 }
+
+/* Shrink the labels first. Extra contacts wrap onto a second row and remain
+   accessible by wheel, keyboard and touch without Chromium-only controls. */
+@media (min-width: 768px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .c-right
+    > .cc-2a
+    > .c-column:has(:is(.cc-friends, .b-clubs))
+    > :is(.cc-friends, .b-clubs) {
+    flex-wrap: wrap;
+    max-height: 88px;
+    align-self: center;
+    overflow: auto;
+    scroll-snap-type: y proximity;
+    gap: 4px;
+    & > :is(.b-user, .b-club) {
+      flex: 0 1 auto;
+      min-width: 0;
+      scroll-snap-align: start;
+      & a {
+        max-width: 100%;
+        padding-inline: 4px;
+      }
+    }
+    &:has(> .b-club + .b-club) > .b-club {
+      max-width: calc(50% - 2px);
+    }
+    &:has(> .b-user + .b-user + .b-user) > .b-user {
+      max-width: calc(33.333% - 3px);
+    }
+  }
+}

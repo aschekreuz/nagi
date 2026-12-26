@@ -299,7 +299,6 @@ export function Controls({
                       {s.history && choice('historyMode', 'История')}
                       {(s.friends || s.clubs) && (
                         <>
-                          {s.friends && s.clubs && choice('socialLayout', 'Друзья и клубы')}
                           {s.friends && choice('socialMode', 'Вид друзей')}
                           {s.clubs && choice('clubMode', 'Вид клубов')}
                         </>
