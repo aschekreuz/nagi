@@ -104,16 +104,10 @@ try {
   assert.equal(selections.size, 30)
   assert.equal(bars.size, 30)
   const beforeLogo = await page.locator('.brand img').getAttribute('src')
-  await click('Полюс')
+  await click('Маскот')
   assert.notEqual(await page.locator('.brand img').getAttribute('src'), beforeLogo)
   assert.equal(await css('body', '--n-disc'), await css('body', '--m-accent'))
-  const surface = await css('body', '--m-page')
-  const ink = await css('body', '--m-accent')
-  await click('Основа · Тушь')
-  assert.equal(await css('body', '--m-page'), '#000000')
-  assert.equal(await css('body', '--m-accent'), ink)
-  await click('Основа · По схеме')
-  assert.equal(await css('body', '--m-page'), surface)
+  assert.equal(await page.locator('.base-tones').count(), 0)
   await page.locator('.seed-box summary').click()
   await page.getByLabel('HEX для генератора').fill('446688')
   await page.getByLabel('Цвет для генератора').fill('#27bb87')
@@ -497,7 +491,14 @@ try {
         assert.ok(
           await frame
             .locator(sel)
-            .evaluate((el) => el.clientWidth && el.scrollWidth === el.clientWidth),
+            .evaluate(
+              (el) =>
+                el.clientWidth &&
+                (el.matches('.cc-friends, .b-clubs')
+                  ? el.scrollHeight <= el.clientHeight + 1 &&
+                    getComputedStyle(el).overflowX === 'auto'
+                  : el.scrollWidth === el.clientWidth),
+            ),
           name,
         )
         await control.click()

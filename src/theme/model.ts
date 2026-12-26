@@ -68,6 +68,7 @@ export const options = {
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
+  socialLayout: ['Раздельно', 'Слитно', 'Вкладки'],
   grouping: ['Вкладки', 'Два списка'],
 } as const
 export type Settings = Record<Color, string> &
@@ -95,8 +96,7 @@ export function statsShown(s: Settings) {
   return s.stats && (s.hideAnime !== 31 || s.hideManga !== 31)
 }
 type Scheme = Record<Color, string> & { scheme: string }
-// Each pair specifies the three surfaces, ink, caption and all semantic accents.
-const editions: Record<string, [string, string]> = {
+const previous: Record<string, [string, string]> = {
   Сакура: [
     '101013 19191e 211b24 f2eeee b8b2ba eea5b1 b1ccbf c2b6d5 e7a2ad e7bfbb',
     'f3f4f6 ffffff f0e8ed 23232c 5b5e6d 983c58 286854 645192 993b51 80521f',
@@ -145,9 +145,38 @@ const editions: Record<string, [string, string]> = {
     '1c1310 2b1d19 382720 fff2eb d3b5a8 ffab85 a9d5a4 aecbff ff989a f9cd84',
     'faf0eb fffbf9 f1e0d6 361f14 664d41 984327 405f34 335687 942f45 7b4514',
   ],
-  Полюс: [
+  Маскот: [
     '090e17 141d2a 19283c f5f8ff b6c3d7 6eebdb cedd70 a3b2ff ff989d f7cb89',
     'ecf2fa ffffff dfe8f3 111729 465572 00645e 506100 3d49a3 9f3045 754612',
+  ],
+  Киото: [
+    '171314 251f20 312425 fff3e1 cab9ae ff9d87 b6d3ac cfb2e3 f29aa8 f9cf85',
+    'f6f0e5 fffbf2 eee1ce 31231b 625448 9c372b 346044 5c5084 903354 77460d',
+  ],
+  Орбита: [
+    '0c1020 161c31 202742 f4f6ff b4bdd5 adb6ff 81ddce e5b6ed f599ad f2d29a',
+    'eff1fb fcfcff e0e4f6 151934 515773 494ba6 166261 773a82 963550 794720',
+  ],
+}
+export const families = [
+  ['Сакура', '#eea5b1', '#983c58'],
+  ['Сумерки', '#bcaaf1', '#6545a0'],
+  ['Лёд', '#97c3f4', '#295c99'],
+  ['Мята', '#87d5bc', '#156551'],
+  ['Янтарь', '#e6b778', '#875219'],
+  ['Вишня', '#f18c9a', '#a62c46'],
+  ['Прибой', '#75ccdf', '#12627b'],
+  ['Хвоя', '#adc992', '#43652f'],
+  ['Лён', '#d6bba1', '#805236'],
+  ['Графит', '#bfc9d7', '#465767'],
+  ['Ирис', '#dfaaf1', '#843d89'],
+  ['Терракота', '#f3ac8e', '#984327'],
+] as const
+// Art-directed palettes use their own paper, ink and status colours.
+const editions: Record<string, [string, string]> = {
+  Маскот: [
+    '0d0e10 1c1e22 24272d f7f8fb b6bbc5 64e6e2 bddacc b9bfe2 f2a9ac f5d3a0',
+    'eff1f4 ffffff e0e7eb 17181d 4e5660 006865 35614e 534985 993550 7a4e1b',
   ],
   Киото: [
     '171314 251f20 312425 fff3e1 cab9ae ff9d87 b6d3ac cfb2e3 f29aa8 f9cf85',
@@ -201,9 +230,12 @@ export function makeScheme(scheme: string, seed: string, light: boolean): Scheme
         }),
   }
 }
-export const schemes = Object.entries(editions).flatMap(([name, pair]) =>
-  pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
-)
+export const schemes = [
+  ...families.flatMap(([n, d, l]) => [makeScheme(n, d, false), makeScheme(n, l, true)]),
+  ...Object.entries(editions).flatMap(([name, pair]) =>
+    pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
+  ),
+]
 export const isLight = (s: Pick<Settings, 'page'>) => luminance(s.page) > 0.45
 export const customName = 'Генератор'
 export const pack = (theme: Record<Color, string>) => keys.map((k) => theme[k].slice(1)).join('')
@@ -216,6 +248,7 @@ const author = {
   hideAnime: 0,
   hideManga: 0,
   searchMode: 'Сбоку',
+  socialLayout: 'Раздельно',
   grouping: 'Вкладки',
   menuLabels: 'Подложка',
   feedHeight: 820,
@@ -303,7 +336,18 @@ export function parseSettings(raw: string): Settings {
   if (o.extrasMode === 'По шаблону') o.extrasMode = 'Ссылки'
   if (o.socialMode === 'Портреты') o.socialMode = 'С именами'
   if (o.clubMode === 'Портреты') o.clubMode = 'С именами'
-  if (o.scheme === 'Маскот') o.scheme = 'Полюс'
+  if (o.socialLayout === undefined) {
+    o.socialLayout = defaults.socialLayout
+    if (o.scheme === 'Полюс') o.scheme = 'Маскот'
+    // Keep independently edited colours when migrating a project from 2.9.3.
+    const pair = previous[o.scheme]
+    const light = typeof o.page === 'string' && isLight(o)
+    const target = schemes.find((t) => t.scheme === o.scheme && isLight(t) === light)
+    if (Array.isArray(pair) && target) {
+      const base = unpack(pair[Number(light)].replaceAll(' ', ''))
+      for (const key of keys) if (o[key] === base[key]) o[key] = target[key]
+    }
+  }
   if (
     o.gradientEnabled === undefined &&
     Number.isInteger(o.coverGradient) &&

@@ -96,7 +96,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
-  & :is(.cc-achievements, .cc-authors, .c-franchises .cc) {
+  & :is(.cc-achievements, .cc-authors, :where(.c-franchises) .cc) {
     display: grid;
     gap: clamp(10px, 1.3vw, 16px);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
@@ -163,138 +163,173 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
+  & .cc-achievements {
+    counter-reset: ticket;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    container: awards / inline-size;
+  }
   & .cc-achievements > .b-achievement:not(.is-badge) {
     --stripe: var(--medal);
-    --paper-tint: color-mix(in srgb, var(--m-card) 94%, var(--stripe));
+    --stub: 36%;
+    counter-increment: ticket;
     position: relative;
     isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: calc(var(--m-radius) + 3px);
+    display: grid;
+    grid-template-columns: var(--stub) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    border-radius: var(--m-radius);
+    background: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--stripe) 11%, var(--m-card)) 0 var(--stub),
+      var(--m-card) var(--stub)
+    );
+    mask:
+      radial-gradient(circle at var(--stub) top, transparent 6px, black 7px) intersect,
+      radial-gradient(circle at var(--stub) bottom, transparent 6px, black 7px);
     padding: 0;
-    background: linear-gradient(160deg, var(--paper-tint), var(--m-card) 95%);
-    &::before,
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 10px auto 10px var(--stub);
+      width: 1px;
+      background: repeating-linear-gradient(var(--m-line) 0 4px, transparent 4px 8px);
+    }
     &::after {
-      content: none;
-    }
-    &:nth-child(3n + 2) {
-      --stripe: var(--m-alt);
-    }
-    &:nth-child(3n) {
-      --stripe: var(--m-positive);
+      content: counter(ticket, decimal-leading-zero);
+      grid-area: 2/1;
+      display: block;
+      position: static;
+      align-self: end;
+      margin: 0 15px 18px;
+      line-height: 20px;
+      height: 20px;
+      font: 750 13px/20px var(--font-main);
+      color: var(--stripe);
+      letter-spacing: 0.08em;
+      background: repeating-linear-gradient(
+          90deg,
+          currentColor 0 1px,
+          transparent 1px 3px,
+          currentColor 3px 6px,
+          transparent 6px 9px,
+          currentColor 9px 11px,
+          transparent 11px 13px
+        )
+        right center/calc(100% - 32px) 15px no-repeat;
+      opacity: 0.8;
     }
     &[data-progress='100'] {
       --stripe: var(--m-positive);
     }
     & > .c-image {
-      order: -1;
-      flex: none;
-      border-radius: inherit;
-      border-end-end-radius: 0;
-      border-end-start-radius: 0;
-      overflow: hidden;
-      background: var(--m-raised);
-      & .inner a :is(img, .no-image) {
-        border-radius: 0;
+      grid-area: 1/1;
+      align-self: center;
+      box-sizing: border-box;
+      width: calc(100% - 24px);
+      margin: 14px auto;
+      & a img {
+        border-radius: 8px;
+        box-shadow: 0 6px 16px #0002;
       }
     }
     & > .c-about {
-      margin: 0;
-      padding: 19px 18px 17px;
+      grid-area: 1/2/3/3;
+      float: none;
+      position: static;
       box-sizing: border-box;
       min-width: 0;
-      width: 100%;
+      width: auto;
       height: auto;
-      float: none;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      flex: 1;
-      & .title {
-        display: block;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto 1fr auto;
+      align-items: center;
+      gap: 6px 12px;
+      margin: 0;
+      padding: 18px 20px;
+      overflow-wrap: anywhere;
+      & > .title,
+      & > .text,
+      & > .hint {
+        grid-column: 1/-1;
+        min-width: 0;
+        margin: 0;
+        white-space: normal;
+        text-align: start;
+      }
+      & > .title {
+        grid-row: 1;
+        color: var(--m-text);
+        font: 800 19px/1.23 var(--font-main);
+        letter-spacing: -0.03em;
+        border: 0;
+      }
+      & > .title:hover {
+        color: var(--stripe);
+      }
+      & > .hint {
+        grid-row: 2;
+        color: var(--stripe);
+        font: 650 13px/1.4 var(--font-main);
+      }
+      & > .text {
+        grid-row: 3;
+        align-self: start;
+        color: var(--m-muted);
+        font: 500 13px/1.5 var(--font-main);
+        margin-bottom: 10px;
+      }
+      & > .percent {
+        grid-area: 4/2;
         position: static;
         float: none;
-        margin: 0 40px 0 0;
-        font: 780 18px/1.26 var(--font-main);
-        letter-spacing: -0.03em;
-        color: var(--m-text);
-        border: 0;
-        overflow-wrap: anywhere;
-        white-space: normal;
-        text-wrap: balance;
-        &:hover {
-          color: var(--stripe);
-        }
-      }
-      & .percent {
-        position: absolute;
-        inset: -28px 13px auto auto;
-        display: grid;
-        place-items: center;
-        width: 51px;
-        height: 51px;
         margin: 0;
-        padding: 0;
-        border-radius: 50%;
-        background: var(--m-card);
-        color: var(--m-text);
-        box-shadow: 0 0 0 4px var(--m-card);
-        font: 800 13px/1 var(--font-main);
-        letter-spacing: -0.045em;
-        font-variant-numeric: tabular-nums;
-        &::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          background: conic-gradient(var(--stripe) var(--completion, 0%), var(--m-line) 0);
-          mask: radial-gradient(
-            closest-side,
-            transparent calc(100% - 4.5px),
-            black calc(100% - 3.5px)
-          );
-        }
-      }
-      & .hint {
-        display: block;
         color: var(--stripe);
-        font: 680 12px/1.5 var(--font-main);
-        margin: 5px 0 0;
-        overflow-wrap: anywhere;
+        font: 800 15px/20px var(--font-main);
+        font-variant-numeric: tabular-nums;
       }
-      & .text {
-        color: var(--m-muted);
-        font: 500 13px/1.53 var(--font-main);
-        margin: 11px 0 15px;
-        overflow-wrap: anywhere;
-        text-wrap: pretty;
-      }
-      & .progress {
-        order: 1;
-        margin: auto 0 0;
-        height: 5px;
+      & > .progress {
+        grid-area: 4/1;
+        margin: 0;
+        height: 6px;
         width: 100%;
-        background: var(--m-line);
-        border-radius: 4px;
+        border-radius: 5px;
         overflow: hidden;
-        mask: repeating-linear-gradient(
-          90deg,
-          black 0 calc(10% - 3px),
-          transparent calc(10% - 3px) 10%
-        );
-        & .bar {
-          background: var(--stripe);
-          height: 100%;
-          max-width: 100%;
-          border: 0;
-          border-radius: 0;
-        }
+        background: var(--m-line);
+      }
+      & > .progress > .bar {
+        height: 100%;
+        max-width: 100%;
+        border: 0;
+        border-radius: inherit;
+        background: var(--stripe);
+      }
+    }
+    &[data-progress='100'] > .c-about > .percent::before {
+      content: '✓ ';
+      color: var(--stripe);
+    }
+    @container awards (max-width:455px) {
+      --stub: 35%;
+      & > .c-image {
+        width: calc(100% - 14px);
+      }
+      &::after {
+        margin-inline: 8px;
+      }
+      & > .c-about {
+        padding: 14px 12px;
+        gap: 5px 8px;
+      }
+      & > .c-about > .title {
+        font-size: 16px;
+      }
+      & > .c-about > :is(.hint, .text) {
+        font-size: 12px;
       }
     }
   }
-  & :is(.cc-authors, .c-franchises .cc) {
+  & :is(.cc-authors, :where(.c-franchises) .cc) {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(132px, 15vw, 164px)), 1fr));
     gap: 12px;
     & > :is(.b-achievement, .b-badge) {

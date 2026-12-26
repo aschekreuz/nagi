@@ -1582,39 +1582,6 @@ dialog:has(.directory) {
   grid-column: 1/-1;
 }
 
-.base-tones {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  padding-block: 6px 12px;
-  & strong {
-    grid-column: 1/-1;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 3px;
-  }
-  & button {
-    font-size: 11px;
-    color: var(--muted);
-    gap: 6px;
-    padding: 8px 0;
-    flex-direction: column;
-    border-radius: 10px;
-  }
-  & span {
-    width: 78%;
-    height: 25px;
-    outline-color: #ffffff30;
-  }
-  & button:hover {
-    background: #24242b;
-  }
-  & button[aria-pressed='true'] {
-    background: var(--tint);
-    color: var(--accent);
-  }
-}
 .shape-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
