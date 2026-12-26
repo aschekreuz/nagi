@@ -12,10 +12,10 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     padding: 15px 16px;
     box-sizing: border-box;
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     & + .c-column {
-      border: 1px solid var(--m-line);
+      border: 0;
     }
     & > .subheadline {
       font-size: 16px;

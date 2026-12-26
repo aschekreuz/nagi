@@ -6,7 +6,7 @@ body#profiles_show.p-profiles-show .l-page {
   & .profile-content > .achievements {
     align-self: stretch;
     box-sizing: border-box;
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     background: var(--paper);
     padding: var(--m-inset);
@@ -231,7 +231,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
         object-fit: cover;
         width: 100%;
         height: 100%;
-        border: 1px solid var(--m-line);
+        border: 0;
         border-radius: 9px;
       }
       & a:hover img {
