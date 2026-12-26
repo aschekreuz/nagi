@@ -57,7 +57,7 @@ if (pending.size) throw Error('Publication not verified for ' + [...pending].joi
 const links = await refresh(
   changed
     .filter((file) => file.endsWith('.css') && existing.includes(file))
-    .flatMap((file) => [file, file + '?v=2.8', file + revision]),
+    .flatMap((file) => [file, file + '?v=2.8', file + '?v=2.9', file + revision]),
 )
 if (links.length) {
   console.warn(

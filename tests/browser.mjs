@@ -253,6 +253,16 @@ try {
     await css('.c-brief', 'background-image'),
     /^linear-gradient.*img\.test.*radial-gradient/,
   )
+  const initialShade = await css('.c-brief', 'background-image')
+  await page.locator('#coverGradient').fill('0')
+  const uniformShade = await css('.c-brief', 'background-image')
+  assert.notEqual(uniformShade, initialShade)
+  await page.locator('#coverDim').fill('0')
+  assert.notEqual(await css('.c-brief', 'background-image'), uniformShade)
+  assert.match(await getFile('Скачать CSS'), /#17141b00 0%,#17141b00 36%,#17141b00 74%/)
+  for (const key of ['coverDim', 'coverGradient'])
+    await page.locator('[data-option="' + key + '"] button').click()
+  assert.equal(await css('.c-brief', 'background-image'), initialShade)
   await click('Встроить копию в CSS')
   await page.getByText('Вернуть ссылку вместо копии', { exact: true }).waitFor()
   assert.match(await css('.c-brief', 'background-image'), /data:image\/jpeg;base64,/)

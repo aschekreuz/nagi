@@ -358,3 +358,17 @@ test('Dropdown headings use a tint by default and keep explicitly imported lines
   assert.match(overrides(restored), /--n-legend-line:var\(--m-line\)/)
   assert.doesNotMatch(overrides(defaults), /--n-legend-bg:transparent/)
 })
+test('Cover shading can be switched off, made uniform or restored from old settings', () => {
+  const { coverDim, coverGradient, ...old } = defaults
+  assert.deepEqual(parseSettings(JSON.stringify(old)), defaults)
+  const cover = 'https://demo.test/banner.jpg'
+  const overlay = (coverDim: number, coverGradient: number) =>
+    overrides({ ...defaults, cover, coverDim, coverGradient }).match(
+      /linear-gradient\(90deg,#17141b[^)]+\)/,
+    )?.[0]
+  assert.equal(overlay(0, 0), 'linear-gradient(90deg,#17141b00 0%,#17141b00 36%,#17141b00 74%)')
+  assert.equal(overlay(50, 0), 'linear-gradient(90deg,#17141b80 0%,#17141b80 36%,#17141b80 74%)')
+  assert.equal(overlay(0, 100), 'linear-gradient(90deg,#17141bff 0%,#17141bc1 36%,#17141b00 74%)')
+  assert.equal(overlay(100, 100), overlay(100, 0))
+  assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverDim: 101 })))
+})

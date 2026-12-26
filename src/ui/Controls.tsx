@@ -249,7 +249,13 @@ export function Controls({
                       {slider('height', 'Высота шапки')}
                       {(s.cover || s.coverData) && (
                         <>
-                          {choice('coverFit', 'Масштаб')}{' '}
+                          {slider('coverGradient', 'Градиент', '%')}
+                          {slider('coverDim', 'Затемнение', '%')}
+                          <p>
+                            Градиент усиливает тень под ником слева. Затемнение действует на всю
+                            обложку.
+                          </p>
+                          {choice('coverFit', 'Масштаб')}
                           {slider('position', 'Кадр по вертикали', '%')}
                           {slider('mobileY', 'Кадр на телефоне', '%')}
                           <p>Сдвиг виден, когда изображение обрезается сверху или снизу.</p>

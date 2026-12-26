@@ -38,6 +38,8 @@ try {
       ...defaults,
       ...schemes[5],
       cover: 'https://demo.test/banner.jpg',
+      coverDim: 10,
+      coverGradient: 50,
       font: 'Inter',
       menuLabels: 'Линия',
       feedHeight: 720,

@@ -5,6 +5,16 @@ import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 import { mix, luminance } from './color.ts'
 export { mix, luminance, contrast } from './color.ts'
 import { statuses, statsShown } from './model.ts'
+// Composite the left shade over the uniform tint in a single CSS layer.
+// Round the two alphas separately to retain the original ef/ca/55 stops.
+function coverOverlay({ coverDim, coverGradient }: Settings) {
+  const base = Math.ceil((255 * coverDim) / 100)
+  const shade = ((255 - base) * coverGradient) / 100
+  const stop = (weight: number) =>
+    '#17141b' + (base + Math.floor(shade * weight)).toString(16).padStart(2, '0')
+  return `linear-gradient(90deg,${stop(1)} 0%,${stop(0.76)} 36%,${stop(0)} 74%)`
+}
+
 export function settingRules(s: Settings) {
   const cover = s.coverData || normalizeURL(s.cover)
   const font =
@@ -84,7 +94,9 @@ body{
       '--profile-cover:url("' +
         cover +
         '");' +
-        'background-image:linear-gradient(90deg,#17141bef 0%,#17141bca 36%,#17141b55 74%),var(--profile-cover,none),radial-gradient(ellipse at 86% 28%,#704456,#3e3046 43%,#211b24 76%)!important;' +
+        'background-image:' +
+        coverOverlay(s) +
+        ',var(--profile-cover,none),radial-gradient(ellipse at 86% 28%,#704456,#3e3046 43%,#211b24 76%)!important;' +
         'background-size:cover,' +
         (s.coverFit === 'Вместить' ? 'contain' : 'cover') +
         ',cover!important;' +

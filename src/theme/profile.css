@@ -14,7 +14,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   &::after {
     content: var(--n-signature) !important;
     box-sizing: border-box;
-    width: 92px;
+    width: 104px;
     text-align: right;
     bottom: 8px;
     right: 10px;
@@ -30,7 +30,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     content: '' !important;
     z-index: 2;
     top: calc(100% - 29px);
-    right: 54px;
+    right: 66px;
     width: 36px;
     height: 36px;
     transform: scale(0.5);

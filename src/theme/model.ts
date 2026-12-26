@@ -48,6 +48,8 @@ export const ranges = {
   height: [96, 300],
   position: [0, 100],
   mobileY: [0, 100],
+  coverGradient: [0, 100],
+  coverDim: [0, 100],
   gap: [8, 28],
   feedHeight: [320, 1200],
   hideAnime: [0, 31],
@@ -207,6 +209,8 @@ export const defaults: Settings = {
   partner: '',
   position: 50,
   mobileY: 50,
+  coverGradient: 91,
+  coverDim: 33,
 }
 export const generatedName = 'Из обложки'
 export function unpack(generated: string, scheme = generatedName): Scheme {
@@ -274,6 +278,8 @@ export function parseSettings(raw: string): Settings {
     'homeSize',
     'horizon',
     'coverFit',
+    'coverGradient',
+    'coverDim',
   ] as const)
     if (o[key] === undefined) o[key] = defaults[key]
   for (const key of ['order', 'mobileOrder'])
