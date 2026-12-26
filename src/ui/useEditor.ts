@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState } from 'react'
 import { defaults, parseSettings, type Settings } from '../theme/model'
-const storageKey = 'nagi:2.8'
+import { release } from '../theme/release'
+const storageKey = 'nagi:' + release
 type State = {
   past: Settings[]
   present: Settings
@@ -17,12 +18,14 @@ function init(): State {
     const current = localStorage.getItem(storageKey)
     const data =
       current ??
+      localStorage.getItem('nagi:2.8') ??
       localStorage.getItem('nagi:2') ??
       localStorage.getItem('nagi:1') ??
       localStorage.getItem('mori:4') ??
       localStorage.getItem('mori:3') ??
       localStorage.getItem('mori:2')
     if (data) present = parseSettings(data)
+    if (!current && present.radius === 7) present = { ...present, radius: defaults.radius }
     // Older builds saved even untouched defaults on the first page load.
     if (
       !current &&

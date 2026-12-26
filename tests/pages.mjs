@@ -77,6 +77,12 @@ try {
   await decoration.selectOption('Подложка')
   if ((await menuTrigger.getAttribute('aria-expanded')) === 'true') await menuTrigger.click()
   const open = () => page.locator('.all-pages').evaluate((el) => el.click())
+  await open()
+  const query = page.getByLabel('Найти раздел')
+  await query.fill('моДер')
+  assert.deepEqual(await page.locator('.directory button').allTextContents(), ['Модерация'])
+  await query.press('Enter')
+  await frame.locator('.fc-3').waitFor()
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 844 })
     await open()

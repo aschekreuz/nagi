@@ -1,4 +1,4 @@
-import { avatar } from './data'
+import { avatar, pic } from './data'
 import type { Page } from '../ui/tools'
 
 const entries: [string, string, Page?][] = [
@@ -14,7 +14,7 @@ function Members({ count }: { count: number }) {
   return Array.from({ length: count }, (_, i) => (
     <div key={i} className="b-user c-column avatar">
       <a className="avatar" data-jump="profile" title={'Участник ' + (i + 1)}>
-        <img alt="" src={avatar} />
+        <img alt="" src={pic(i)} />
       </a>
     </div>
   ))
@@ -115,7 +115,7 @@ export function About() {
             (name, i) => (
               <div className="members-block" key={name}>
                 <div className="subheadline">{name}</div>
-                <Members count={[23, 9, 16, 7, 12][i]} />
+                <Members count={[78, 20, 16, 7, 12][i]} />
               </div>
             ),
           )}
@@ -179,7 +179,7 @@ export function Moderation() {
   return (
     <div>
       <header className="head">
-        <h1>Модерация</h1>
+        <h1>Модерация и контент</h1>
         <p className="notice">Журналы модерации и информация о контенте сайта</p>
       </header>
       <div className="block">
@@ -188,14 +188,14 @@ export function Moderation() {
             <Section
               name="Модерация"
               items={[
-                ['Все правки', 'moderations/versions', 38],
-                ['Названия', 'moderations/versions/names', 7, true],
-                ['Тексты', 'moderations/versions/texts', 12, true],
-                ['Контент', 'moderations/versions/content', 8, true],
-                ['Переводы', 'moderations/versions/fansub', 3, true],
-                ['Видео', 'moderations/versions/videos', 2, true],
-                ['Изображения', 'moderations/versions/images', 4, true],
-                ['Ссылки', 'moderations/versions/links', 2, true],
+                ['Журнал любых изменений контента', 'moderations/versions', 38],
+                ['Журнал изменений названий', 'moderations/versions/names', 7, true],
+                ['Журнал изменений текстов', 'moderations/versions/texts', 12, true],
+                ['Журнал изменений контента', 'moderations/versions/content', 8, true],
+                ['Журнал изменений фансаба', 'moderations/versions/fansub', 3, true],
+                ['Журнал изменений видео', 'moderations/versions/videos', 2, true],
+                ['Журнал изменений изображений', 'moderations/versions/images', 4, true],
+                ['Журнал изменений ссылок', 'moderations/versions/links', 2, true],
                 ['Журнал банов', 'moderations/bans'],
                 ['Журнал жалоб', 'moderations/abuse_requests', 5],
                 ['Журнал рецензий', 'moderations/critiques'],
@@ -213,8 +213,8 @@ export function Moderation() {
                 ['Аниме без описаний', 'translations/description/anime'],
                 ['Манга без русских названий', 'translations/name/manga'],
                 ['Манга без описаний', 'translations/description/manga'],
-                ['Аниме без скриншотов', 'moderations/missing_screenshots'],
-                ['Авторы переводов', 'moderations/authors'],
+                ['Аниме без кадров', 'moderations/missing_screenshots'],
+                ['Авторы фансаба/фандаба', 'moderations/authors'],
                 ['Жанры'],
                 ['Жанры V2'],
                 ['Студии'],
@@ -229,14 +229,14 @@ export function Moderation() {
               name="Пользователи"
               items={[
                 ['Пользователи', 'moderations/users'],
-                ['Роли', 'moderations/roles'],
+                ['Роли пользователей', 'moderations/roles'],
                 ['История изменений списков', 'moderations/user_rate_logs'],
               ]}
             />
             <div className="subheadline">Клубы</div>
             <div className="block">
               <ul className="b-list is-wide">
-                {['Клуб переводчиков', 'Редакция новостей'].map((name) => (
+                {['Модерация контента', 'Модерация форума'].map((name) => (
                   <li key={name}>
                     <a className="b-link" data-jump="clubs" href="#clubs">
                       {name}

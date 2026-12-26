@@ -1,3 +1,4 @@
+import { revision } from './release'
 import fonts from '../fonts/urls.json'
 import type { Settings } from './model'
 import { assets, plan, site } from './publish'
@@ -63,7 +64,7 @@ export type Format = 'linked' | 'snapshot'
 export function buildTheme(s: Settings, format: Format = 'linked') {
   const { files, overrides } = resolve(s)
   const css = files.map((file) =>
-    format === 'linked' ? '@import url("' + site + file + '");' : sheets[file],
+    format === 'linked' ? '@import url("' + site + file + revision + '");' : sheets[file],
   )
   // Without a media rule Shikimori wraps the local CSS in a desktop-only query.
   const local = fontCSS(s) + overrides

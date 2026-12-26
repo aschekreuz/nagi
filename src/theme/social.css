@@ -9,7 +9,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
   align-items: stretch;
   gap: 0;
   background: var(--m-card);
-  border: 1px solid var(--m-line);
+  border: 0;
   border-radius: var(--pg-card-radius);
   padding: 0 14px;
   overflow: hidden;
@@ -34,7 +34,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     border-radius: 0;
     background: none;
     & + .c-column {
-      border-top: 1px solid var(--m-line);
+      border-top: 0;
     }
     & > .subheadline {
       border: 0;
@@ -100,7 +100,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           min-height: 36px;
           border: 1px solid transparent;
           border-radius: 9px;
-          background: var(--m-raised);
+          background: transparent;
           color: var(--m-text);
           padding: 3px 9px 3px 4px;
           margin: 0;
@@ -123,7 +123,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           content: none;
         }
         & > a:hover {
-          border-color: var(--n-stroke);
+          border-color: transparent;
           color: var(--m-accent);
           background: var(--n-tint);
         }
@@ -165,7 +165,41 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & + .c-column {
       padding-left: 14px;
       border: 0;
-      border-left: 1px solid var(--m-line);
+      border-left: 0;
+    }
+  }
+}
+
+/* Shrink the labels first. Extra contacts wrap onto a second row and remain
+   accessible by wheel, keyboard and touch without Chromium-only controls. */
+@media (min-width: 768px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .c-right
+    > .cc-2a
+    > .c-column:has(:is(.cc-friends, .b-clubs))
+    > :is(.cc-friends, .b-clubs) {
+    flex-wrap: wrap;
+    max-height: 84px;
+    align-content: flex-start;
+    overflow: auto;
+    scroll-snap-type: y proximity;
+    gap: 4px;
+    & > :is(.b-user, .b-club) {
+      flex: 0 1 auto;
+      min-width: 0;
+      scroll-snap-align: start;
+      & a {
+        max-width: 100%;
+        padding-inline: 4px;
+      }
+    }
+    &:has(> .b-club + .b-club) > .b-club {
+      max-width: calc(50% - 2px);
+    }
+    &:has(> .b-user + .b-user + .b-user) > .b-user {
+      max-width: calc(33.333% - 3px);
     }
   }
 }

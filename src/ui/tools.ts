@@ -12,8 +12,8 @@ import {
   ListVideo,
 } from 'lucide-react'
 export const tools = {
-  layouts: ['Шаблоны профиля', LayoutTemplate],
   palette: ['Цветовая схема', Palette],
+  layouts: ['Шаблоны профиля', LayoutTemplate],
   cover: ['Обложка', Image],
   avatar: ['Профиль', UserRound],
   blocks: ['Блоки профиля', PanelsTopLeft],

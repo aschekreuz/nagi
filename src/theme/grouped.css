@@ -1,106 +1,189 @@
 @media (min-width: 768px) {
   /* Tab controls occupy a reserved row. Native scrolling, no site scripts. */
-  @supports selector(::scroll-button(inline-start)) {
-    body#profiles_show.p-profiles-show
-      .l-page
-      .profile-head
-      > .c-info:has(> .c-lists-info > .anime):has(> .c-lists-info > .manga) {
-      --inset: clamp(10px, 1vw, 14px);
-      position: relative;
-      box-sizing: border-box;
+
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-head
+    > .c-info:has(> .c-lists-info > .anime):has(> .c-lists-info > .manga) {
+    --inset: clamp(10px, 1vw, 14px);
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    align-content: center;
+    display: block;
+    background: var(--m-card) !important;
+    border: 0 !important;
+    --tab-corner: min(10px, var(--m-radius));
+    --tab-on: color-mix(in srgb, var(--m-accent) 12%, var(--m-card));
+    --tab-width: calc(50% - var(--inset) - 3px);
+    border-radius: var(--pg-card-radius);
+    padding: calc(var(--inset) + 43px) var(--inset) var(--inset) !important;
+    & > .c-lists-info {
+      position: static;
+      flex-wrap: nowrap;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scroll-snap-type: x mandatory;
+      gap: 0 !important;
+      scrollbar-width: none;
+      scroll-padding: 0;
+      padding: 0 !important;
       min-width: 0;
-      align-content: center;
-      display: block;
-      background: var(--m-card) !important;
-      border: 1px solid var(--m-line) !important;
-      border-radius: var(--pg-card-radius);
-      padding: calc(var(--inset) + 43px) var(--inset) var(--inset) !important;
-      & > .c-lists-info {
-        position: static;
-        flex-wrap: nowrap;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        scroll-snap-type: x mandatory;
-        gap: 0 !important;
-        scrollbar-width: none;
-        scroll-padding: 0;
-        padding: 0 !important;
-        min-width: 0;
-        width: 100%;
-        max-width: 100%;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      &::scroll-button(*) {
+        position: absolute;
+        z-index: 2;
+        display: block !important;
         box-sizing: border-box;
-        &::scroll-button(*) {
-          position: absolute;
-          z-index: 2;
-          display: block !important;
-          box-sizing: border-box;
-          inset: auto;
-          top: var(--inset);
-          padding: 0 6px;
-          min-height: 0;
-          height: 32px;
-          width: calc(50% - var(--inset) - 3px);
-          margin: 0;
-          font: 690 13px/1.3 var(--font-main);
-          border: 1px solid transparent;
-          border-radius: 6px;
-          color: var(--m-muted);
-          background: var(--m-raised);
-          cursor: pointer;
-        }
-        &::scroll-button(inline-start) {
-          content: 'Аниме' !important;
-          left: var(--inset);
-        }
-        &::scroll-button(inline-end) {
-          content: 'Манга' !important;
-          right: var(--inset);
-        }
-        &::scroll-button(*):disabled {
-          cursor: default;
-          opacity: 1;
-          color: var(--m-accent);
-          background: var(--n-tint);
-          border-color: var(--n-stroke);
-        }
-        &::scroll-button(*):enabled:hover {
-          color: var(--m-accent);
-          border-color: var(--n-stroke);
-        }
-        &::scroll-button(*):focus-visible {
-          outline: 2px solid var(--m-accent);
-        }
+        inset: auto;
+        top: var(--inset);
+        padding: 0 6px;
+        min-height: 0;
+        height: 32px;
+        width: var(--tab-width);
+        margin: 0;
+        font: 690 13px/1.3 var(--font-main);
+        border: none;
+        border-radius: var(--tab-corner);
+        color: var(--m-muted);
+        background: transparent;
+        cursor: pointer;
+      }
+      &::scroll-button(inline-start) {
+        content: 'Аниме' !important;
+        left: var(--inset);
+      }
+      &::scroll-button(inline-end) {
+        content: 'Манга' !important;
+        right: var(--inset);
+      }
+      &::scroll-button(*):disabled {
+        cursor: default;
+        opacity: 1;
+        color: var(--m-accent);
+        background: var(--tab-on);
+      }
+      &::scroll-button(*):enabled:hover {
+        color: var(--m-accent);
+      }
+      &::scroll-button(*):focus-visible {
+        outline: 2px solid var(--m-accent);
+      }
+      /* Engines without native scroll buttons use the same tab row. The
+           controls are on the panels, so the active one stays under the pointer
+           all the way from its tab to a status link. Keep both titles tabbable. */
+      @supports not selector(::scroll-button(inline-start)) {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible !important;
         & > .b-stats_bar {
-          scroll-snap-align: start;
-          flex: 0 0 100%;
-          min-width: 100%;
-          width: 100%;
-          padding: 0 !important;
-          border: 0;
-          gap: 10px 6px;
-          grid-template-columns: minmax(0, 1fr) auto;
-          grid-template-rows: auto auto;
-          & > .stat_names {
-            grid-row: 1;
+          grid-area: 1/1;
+          position: static;
+          pointer-events: none !important;
+          &::before {
+            content: 'Аниме' !important;
+            position: absolute;
+            inset: var(--inset) auto auto var(--inset);
+            display: grid !important;
+            place-items: center;
+            pointer-events: auto;
+            z-index: 2;
+            width: var(--tab-width);
+            height: 32px;
+            font: 690 13px/1.3 var(--font-main);
+            color: var(--m-muted);
+            background: none;
+            --end: calc(var(--tab-corner) + 12px);
+            border-radius: var(--tab-corner) / var(--tab-corner) var(--tab-corner) var(--end)
+              var(--end);
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            border: none;
+            box-sizing: content-box;
+            border-bottom: 12px solid transparent;
+            background-clip: padding-box !important;
+            box-shadow: none;
+            transform: none;
+            mask: none;
           }
-          & > .title {
-            grid-area: 2/1;
-            font: 600 12px/1.4 var(--font-main);
-            color: var(--m-muted) !important;
-            gap: 6px;
+          &.manga::before {
+            content: 'Манга' !important;
+            left: auto;
+            right: var(--inset);
           }
-          & > .title::before {
-            width: 15px;
-            height: 15px;
+          & > :is(.title, .stat_names, .compatibility) {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            & * {
+              pointer-events: none !important;
+            }
           }
-          & > .title:hover {
-            color: var(--m-accent) !important;
+          & > :is(.stat_names, .compatibility) {
+            &,
+            & * {
+              visibility: hidden !important;
+            }
           }
-          & > .compatibility {
-            grid-area: 2/2;
-            justify-content: flex-end;
-            font-size: 12px;
+        }
+        &:not(:has(> .manga:is(:hover, :focus-within))) > .anime,
+        & > .manga:is(:hover, :focus-within) {
+          pointer-events: auto !important;
+          &::before {
+            color: var(--m-accent);
+            background: var(--tab-on);
           }
+          &::after {
+            content: '' !important;
+            display: block !important;
+            position: absolute;
+            inset: calc(32px + var(--inset)) var(--inset) auto;
+            height: 12px;
+            pointer-events: auto !important;
+            background: none;
+          }
+          & > :is(.title, .stat_names, .compatibility) {
+            opacity: 1 !important;
+            &,
+            & * {
+              visibility: visible !important;
+              pointer-events: auto !important;
+            }
+          }
+        }
+      }
+      & > .b-stats_bar {
+        scroll-snap-align: start;
+        flex: 0 0 100%;
+        min-width: 100%;
+        width: 100%;
+        padding: 0 !important;
+        border: 0;
+        gap: 10px 6px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        & > .stat_names {
+          grid-row: 1;
+        }
+        & > .title {
+          grid-area: 2/1;
+          font: 600 12px/1.4 var(--font-main);
+          color: var(--m-muted) !important;
+          gap: 6px;
+        }
+        & > .title::before {
+          width: 15px;
+          height: 15px;
+        }
+        & > .title:hover {
+          color: var(--m-accent) !important;
+        }
+        & > .compatibility {
+          grid-area: 2/2;
+          justify-content: flex-end;
+          font-size: 12px;
         }
       }
     }

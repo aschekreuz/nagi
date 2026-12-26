@@ -101,8 +101,8 @@ body:is(
     height: auto;
     background: var(--m-card);
     color: var(--m-score);
-    border: 1px solid var(--m-line);
-    border-radius: 5px;
+    border: 0;
+    border-radius: var(--pg-chip-radius);
     padding: 3px 6px;
     font: 700 12px/1.3 var(--font-main);
   }
@@ -231,7 +231,7 @@ body:is(
   & .edit-page {
     padding: clamp(12px, 1.8vw, 20px);
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     margin: 0 0 12px;
     min-width: 0;

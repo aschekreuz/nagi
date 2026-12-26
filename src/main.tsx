@@ -16,12 +16,15 @@ import {
   X,
   ExternalLink,
 } from 'lucide-react'
+import { release } from './theme/release'
 import { useEditor } from './ui/useEditor'
 import { Controls } from './ui/Controls'
 import { Workspace } from './ui/Workspace'
 import { buildTheme, type Format } from './theme/source'
-import { primary, pages, directory, pageLabel, contentTab, type Page, type Tool } from './ui/tools'
+import { PageDirectory } from './ui/PageDirectory'
+import { primary, pages, pageLabel, contentTab, type Page, type Tool } from './ui/tools'
 
+import { luminance, mix } from './theme/color'
 import { defaults, restoreSettings } from './theme/model'
 import { clipboard, download } from './ui/files'
 import './ui/editor.css'
@@ -36,7 +39,7 @@ function Brand() {
       <svg width="35" height="35" viewBox="0 1 36 36" fill="currentColor" aria-hidden="true">
         <path d="M2 19a16 16 0 0 1 32 0c-6 2-9-5-16-2C12 20 9 23 2 19Zm0 4c7 4 11 0 16-2 7-3 10 5 16 2v4c-6 2-10-5-16-2-6 3-10 5-16 2Zm4 8c5 1 8-1 12-2 4-2 7 0 12 2-7 6-17 6-24 0Z" />
       </svg>
-      Nagi<small className="build-number">2.8</small>
+      Nagi<small className="build-number">{release}</small>
       <span>Конструктор тем</span>
     </div>
   )
@@ -167,10 +170,11 @@ function App() {
       notify('Выделите весь код и скопируйте вручную')
     }
   }
+  const accent = luminance(s.accent) > 0.39 ? s.accent : mix(s.accent, '#ffffff', 0.66)
   return (
     <div
       className="app"
-
+      style={{ '--accent': accent, '--tint': mix('#16161b', accent, 0.12) } as React.CSSProperties}
       data-mobile={mobilePreview ? 'preview' : 'settings'}
     >
       <header className="top">
@@ -212,7 +216,6 @@ function App() {
           >
             <Redo2 size={18} />
           </button>
-          <i />
           <button
             className="icon-btn guide"
             title="Как установить"
@@ -221,7 +224,6 @@ function App() {
             <BookOpen size={18} />
             <span>Установка</span>
           </button>
-          <i />
           <div ref={menuRef} className="file-menu">
             <button
               className="download"
@@ -358,25 +360,13 @@ function App() {
       </nav>
       {dialog === 'directory' && (
         <Modal title="Все разделы" close={() => setDialog(null)}>
-          <div className="directory">
-            {directory.map(([name, ids]) => (
-              <section key={name}>
-                <h3>{name}</h3>
-                {ids.map((id) => (
-                  <button
-                    key={id}
-                    aria-pressed={id === page}
-                    onClick={() => {
-                      navigate(id)
-                      setDialog(null)
-                    }}
-                  >
-                    {pageLabel(id)}
-                  </button>
-                ))}
-              </section>
-            ))}
-          </div>
+          <PageDirectory
+            page={page}
+            select={(id) => {
+              navigate(id)
+              setDialog(null)
+            }}
+          />
         </Modal>
       )}
       {dialog === 'reset' && (
@@ -404,7 +394,7 @@ function App() {
           <p className="update-note">
             <strong>Обновления с GitHub</strong>
             Установите тему один раз. Shikimori загружает стили Nagi по ссылкам, а ваши настройки
-            остаются в вашем CSS. Из-за кеша сайта обновления могут появляться с задержкой.
+            остаются в вашем CSS. Shikimori может временно использовать сохранённую копию стилей.
           </p>
           <ol>
             <li>Настройте тему и нажмите «Скопировать CSS» внизу этого окна.</li>
@@ -421,9 +411,18 @@ function App() {
             </li>
           </ol>
           <p>
-            Замените код повторно, только если изменили свои настройки в сборщике. Чтобы
-            зафиксировать текущую версию, скачайте «Полный CSS» в меню загрузки.
+            После изменения настроек в сборщике скопируйте код заново. Чтобы зафиксировать текущую
+            версию, скачайте «Полный CSS» в меню загрузки.
           </p>
+          <details>
+            <summary>Всё ещё видна старая версия</summary>
+            <p>
+              Проверьте номер на обложке профиля. Если он устарел, импортируйте свой CSS или JSON в
+              сборщик и скопируйте код заново. В ссылках этой версии есть <code>?v={release}</code>.
+              Они ведут на обновляемые файлы GitHub Pages. Сбрасывать кеш через форму Shikimori не
+              нужно.
+            </p>
+          </details>
           <details>
             <summary>Как перенести настройки из старой версии</summary>
             <p>

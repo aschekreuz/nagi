@@ -38,6 +38,7 @@ export const blocks = {
   titleReviews: 'Отзывы',
   recoGenres: 'Фильтр жанров',
   recoHints: 'Подсказки к действиям',
+  horizon: 'Пейзаж Nagi',
   motion: 'Анимации',
   sticky: 'Закрепить меню на компьютере',
 }
@@ -194,7 +195,7 @@ export const defaults: Settings = {
   ...schemes[0],
   shape: 'Круг',
   font: 'Manrope',
-  radius: 7,
+  radius: 15,
   listMode: 'Авто',
   cover: '',
   coverData: '',
@@ -271,6 +272,7 @@ export function parseSettings(raw: string): Settings {
     'homeCommunity',
     'homeUpdates',
     'homeSize',
+    'horizon',
     'coverFit',
   ] as const)
     if (o[key] === undefined) o[key] = defaults[key]

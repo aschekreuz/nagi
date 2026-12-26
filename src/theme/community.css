@@ -102,7 +102,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     margin: 0;
     padding: var(--n-feed-space);
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     & > .subheadline {
       display: flex;
@@ -204,7 +204,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     & .editor-controls {
       background: var(--m-raised);
       color: var(--m-muted);
-      border: 1px solid var(--m-line);
+      border: 0;
       border-radius: 7px 7px 0 0;
       min-width: 0;
       max-width: 100%;
@@ -218,7 +218,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
       width: 100%;
       max-width: 100%;
       padding: 12px;
-      border: 1px solid var(--m-line);
+      border: 0;
       background: var(--m-page);
       color: var(--m-text);
       border-radius: 0 0 7px 7px;
@@ -282,7 +282,7 @@ body:is(.p-messages, .p-messages-index, .p-messages-notifications, .p-messages-n
     box-sizing: border-box;
     margin: 0;
     padding: clamp(12px, 1.5vw, 19px);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     background: var(--m-card);
   }

@@ -30,3 +30,49 @@ body#profiles_show.p-profiles-show .profile-head .c-brief {
 body .l-page :is(.b-rate .score-value, .reco-score, td [data-field='score']) {
   color: var(--m-score);
 }
+
+/* Use surface contrast for grouping. Keep clear outlines for focus and the
+   site's own validation states. */
+body {
+  --pg-popup-edge: transparent;
+  --pg-control-edge: transparent;
+  --pg-poster-radius: min(13px, var(--m-radius));
+}
+body .l-page {
+  & :is(.image-cutter, .b-catalog_entry .cover .image-decor) {
+    box-shadow: none;
+  }
+  &
+    :is(
+      .b-hot_topics-v2,
+      .b-entry-info,
+      .b-collection-filters .c-filter-select,
+      .b-link_button,
+      .b-tag,
+      .b-topic-preview > .inner
+    ) {
+    border-color: transparent;
+  }
+  & :is(a, button, select, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--m-accent);
+    outline-offset: 2px;
+  }
+}
+body:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-page {
+  --pg-title-hairline: transparent;
+  & .l-content > .block > .b-db_entry {
+    & .b-entry-info,
+    & .c-description :is(.description-current, .description-other),
+    & .c-info-right .block[itemprop='aggregateRating'] {
+      border: none;
+      border-radius: var(--m-radius);
+    }
+    & .c-image .c-poster img {
+      border-radius: var(--pg-poster-radius);
+    }
+  }
+  & .b-height_shortener {
+    color: var(--m-accent);
+    cursor: pointer;
+  }
+}

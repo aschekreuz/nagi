@@ -9,9 +9,12 @@ import {
   customName,
   unpack,
 } from '../theme/model'
+import { FromCover } from './FromCover'
 import type { Editor } from './useEditor'
 
-export function Palette({ s, change }: Editor) {
+export function Palette({ openCover, ...editor }: Editor & { openCover: () => void }) {
+  const { s, change } = editor
+  const [hex, setHex] = useState<string>()
   const light = isLight(s)
   const [seed, setSeed] = useState(s.accent)
   useEffect(() => {
@@ -56,8 +59,10 @@ export function Palette({ s, change }: Editor) {
             const selected = p.scheme === s.scheme && !custom
             return (
               <button key={p.scheme} aria-pressed={selected} onClick={() => change(p)}>
-                <span style={{ background: p.card, color: p.accent, borderColor: p.page }}>
-                  <i />
+                <span aria-hidden="true">
+                  {[p.accent, p.alt, p.positive].map((color, index) => (
+                    <i key={index} style={{ background: color }} />
+                  ))}
                 </span>
                 {p.scheme}
                 {selected && <Check size={14} />}
@@ -65,14 +70,8 @@ export function Palette({ s, change }: Editor) {
             )
           })}
       </div>
-      <div className="seed-box">
-        <div className="between">
-          <strong>Генератор схем</strong>
-          <button title="Случайная схема" onClick={random}>
-            <Shuffle size={16} />
-            Случайная
-          </button>
-        </div>
+      <details className="seed-box">
+        <summary>Своя схема</summary>
         <div className="seed-input">
           <label>
             <input
@@ -84,11 +83,30 @@ export function Palette({ s, change }: Editor) {
                 change(fromSeed(e.target.value, light), 'seed')
               }}
             />
-            {seed.toUpperCase()}
           </label>
-          <button onClick={() => change(fromSeed(seed, light))}>Создать схему</button>
+          <input
+            aria-label="HEX для генератора"
+            value={hex ?? seed.toUpperCase()}
+            spellCheck={false}
+            maxLength={7}
+            onChange={(e) => {
+              const raw = e.target.value
+              setHex(raw)
+              if (/^#?[0-9a-f]{6}$/i.test(raw)) {
+                const value = '#' + raw.replace('#', '').toLowerCase()
+                setSeed(value)
+                change(fromSeed(value, light), 'seed')
+              }
+            }}
+            onBlur={() => setHex(undefined)}
+          />
+          <button title="Случайная схема" onClick={random}>
+            <Shuffle size={16} />
+            Случайная
+          </button>
         </div>
-      </div>
+        <FromCover {...editor} openCover={openCover} />
+      </details>
     </>
   )
 }

@@ -17,7 +17,7 @@ function Stats({ anime = false }: { anime?: boolean }) {
   const types = ['planned', 'watching,rewatching', 'completed', 'on_hold', 'dropped']
   return (
     <div className={'b-stats_bar ' + (anime ? 'anime' : 'manga')}>
-      <a className="title" data-jump={anime ? 'list' : 'mangaList'}>
+      <a className="title" tabIndex={0} data-jump={anime ? 'list' : 'mangaList'}>
         Список {anime ? 'аниме' : 'манги'}
       </a>
       <div className="compatibility">
@@ -124,7 +124,7 @@ function Social() {
             ).map((name, n) => (
               <div key={name} className={i ? 'b-club' : 'b-user'}>
                 <a title={name}>
-                  <img alt={name} src={pic(i)} />
+                  <img alt={name} src={pic(i + n * 2)} />
                 </a>
               </div>
             ))}

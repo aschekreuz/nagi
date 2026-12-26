@@ -38,16 +38,13 @@ export function settingRules(s: Settings) {
  --n-feed-height:${s.feedHeight}px;
  --m-gap:${s.gap}px;
  --m-radius:${s.radius}px;
-
-
- --profile-cover:none;
  --cover-position:50% ${s.position}%;
  --cover-position-mobile:50% ${s.mobileY}%;
 }
 body{
  --font-main:${font};
- ${s.radius !== defaults.radius ? '--pg-card-radius:var(--m-radius);--pg-control-radius:min(8px,var(--m-radius));--pg-chip-radius:min(6px,var(--m-radius));' : ''}
-  --pg-score-fg:var(--m-score);
+ --pg-card-radius:var(--m-radius);--pg-control-radius:min(10px,var(--m-radius));--pg-chip-radius:min(7px,var(--m-radius));
+ --pg-score-fg:var(--m-score);
  --pg-stat-track:var(--m-line);
  --pg-stat-fill:var(--m-accent);
  --pg-stat-fill1:${mix(s.accent, s.card, 0.14)};
@@ -79,6 +76,7 @@ body{
       'body .l-top_menu-v2',
       '--n-legend-bg:transparent;--n-legend-ink:var(--m-muted);--n-legend-line:var(--m-line);',
     )
+  if (cover || !s.horizon) hide(profile + '.l-page .profile-head>.c-brief header.head::before')
   if (cover) {
     const header = profile + '.l-page .profile-head>.c-brief'
     rule(
@@ -203,7 +201,7 @@ body{
     )
   // A manga row may omit volumes. Reserve only the columns Shikimori sent.
   rules.push(
-    '@media(max-width:620px){@container pg-library not style(--pg-cards:on){' +
+    '@media(max-width:620px){@container off (min-width:0px){' +
       list +
       'tbody.entries>tr.user_rate:has(>td.num:nth-child(3 of td.num):last-child){grid-template-columns:repeat(' +
       (s.listScores ? 3 : 2) +

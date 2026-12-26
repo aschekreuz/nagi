@@ -65,7 +65,7 @@ body.p-recommendations .l-page .reco {
       padding: 6px 13px;
       line-height: 1.35;
       min-height: 31px;
-      border: 1px solid var(--m-line);
+      border: 0;
       background: var(--m-card);
       color: var(--m-muted);
     }
@@ -93,7 +93,7 @@ body.p-recommendations .l-page .reco {
     grid-template-rows: minmax(0, 1fr);
     padding: 0;
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: max(var(--pg-card-radius), 12px);
     box-shadow: none;
     & .reco-card-media {
@@ -194,7 +194,7 @@ body.p-recommendations .l-page .reco {
       padding: 10px 3px;
       border-radius: var(--pg-card-radius);
       background: var(--m-card);
-      border: 1px solid var(--m-line);
+      border: 0;
       color: var(--m-text);
       &::after {
         content: var(--r-label);
@@ -259,7 +259,7 @@ body.p-recommendations .l-page .reco {
     margin: 0 auto 20px;
     padding: 18px 22px;
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
   }
   & .reco-popular {

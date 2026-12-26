@@ -56,7 +56,7 @@ body#user_rates_index.p-user_rates-index .l-page {
       color: var(--m-accent);
       font: 650 13px/1.2 var(--font-main);
       letter-spacing: 0;
-      border: 1px solid var(--m-line);
+      border: 0;
       text-decoration: none;
       padding: 0 12px;
       &::after {
@@ -139,7 +139,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         gap: 3px;
         padding: 3px;
         background: var(--m-card);
-        border: 1px solid var(--m-line);
+        border: 0;
         border-radius: var(--n-lib-radius);
       }
       & .switcher {
@@ -153,7 +153,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         padding: 0;
         opacity: 1;
         border: 0;
-        border-radius: min(6px, var(--n-lib-radius));
+        border-radius: min(10px, var(--n-lib-radius));
         background: transparent;
         color: var(--m-muted);
         &::before {
@@ -202,7 +202,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           height: 40px;
           min-width: 0;
           cursor: text;
-          border: 1px solid var(--m-line);
+          border: 0;
           border-radius: var(--n-lib-radius);
           background: var(--m-card);
           color: var(--m-text);
@@ -210,8 +210,8 @@ body#user_rates_index.p-user_rates-index .l-page {
           font: 550 14px/1.45 var(--font-main);
           margin: 0;
           &:focus {
-            border-color: var(--m-accent);
-            outline: none;
+            outline: 2px solid var(--m-accent);
+            outline-offset: 1px;
           }
           &::placeholder {
             color: var(--m-muted);
@@ -247,10 +247,13 @@ body#user_rates_index.p-user_rates-index .l-page {
       position: static;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
+      gap: 3px;
       min-width: 0;
-      padding: 0;
+      padding: 5px;
       margin: 0;
+      background: var(--m-card);
+      border-radius: var(--n-lib-radius);
+      box-sizing: border-box;
       & > a[data-id] {
         --label: var(--m-accent);
         &[data-id='planned'] {
@@ -273,12 +276,13 @@ body#user_rates_index.p-user_rates-index .l-page {
         align-items: center;
         justify-content: center;
         min-width: 0;
-        min-height: 74px;
+        min-height: 72px;
+        box-sizing: border-box;
         padding: 8px 0;
-        gap: 3px;
-        background: var(--m-card);
-        border: 1px solid var(--m-line);
-        border-radius: var(--n-lib-radius);
+        gap: 5px;
+        background: transparent;
+        border: 0;
+        border-radius: max(0px, calc(var(--n-lib-radius) - 4px));
         text-align: center;
         color: var(--m-muted);
         font: 570 clamp(11px, 1.04vw, 13px)/1.35 var(--font-main);
@@ -297,7 +301,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           display: flex;
           align-items: center;
           gap: 6px;
-          font: 750 20px/1.25 var(--font-main);
+          font: 760 22px/1.15 var(--font-main);
           font-variant-numeric: tabular-nums;
           background: transparent;
           padding: 0;
@@ -314,11 +318,15 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
         &:is(.selected, :hover, :focus-visible) {
           color: var(--m-text);
-          border-color: color-mix(in srgb, var(--label) 55%, var(--m-card));
           background: color-mix(in srgb, var(--label) 10%, var(--m-card));
         }
         &.selected {
-          box-shadow: inset 0 -3px var(--label);
+          background: color-mix(in srgb, var(--label) 18%, var(--m-card));
+          color: var(--m-text);
+          font-weight: 710;
+          & > span {
+            color: var(--label);
+          }
         }
       }
     }
@@ -420,7 +428,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           color: var(--m-positive);
           padding: 1px 5px;
           background: color-mix(in srgb, currentColor 10%, var(--m-card));
-          font: 650 11px/1.45 var(--font-main);
+          font: 650 11px/16px var(--font-main);
           border-radius: 4px;
           vertical-align: 1px;
           &.anons {
@@ -429,7 +437,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
         & td.name :is(.rate-text, .rewatches) {
           color: var(--m-muted);
-          line-height: 1.5;
+          font: 500 12px/18px var(--font-main);
           overflow-wrap: anywhere;
         }
         & .misc-value,
@@ -454,7 +462,7 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
       & > .user_rate {
         background: var(--m-card);
-        border: 1px solid var(--m-line);
+        border: 0;
         border-radius: var(--n-lib-radius);
       }
       & > .user_rate:hover {
@@ -591,13 +599,24 @@ body#user_rates_index.p-user_rates-index .l-page {
     }
   }
 }
-@container pg-library not style(--pg-cards:on) {
+/* Keep the on/off values from installed styles as container names.
+   Size queries work in engines without style queries. */
+@container off (min-width:0px) {
   @media (min-width: 621px) {
     body#user_rates_index .l-page table.b-table.list-lines {
       background: var(--m-card);
-      border: 1px solid var(--m-line);
+      border: 0;
       border-radius: var(--n-lib-radius);
       & thead th.order-control {
+        background: color-mix(in srgb, var(--m-text) 3%, var(--m-card));
+        border-radius: 0;
+        &:first-child,
+        &.name {
+          border-start-start-radius: var(--n-lib-radius);
+        }
+        &:last-child {
+          border-start-end-radius: var(--n-lib-radius);
+        }
         padding: 11px 14px;
       }
       & .num {
@@ -608,26 +627,43 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
       & tr.user_rate > td:not(.index) {
         border: 0;
-        border-top: 1px solid var(--m-line);
         border-radius: 0;
+        vertical-align: middle;
+        line-height: 22px;
         background: transparent;
         padding: 12px 14px;
         color: var(--m-text);
         height: auto;
         min-height: 0;
       }
-      & tr.user_rate:first-child > td:not(.index) {
-        border-top: 0;
+      & tr.user_rate:nth-of-type(even) > td:not(.index) {
+        background: color-mix(in srgb, var(--m-text) 2.4%, transparent);
       }
-      &:has(thead) tr.user_rate:first-child > td:not(.index) {
-        border-top: 1px solid var(--m-line);
+      & tr.user_rate:last-child > td.name {
+        border-end-start-radius: var(--n-lib-radius);
       }
-      & tr.user_rate:hover > td:not(.index) {
+      & tr.user_rate:last-child > td:last-child {
+        border-end-end-radius: var(--n-lib-radius);
+      }
+      & tr.user_rate:is(:hover, :focus-within) > td:not(.index) {
         background: var(--n-tint);
       }
-      & tr.user_rate td.name > a {
+      & tr.user_rate td.name {
         font-size: 15px;
-        line-height: 1.4;
+        & > a {
+          vertical-align: top;
+        }
+        & > a,
+        & > a > span {
+          font-size: 15px;
+          line-height: 22px;
+        }
+        & :is(.ongoing, .anons) {
+          vertical-align: middle;
+        }
+        & > .rate-text:empty {
+          display: none;
+        }
       }
       & tr.user_rate td.num:last-child {
         font: 580 13px/1.35 var(--font-main);
@@ -656,7 +692,7 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
       & tbody.entries > tr.user_rate {
         background: var(--m-card);
-        border: 1px solid var(--m-line);
+        border: 0;
         padding: 11px 12px;
         margin-bottom: 7px;
         gap: 5px 7px;
@@ -669,7 +705,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           line-height: 1.4;
         }
         & td.num {
-          background: var(--m-raised);
+          background: none;
           min-height: 30px;
           font: 580 12px/1.35 var(--font-main);
           color: var(--m-text);
@@ -733,14 +769,14 @@ body#user_rates_index.p-user_rates-index .l-page {
   }
 }
 
-@container pg-library style(--pg-cards:on) {
+@container on (min-width:0px) {
   body#user_rates_index.p-user_rates-index table.b-table.list-lines > tbody.entries {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr)) !important;
     gap: 12px !important;
     & > tr.user_rate {
       border-radius: var(--n-lib-radius);
       background: var(--m-card);
-      border-color: var(--m-line);
+      border: 0;
       padding: 12px 5px;
       &:is(:hover, :focus-within) {
         border-color: var(--n-stroke);

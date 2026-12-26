@@ -172,7 +172,7 @@ function full(id: Group, s: Settings) {
       s.lifetime && s.activity
         ? `
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m-gap);align-items:stretch;
-    &>:is(.activity,.lifetime){border:1px solid var(--line);border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}
+    &>:is(.activity,.lifetime){border:0;border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}
     &:not(:has(>.lifetime))>.activity,&:not(:has(>.activity))>.lifetime{grid-column:1/-1}
    `
         : '',
@@ -222,17 +222,6 @@ export function profileRows(s: Settings) {
       return position(id, index * 2 + col, other ? String(col + 1) : '1 / -1')
     }),
   )
-  if (
-    s.grouping === 'Вкладки' &&
-    layout.some((row) => row.includes('stats') && row.includes('social'))
-  ) {
-    rules.push(
-      '@supports not selector(::scroll-button(inline-start)){' +
-        full('stats', s) +
-        full('social', s) +
-        '}',
-    )
-  }
   const phone = visibleGroups(s, true).map((id, i) => position(id, i, '1 / -1'))
   return (
     '@media (min-width:768px){\n' +

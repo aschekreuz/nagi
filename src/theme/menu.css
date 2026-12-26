@@ -18,8 +18,11 @@ body .b-list_switchers .dropdown,
 body .ac_results {
   background: var(--m-card) !important;
   color: var(--m-text);
-  border: 1px solid var(--m-line);
-  box-shadow: 0 10px 28px #0002;
+  border: none;
+  border-radius: var(--m-radius);
+  box-shadow:
+    0 12px 40px #0003,
+    0 2px 6px #0002;
   & .legend {
     color: var(--m-muted);
     background: transparent;

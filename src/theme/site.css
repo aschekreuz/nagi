@@ -15,8 +15,8 @@ body:is(.p-pages-about, .p-moderations-show) .l-page {
       display: flex;
       align-items: center;
       gap: 12px;
-      letter-spacing: -0.04em;
-      font: 760 clamp(25px, 3vw, 34px)/1.2 var(--font-main);
+      letter-spacing: -0.045em;
+      font: 760 clamp(25px, 3.2vw, 38px)/1.2 var(--font-main);
       margin: 0 0 6px;
       color: var(--m-text);
       &::before {
@@ -69,7 +69,7 @@ body:is(.p-pages-about, .p-moderations-show) .l-page {
     margin: 0;
     padding: var(--n-space);
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
   }
   & :is(.b-list, .cc, .fc-3, .fc-2, .cc-3a, .cc-2a, .members-block)::before,
@@ -87,8 +87,21 @@ body.p-pages-about .l-page > div {
     order: -2;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 4px;
     margin: 0 0 var(--n-space);
+    background: var(--m-card);
+    border-radius: var(--m-radius);
+    padding: 6px;
+    @media (min-width: 1040px) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      & li a.entry {
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 4px;
+        gap: 8px;
+        font-size: 13px;
+      }
+    }
     & :is(.c-column, .b-list) {
       display: contents;
     }
@@ -109,7 +122,7 @@ body.p-pages-about .l-page > div {
       box-sizing: border-box;
       min-height: 58px;
       background: var(--m-card);
-      border: 1px solid var(--m-line);
+      border: 0;
       border-radius: var(--pg-card-radius);
       padding: 10px var(--n-space);
       color: var(--m-text);
@@ -145,11 +158,7 @@ body.p-pages-about .l-page > div {
         mask: var(--n-icon) center/contain no-repeat;
       }
       &::after {
-        margin-left: auto;
-        background: var(--m-muted);
-        width: 15px;
-        height: 15px;
-        mask-image: var(--pg-i-chevron-right);
+        display: none;
       }
       &:is(:hover, :focus-visible) {
         background: var(--n-tint);
@@ -243,13 +252,17 @@ body.p-pages-about .l-page > div {
     align-items: center;
     align-content: start;
     flex-wrap: wrap;
-    gap: 7px;
-    max-height: 154px;
-    overflow: auto;
-    scrollbar-width: thin;
+    gap: 6px;
+    max-height: none;
+    overflow: visible;
+    position: relative;
+    counter-reset: people;
     & > .subheadline {
       flex-basis: 100%;
-      margin-bottom: 5px !important;
+      margin-bottom: 7px !important;
+      &::before {
+        display: none;
+      }
     }
     & > .clearfix {
       display: none;
@@ -257,11 +270,58 @@ body.p-pages-about .l-page > div {
     & > .members-block.left {
       display: contents;
     }
+    /* Show three complete rows. The count follows the DOM, but the heading
+       and count occupy the same sticky first row in the flex layout. */
+    &:not(:has(> .members-block.left > p)) {
+      --cap: calc(var(--n-space) + 32px);
+      max-height: calc(var(--cap) + 113px);
+      padding-block: 0 8px;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--n-stroke) transparent;
+      scroll-snap-type: y proximity;
+      scroll-padding-top: calc(var(--cap) + 6px);
+      & .subheadline,
+      &::after {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        isolation: isolate;
+        margin: 0 !important;
+        padding: var(--n-space) 0 5px;
+        min-height: var(--cap);
+        background: var(--m-card);
+        box-shadow: 0 0 0 4px var(--m-card);
+      }
+      & .subheadline {
+        order: -2;
+        flex: 1 0 calc(100% - 50px);
+        &::before {
+          display: none;
+        }
+      }
+      &::after {
+        content: counter(people);
+        flex: 0 0 44px;
+        justify-content: flex-end;
+        order: -1;
+        font: 710 15px/1.5 var(--font-main);
+        font-variant-numeric: tabular-nums;
+        color: var(--m-accent);
+      }
+      & .b-user.avatar {
+        scroll-snap-align: start;
+      }
+    }
     & .b-user.avatar {
+      counter-increment: people;
       display: block;
       flex: none;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       padding: 0;
       margin: 0;
       & a.avatar {
@@ -289,28 +349,31 @@ body.p-pages-about .l-page > div {
       overflow: visible;
       & > .members-block.left {
         display: flex;
-        align-items: center;
+        position: relative;
+        --role-width: clamp(112px, 11vw, 150px);
         gap: 6px;
-        min-width: 0;
-        max-width: 100%;
+        flex-wrap: wrap;
+        align-items: center;
         width: 100%;
-        overflow-x: auto;
-        scrollbar-width: thin;
-        padding: 10px 0;
-        background: none;
+        padding: 10px 0 10px var(--role-width);
+        margin: 0;
         border: 0;
-        border-top: 1px solid var(--m-line);
+        background: transparent;
         border-radius: 0;
+        @media (max-width: 480px) {
+          padding: 9px 0;
+          & > p {
+            position: static !important;
+            flex-basis: 100%;
+          }
+        }
         & > p {
-          position: sticky;
-          left: 0;
-          z-index: 1;
-          align-self: stretch;
+          position: absolute;
+          inset: 10px auto 10px 0;
           display: flex;
           align-items: center;
-          flex: 0 0 clamp(98px, 12vw, 150px);
+          width: calc(var(--role-width) - 6px);
           margin: 0;
-          background: var(--m-card);
           color: var(--m-muted);
           font: 580 13px/1.45 var(--font-main);
         }
@@ -360,12 +423,24 @@ body.p-moderations-show .l-page {
       --n-mark: var(--m-positive);
     }
     & > .subheadline {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--m-line);
+      position: relative;
+      gap: 12px;
+      padding: 0;
+      font-weight: 740;
+      font-size: 19px;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto auto auto 0;
+        width: 36px;
+        height: 36px;
+        background: color-mix(in srgb, var(--n-mark, var(--m-accent)) 12%, transparent);
+        border-radius: min(11px, var(--m-radius));
+      }
       &::before {
-        height: 20px;
-        width: 20px;
-        mask: var(--n-section) center/contain no-repeat;
+        height: 36px;
+        width: 36px;
+        mask: var(--n-section) center/20px no-repeat;
         background: var(--n-mark, var(--m-accent));
       }
     }
@@ -383,7 +458,7 @@ body.p-moderations-show .l-page {
     list-style: none;
     & + .b-list,
     & .b-list {
-      border-top: 1px solid var(--m-line);
+      border-top: none;
       padding-block: 7px;
       margin-top: 8px;
     }
@@ -400,13 +475,14 @@ body.p-moderations-show .l-page {
       & > span {
         display: flex;
         align-items: center;
-        gap: 10px;
-        min-height: 40px;
-        padding: 8px 9px;
+        gap: 8px;
+        min-height: 41px;
+        padding: 8px;
+        justify-content: space-between;
         margin: 0;
         box-sizing: border-box;
         border: 0;
-        border-radius: 6px;
+        border-radius: min(10px, var(--m-radius));
         color: var(--m-text);
         font: 580 14px/1.4 var(--font-main);
         text-decoration: none;
@@ -419,7 +495,11 @@ body.p-moderations-show .l-page {
           width: 14px;
           height: 14px;
           mask: var(--pg-i-chevron-right) center/contain no-repeat;
-          background: var(--m-muted);
+          background: currentColor;
+          opacity: 0;
+        }
+        &:is(:hover, :focus-visible)::after {
+          opacity: 1;
         }
         &:has(.size)::after {
           display: none;
@@ -430,10 +510,11 @@ body.p-moderations-show .l-page {
             margin-right: 16px;
           }
           flex: none;
-          color: var(--m-accent);
-          background: var(--n-tint);
-          padding: 2px 8px;
-          border-radius: 5px;
+          color: var(--n-mark, var(--m-accent));
+          font-variant-numeric: tabular-nums;
+          background: transparent;
+          padding: 2px 0;
+          border-radius: 0;
           font: 700 12px/1.5 var(--font-main);
           text-decoration: none;
           &::before,
@@ -446,28 +527,36 @@ body.p-moderations-show .l-page {
           background: var(--n-tint);
         }
       }
+      &:has(+ .offset):not(.offset) > a.b-link {
+        background: var(--n-tint);
+        border-radius: min(10px, var(--m-radius)) min(10px, var(--m-radius)) 0 0;
+        font-weight: 700;
+      }
       &.offset {
-        margin-inline-start: 13px;
-        border-inline-start: 1px solid var(--m-line);
-        padding-inline-start: 6px;
+        margin: 0;
+        border: none;
+        padding: 0;
+        background: color-mix(in srgb, var(--m-accent) 4%, transparent);
+      }
+      &.offset:not(:has(+ .offset)) {
+        padding-bottom: 6px;
+        border-radius: 0 0 min(10px, var(--m-radius)) min(10px, var(--m-radius));
+        margin-bottom: 8px;
       }
       &.offset > a.b-link {
         font-size: 13px;
         color: var(--m-muted);
         min-height: 34px;
         padding-block: 5px;
+        &:is(:hover, :focus-visible) {
+          color: var(--m-accent);
+        }
       }
       & > span {
         color: var(--m-muted);
         font-size: 13px;
         &::after {
-          content: '';
-          width: 14px;
-          height: 14px;
-          flex: none;
-          background: currentColor;
-          mask: var(--pg-i-ban) center/contain no-repeat;
-          margin-left: auto;
+          content: none;
         }
       }
     }

@@ -130,7 +130,7 @@ body:is(.p-clubs-index, .p-profiles-clubs) .l-page .b-clubs.index {
     padding: clamp(14px, 1.5vw, 19px);
     box-sizing: border-box;
     background: var(--m-card);
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: var(--pg-card-radius);
     text-align: start;
     overflow: visible;

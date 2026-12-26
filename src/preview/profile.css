@@ -199,8 +199,8 @@ body .l-page .sample-tabs :is(button, a) {
   color: var(--m-muted);
   background: var(--m-card);
   padding: 8px 12px;
-  border: 1px solid var(--m-line);
-  border-radius: min(8px, var(--m-radius));
+  border: 0;
+  border-radius: min(10px, var(--m-radius));
   cursor: pointer;
 }
 body .l-page .sample-tabs :is([aria-pressed='true'], :hover) {
@@ -263,13 +263,13 @@ body .inspect-tip:not([hidden]) {
   max-width: calc(100vw - 12px);
   background: var(--m-accent);
   color: var(--m-page);
-  border-radius: 6px;
+  border-radius: 9px;
   padding: 5px 10px;
   font: 700 12px/1.3 var(--font-main);
   box-shadow: 0 2px 8px #0003;
 }
 body[data-editing] [data-pointed='edit'] {
-  outline: 2px solid color-mix(in srgb, var(--m-accent) 82%, transparent) !important;
+  outline: 1px solid color-mix(in srgb, var(--m-accent) 70%, transparent) !important;
   outline-offset: -2px;
 }
 body[data-editing] [data-pointed='open'] {

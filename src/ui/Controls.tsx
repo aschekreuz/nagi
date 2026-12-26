@@ -188,8 +188,7 @@ export function Controls({
               </button>
               {id === 'palette' && tool === 'palette' && (
                 <>
-                  <Palette {...editor} />
-                  <FromCover {...editor} openCover={() => select('cover', 'cover')} />
+                  <Palette {...editor} openCover={() => select('cover', 'cover')} />
                 </>
               )}
               {tool === id && (
@@ -245,6 +244,7 @@ export function Controls({
                   {id === 'cover' && (
                     <>
                       <Cover {...editor} />
+                      {!s.cover && !s.coverData && switches('horizon')}
                       {(s.cover || s.coverData) && <FromCover {...editor} />}
                       {slider('height', 'Высота шапки')}
                       {(s.cover || s.coverData) && (

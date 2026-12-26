@@ -156,13 +156,18 @@ export function Workspace({
     <main className={full ? 'expanded' : ''}>
       <div className="tools">
         <div className="modes">
-          <button aria-pressed={!code} onClick={() => toggle(false)} title="Просмотр">
-            <Eye size={16} />
-            <span>Просмотр</span>
-          </button>
-          <button aria-pressed={code} onClick={() => toggle(true)} title="Код CSS">
-            <CodeXml size={17} />
-            CSS
+          <button onClick={() => toggle(!code)} title={code ? 'Просмотр' : 'Код CSS'}>
+            {code ? (
+              <>
+                <Eye size={16} />
+                Просмотр
+              </>
+            ) : (
+              <>
+                <CodeXml size={17} />
+                CSS
+              </>
+            )}
           </button>
         </div>
         {!code && (

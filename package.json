@@ -1,6 +1,6 @@
 {
   "name": "nagi-theme",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs && node tests/pages.mjs && node tests/touch.mjs && node tests/updates.mjs",
+    "test:engines": "node tests/engines.mjs",
     "deploy": "npm test && npm run build && node --use-env-proxy scripts/deploy.mjs"
   },
   "dependencies": {

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 import { assets, site } from '../src/theme/publish.ts'
+import { revision } from '../src/theme/release.ts'
 import { refresh } from './refresh.mjs'
 
 const git = (args, input) => execFileSync('git', args, { input, encoding: 'utf8' }).trim()
@@ -54,11 +55,17 @@ for (let attempt = 0; pending.size && attempt < 36; attempt++) {
 }
 if (pending.size) throw Error('Publication not verified for ' + [...pending].join(', '))
 const links = await refresh(
-  changed.filter((file) => file.endsWith('.css') && existing.includes(file)),
+  changed
+    .filter((file) => file.endsWith('.css') && existing.includes(file))
+    .flatMap((file) => [file, file + '?v=2.8', file + revision]),
 )
 if (links.length) {
   console.warn(
-    'Published. Finish the cache refresh on Shikimori for these stylesheets:\n' + links.join('\n'),
+    'Pages verified. Shikimori cache refresh unavailable for ' +
+      links.length +
+      ' URLs. The builder issues fresh imports with ' +
+      revision +
+      '.',
   )
   process.exitCode = 1
 }

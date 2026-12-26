@@ -101,8 +101,18 @@ test('Saved Mori 1 projects keep the palette and thumbnail rows', () => {
   assert.ok(!('template' in data))
   assert.equal(data.extrasMode, 'Карточки')
 })
+test('A legacy project can use a plain header or a cover instead of the Nagi stencil', () => {
+  const { horizon, ...old } = defaults
+  const restored = parseSettings(JSON.stringify(old))
+  assert.equal(restored.horizon, true)
+  const hidden = /header\.head::before \{ display:none !important;/
+  assert.doesNotMatch(overrides(restored), hidden)
+  assert.match(overrides({ ...restored, horizon: false }), hidden)
+  assert.match(overrides({ ...restored, cover: 'https://demo.test/cover.png' }), hidden)
+})
+
 test('The default public theme ships without a profile cover', () => {
-  assert.match(overrides(defaults), /--profile-cover:none;/)
+  assert.doesNotMatch(overrides(defaults), /--profile-cover:/)
 })
 
 import { extract } from '../src/theme/extract.ts'

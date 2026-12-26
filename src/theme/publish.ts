@@ -1,3 +1,5 @@
+import { release } from './release.ts'
+import { horizon } from './horizon.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { profileRows } from './rows.ts'
@@ -11,6 +13,8 @@ const standardLayout = profileRows(defaults)
 export function assets(read: (name: string) => string) {
   const common = [
     surfaces(read('core')),
+    horizon,
+    `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
       'design',
       'fixes',

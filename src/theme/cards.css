@@ -51,7 +51,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
       height: auto !important;
       padding: clamp(12px, 1.25vw, 18px) !important;
       background: var(--m-card);
-      border: 1px solid var(--m-line);
+      border: 0;
       border-radius: var(--pg-card-radius);
       margin: 0;
       &::before,
@@ -157,10 +157,10 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
             min-height: 58px !important;
             padding: 7px 2px !important;
             margin: 0;
-            background: var(--m-raised);
+            background: transparent;
             color: var(--m-muted) !important;
             border: 0;
-            border-radius: min(7px, var(--m-radius));
+            border-radius: min(10px, var(--m-radius));
             text-align: center;
             white-space: normal;
             font: 560 clamp(10px, 2.21cqw, 12px)/1.35 var(--font-main) !important;
@@ -172,7 +172,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
           & > a .size {
             display: block;
             color: var(--n-status, var(--m-text));
-            font: 730 19px/1.13 var(--font-main);
+            letter-spacing: -0.035em;
+            font: 745 23px/1.13 var(--font-main);
             font-variant-numeric: tabular-nums;
             opacity: 1 !important;
           }
@@ -189,7 +190,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
             --n-status: var(--m-alert);
           }
           & > a:is(:hover, :focus-visible) {
-            box-shadow: inset 0 0 0 1px var(--m-accent);
+            background: color-mix(in srgb, var(--n-status, var(--m-text)) 10%, transparent);
             color: var(--m-text) !important;
           }
         }

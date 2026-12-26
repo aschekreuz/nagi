@@ -24,8 +24,6 @@ export function variants(s: Settings) {
       ':is(.c-brief,.profile-head>.c-info,.c-right>.cc-2a)',
       'border-radius:var(--m-radius)!important',
     )
-    style('.profile-content .lifetime', 'border-radius:var(--m-radius) var(--m-radius) 0 0')
-    style('.profile-content .activity', 'border-radius:0 0 var(--m-radius) var(--m-radius)')
   }
   if (s.historyMode !== 'С обложками') {
     style(
@@ -54,7 +52,7 @@ export function variants(s: Settings) {
   if (!s.lifetime || !s.activity)
     style(
       '.profile-content .cc-2>.c-left>:is(.lifetime,.activity)',
-      'border-radius:var(--m-radius);border:1px solid var(--line)',
+      'border-radius:var(--m-radius);border:0',
     )
   if (s.activity !== s.lifetime)
     style(
@@ -73,7 +71,7 @@ export function variants(s: Settings) {
   if (!s.lifetime || !s.activity) {
     style(
       '.l-page .profile-content .cc-2>.c-left:has(>.lifetime):has(>.activity)',
-      'display:block;overflow:visible;border:0;background:none;&>:is(.lifetime,.activity){background:var(--paper);border:1px solid var(--line);border-radius:var(--pg-card-radius);margin:0!important}',
+      'display:block;overflow:visible;border:0;background:none;&>:is(.lifetime,.activity){background:var(--paper);border:0;border-radius:var(--pg-card-radius);margin:0!important}',
       '(max-width:767px)',
     )
   }

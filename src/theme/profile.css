@@ -12,7 +12,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     opacity: 1;
   }
   &::after {
-    content: 'Nagi  2.8' !important;
+    content: var(--n-signature) !important;
     box-sizing: border-box;
     width: 92px;
     text-align: right;
@@ -21,7 +21,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     font: 750 13px/18px var(--font-main);
     letter-spacing: -0.3px;
     color: var(--m-accent);
-    background: var(--stamp-bg, transparent);
+    background: var(--stamp-bg, color-mix(in srgb, var(--m-header) 84%, transparent));
     border-radius: 6px;
     padding: 3px 7px 3px 28px;
     z-index: 1;
@@ -70,8 +70,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
   & > .lifetime > .bar {
     display: flex !important;
     width: 100%;
-    height: 10px;
-    min-height: 10px;
+    height: 7px;
+    min-height: 7px;
     mask-image: none !important;
     background: var(--m-line);
     overflow: hidden;
@@ -98,7 +98,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
   & > .activity .graph {
     display: flex !important;
     align-items: stretch;
-    gap: clamp(1px, 0.23vw, 4px);
+    gap: clamp(2px, 0.41vw, 7px);
     height: var(--n-chart-height) !important;
     min-height: var(--n-chart-height) !important;
     min-width: 0;
@@ -136,8 +136,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       margin: 0;
       padding: 0;
       background: var(--m-accent) !important;
-      border-radius: 3px 3px 1px 1px;
-      opacity: 0.83;
+      border-radius: 20px;
+      opacity: 0.88;
     }
     & .bar-container > .bar:hover {
       opacity: 1;
@@ -199,7 +199,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content > .about {
   max-width: 100%;
   margin: 0;
   padding: clamp(14px, 1.7vw, 20px);
-  border: 1px solid var(--m-line);
+  border: 0;
   border-radius: var(--pg-card-radius);
   background: var(--m-card);
   color: var(--m-text);
@@ -262,12 +262,141 @@ body#profiles_show.p-profiles-show .l-page .profile-content > .about {
     z-index: 2;
     width: 24px;
     height: 24px;
-    border: 1px solid var(--m-line);
+    border: 0;
     border-radius: 6px;
     background: var(--m-raised) var(--pg-bg-swipe) center/17px no-repeat;
     right: 12px;
   }
   body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left::after {
     margin-block-start: 12px;
+  }
+}
+
+/* The banner is the containing block for the stencil, even with a short name. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
+  border: none;
+  border-radius: var(--m-radius);
+  & header.head {
+    position: static;
+    &::before {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset: 0;
+      border-radius: var(--m-radius);
+      background: var(--m-accent);
+      /* An older installation may set only --profile-cover. Subtract that
+         layer too so the landscape stays behind pre-existing artwork. Firefox
+         needs a transparent image here, not a trailing "none" mask. */
+      --n-light: linear-gradient(to right, transparent 36%, black 68%);
+      mask-image:
+        var(--n-horizon), var(--n-light),
+        var(--profile-cover, linear-gradient(transparent, transparent));
+      mask-size:
+        auto 100%,
+        100% 100%,
+        100% 100%;
+      mask-repeat: no-repeat;
+      mask-position:
+        var(--n-scene-x, 100%) bottom,
+        center,
+        center;
+      mask-composite: intersect, subtract, add;
+    }
+  }
+  & > .avatar > img {
+    padding: 0;
+    border: 0;
+    box-shadow:
+      0 0 0 4px var(--m-header),
+      0 0 0 5px var(--n-stroke);
+  }
+  & header.head h1 {
+    font-weight: 710;
+    letter-spacing: -0.055em;
+  }
+  @media (max-width: 980px) {
+    & header.head::before {
+      --n-scene-x: calc(100% + 50px);
+    }
+  }
+  @media (max-width: 767px) {
+    & header.head::before {
+      --n-scene-x: calc(100% + 152px);
+      --n-light: linear-gradient(to right, transparent 56%, black 98%);
+      opacity: 0.53;
+    }
+  }
+}
+
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-content .cc-2 > .c-left {
+    background: var(--m-card);
+    border: 0;
+    border-radius: var(--m-radius);
+    & > :is(.lifetime, .activity) {
+      border: 0 !important;
+      border-radius: var(--m-radius);
+      background: transparent;
+    }
+    & .lifetime .title .value {
+      font-weight: 725;
+      letter-spacing: -0.035em;
+    }
+    & .lifetime .times .time {
+      color: var(--m-muted);
+    }
+    & .lifetime .bar > .first {
+      border-radius: inherit;
+    }
+    & .activity .graph .line .bar-container {
+      background: color-mix(in srgb, var(--m-accent) 5%, transparent);
+      border-radius: 16px;
+    }
+    & .activity .graph .line:hover .bar-container {
+      background: var(--n-tint);
+    }
+  }
+  & .profile-head > .c-history {
+    padding: clamp(14px, 1.45vw, 20px);
+    box-sizing: border-box;
+    background: var(--m-card);
+    border-radius: var(--m-radius);
+    & .subheadline {
+      border: none;
+      margin-bottom: 8px;
+      padding: 0;
+      & a {
+        font: 710 18px/1.45 var(--font-main);
+        letter-spacing: -0.03em;
+      }
+    }
+    & .entry {
+      border: 0;
+      padding: 6px 0;
+      & a img {
+        border-radius: min(8px, var(--m-radius));
+      }
+      & time {
+        font: 500 11px/1.4 var(--font-main);
+        color: var(--m-muted);
+      }
+      & a:hover .title {
+        color: var(--m-accent);
+      }
+    }
+  }
+  & .profile-content > .achievements,
+  & .profile-content .c-right > .block:has(.cc-favourites) {
+    background: var(--m-card);
+    border-radius: var(--m-radius);
+    padding: 10px 18px;
+    box-sizing: border-box;
+    border: none;
+    & > .subheadline,
+    & > .subheadline a {
+      border: none;
+    }
   }
 }

@@ -2,6 +2,7 @@ import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { defaults, restoreSettings, schemes } from '../src/theme/model.ts'
+import { revision } from '../src/theme/release.ts'
 import { site } from '../src/theme/publish.ts'
 
 const read = (file) => readFileSync('dist/' + file, 'utf8')
@@ -23,7 +24,7 @@ try {
   await profile.route('**/*', (route) => {
     const url = route.request().url()
     if (!url.startsWith(site)) return route.abort()
-    const file = url.slice(site.length)
+    const file = url.slice(site.length).split('?')[0]
     const update = file === 'theme.css' ? 'body{--release:' + release + '}' : ''
     return route.fulfill({
       headers: { 'cache-control': 'no-store' },
@@ -61,14 +62,16 @@ try {
     await page.getByText('Настройки загружены').waitFor()
     await page.locator('[title="Код CSS"]').click()
     const linked = await css.inputValue()
-    assert.ok(linked.startsWith('@import url("' + site + 'theme.css");'))
+    assert.ok(linked.startsWith('@import url("' + site + 'theme.css' + revision + '");'))
     assert.ok(linked.length < 19000)
     assert.equal(linked.includes('--n-legend-bg:transparent'), settings.menuLabels === 'Линия')
     assert.deepEqual(restoreSettings(linked), settings)
     const expanded = linked.replace(/^@import url\("(.+)"\);$/gm, (_, url) => {
       assert.ok(url.startsWith(site))
-      assert.match(url.slice(site.length), /^[a-z]+\.css$/)
-      const module = read(url.slice(site.length))
+      assert.equal(new URL(url).search, revision)
+      const file = url.slice(site.length, -revision.length)
+      assert.match(file, /^[a-z]+\.css$/)
+      const module = read(file)
       assert.doesNotMatch(module, /@import|Nagi:2 |demo\.test|data:image\/jpeg/)
       return module
     })
