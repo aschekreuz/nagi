@@ -374,3 +374,86 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
     }
   }
 }
+
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+  & > .title {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-indent: 0 !important;
+    letter-spacing: -0.02em;
+    -webkit-text-fill-color: currentColor;
+    &::before {
+      flex: none;
+      transform: none;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+  & > .compatibility:not(:has(.rate)) {
+    max-width: clamp(100px, 17vw, 160px);
+    & .text {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: start;
+    }
+  }
+  & > .stat_names {
+    & > .stat_name[data-type]:not(:has(> a)) {
+      display: flex !important;
+      flex-direction: column-reverse;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+      min-height: 62px;
+      color: var(--m-muted);
+      text-align: center;
+      overflow-wrap: anywhere;
+      font: 550 clamp(10px, 2.2cqw, 12px)/1.35 var(--font-main);
+      & .size {
+        display: block;
+        color: var(--n-status, var(--m-text));
+        font: 745 clamp(15px, 5cqw, 23px)/1.13 var(--font-main);
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+    & > .stat_name .size {
+      white-space: nowrap;
+    }
+    &:not(:has(> .stat_name, .b-nothing_here))::before {
+      content: 'Нет записей' !important;
+      display: flex !important;
+      align-items: center;
+      color: var(--m-muted);
+      border: 0;
+      min-height: 54px;
+      font: 500 13px/1.5 var(--font-main);
+    }
+  }
+}
+@container nagi-status (max-width:439px) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-head
+    > .c-info
+    > .c-lists-info
+    > .b-stats_bar
+    > .stat_names
+    > .stat_name[data-type]:not(:has(> a)) {
+    font-size: 0;
+    line-height: 0;
+    min-height: 54px;
+    &::after {
+      content: var(--short) !important;
+      display: block !important;
+      order: -1;
+      color: var(--m-muted);
+      font: 600 clamp(8.7px, 3.04cqw, 11px)/1.2 var(--font-main);
+      letter-spacing: -0.025em;
+    }
+  }
+}

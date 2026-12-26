@@ -15,7 +15,10 @@ type Action =
 function init(): State {
   let present = defaults
   try {
-    const current = localStorage.getItem(storageKey) ?? localStorage.getItem('nagi:2.9')
+    const current =
+      localStorage.getItem(storageKey) ??
+      localStorage.getItem('nagi:2.9.1') ??
+      localStorage.getItem('nagi:2.9')
     const data =
       current ??
       localStorage.getItem('nagi:2.8') ??

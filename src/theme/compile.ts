@@ -1,4 +1,4 @@
-import { groups, profileRows } from './rows.ts'
+import { expanded, groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 
@@ -45,6 +45,8 @@ export function settingRules(s: Settings) {
  --m-raised:${mix(s.card, s.text, 0.065)};
  --m-hover:${mix(s.accent, s.text, 0.35)};
  --m-on:${luminance(s.accent) > 0.18 ? '#101413' : '#ffffff'};
+ --n-disc:${luminance(s.card) > 0.18 ? '#171B1F' : '#F2F4F5'};
+ --n-glint:${luminance(s.card) > 0.18 ? '#14999F' : '#79E5E5'};
  --n-feed-height:${s.feedHeight}px;
  --m-gap:${s.gap}px;
  --m-radius:${s.radius}px;
@@ -148,16 +150,33 @@ body{
   rule('body#profiles_show.p-profiles-show', '--n-chart-pad:16px;--n-chart-height:62px;')
   const info = profile + '.l-page .profile-head > .c-info'
   if (!statsShown(s)) hide(info)
+  else if (s.hideAnime === 31 || s.hideManga === 31)
+    hide(
+      info +
+        ':not(:has(.b-nothing_here,.c-lists-info>.' +
+        (s.hideAnime === 31 ? 'manga' : 'anime') +
+        '))',
+    )
   for (const [kind, mask] of [
     ['anime', s.hideAnime],
     ['manga', s.hideManga],
   ] as const) {
     const group = info + ' .c-lists-info > .b-stats_bar.' + kind
     if (mask === 31) hide(group)
-    else
+    else if (mask) {
+      const remaining = statuses
+        .filter((_, i) => !(mask & (1 << i)))
+        .map(({ type }) => '[data-type*="' + type + '"]')
+        .join(',')
+      rule(
+        group + ' .stat_names:not(:has(.b-nothing_here,>:is(' + remaining + ')))::before',
+        'content:"Нет записей в выбранных статусах"!important;display:flex!important;align-items:center;font:500 12px/1.5 var(--font-main);border:0;color:var(--m-muted);min-height:54px;',
+      )
       statuses.forEach(({ type }, i) => {
-        if (mask & (1 << i)) hide(group + ' .stat_names > .stat_name[data-type*="' + type + '"]')
+        if (mask & (1 << i))
+          hide(group + ' .stat_names > .stat_name[data-type*="' + type + '"]:is(.stat_name)')
       })
+    }
   }
   if (s.friends !== s.clubs)
     rule(
@@ -188,8 +207,16 @@ body{
         profile +
         '.profile-content:not(:has(> .achievements))::after',
     )
-  if (s.achievements && s.extrasMode === 'Карточки')
-    rule(profile + '.profile-content .achievements > .cc-2', 'display:grid !important;')
+  if (expanded(s, false) !== expanded(s, true)) {
+    const media = expanded(s, false) ? '(max-width:767px)' : '(min-width:768px)'
+    rules.push(
+      '@media ' +
+        media +
+        '{' +
+        profile +
+        '.l-page .profile-content{--n-gallery:none;--n-gallery-margin:0px;--n-gallery-pad:10px 18px;}}',
+    )
+  }
   if (!s.activity && !s.lifetime)
     hide(profile + '.l-page .profile-content .cc-2>.c-left:has(.lifetime,.activity):is(.c-left)')
   else if (!s.activity || !s.lifetime) {

@@ -20,7 +20,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
   & > .c-column:has(:is(.cc-friends, .b-clubs)) {
     display: grid;
     align-items: center;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(98px, 0.29fr) minmax(0, 1fr);
     gap: 10px;
     box-sizing: border-box;
     width: 100%;
@@ -42,7 +42,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       align-items: center;
       gap: 7px;
       min-width: 0;
-      min-height: 0;
+      min-height: 20px;
       background: none;
       margin: 0;
       padding: 0;
@@ -52,6 +52,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a {
       color: inherit;
       font: inherit;
+      min-height: 22px;
+      padding: 0;
     }
     & > .subheadline a:hover {
       color: var(--m-accent);
@@ -59,13 +61,14 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > :is(.cc-friends, .b-clubs) {
       display: flex;
       flex-flow: row nowrap;
-      justify-content: safe flex-end;
+      justify-content: flex-start;
+      align-self: center;
       align-items: center;
       gap: 7px;
       width: 100%;
       min-width: 0;
       max-width: none;
-      min-height: 0;
+      min-height: 38px;
       height: auto;
       max-height: none;
       overflow-x: auto;
@@ -181,8 +184,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     > .c-column:has(:is(.cc-friends, .b-clubs))
     > :is(.cc-friends, .b-clubs) {
     flex-wrap: wrap;
-    max-height: 84px;
-    align-content: flex-start;
+    max-height: 88px;
+    align-self: center;
     overflow: auto;
     scroll-snap-type: y proximity;
     gap: 4px;

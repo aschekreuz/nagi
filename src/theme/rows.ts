@@ -23,24 +23,30 @@ const original = (Object.keys(groups) as Group[]).filter(
 const separate = original.flatMap((id) => (id === 'social' ? ['friends', 'clubs'] : [id]))
 // Keep full orders, including hidden blocks. A preset only changes one device.
 export const layouts = [
-  { id: 'classic', name: 'Классика', note: 'Списки и контакты', order: original },
+  { id: 'classic', name: 'Классика', note: 'Списки рядом с общением', order: original },
   {
     id: 'time',
     name: 'Время сверху',
-    note: 'Время и активность',
+    note: 'Время и график на всю ширину',
     order: ['banner', 'activity', 'stats', 'social', 'history', 'favorites', 'badges', 'comments'],
   },
   {
     id: 'history',
     name: 'Дневник',
-    note: 'История просмотров',
+    note: 'Последние записи в один ряд',
     order: ['banner', 'history', 'activity', 'stats', 'social', 'favorites', 'badges', 'comments'],
   },
   {
     id: 'gallery',
     name: 'Коллекция',
-    note: 'Избранное и награды',
+    note: 'Витрина постеров и наград',
     order: ['banner', 'favorites', 'badges', 'stats', 'social', 'history', 'activity', 'comments'],
+  },
+  {
+    id: 'circle',
+    name: 'Свой круг',
+    note: 'Друзья и клубы над лентой',
+    order: ['banner', 'social', 'comments', 'stats', 'history', 'activity', 'favorites', 'badges'],
   },
 ] as const satisfies readonly { id: string; name: string; note: string; order: readonly Group[] }[]
 type Layout = (typeof layouts)[number]
@@ -67,6 +73,13 @@ export function selectedLayout(s: Settings, mobile: boolean) {
     (layout) => orderFor({ ...s, ...applyLayout(s, mobile, layout) }, mobile).join() === current,
   )
 }
+export function expanded(s: Settings, mobile: boolean) {
+  return (
+    s.extrasMode === 'Карточки' ||
+    (s.extrasMode === 'По шаблону' && selectedLayout(s, mobile)?.id === 'gallery')
+  )
+}
+
 export function validOrder(raw: unknown) {
   return (
     typeof raw === 'string' &&
@@ -130,18 +143,24 @@ function position(id: Group, index: number, column: string) {
 // Merge adjacent items only if their natural heights are compatible. In particular
 // a single link should never share a row with an entire timeline.
 export function desktopRows(s: Settings) {
+  const preset = selectedLayout(s, false)?.id
   const paired = s.grouping === 'Вкладки'
-  const sizes: Record<Group, 'wide' | 'strip' | 'panel' | 'feature' | 'summary' | 'contact'> = {
+  const showcase = expanded(s, false)
+  const collection = showcase ? (preset === 'gallery' ? 'wide' : 'collection') : 'strip'
+  const sizes: Record<
+    Group,
+    'wide' | 'strip' | 'panel' | 'feature' | 'collection' | 'summary' | 'contact'
+  > = {
     banner: 'wide',
     comments: 'wide',
     friends: 'contact',
     clubs: 'contact',
     stats: paired ? 'summary' : 'wide',
     social: paired ? 'summary' : s.clubs && s.friends ? 'wide' : 'strip',
-    history: 'feature',
+    history: preset === 'history' ? 'wide' : 'feature',
     activity: s.lifetime && s.activity ? 'feature' : 'panel',
-    favorites: s.extrasMode === 'Карточки' ? 'feature' : 'strip',
-    badges: s.extrasMode === 'Карточки' ? 'feature' : 'strip',
+    favorites: collection,
+    badges: collection,
   }
   const rows: Group[][] = []
   const ids = visibleGroups(s, false)
@@ -179,8 +198,9 @@ function full(id: Group, s: Settings) {
     social:
       s.friends && s.clubs
         ? `
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+    grid-template-columns:repeat(2,minmax(0,1fr));
     &>.c-column:has(:is(.cc-friends,.b-clubs)){grid-area:auto;min-width:0;}
+    ${selectedLayout(s, false)?.id === 'circle' ? '&>.c-column:has(:is(.cc-friends,.b-clubs)){grid-template-columns:minmax(0,1fr);gap:10px;padding-block:17px;&>:is(.cc-friends,.b-clubs){grid-area:2/1;justify-content:start;}}' : ''}
     &>.c-column:only-child{grid-column:1/-1}
    `
         : '',
@@ -190,6 +210,11 @@ function full(id: Group, s: Settings) {
 // Avoid nesting :has() inside :has(). For paired cards look for their actual
 // content, since Shikimori can omit a collection or an activity widget.
 function presence(id: Group, s: Settings) {
+  if (id === 'stats')
+    return (
+      '.profile-head>.c-info .b-nothing_here,.profile-head>.c-info>.c-lists-info>' +
+      (s.hideAnime === 31 ? '.manga' : s.hideManga === 31 ? '.anime' : ':is(.anime,.manga)')
+    )
   if (id === 'friends') return '.profile-content .c-right>.cc-2a>.c-column>.cc-friends'
   if (id === 'clubs') return '.profile-content .c-right>.cc-2a>.c-column>.b-clubs'
   if (id === 'favorites') return '.profile-content .c-right .cc-favourites'
@@ -207,6 +232,7 @@ function presence(id: Group, s: Settings) {
       '.profile-content .c-right>.cc-2a ' +
       (s.friends && s.clubs ? ':is(.cc-friends,.b-clubs)' : s.friends ? '.cc-friends' : '.b-clubs')
     )
+  if (id === 'history') return '.profile-head>.c-history :is(.entry,.b-nothing_here)'
   return groups[id][1]
 }
 export function profileRows(s: Settings) {
@@ -214,6 +240,7 @@ export function profileRows(s: Settings) {
   const wrapper =
     'body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-content)'
   const rules: string[] = []
+
   const desktop = layout.flatMap((row, index) =>
     row.map((id, col) => {
       const other = row[1 - col]

@@ -71,10 +71,11 @@ export const options = {
   homeSize: ['Мелкие', 'Средние', 'Крупные'],
   shape: ['Круг', 'Квадрат'],
   listMode: ['Авто', 'Таблица', 'Плитки'],
-  historyMode: ['С обложками', 'Только текст'],
+  historyMode: ['С обложками', 'Только текст', 'Хронология'],
   contacts: ['Вместе', 'Раздельно'],
-  socialMode: ['С именами', 'Аватары'],
-  extrasMode: ['Ссылки', 'Карточки'],
+  socialMode: ['С именами', 'Аватары', 'Портреты', 'Список'],
+  clubMode: ['Как друзья', 'С именами', 'Аватары', 'Портреты', 'Список'],
+  extrasMode: ['По шаблону', 'Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
   grouping: ['Вкладки', 'Два списка'],
@@ -118,6 +119,21 @@ export const families = [
   ['Ирис', '#dfaaf1', '#843d89'],
   ['Терракота', '#f3ac8e', '#984327'],
 ] as const
+// Art-directed palettes use their own paper, ink and status colours.
+const editions: Record<string, [string, string]> = {
+  Маскот: [
+    '0d0e10 1c1e22 24272d f7f8fb b6bbc5 64e6e2 bddacc b9bfe2 f2a9ac f5d3a0',
+    'eff1f4 ffffff e0e7eb 17181d 4e5660 006865 35614e 534985 993550 7a4e1b',
+  ],
+  Киото: [
+    '171314 251f20 312425 fff3e1 cab9ae ff9d87 b6d3ac cfb2e3 f29aa8 f9cf85',
+    'f6f0e5 fffbf2 eee1ce 31231b 625448 9c372b 346044 5c5084 903354 77460d',
+  ],
+  Орбита: [
+    '0c1020 161c31 202742 f4f6ff b4bdd5 adb6ff 81ddce e5b6ed f599ad f2d29a',
+    'eff1fb fcfcff e0e4f6 151934 515773 494ba6 166261 773a82 963550 794720',
+  ],
+}
 // Accents change, neutral surfaces and semantic status colors remain distinct.
 export function makeScheme(scheme: string, seed: string, light: boolean): Scheme {
   const neutral = scheme === 'Сакура' || scheme === 'Из обложки' || scheme === 'Генератор'
@@ -161,10 +177,12 @@ export function makeScheme(scheme: string, seed: string, light: boolean): Scheme
         }),
   }
 }
-export const schemes = families.flatMap(([n, d, l]) => [
-  makeScheme(n, d, false),
-  makeScheme(n, l, true),
-])
+export const schemes = [
+  ...families.flatMap(([n, d, l]) => [makeScheme(n, d, false), makeScheme(n, l, true)]),
+  ...Object.entries(editions).flatMap(([name, pair]) =>
+    pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
+  ),
+]
 export const isLight = (s: Pick<Settings, 'page'>) => luminance(s.page) > 0.45
 export const customName = 'Генератор'
 export const pack = (theme: Record<Color, string>) => keys.map((k) => theme[k].slice(1)).join('')
@@ -186,7 +204,8 @@ const author = {
   gap: 20,
   historyMode: 'С обложками',
   socialMode: 'С именами',
-  extrasMode: 'Ссылки',
+  clubMode: 'Как друзья',
+  extrasMode: 'По шаблону',
 } as const
 export const defaults: Settings = {
   ...(Object.fromEntries(Object.keys(blocks).map((k) => [k, k !== 'sticky'])) as Record<
@@ -278,6 +297,7 @@ export function parseSettings(raw: string): Settings {
     'homeSize',
     'horizon',
     'coverFit',
+    'clubMode',
     'coverGradient',
     'coverDim',
   ] as const)

@@ -1,3 +1,5 @@
+import { ProfileFeed } from './Conversation'
+import { useSample } from './Sample'
 import { avatar, pic, poster, titles, badge } from './data'
 
 const events = [
@@ -6,7 +8,15 @@ const events = [
   ['Тайтл 03', 'Выставлена оценка 8', 'Вчера'],
 ]
 function Stats({ anime = false }: { anime?: boolean }) {
-  const values = anime ? [32, 6, 124, 9, 8] : [18, 3, 54, 2, 4]
+  const sample = useSample()
+  const values =
+    sample === 1
+      ? anime
+        ? [4, 0, 11, 1, 1]
+        : [0, 0, 3, 0, 0]
+      : anime
+        ? [32, 6, 124, 9, 8]
+        : [18, 3, 54, 2, 4]
   const labels = [
     'Запланировано',
     anime ? 'Смотрю' : 'Читаю',
@@ -20,13 +30,15 @@ function Stats({ anime = false }: { anime?: boolean }) {
       <a className="title" tabIndex={0} data-jump={anime ? 'list' : 'mangaList'}>
         Список {anime ? 'аниме' : 'манги'}
       </a>
-      <div className="compatibility">
-        <a data-jump={anime ? 'list' : 'mangaList'} title="Совместимость списков">
-          <span className="text full">Полная совместимость</span>
-          <span className="text">&nbsp;</span>
-          <span className="rate">{anime ? 87 : 74}</span>
-        </a>
-      </div>
+      {!sample && (
+        <div className="compatibility">
+          <a data-jump={anime ? 'list' : 'mangaList'} title="Совместимость списков">
+            <span className="text full">Полная совместимость</span>
+            <span className="text">&nbsp;</span>
+            <span className="rate">{anime ? 87 : 74}</span>
+          </a>
+        </div>
+      )}
       <div className="bar">
         {['first', 'second', 'third'].map((cls, i) => (
           <div
@@ -37,25 +49,31 @@ function Stats({ anime = false }: { anime?: boolean }) {
         ))}
       </div>
       <div className="stat_names" data-edit="blocks" data-field="statusCards">
-        {labels.map((label, i) => (
-          <div key={label} className="stat_name" data-type={types[i]}>
-            <a tabIndex={0} data-jump={anime ? 'list' : 'mangaList'}>
-              {label} <span className="size">{values[i]}</span>
-            </a>
-          </div>
-        ))}
+        {sample !== 2 &&
+          labels.map(
+            (label, i) =>
+              values[i] > 0 && (
+                <div key={label} className="stat_name" data-type={types[i]}>
+                  <a tabIndex={0} data-jump={anime ? 'list' : 'mangaList'}>
+                    {label} <span className="size">{values[i]}</span>
+                  </a>
+                </div>
+              ),
+          )}
       </div>
     </div>
   )
 }
 function Recent() {
+  const sample = useSample()
+  if (sample === 2) return null
   return (
     <div className="c-history x3" data-edit="blocks" data-field="historyMode">
       <div className="subheadline">
         <a data-jump="history">История</a>
       </div>
       <div>
-        {events.map(([title, desc, day], i) => (
+        {events.slice(0, sample ? 1 : 3).map(([title, desc, day], i) => (
           <div className="entry" key={title}>
             <a>
               <div className="image-name">
@@ -72,16 +90,29 @@ function Recent() {
   )
 }
 function Activity() {
+  const sample = useSample()
   return (
     <div className="c-column c-left">
       <div className="lifetime b-stats_bar" data-edit="blocks" data-field="lifetime">
         <div className="title">
-          <div className="value">3 месяца и 5 дней</div>
-          <div className="label">Время за аниме и мангой</div>
+          {sample === 2 ? (
+            'Нет данных о времени просмотра'
+          ) : (
+            <>
+              <div className="value">{sample ? '1 неделя' : '3 месяца и 5 дней'}</div>
+              <div className="label">Время за аниме и мангой</div>
+            </>
+          )}
         </div>
         <div className="bar">
-          <div className="first" style={{ width: '94%' }} />
-          <div className="third" style={{ width: '6%' }} />
+          <div
+            className="first"
+            style={{ width: sample === 2 ? '0%' : sample === 1 ? '7%' : '94%' }}
+          />
+          <div
+            className="third"
+            style={{ width: sample === 2 ? '100%' : sample === 1 ? '93%' : '6%' }}
+          />
         </div>
         <div className="times">
           {['1 неделя', '1 месяц', '3 месяца', '6 месяцев', '1 год'].map((t) => (
@@ -93,41 +124,62 @@ function Activity() {
       </div>
       <div className="activity" data-edit="blocks" data-field="activity">
         <div className="title">Активность на сайте</div>
-        <div className="graph x34">
-          {[
-            28, 38, 18, 44, 74, 52, 21, 28, 40, 46, 22, 32, 55, 80, 62, 45, 34, 25, 61, 72, 48, 62,
-            88, 92, 55, 37, 48, 22, 66, 34, 59, 80,
-          ].map((v, i) => (
-            <div className="line" key={i}>
-              <div className="bar-container">
-                <div className="bar" style={{ height: v + '%' }} />
+        {sample === 2 ? (
+          <div className="b-nothing_here">Нет данных об активности</div>
+        ) : (
+          <div className="graph x34">
+            {(sample
+              ? [100]
+              : [
+                  28, 38, 18, 44, 74, 52, 21, 28, 40, 46, 22, 32, 55, 80, 62, 45, 34, 25, 61, 72,
+                  48, 62, 88, 92, 55, 37, 48, 22, 66, 34, 59, 80,
+                ]
+            ).map((v, i) => (
+              <div className="line" key={i}>
+                <div className="bar-container">
+                  <div className="bar" style={{ height: v + '%' }} />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )
 }
 function Social() {
+  const sample = useSample()
   return (
     <div className="cc-2a">
       {['Друзья', 'Клубы'].map((title, i) => (
-        <div key={title} className="c-column" data-edit="blocks" data-field="socialMode">
+        <div
+          key={title}
+          className="c-column"
+          data-edit="blocks"
+          data-field={i ? 'clubMode' : 'socialMode'}
+        >
           <div className="subheadline">
             <a data-jump={i ? 'myClubs' : 'friends'}>{title}</a>
           </div>
           <div className={i ? 'b-clubs' : 'cc-friends'}>
-            {(i
-              ? ['Мастерская анимации', 'Клуб любителей музыки из аниме и игр']
-              : ['Друг 01', 'Друг 02', 'Друг 03']
-            ).map((name, n) => (
-              <div key={name} className={i ? 'b-club' : 'b-user'}>
-                <a title={name}>
-                  <img alt={name} src={pic(i + n * 2)} />
-                </a>
+            {sample === 2 || (sample === 1 && i === 1) ? (
+              <div className="b-nothing_here">
+                {i ? 'Не состоит ни в одном из клубов' : 'Пока нет друзей'}
               </div>
-            ))}
+            ) : (
+              (i
+                ? ['Мастерская анимации', 'Клуб любителей музыки из аниме и игр']
+                : ['Друг 01', 'Друг 02', 'Друг 03']
+              )
+                .slice(0, sample ? 1 : undefined)
+                .map((name, n) => (
+                  <div key={name} className={i ? 'b-club' : 'b-user'}>
+                    <a title={name}>
+                      <img alt={name} src={pic(i + n * 2)} />
+                    </a>
+                  </div>
+                ))
+            )}
           </div>
         </div>
       ))}
@@ -136,6 +188,7 @@ function Social() {
 }
 
 export function Profile() {
+  const sample = useSample()
   const name = 'Пользователь'
   return (
     <div>
@@ -169,19 +222,23 @@ export function Profile() {
                 <a data-jump="favourites">Избранное</a>
               </div>
               <div className="cc-favourites">
-                {titles.map(([id, name]) => (
-                  <article key={id} className="c-column b-catalog_entry">
-                    <a className="cover" title={name} data-jump="title">
-                      <span className="image-decor">
-                        <span className="image-cutter">
-                          <picture>
-                            <img src={poster(id)} alt={name} />
-                          </picture>
+                {sample === 2 ? (
+                  <div className="b-nothing_here">Пока ничего нет</div>
+                ) : (
+                  titles.slice(0, sample ? 2 : undefined).map(([id, name]) => (
+                    <article key={id} className="c-column b-catalog_entry">
+                      <a className="cover" title={name} data-jump="title">
+                        <span className="image-decor">
+                          <span className="image-cutter">
+                            <picture>
+                              <img src={poster(id)} alt={name} />
+                            </picture>
+                          </span>
                         </span>
-                      </span>
-                    </a>
-                  </article>
-                ))}
+                      </a>
+                    </article>
+                  ))
+                )}
               </div>
             </div>
           </div>
@@ -195,32 +252,36 @@ export function Profile() {
               <div key={name} className="c-column">
                 <div className="header">
                   <div className="title">{name}</div>
-                  {i > 1 && (
+                  {!sample && i > 1 && (
                     <a className="size" data-jump="achievements">
                       {i === 2 ? '8 / 42' : '4 / 16'}
                     </a>
                   )}
                 </div>
-                <div
-                  className={
-                    ['cc-achievements', 'cc-achievements', 'cc-franchises', 'cc-authors'][i]
-                  }
-                >
-                  {[0, 1, 2, 3].map((n) => (
-                    <div key={n} className="b-achievement is-badge">
-                      <div className="c-image">
-                        <div className="inner">
-                          <a data-jump="achievements">
-                            <div className="border" />
-                            <img src={badge(i + n)} alt="" />
-                          </a>
+                {sample && (i > 0 || sample === 2) ? (
+                  <p className="b-nothing_here">Нет достижений</p>
+                ) : (
+                  <div
+                    className={
+                      ['cc-achievements', 'cc-achievements', 'cc-franchises', 'cc-authors'][i]
+                    }
+                  >
+                    {[0, 1, 2, 3].map((n) => (
+                      <div key={n} className="b-achievement is-badge">
+                        <div className="c-image">
+                          <div className="inner">
+                            <a data-jump="achievements">
+                              <div className="border" />
+                              <img src={badge(i + n)} alt="" />
+                            </a>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            ))}{' '}
+            ))}
           </div>
         </div>
         <div className="block about" data-edit="blocks" data-field="about">
@@ -233,65 +294,7 @@ export function Profile() {
             собираю то, к чему хочется вернуться.
           </div>
         </div>
-        <div className="block" data-edit="blocks" data-field="comments">
-          <div className="subheadline" id="comments-head">
-            <a href="#feed">Лента</a>
-          </div>
-          <div data-dynamic="topic" className="b-topic">
-            <div className="b-comments" tabIndex={0} aria-label="Комментарии профиля" role="region">
-              {[
-                'Какой тайтл из списка посоветуешь посмотреть первым?',
-                'Я бы начал со второго. В нём всего двенадцать серий.',
-                'Спасибо! Добавил в планы на выходные.',
-                'Ещё советую посмотреть короткометражку из той же подборки.',
-                'А в каком порядке лучше смотреть?',
-                'Сначала сериал, затем короткометражку.',
-                'Можно добавить эту подборку в избранное?',
-                'Да, нажми на закладку в шапке подборки.',
-                'Нашёл, спасибо!',
-              ].map((body, i) => (
-                <div key={i} className="b-comment">
-                  <div className="inner">
-                    <header>
-                      <span className="linkeable">
-                        <img src={avatar} alt="" />
-                      </span>
-                      <div className="name-date">
-                        <a className="name">{i % 2 ? 'Пользователь' : 'Гость'}</a>
-                        <span className="time">
-                          <time>{'Сегодня в 12:' + (15 + i * 5)}</time>
-                        </span>
-                      </div>
-                    </header>
-                    <div className="body">{body}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="editor-container">
-            <div className="subheadline">Твой комментарий</div>
-            <div className="b-shiki_editor">
-              <div className="editor-controls">
-                <b>Ж</b>
-                <i>К</i>
-                <u>Ч</u>
-                <span>Цитата</span>
-                <span>Предпросмотр</span>
-              </div>
-              <textarea
-                placeholder="Напишите комментарий…"
-                readOnly
-                aria-label="Пример поля комментария"
-              />
-              <div className="b-buttons">
-                <button disabled className="b-button">
-                  Написать
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ProfileFeed />
       </div>
     </div>
   )

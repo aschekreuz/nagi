@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    g { fill: #171B1F }
+    .glint { fill: #14999F }
+    @media (prefers-color-scheme: dark) {
+      g { fill: #F2F4F5 }
+      .glint { fill: #79E5E5 }
+    }
+  </style>
+  <defs><clipPath id="disc"><circle cx="24" cy="24" r="20"/></clipPath></defs>
+  <g clip-path="url(#disc)">
+    <path d="M0 0H48V21H34L25 12L12 25H0Z"/>
+    <path d="M0 30H14L25 19L32 26H48V33H29L25 29L17 37H0Z"/>
+    <path d="M0 42H19L25 36L27 38H48V48H0Z"/>
+    <path class="glint" d="M37 26H48V33H37Z"/>
+  </g>
+</svg>

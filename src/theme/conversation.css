@@ -1,0 +1,379 @@
+/* A shared reading column. Shikimori keeps ownership of moderation tools,
+   unread markers, quoted content, truncation and the editing lifecycle. */
+body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
+  --n-face: 38px;
+  --n-indent: calc(var(--n-face) + 13px);
+  position: relative;
+  min-width: 0;
+  box-sizing: border-box;
+  & > header {
+    position: relative;
+    display: flow-root;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    background: none;
+    border: none;
+    & > :is(.linkeable, a):has(> img) {
+      display: block;
+      width: var(--n-face);
+      height: var(--n-face);
+      position: absolute;
+      inset: 1px auto auto 0;
+      float: none;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+    }
+    & > :is(.linkeable, a) > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      float: none;
+      border-radius: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    &:has(> :is(.linkeable, a) > img) {
+      padding-inline-start: var(--n-indent);
+    }
+    & > .name-date {
+      display: flex;
+      flex-flow: row wrap;
+      gap: 3px 11px;
+      align-items: baseline;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      float: none;
+      line-height: 1.45;
+      overflow: visible;
+      white-space: normal;
+      & a.name {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        white-space: normal;
+        font: 730 14px/1.45 var(--font-main);
+        color: var(--m-text);
+        &:is(:hover, :focus-visible) {
+          color: var(--m-accent);
+        }
+      }
+      & :is(.time, time) {
+        color: var(--m-muted);
+        margin: 0;
+        white-space: normal;
+        font: 510 11.5px/1.5 var(--font-main);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+  }
+  & > .body {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    color: var(--m-text);
+    font: 500 14px/1.62 var(--font-main);
+    padding: 0;
+    margin: 5px 0 0 !important;
+    & :is(img, video, iframe) {
+      max-width: 100%;
+    }
+    & img:not(.smiley, .b-smiley) {
+      height: auto;
+    }
+    & pre {
+      overflow: auto;
+    }
+    & :is(.b-quote, .b-quote-v2, blockquote) {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+      margin: 7px 0;
+      padding: 9px 13px;
+      border: 0;
+      border-left: 3px solid var(--m-accent);
+      background: var(--n-tint);
+      border-radius: 3px 11px 11px 3px;
+      color: var(--m-text);
+    }
+    & .b-mention {
+      color: var(--m-accent);
+      font-weight: 680;
+    }
+  }
+  &:has(> header img):not(.is-editing) > .body {
+    margin-inline-start: var(--n-indent) !important;
+  }
+  & > :is(.item-quote-mobile, .item-mobile, aside.buttons, aside.markers) {
+    z-index: 2;
+  }
+  &:not(.is-editing, .is-moderating) > aside:is(.buttons, .markers) {
+    float: right;
+    position: relative;
+    inset: auto;
+    margin: 0 0 4px 8px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  @media (max-width: 1023px) {
+    & > :is(.item-mobile, .item-quote-mobile) {
+      top: 0;
+    }
+    & > .item-quote-mobile {
+      right: 38px;
+    }
+    &:has(> .item-mobile) > header {
+      padding-right: 40px;
+    }
+    &:has(> .item-quote-mobile) > header {
+      padding-right: 78px;
+    }
+    &:not(.is-editing, .is-moderating) > aside.markers {
+      float: none;
+      margin: 0;
+      max-width: calc(100% - 86px);
+    }
+  }
+  @media (max-width: 600px) {
+    --n-face: 34px;
+    --n-indent: 44px;
+    & > header {
+      min-height: 36px;
+      & > .name-date {
+        display: block;
+      }
+      & > .name-date > .time {
+        display: block;
+      }
+    }
+    &:has(> header img):not(.is-editing) > .body {
+      margin: 9px 0 0 !important;
+      line-height: 1.55;
+    }
+  }
+}
+body .l-page .b-comments > .b-comment:not(.tooltipped, .aside-expanded) {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  border-radius: 0;
+  padding: 15px 3px;
+  margin: 0;
+  & > .inner {
+    min-height: 42px;
+  }
+  &:has(> .inner > .markers .b-new_marker.active:not(.off)) .name-date > .name::after {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin: 0 0 2px 8px;
+    background: var(--m-accent);
+  }
+  & > .inner > .body {
+    max-width: 80ch;
+  }
+  & > .inner > header .name-date > a.name {
+    color: var(--m-accent);
+  }
+  @media (max-width: 600px) {
+    & > .inner > .body:not(:empty) {
+      padding: 10px 12px;
+      background: color-mix(in srgb, var(--m-text) 5%, transparent);
+      border-radius: 4px 14px 14px 14px;
+    }
+  }
+}
+body#profiles_show.p-profiles-show .l-page .profile-content {
+  & > .block:has(> [data-dynamic='topic'], > .b-comments, > .b-topic, > #comments-head) {
+    --n-feed-space: clamp(12px, 1.9vw, 24px);
+    & > .subheadline {
+      font: 750 19px/1.4 var(--font-main);
+      letter-spacing: -0.03em;
+      min-height: 32px;
+      &::before {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    & .b-comments {
+      scrollbar-gutter: auto;
+      padding: 0 6px 0 0;
+      & > .b-comment:not(.tooltipped) {
+        padding: 14px 0;
+        & > .inner > .body {
+          font-size: 14px;
+        }
+        @media (min-width: 601px) {
+          &:has(+ .b-comment):has(> .inner > header img)::before {
+            content: '';
+            position: absolute;
+            inset: 62px auto -5px 18px;
+            width: 2px;
+            background: var(--m-line);
+            border-radius: 1px;
+            pointer-events: none;
+          }
+        }
+      }
+      & > .b-nothing_here {
+        padding: 12px 0;
+        margin: 0;
+        color: var(--m-muted);
+      }
+    }
+    @media (max-width: 600px) {
+      & > .subheadline {
+        font-size: 17px;
+        padding-bottom: 4px;
+      }
+      & .b-comments {
+        padding-right: 0;
+      }
+      & .b-comments > .b-comment:not(.tooltipped) {
+        padding: 13px 0 11px;
+      }
+    }
+  }
+}
+body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-index)
+  .l-page
+  .editor-container:not(.b-shiki_editor-v2 *) {
+  min-width: 0;
+  max-width: 100%;
+  & > .subheadline {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-transform: none;
+    color: var(--m-muted);
+    font: 600 12px/1.5 var(--font-main);
+  }
+  & :is(.b-shiki_editor, .b-shiki_editor-v2) {
+    --n-writing: color-mix(in srgb, var(--m-page) 66%, var(--m-card));
+    background: none;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    & :is(.editor-controls, .menubar),
+    & > .controls {
+      background: var(--n-writing) !important;
+      border: 0 !important;
+      border-radius: 13px 13px 0 0;
+      color: var(--m-muted);
+      margin: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      min-height: 35px;
+      height: auto;
+    }
+    & :is(.ProseMirror, textarea:not(.CodeMirror *), .prose-mirror, .editor-container > .preview) {
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      padding: 11px 14px;
+      color: var(--m-text) !important;
+      background: var(--n-writing) !important;
+      border: 0 !important;
+      border-radius: 0 0 13px 13px;
+      min-height: 64px;
+      max-height: clamp(70px, 22dvh, 210px);
+      overflow: auto;
+      resize: vertical;
+      font: 500 14px/1.55 var(--font-main);
+      &:focus-visible {
+        outline: 2px solid var(--n-stroke);
+        outline-offset: -2px;
+      }
+    }
+    & textarea:not(.CodeMirror *) {
+      height: clamp(66px, 10dvh, 100px);
+    }
+    & > .body,
+    & .editor-container {
+      margin: 0;
+      border: none;
+      padding: 0;
+      min-width: 0;
+    }
+    & :is(.b-buttons, footer) {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: none;
+      margin: 10px 0 0;
+      padding: 0;
+      min-height: 36px;
+    }
+    & :is(.b-button, input[type='submit'], button[type='submit']) {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      border: none;
+      border-radius: 11px;
+      color: var(--m-on);
+      background: var(--m-accent);
+      padding: 8px 16px;
+      font: 730 13px/1.4 var(--font-main);
+      &:hover {
+        background: var(--m-hover);
+      }
+    }
+    & .hide,
+    & .cancel {
+      color: var(--m-muted);
+    }
+    @media (max-width: 600px) {
+      & :is(.editor-controls, .menubar),
+      & > .controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        & > * {
+          flex-shrink: 0;
+        }
+      }
+      & :is(.ProseMirror, textarea:not(.CodeMirror *), .prose-mirror) {
+        font-size: 16px;
+        min-height: 55px;
+      }
+      & textarea:not(.CodeMirror *) {
+        height: 66px;
+      }
+      & :is(.b-button, input[type='submit']) {
+        min-height: 40px;
+      }
+    }
+  }
+}
+
+/* A side search tab should not intercept a tap while composing. */
+@media (max-width: 767px) {
+  body:has(.l-page .editor-container:focus-within)
+    .l-top_menu-v2:not(.is-fullscreen-mode)
+    > .menu-icon.search.mobile {
+    opacity: var(--n-writing-search, 0);
+    pointer-events: var(--n-writing-target, none);
+  }
+}

@@ -36,6 +36,15 @@ try {
     defaults,
     {
       ...defaults,
+      ...schemes.find((s) => s.scheme === 'Маскот'),
+      socialMode: 'Портреты',
+      clubMode: 'Список',
+      historyMode: 'Хронология',
+      order: 'banner,social,comments,stats,history,activity,favorites,badges',
+      mobileOrder: 'banner,favorites,badges,stats,social,history,activity,comments',
+    },
+    {
+      ...defaults,
       ...schemes[5],
       cover: 'https://demo.test/banner.jpg',
       coverDim: 10,

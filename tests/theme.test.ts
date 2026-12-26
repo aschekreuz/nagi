@@ -166,7 +166,7 @@ test('Desktop and phone orders are independent even before the first phone edit'
     assert.throws(() => parseSettings(JSON.stringify({ ...s, ...bad })))
 })
 test('Existing compact projects retain settings without exposing the retired template', () => {
-  assert.equal(schemes.length, 24)
+  assert.equal(schemes.length, 30)
   const old = {
     ...defaults,
     template: 'Компактный',

@@ -6,7 +6,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
   & > .c-column:has(> .cc-friends, > .b-clubs) {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-self: stretch;
+    justify-content: flex-start;
     align-items: stretch;
     gap: 12px;
     padding: 15px 16px;
@@ -24,6 +25,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       width: 100%;
       justify-content: flex-start;
       gap: 8px;
+      max-height: 148px;
+      flex-wrap: wrap;
+      overflow: auto;
       scroll-padding-inline: 1px;
     }
     & > :is(.cc-friends, .b-clubs) > :is(.b-user, .b-club) > a {

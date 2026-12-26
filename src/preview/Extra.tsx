@@ -1,8 +1,10 @@
+import { Achievements } from './Achievements'
+import { Mail } from './Conversation'
 import { useState, type ReactNode } from 'react'
 import { pageLabel, type Page } from '../ui/tools'
 import { ClubDirectory, Forum, RailButton } from './Community'
 import { Entries, Hot, Home } from './Home'
-import { avatar, poster, titles } from './data'
+import { avatar, portrait, poster, titles } from './data'
 const forum: Partial<Record<Page, string[]>> = {
   forum: [
     'Обсуждение нового сезона',
@@ -289,17 +291,22 @@ function People({ page }: { page: Page }) {
     return (
       <div className="cc-8 b-search-results">
         {titles.map(([i]) => (
-          <article className="c-column b-catalog_entry" key={i}>
-            <div className="cover">
+          <article
+            className={
+              'c-column b-catalog_entry ' + (page === 'characters' ? 'c-character' : 'c-person')
+            }
+            key={i}
+          >
+            <a className="cover">
               <span className="image-decor">
                 <span className="image-cutter">
-                  <img src={avatar} alt="" />
+                  <img src={page === 'characters' ? portrait(i - 1) : avatar} alt="" />
                 </span>
               </span>
-              <a className="title">
+              <span className="title">
                 {page === 'people' ? 'Автор' : 'Персонаж'} {i}
-              </a>
-            </div>
+              </span>
+            </a>
           </article>
         ))}
       </div>
@@ -388,23 +395,17 @@ function Related({ page }: { page: Page }) {
     </Split>
   )
 }
-function Account({ page }: { page: Page }) {
+function SettingsPage() {
   const [tab, setTab] = useState(0)
-  const mail = page === 'mail'
-  const tabs = mail
-    ? ['Почта', 'Новости', 'Уведомления']
-    : ['Аккаунт', 'Профиль', 'Внешний вид', 'Списки', 'Уведомления', 'Прочее']
+  const tabs = ['Аккаунт', 'Профиль', 'Внешний вид', 'Списки', 'Уведомления', 'Прочее']
+  const routes = ['account', 'profile', 'styles', 'list', 'notifications', 'misc']
   return (
     <div className="block">
       <div className="b-options-floated">
         {tabs.map((name, i) => (
           <a
             key={name}
-            href={
-              mail
-                ? '#' + i
-                : '/edit/' + ['account', 'profile', 'styles', 'list', 'notifications', 'misc'][i]
-            }
+            href={'/edit/' + routes[i]}
             className={i === tab ? 'selected' : ''}
             onClick={(e) => {
               e.preventDefault()
@@ -417,40 +418,15 @@ function Account({ page }: { page: Page }) {
         ))}
       </div>
       <h2 className="subheadline">{tabs[tab]}</h2>
-      <div
-        className={
-          mail
-            ? 'messages'
-            : 'edit-page ' + ['account', 'profile', 'styles', 'list', 'notifications', 'misc'][tab]
-        }
-      >
-        {mail
-          ? titles.slice(0, 4).map(([id]) => (
-              <article key={id} className="b-message">
-                <div className="inner">
-                  <header>
-                    <span className="linkeable">
-                      <img src={avatar} alt="" />
-                    </span>
-                    <div className="name-date">
-                      <a className="name">Пользователь {id}</a>
-                      <span className="time">Сегодня</span>
-                    </div>
-                  </header>
-                  <div className="body">
-                    {['Новое сообщение', 'Новости клуба', 'Добавил вас в друзья.'][tab]}
-                  </div>
-                </div>
-              </article>
-            ))
-          : settingsRows[tab].map((t, i) => (
-              <div className="b-input" key={t}>
-                <label>
-                  {t}
-                  <input value={i ? 'По умолчанию' : 'Пользователь'} readOnly />
-                </label>
-              </div>
-            ))}
+      <div className={'edit-page ' + routes[tab]}>
+        {settingsRows[tab].map((t, i) => (
+          <div className="b-input" key={t}>
+            <label>
+              {t}
+              <input value={i ? 'По умолчанию' : 'Пользователь'} readOnly />
+            </label>
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -461,7 +437,7 @@ function Section({ page }: { page: Page }) {
   if (['characters', 'people', 'users', 'friends'].includes(page)) return <People page={page} />
   if (['related', 'staff', 'chronology'].includes(page)) return <Related page={page} />
   if (page === 'myClubs') return <ClubDirectory mine />
-  if (page === 'settings' || page === 'mail') return <Account page={page} />
+  if (page === 'settings') return <SettingsPage />
   if (page === 'history')
     return (
       <div className="block">
@@ -502,34 +478,7 @@ function Section({ page }: { page: Page }) {
         </div>
       ),
     )
-  if (page === 'achievements')
-    return (
-      <div className="block">
-        <div className="block2">
-          <h2 className="headline">Достижения в аниме</h2>
-          <div className="cc-achievements">
-            {titles.slice(0, 6).map(([id]) => (
-              <div key={id} className="b-achievement">
-                <div className="c-about">
-                  <a className="title">Награда {id}</a>
-                  <div className="percent">{id * 14}%</div>
-                  <div className="progress">
-                    <div className="bar" style={{ width: id * 14 + '%' }} />
-                  </div>
-                </div>
-                <div className="c-image">
-                  <div className="inner">
-                    <a>
-                      <img src={poster(id)} alt="" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
+  if (page === 'achievements') return <Achievements />
   if (page === 'contests')
     return (
       <div className="contests">
@@ -567,6 +516,7 @@ function Section({ page }: { page: Page }) {
   )
 }
 export function Extra({ page, signed }: { page: Page; signed: boolean }) {
+  if (page === 'mail') return <Mail />
   if (page === 'home') return <Home signed={signed} />
   if (page === 'forum') return <Forum />
   if (page === 'clubs') return <ClubDirectory />

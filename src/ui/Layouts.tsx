@@ -1,3 +1,4 @@
+import { SampleControl } from '../preview/Sample'
 import { Check, Monitor, Move, Smartphone } from 'lucide-react'
 import {
   applyLayout,
@@ -34,6 +35,7 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
           ? 'До 767 пикселей. Порядок на ПК сохранится.'
           : 'От 768 пикселей, включая планшеты. Порядок на телефоне сохранится.'}
       </p>
+      <SampleControl />
       <div className="layout-options">
         {layouts.map((layout) => {
           const patch = applyLayout(s, mobile, layout)
@@ -62,7 +64,19 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
               </span>
               <span className="layout-label">
                 {layout.name}
-                <small>{layout.note}</small>
+                <small>
+                  {mobile
+                    ? {
+                        classic: 'Сначала списки и контакты',
+                        time: 'График сразу под обложкой',
+                        history: 'Последние записи наверху',
+                        gallery: 'Постеры и награды наверху',
+                        circle: 'Контакты и лента наверху',
+                      }[layout.id]
+                    : layout.id === 'classic' && s.grouping === 'Два списка'
+                      ? 'Сначала оба списка'
+                      : layout.note}
+                </small>
               </span>
               {active === layout && <Check size={16} aria-hidden="true" />}
             </button>
@@ -70,8 +84,17 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
         })}
       </div>
       <div className="layout-info" aria-live="polite">
-        {active ? 'По умолчанию — ' + base.name : 'Свой порядок'}
+        {active
+          ? active.id === 'gallery' && s.extrasMode === 'Ссылки'
+            ? 'Включите «По шаблону» в блоках профиля, чтобы раскрыть витрину.'
+            : 'По умолчанию — ' + base.name
+          : 'Свой порядок'}
       </div>
+      {active?.id === 'gallery' && s.extrasMode === 'Ссылки' && (
+        <button className="link" onClick={() => change({ extrasMode: 'По шаблону' })}>
+          Раскрыть витрину по шаблону
+        </button>
+      )}
       <button className="manual-order" onClick={arrange}>
         <Move size={15} />
         Переместить блоки

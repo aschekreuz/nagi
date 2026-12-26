@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, ChevronRight, Info, Heart, X } from 'lucide-react'
-import { avatar, poster, titles } from './data'
+import { portrait, poster, titles } from './data'
 const synopsis =
   'Здесь будет краткое описание тайтла. Текст подстраивается под ширину страницы и выбранный шрифт.'
 export function Title({ type }: { type: string }) {
@@ -99,12 +99,12 @@ export function Title({ type }: { type: string }) {
             <div className="c-characters" data-edit="content" data-field="titleCast">
               <div className="subheadline">Персонажи</div>
               <div className="cc">
-                {['Персонаж 1', 'Персонаж 2', 'Персонаж 3', 'Персонаж 4'].map((name, i) => (
+                {['Хару', 'Аои', 'Рин', 'Сора'].map((name, i) => (
                   <article key={name} className="b-catalog_entry c-character">
                     <a className="cover">
                       <span className="image-decor">
                         <span className="image-cutter">
-                          <img src={avatar} alt={name} />
+                          <img src={portrait(i)} alt={name} />
                         </span>
                       </span>
                       <span className="title">{name}</span>

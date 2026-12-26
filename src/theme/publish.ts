@@ -2,7 +2,7 @@ import { release } from './release.ts'
 import { horizon } from './horizon.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
-import { profileRows } from './rows.ts'
+import { expanded, profileRows } from './rows.ts'
 import { surfaces } from './surfaces.ts'
 
 // These paths are part of the installed CSS. Keep them stable across releases.
@@ -31,6 +31,10 @@ export function assets(read: (name: string) => string) {
       'statistics',
       'site',
       'recommendations',
+      'conversation',
+      'mail',
+      'achievements',
+      'characters',
     ].map(read),
     ...baseRules,
   ]
@@ -49,7 +53,7 @@ export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['theme.css']
   if (s.searchMode === 'В меню') files.push('search.css')
-  if (s.extrasMode === 'Карточки') files.push('gallery.css')
+  if (expanded(s, false) || expanded(s, true)) files.push('gallery.css')
   if (s.contacts === 'Раздельно') files.push('split.css')
   else if (s.friends && s.clubs) files.push('swipe.css')
   if (s.motion) files.push('motion.css')

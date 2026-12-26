@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Sun, Moon, Shuffle, Check } from 'lucide-react'
 import {
   schemes,
-  customColors,
+  schemeOf,
   isLight,
   fromSeed,
   generatedName,
@@ -20,7 +20,26 @@ export function Palette({ openCover, ...editor }: Editor & { openCover: () => vo
   useEffect(() => {
     if (s.scheme !== customName) setSeed(s.accent)
   }, [s.scheme, s.accent])
-  const custom = customColors(s)
+  const current = schemeOf(s)
+  const bases = [
+    { name: 'По схеме', page: current.page, card: current.card, header: current.header },
+    ...(light
+      ? [
+          { name: 'Бумага', page: '#f2eadc', card: '#fffdf7', header: '#ece1d1' },
+          { name: 'Фарфор', page: '#e7edf5', card: '#fbfcff', header: '#dee7f2' },
+          { name: 'Мел', page: '#efefef', card: '#ffffff', header: '#e4e4e4' },
+        ]
+      : [
+          { name: 'Кофе', page: '#171310', card: '#251e1a', header: '#2e2521' },
+          { name: 'Ночь', page: '#0c1020', card: '#171e31', header: '#1c263d' },
+          { name: 'OLED', page: '#000000', card: '#101012', header: '#18181c' },
+        ]),
+  ]
+  const baseIndex = bases.findIndex(
+    (b) => b.page === s.page && b.card === s.card && b.header === s.header,
+  )
+  const custom =
+    current.accent !== s.accent || current.alt !== s.alt || current.positive !== s.positive
   function mode(target: boolean) {
     if (light === target) return
     if ([generatedName, customName].includes(s.scheme) && s.partner) {
@@ -69,6 +88,25 @@ export function Palette({ openCover, ...editor }: Editor & { openCover: () => vo
               </button>
             )
           })}
+      </div>
+      <div className="base-tones" role="group" aria-label="Основа палитры">
+        <span>
+          Основа <small>{bases[baseIndex]?.name ?? 'Своя'}</small>
+        </span>
+        {bases.map(({ name, page, card, header }, i) => (
+          <button
+            type="button"
+            key={name}
+            aria-pressed={i === baseIndex}
+            title={name}
+            aria-label={'Основа · ' + name}
+            onClick={() => change({ page, card, header })}
+          >
+            <i style={{ background: page }}>
+              <i style={{ background: card }} />
+            </i>
+          </button>
+        ))}
       </div>
       <details className="seed-box">
         <summary>Своя схема</summary>

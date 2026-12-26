@@ -124,7 +124,26 @@ async function check(engine, executablePath) {
     await page.locator('.pages button').nth(1).click()
     await record('table', ['.entries', '.mylist', '.list-lines .user_rate'])
     await page.locator('.pages button').nth(2).click()
-    await record('title', ['.c-poster', '.b-db_entry', '.b-reviews_navigation'])
+    await record('title', [
+      '.c-poster',
+      '.b-db_entry',
+      '.b-reviews_navigation',
+      '.c-character .image-cutter',
+    ])
+    for (const [label, selectors] of [
+      ['Персонажи', ['.b-catalog_entry.c-character', '.image-cutter', '.cover .title']],
+      ['Достижения', ['.cc-achievements', '.b-achievement .c-image', '.b-achievement .progress']],
+      ['Почта', ['.l-page .b-options-floated', '.b-dialog', '.b-dialog .body']],
+    ]) {
+      await page.locator('.all-pages').evaluate((el) => el.click())
+      await page
+        .locator('.directory')
+        .getByRole('button', { name: label, exact: true })
+        .evaluate((el) => el.click())
+      await record(label, selectors)
+    }
+    await by('.to_dialog').click()
+    await record('dialog', ['[data-dynamic=full_dialog] .b-message', '.b-shiki_editor textarea'])
     await page.addInitScript(
       ({ release, defaults }) => {
         localStorage.setItem(
@@ -145,7 +164,7 @@ async function check(engine, executablePath) {
     console.log(
       engine.name(),
       browser.version(),
-      'profile, keyboard, table, title and tiles passed',
+      'profile, keyboard, table, title, cast, achievements, mail and tiles passed',
     )
     return measurements
   } finally {

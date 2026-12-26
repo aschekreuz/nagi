@@ -46,3 +46,53 @@ export const badge = (i: number) =>
       '<circle cx="32" cy="27" r="15"/><path d="m23 40-4 14 13-6 13 6-4-14M27 27l4 4 7-8"/>',
     ][i % 4],
   )
+
+// Landscape emblems and paper portraits for the offline examples.
+const inks = [
+  ['#312843', '#d38fa3', '#ffddbf'],
+  ['#142e3b', '#548aa4', '#bce9e7'],
+  ['#302940', '#957baa', '#ffcead'],
+  ['#22362e', '#599576', '#f4e3b5'],
+  ['#422737', '#b66a58', '#ffd789'],
+  ['#1f2c51', '#6664b5', '#dbc9ff'],
+]
+const drawing = (size: string, content: string) =>
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}">${content}</svg>`,
+  )
+export function awardArt(i: number) {
+  const [ink, mid, lite] = inks[i % inks.length]
+  return drawing(
+    '160 80',
+    `<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${ink}"/><stop offset="1" stop-color="${mid}"/></linearGradient></defs>
+ <rect width="160" height="80" fill="url(#sky)"/>
+ <g fill="${lite}"><circle cx="80" cy="39" r="31" opacity=".17"/><circle cx="80" cy="39" r="26"/>
+ <path d="M25 14q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6m111 17q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+ <circle cx="129" cy="12" r="1"/><circle cx="45" cy="30" r=".75"/><circle cx="35" cy="16" r=".75"/></g>
+ <path fill="${mid}" d="M0 37Q48 62 91 56T160 30V80H0Z"/>
+ <path fill="${ink}" d="M0 39 15 54l8-6 19 14 26 5 39-9 12-9 6 4 22-17 13 8v36H0Z"/>
+ <path stroke="${lite}" opacity=".6" d="M8 70h56m8 0h31m-60 5h35m15-3h28m-68-8h32"/>
+ <g fill="none" stroke="${ink}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" transform="translate(57 16) scale(.72)">${motifs[(i + 2) % motifs.length]}</g>`,
+  )
+}
+export function portrait(i: number) {
+  const [ink, mid, lite] = inks[i % inks.length]
+  const hair = [
+    'M12 52C7 8 38 11 41 12q38 0 29 49l-9-17-2 8-7-22q-5 11-27 17l6-11-9 6-3 17Z',
+    'M12 72Q7 46 12 27C18 6 60 6 67 28Q76 56 70 73L57 62l3-24-9-9 3 12-22-9 2 7-11-1 1 32Z',
+    'M12 54 7 28l9 2-1-14 8 3Q41 4 60 16l12-3-4 14 7 2-10 25-6-12-5-11-20 12 4-9-16 10-2 13Z',
+  ]
+  return drawing(
+    '80 100',
+    `<rect width="80" height="100" fill="${mid}"/><circle cx="40" cy="44" r="34" fill="${lite}" opacity=".6"/>
+ <path fill="${ink}" d="M0 85 32 70V52H49V70L80 85V100H0z"/>
+ <path fill="${lite}" d="M32 58H49V72L40 86 31 72Z"/>
+ <path fill="${mid}" d="M32 59H49V65L32 71Z"/>
+ <path fill="${lite}" d="M16 33Q17 14 40 14T64 32V48L60 57 43 68 37 68 20 57 16 48Z"/>
+ <path fill="${ink}" d="${hair[i % 3]}M25 48l10 1-3 2-4 0zM55 48l-10 1 3 2 4 0z"/>
+ <path fill="none" stroke="${ink}" stroke-linecap="round" d="M38 59q2 1 5 0"/>
+ <path fill="${mid}" d="M17 76l12-8L40 86l12-18 12 9-17 19-7-10-7 10Z"/>
+ <path fill="${lite}" d="M60 75q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7"/>`,
+  )
+}

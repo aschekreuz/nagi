@@ -1,0 +1,202 @@
+/* The cast on a title page and the cast directory use the same portrait. */
+body:is(
+    .p-characters-index,
+    .p-db_entries-characters,
+    .p-mangas-characters,
+    .p-animes-characters,
+    .p-ranobe-characters,
+    .p-animes-show,
+    .p-mangas-show,
+    .p-ranobe-show
+  )
+  .l-page {
+  &
+    :is(
+      .l-content .c-characters > .cc,
+      .l-content > .block > .cc-characters,
+      .cc-8.b-search-results,
+      .cc-6,
+      .cc-entries
+    ):has(> .b-catalog_entry.c-character) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(128px, 10.2vw, 160px)), 1fr));
+    gap: clamp(14px, 1.8vw, 22px) clamp(10px, 1.4vw, 16px);
+    align-items: start;
+    margin: 0 !important;
+    padding: 0;
+    width: auto;
+    min-width: 0;
+    &::before,
+    &::after {
+      content: none;
+    }
+    & > .b-catalog_entry.c-character {
+      float: none;
+      clear: none;
+      min-width: 0;
+      max-width: none;
+      width: 100% !important;
+      height: auto;
+      margin: 0 !important;
+      padding: 0;
+    }
+    & > .b-postloader,
+    & > .b-show_more {
+      grid-column: 1/-1;
+    }
+    @media (max-width: 600px) {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 106px), 1fr));
+    }
+  }
+  &
+    :is(.l-content .c-characters, .cc-characters, .cc-8, .cc-6, .cc-entries)
+    .b-catalog_entry.c-character
+    > .cover {
+    display: flex;
+    flex-flow: column;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    text-decoration: none;
+    box-sizing: border-box;
+    & > .image-decor {
+      display: block;
+      position: relative;
+      min-width: 0;
+      max-width: none;
+      width: 100%;
+      height: auto;
+      flex: none;
+      margin: 0;
+      padding: 0;
+      background: var(--m-card);
+      border: 0;
+      border-radius: calc(var(--m-radius) * 1.45) calc(var(--m-radius) * 1.45)
+        var(--pg-control-radius) var(--pg-control-radius);
+      & > .image-cutter {
+        position: relative;
+        display: block;
+        aspect-ratio: 4/5;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        border-radius: inherit;
+        width: 100%;
+        height: auto !important;
+        max-height: none;
+        line-height: 0;
+        & picture {
+          display: contents;
+        }
+        & img {
+          position: static;
+          display: block;
+          margin: 0;
+          padding: 0;
+          opacity: 1;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          max-height: none;
+          border: 0;
+          border-radius: 0;
+          object-fit: cover;
+          object-position: 50% 24%;
+        }
+      }
+    }
+    & > .title {
+      display: block;
+      position: relative;
+      inset: auto;
+      z-index: 1;
+      margin: -9px auto 0;
+      padding: 7px 10px 8px;
+      width: fit-content;
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 95%;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+      color: var(--m-text);
+      text-align: center;
+      text-decoration: none;
+      font: 690 13px/1.35 var(--font-main);
+      background: var(--m-card);
+      border: 0;
+      border-radius: var(--pg-control-radius);
+      box-shadow: 0 -3px 12px #0001;
+      & :is(.name-ru, .name-en) {
+        color: inherit;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+    &:is(:hover, :focus-visible) {
+      background: none;
+      border: 0;
+      box-shadow: none;
+      & > .title {
+        color: var(--m-on);
+        background: var(--m-accent);
+      }
+    }
+  }
+  & .l-content .c-characters > .cc:has(> .b-catalog_entry.c-character) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+    & > .b-catalog_entry.c-character {
+      max-width: 165px;
+      justify-self: center;
+    }
+    @media (max-width: 767px) {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      scroll-snap-type: x proximity;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--m-line) transparent;
+      padding: 2px 0 7px;
+      & > .b-catalog_entry.c-character {
+        flex: 0 0 clamp(104px, 30vw, 136px);
+        scroll-snap-align: start;
+      }
+    }
+  }
+}
+/* Preserve position and image size on hover, including native poster effects. */
+body
+  .l-page
+  :is(
+    .b-catalog_entry,
+    .b-news_wall-topic,
+    .b-db_entry-poster,
+    .reco-tile,
+    .b-achievement,
+    .b-badge,
+    .b-club,
+    .b-user
+  )
+  :is(.cover, .image-decor, .image-cutter, img) {
+  scale: none !important;
+  transition-property: background-color, box-shadow, color, opacity, filter;
+}
+body
+  .l-page
+  :is(.b-catalog_entry, .b-news_wall-topic, .reco-tile, .b-achievement, .b-badge)
+  :is(.image-cutter img, .image-decor img, .c-image img) {
+  transform: none !important;
+}

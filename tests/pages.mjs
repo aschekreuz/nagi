@@ -44,6 +44,49 @@ try {
   await click('Шаблоны профиля')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')
+  const sample = page.getByLabel('Пример профиля')
+  const box = (selector) => frame.locator(selector).first().boundingBox()
+  const checkPair = async (left, right) => {
+    const a = await box(left)
+    const b = await box(right)
+    assert.ok(a && b && a.width > 0 && a.height > 0)
+    for (const key of ['width', 'y', 'height'])
+      assert.ok(Math.abs(a[key] - b[key]) <= 1, left + ' and ' + right + ' ' + key)
+  }
+  await sample.selectOption({ label: 'Мало записей' })
+  await checkPair('.c-info', '.cc-2a')
+  await checkPair('.c-history', '.cc-2>.c-left')
+  assert.equal(await frame.locator('.manga .stat_name').count(), 1)
+  assert.ok((await box('.activity .graph .line')).width <= 24)
+  await sample.selectOption({ label: 'Без записей' })
+  await checkPair('.c-info', '.cc-2a')
+  assert.equal(await frame.locator('.c-history').count(), 0)
+  assert.ok(await frame.locator('.activity>.b-nothing_here').isVisible())
+  assert.ok(Math.abs((await box('.cc-2>.c-left')).width - (await box('.c-brief')).width) < 1)
+  assert.ok(
+    await frame
+      .locator('.anime .stat_names')
+      .evaluate((e) => getComputedStyle(e, '::before').content.includes('Нет записей')),
+  )
+  await click('Коллекция')
+  assert.equal(await frame.locator('.achievements .b-nothing_here:visible').count(), 1)
+  await sample.selectOption({ label: 'Полные списки' })
+  assert.ok(await frame.locator('.cc-favourites img').first().isVisible())
+  await click('Шаблоны для телефона')
+  assert.equal(await current(), 'time')
+  assert.equal(await frame.locator('.cc-favourites img:visible').count(), 0)
+  await click('Шаблоны для ПК')
+  await click('Свой круг')
+  assert.equal(await second(), '.cc-2a')
+  await click('Классика')
+  await frame.locator('.c-lists-info').evaluate((container) => {
+    // Shikimori renders text plus a count, without a link, for private lists.
+    const first = container.querySelector('.anime .stat_name')
+    first.firstElementChild.replaceWith(...first.firstElementChild.childNodes)
+  })
+  const restricted = frame.locator('.anime .stat_name').first()
+  assert.ok(await restricted.isVisible())
+  assert.ok(await restricted.locator('.size').evaluate((e) => e.clientHeight >= 14))
   await click('Время сверху')
   assert.equal(await second(), '.cc-2>.c-left')
   await click('Шаблоны для телефона')
@@ -155,6 +198,62 @@ try {
           await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 0))
           await page.waitForTimeout(300)
         }
+      }
+      if (name === 'Почта') {
+        const nav = frame.locator('.l-page .b-options-floated>a')
+        assert.equal(await nav.count(), 3)
+        await nav.nth(1).click()
+        assert.ok(await frame.getByText('Новости клуба', { exact: true }).isVisible())
+        await nav.nth(2).click()
+        assert.ok(await frame.getByText('Уведомления сайта', { exact: true }).isVisible())
+        await nav.first().click()
+        await frame.locator('.to_dialog').first().click()
+        const messages = frame.locator('[data-dynamic=full_dialog] .b-message')
+        assert.equal(await messages.count(), 3)
+        const align = await messages.evaluateAll((items) =>
+          items.map((e) => getComputedStyle(e).alignSelf),
+        )
+        assert.deepEqual(align, ['start', 'end', 'start'])
+        const input = frame.getByLabel('Пример поля сообщения')
+        const text = '[b]Проверка[/b] ' + 'а'.repeat(170)
+        await input.fill(text)
+        await frame.getByTitle('Предпросмотр', { exact: true }).click()
+        assert.equal(await frame.locator('.preview b').innerText(), 'Проверка')
+        await frame.getByTitle('Редактировать', { exact: true }).click()
+        await frame.getByRole('button', { name: 'Отправить' }).click()
+        assert.equal(await messages.count(), 4)
+        assert.equal(await input.inputValue(), '')
+        assert.ok(await messages.last().evaluate((e) => e.scrollWidth <= e.clientWidth + 1))
+        await nav.first().click()
+        assert.equal(await frame.locator('.b-dialog .b-message b').innerText(), 'Проверка')
+      }
+      if (name === 'Достижения') {
+        const grid = frame.locator('.cc-achievements').first()
+        const columns = await grid.evaluate(
+          (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
+        )
+        assert.equal(columns, width === 320 ? 1 : 2)
+        assert.ok(
+          await grid
+            .locator('.c-image img')
+            .first()
+            .evaluate((e) => Math.abs(e.clientWidth - e.clientHeight * 2) <= 2),
+        )
+        assert.ok(
+          await grid
+            .locator('.progress .bar')
+            .first()
+            .evaluate((e) => Math.abs(e.clientWidth / e.parentElement.clientWidth - 0.76) < 0.02),
+        )
+      }
+      if (name === 'Персонажи') {
+        const picture = frame.locator('.c-character .image-cutter img').first()
+        const before = await picture.boundingBox()
+        await picture.hover()
+        const after = await picture.boundingBox()
+        assert.equal(after.width, before.width)
+        assert.equal(after.height, before.height)
+        assert.ok(await frame.locator('.c-character .title').first().isVisible())
       }
       if (name === 'О сайте') {
         assert.equal(await frame.locator('.l-page .cc-2a a.entry').count(), 6)

@@ -291,49 +291,6 @@ body:is(
   & .b-user_history-line .id {
     color: var(--m-muted);
   }
-  & .b-achievement .progress {
-    height: 6px;
-    border-radius: 3px;
-    width: 100%;
-    background: var(--m-line);
-    overflow: hidden;
-  }
-  & .b-achievement .progress .bar {
-    background: var(--m-accent);
-    height: 100%;
-  }
-  & .cc-achievements {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-    gap: 12px;
-  }
-  & .cc-achievements > .b-achievement {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 14px;
-    padding: 14px;
-    min-width: 0;
-    width: auto;
-    margin: 0;
-    background: var(--m-card);
-    border-radius: var(--pg-card-radius);
-  }
-  & .cc-achievements .c-about {
-    flex: 1;
-    min-width: 0;
-  }
-  & .cc-achievements .c-image {
-    width: 62px;
-    flex: none;
-  }
-  & .b-achievement .c-image img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 8px;
-  }
   & .b-user.detailed .image {
     width: 50px;
     height: 50px;

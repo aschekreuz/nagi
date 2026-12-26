@@ -210,14 +210,54 @@ body .l-page .sample-tabs :is([aria-pressed='true'], :hover) {
 }
 .demo-root .editor-controls {
   display: flex;
+  gap: 4px;
+  box-sizing: border-box;
   align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  padding: 9px 12px;
+  padding: 5px 8px;
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 30px;
+    min-height: 30px;
+    background: none;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  & button:last-child {
+    margin-left: auto;
+    padding-inline: 5px;
+  }
+  & button:is(:hover, [aria-pressed='true']) {
+    color: var(--m-accent);
+    background: var(--n-tint);
+  }
 }
-.demo-root .editor-controls span:last-child {
-  margin-left: auto;
+.demo-root .b-shiki_editor .preview {
+  padding: 9px 14px;
+  min-height: 66px;
+  background: var(--n-writing);
+  overflow: auto;
+  max-height: 150px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
+.demo-root .b-shiki_editor .b-buttons > span {
+  color: var(--m-muted);
+  font-size: 11px;
+}
+.demo-root :is(.b-comment, .b-message) > .inner > .body {
+  white-space: pre-line;
+}
+.demo-root .b-shiki_editor textarea {
+  cursor: text;
+}
+.demo-root .b-shiki_editor button:disabled {
+  opacity: 0.64;
+  cursor: default;
+}
+
 .demo-root .edit-page > .b-input {
   display: grid;
   max-width: 490px;
@@ -433,4 +473,12 @@ body[data-editing] [data-pointed='open'] {
   .image-cutter
   img[src^='data:image/svg+xml'] {
   background-color: color-mix(in srgb, var(--m-positive) 55%, #ecedef) !important;
+}
+
+@media (max-width: 500px) {
+  .demo-root .b-shiki_editor .editor-controls button:last-child {
+    font-size: 0;
+    gap: 0;
+    margin-right: 24px;
+  }
 }

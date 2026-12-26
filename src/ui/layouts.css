@@ -36,8 +36,8 @@
   border-color: #77616a;
 }
 .layout-options button[aria-pressed='true'] {
-  border-color: #bc8592;
-  background: #2c2229;
+  border-color: var(--accent);
+  background: var(--tint);
   color: var(--accent);
 }
 .layout-options svg {

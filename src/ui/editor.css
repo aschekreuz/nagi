@@ -149,8 +149,9 @@ button:active:not(:disabled) {
   width: calc(var(--side) - var(--pad));
   flex: none;
 }
-.brand svg {
-  color: var(--accent);
+.brand img {
+  color-scheme: dark;
+  height: auto;
 }
 .brand span {
   font:
@@ -757,7 +758,7 @@ dialog p {
     font-size: 23px;
     gap: 6px;
   }
-  .brand svg {
+  .brand img {
     width: 27px;
   }
   .actions {
@@ -866,7 +867,7 @@ dialog p {
   }
 }
 @media (max-width: 390px) {
-  .brand svg {
+  .brand img {
     width: 23px;
   }
   .actions button:is(.icon-btn, .download) {
@@ -1618,4 +1619,45 @@ dialog:has(.directory) {
 }
 .directory section:only-child {
   grid-column: 1/-1;
+}
+
+.base-tones {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 6px 12px;
+  font-size: 12px;
+  & span {
+    margin-right: auto;
+  }
+  & small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  & button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    padding: 4px;
+  }
+  & button > i {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #ffffff42;
+    display: flex;
+    justify-content: end;
+    transform: rotate(38deg);
+  }
+  & button > i > i {
+    width: 50%;
+  }
+  & button:hover {
+    background: #ffffff1a;
+  }
+  & button[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
 }
