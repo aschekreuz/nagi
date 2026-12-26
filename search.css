@@ -9,6 +9,8 @@
         :has(> .global-search .field:focus-within)
       )
     ):has(> .menu-icon.search.mobile):has(> .global-search) {
+    --n-writing-search: 1;
+    --n-writing-target: auto;
     grid-template-columns: minmax(0, 1fr) var(--pg-nav-end) minmax(0, 1fr);
     --pg-avatar-start: calc(
       (100vw + var(--pg-nav-left) - var(--pg-nav-right) + var(--pg-nav-end)) / 2 + var(--pg-nav-gap)

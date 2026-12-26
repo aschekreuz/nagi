@@ -169,7 +169,12 @@
         }
         & > .title {
           grid-area: 2/1;
-          font: 600 12px/1.4 var(--font-main);
+          font: 650 12px/1.4 var(--font-main) !important;
+          min-width: 0;
+          width: auto;
+          max-width: 100% !important;
+          text-indent: 0 !important;
+          overflow-wrap: anywhere;
           color: var(--m-muted) !important;
           gap: 6px;
         }

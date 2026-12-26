@@ -9,12 +9,12 @@ body#profiles_show.p-profiles-show .l-page {
     border: 0;
     border-radius: var(--pg-card-radius);
     background: var(--paper);
-    padding: var(--m-inset);
+    padding: var(--n-gallery-pad, var(--m-inset));
     min-width: 0;
     margin: 0;
     & > .subheadline {
       padding: 0;
-      margin: 0 0 10px;
+      margin: 0 0 var(--n-gallery-margin, 10px);
       border: 0;
       & > a {
         display: flex;
@@ -65,7 +65,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     }
   }
   & .c-right > .block .cc-favourites {
-    display: grid;
+    display: var(--n-gallery, grid) !important;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
     align-content: start;
@@ -132,7 +132,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     }
   }
   & > .achievements > .cc-2 {
-    display: grid;
+    display: var(--n-gallery, grid) !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     align-items: stretch;
@@ -280,6 +280,43 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     }
     & > .achievements > .cc-2 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Keep category links and counts. Collapse only repeated empty notices. */
+body#profiles_show.p-profiles-show .l-page .profile-content {
+  & > .achievements > .cc-2:has(.b-nothing_here):not(:has(img, .b-achievement, .b-badge, a)) {
+    margin: 0;
+    & > .c-column {
+      background: none;
+      padding: 0;
+      grid-column: 1/-1;
+      & > .header {
+        display: none;
+      }
+      &:not(:first-child) {
+        display: none;
+      }
+    }
+  }
+  & > .achievements:has(.b-nothing_here):not(:has(.cc-2 :is(img, .b-achievement, .b-badge, a))) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    & > .subheadline {
+      margin: 0;
+    }
+  }
+  & > .achievements > .cc-2 > .c-column:has(.b-nothing_here) {
+    & .b-nothing_here {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
     }
   }
 }
