@@ -270,7 +270,7 @@ export function Workspace({
             <>
               {!canMove && !full && !compare && (
                 <span className="model-note">
-                  {['mail', 'settings', 'franchise', 'reco'].includes(page)
+                  {['mail', 'settings', 'franchise', 'reco', 'moderation'].includes(page)
                     ? 'Упрощённый макет'
                     : 'Макет с условными данными'}
                 </span>

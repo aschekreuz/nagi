@@ -36,7 +36,7 @@ function Brand() {
       <svg width="35" height="35" viewBox="0 1 36 36" fill="currentColor" aria-hidden="true">
         <path d="M2 19a16 16 0 0 1 32 0c-6 2-9-5-16-2C12 20 9 23 2 19Zm0 4c7 4 11 0 16-2 7-3 10 5 16 2v4c-6 2-10-5-16-2-6 3-10 5-16 2Zm4 8c5 1 8-1 12-2 4-2 7 0 12 2-7 6-17 6-24 0Z" />
       </svg>
-      Nagi<small className="build-number">2.7</small>
+      Nagi<small className="build-number">2.8</small>
       <span>Конструктор тем</span>
     </div>
   )

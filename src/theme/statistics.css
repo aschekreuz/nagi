@@ -1,0 +1,395 @@
+/* Each .bar has a percentage width and a title set by Shikimori. Rotate
+   only its track. Labels and counts remain horizontal, including zeroes. */
+body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--m-text);
+  & > * {
+    margin: 0;
+    min-width: 0;
+    flex: none;
+  }
+  & > .block:not(.avatar),
+  & > .c-filters {
+    box-sizing: border-box;
+    padding: 16px;
+    background: var(--m-card);
+    border: 1px solid var(--m-line);
+    border-radius: var(--n-lib-radius);
+    margin: 0;
+  }
+  & > .block:has(.stat-categories) {
+    order: 3;
+  }
+  & .subheadline,
+  & .mini-charts > .block > .subheadline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--m-text);
+    font: 710 15px/1.35 var(--font-main);
+    padding: 0;
+    margin: 0 0 12px !important;
+    background: none;
+    border: 0;
+    text-transform: none;
+    &::before {
+      content: '';
+      display: block;
+      width: 17px;
+      height: 17px;
+      flex: none;
+      background: var(--m-accent);
+      mask: var(--pg-chart-icon, var(--pg-i-bookmark)) center/contain no-repeat;
+    }
+  }
+  & .stat-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 210px;
+    overflow: auto;
+    scrollbar-width: thin;
+    & a.category {
+      display: block;
+      color: var(--m-muted);
+      font: 550 12px/1.45 var(--font-main);
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      background: var(--m-raised);
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin: 0;
+      text-decoration: none;
+    }
+    & a:is(:hover, :focus-visible, .selected, .t4) {
+      color: var(--m-accent);
+      background: var(--n-tint);
+    }
+  }
+  & .mini-charts:not(.hidden, [hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+    gap: 16px;
+    & > .block {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    & > .scores {
+      grid-column: 1/-1;
+      border-bottom: 1px solid var(--m-line);
+      padding-bottom: 14px;
+    }
+    & > .types:not(:has(~ .ratings)),
+    & > .ratings:first-child {
+      grid-column: 1/-1;
+    }
+    &:not(:has(> .ratings)) #types {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 15px;
+    }
+    & .types {
+      --n-track: var(--m-alt);
+    }
+    & .ratings {
+      --n-track: var(--m-positive);
+    }
+    & :is(#types, #ratings) .line {
+      min-height: 20px;
+      margin-bottom: 8px;
+      & .x_label {
+        font-size: 11.5px;
+        color: var(--m-muted);
+        padding-right: 29px;
+      }
+      & .bar-container {
+        height: 4px;
+        background: var(--m-line);
+      }
+      & .bar-container .bar {
+        background: var(--n-track);
+        height: 4px;
+      }
+      & .bar > .value,
+      & .bar[title]::after {
+        color: var(--m-text);
+        font: 650 11px/1.4 var(--font-main);
+      }
+    }
+    & #scores.bar.simple.horizontal {
+      display: flex;
+      gap: 1px;
+      align-items: end;
+      justify-content: space-between;
+      & .line {
+        flex: 1;
+        min-width: 0;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        flex-direction: column;
+        gap: 4px;
+        & .x_label {
+          font: 650 11.5px/16px var(--font-main);
+          color: var(--m-muted);
+        }
+        & .bar-container {
+          position: absolute;
+          left: 50%;
+          bottom: 21px;
+          display: block;
+          transform-origin: 0 50%;
+          transform: translateY(50%) rotate(-90deg);
+          width: 68px;
+          height: 12px;
+          padding: 0;
+          background: var(--m-raised);
+          border-radius: 4px;
+          &::before {
+            content: none;
+          }
+          & .bar {
+            position: static;
+            height: 100%;
+            border-radius: 4px;
+            background: var(--m-accent);
+            &.s1 {
+              opacity: 0.86;
+            }
+            &.s2 {
+              opacity: 0.72;
+            }
+            &.s3 {
+              opacity: 0.56;
+            }
+            & > .value {
+              display: none !important;
+            }
+            &[title]::after {
+              content: attr(title);
+              display: block;
+              position: absolute;
+              inset: 0 auto auto 68px;
+              width: 20px;
+              height: 12px;
+              line-height: 12px;
+              transform: rotate(90deg);
+              color: var(--m-text);
+              font: 640 10px/12px var(--font-main);
+              text-align: center;
+              overflow: visible;
+            }
+          }
+        }
+        &:hover .x_label {
+          color: var(--m-accent);
+        }
+        &:hover .bar-container .bar {
+          opacity: 1;
+          background: var(--m-hover);
+        }
+      }
+    }
+  }
+  & .c-filters {
+    --link-color: var(--m-accent);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    & > .block:first-child:has(.b-list) {
+      order: 2;
+      padding-top: 14px;
+      border-top: 1px solid var(--m-line);
+      margin: 4px 0 0;
+      --pg-chart-icon: var(--pg-i-sparkles);
+      & .b-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      & li {
+        margin: 0;
+      }
+      & a {
+        display: block;
+        color: var(--m-muted);
+        font-size: 13px;
+        padding: 6px 0;
+      }
+      & a:hover {
+        color: var(--m-accent);
+      }
+    }
+    & .c-filters-head {
+      justify-content: flex-start;
+      --pg-chart-icon: var(--pg-i-sliders);
+      margin-bottom: 3px !important;
+    }
+    & .c-ms-field {
+      min-width: 0;
+      margin: 0;
+    }
+    & .c-ms-field:has([data-field='mylist']) .c-ms-title::after {
+      content: ' в списке';
+    }
+    & .c-ms-field:has([data-field='status']) .c-ms-title::after {
+      content: ' выхода';
+    }
+    & .c-ms-title {
+      color: var(--m-muted);
+      font: 600 12px/1.5 var(--font-main);
+      margin: 0 0 4px;
+    }
+    & :is(.c-ms-control, select) {
+      width: 100%;
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--m-line);
+      color: var(--m-text);
+      background: var(--m-page);
+      padding: 6px 10px;
+      font: 550 13px/1.4 var(--font-main);
+      cursor: pointer;
+      box-sizing: border-box;
+      &:is(:hover, :focus-visible) {
+        border-color: var(--n-stroke);
+      }
+    }
+    & .c-ms-control {
+      padding-right: 22px;
+    }
+    & .c-ms-placeholder {
+      color: var(--m-muted);
+    }
+    & .c-ms-chip {
+      color: var(--m-on);
+      background: var(--m-accent);
+      overflow-wrap: anywhere;
+    }
+    & .c-ms-chip.is-off {
+      background: var(--m-alert);
+      color: var(--m-page);
+    }
+    & .c-ms-dropdown {
+      background: var(--m-card);
+      border-color: var(--m-line);
+      box-shadow: 0 6px 20px #0003;
+    }
+    & .c-ms-option {
+      padding: 7px 10px;
+    }
+    & .c-ms-option:hover {
+      background: var(--n-tint);
+    }
+    & .c-ms-option.is-off {
+      color: var(--m-alert);
+    }
+    & .c-ms-option.is-on {
+      color: var(--m-accent);
+    }
+    & .c-ms-option.is-on .c-ms-option-mark {
+      background: var(--m-accent);
+      mask: var(--pg-i-check) center/contain no-repeat;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  body#user_rates_index.p-user_rates-index .l-page {
+    & .menu-toggler {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: 40px;
+      height: 40px;
+      & > .toggler {
+        border: 1px solid var(--n-stroke);
+        box-shadow: 0 3px 14px #0003;
+        color: var(--m-accent);
+        background: var(--n-overlay);
+        border-radius: var(--n-lib-radius);
+        &::before {
+          mask-image: var(--pg-i-sliders);
+          width: 21px;
+          height: 21px;
+        }
+        &::after {
+          content: none;
+        }
+      }
+    }
+    & .menu-slide-inner > .l-menu {
+      display: flex !important;
+      inset: 0 0 0 auto !important;
+      width: min(392px, 100%) !important;
+      background: var(--m-page);
+      padding: 0 14px max(16px, env(safe-area-inset-bottom));
+      touch-action: auto;
+      & > .avatar {
+        order: -2;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: max(12px, env(safe-area-inset-top)) 58px 12px 0;
+        background: var(--m-page);
+        border-bottom: 1px solid var(--m-line);
+        & a {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-height: 42px;
+        }
+        & a::after {
+          content: attr(title);
+          color: var(--m-text);
+          font: 740 18px/1.4 var(--font-main);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        & img {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: var(--n-tint);
+        }
+      }
+      & > .c-filters {
+        order: -1;
+      }
+    }
+    &.menu-expanded {
+      & > div:has(> header.head) {
+        padding-block-start: 0;
+      }
+      & > div > header.head {
+        position: static !important;
+        height: auto;
+        visibility: hidden;
+        padding: 0 !important;
+        margin: 0 0 var(--n-lib-gap) !important;
+        animation: none;
+      }
+      & .menu-slide-inner > .l-content {
+        visibility: visible;
+        pointer-events: none;
+      }
+      & .menu-slide-inner > .l-menu {
+        box-shadow: 0 0 0 100vmax #09090c99;
+      }
+      & .menu-toggler {
+        position: fixed;
+        inset: max(12px, env(safe-area-inset-top)) max(15px, env(safe-area-inset-right)) auto auto;
+        height: 42px;
+        width: 42px;
+      }
+      & .menu-toggler > .toggler::before {
+        mask-image: var(--pg-i-close);
+      }
+    }
+  }
+}

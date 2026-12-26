@@ -409,3 +409,28 @@ body[data-editing] [data-pointed='open'] {
   object-fit: contain;
   background: var(--m-accent);
 }
+
+/* The demo SVGs have dark ink on a transparent ground. */
+.demo-root
+  .l-page
+  :is(.members-block .b-user.avatar, .l-menu > .avatar, .b-comments .b-comment header)
+  img[src^='data:image/svg+xml'],
+.demo-root .l-page .list-posters .image-cutter img[src^='data:image/svg+xml'] {
+  background-color: color-mix(in srgb, var(--m-accent) 46%, #ecedef) !important;
+}
+.demo-root
+  .l-page
+  .list-posters
+  .user_rate:nth-child(3n + 2)
+  .image-cutter
+  img[src^='data:image/svg+xml'] {
+  background-color: color-mix(in srgb, var(--m-alt) 60%, #ecedef) !important;
+}
+.demo-root
+  .l-page
+  .list-posters
+  .user_rate:nth-child(3n)
+  .image-cutter
+  img[src^='data:image/svg+xml'] {
+  background-color: color-mix(in srgb, var(--m-positive) 55%, #ecedef) !important;
+}

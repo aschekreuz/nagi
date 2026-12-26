@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
 import { defaults, parseSettings, type Settings } from '../theme/model'
-const storageKey = 'nagi:2'
+const storageKey = 'nagi:2.8'
 type State = {
   past: Settings[]
   present: Settings
@@ -14,13 +14,23 @@ type Action =
 function init(): State {
   let present = defaults
   try {
+    const current = localStorage.getItem(storageKey)
     const data =
-      localStorage.getItem(storageKey) ??
+      current ??
+      localStorage.getItem('nagi:2') ??
       localStorage.getItem('nagi:1') ??
       localStorage.getItem('mori:4') ??
       localStorage.getItem('mori:3') ??
       localStorage.getItem('mori:2')
     if (data) present = parseSettings(data)
+    // Older builds saved even untouched defaults on the first page load.
+    if (
+      !current &&
+      (Object.keys(defaults) as (keyof Settings)[]).every(
+        (key) => key === 'menuLabels' || present[key] === defaults[key],
+      )
+    )
+      present = defaults
   } catch {
     /* Private windows may disable storage. */
   }

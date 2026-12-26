@@ -335,3 +335,16 @@ test('Each desktop and phone preset survives export, split contacts and individu
         )
       }
 })
+
+test('Dropdown headings use a tint by default and keep explicitly imported lines', () => {
+  const prior = { ...defaults, menuLabels: 'Линия' }
+  assert.equal(defaults.menuLabels, 'Подложка')
+  assert.equal(
+    parseSettings(JSON.stringify({ ...defaults, menuLabels: undefined })).menuLabels,
+    'Подложка',
+  )
+  const restored = parseSettings(JSON.stringify(prior))
+  assert.equal(restored.menuLabels, 'Линия')
+  assert.match(overrides(restored), /--n-legend-line:var\(--m-line\)/)
+  assert.doesNotMatch(overrides(defaults), /--n-legend-bg:transparent/)
+})

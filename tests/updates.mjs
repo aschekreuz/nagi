@@ -38,6 +38,7 @@ try {
       ...schemes[5],
       cover: 'https://demo.test/banner.jpg',
       font: 'Inter',
+      menuLabels: 'Линия',
       feedHeight: 720,
     },
     {
@@ -62,6 +63,7 @@ try {
     const linked = await css.inputValue()
     assert.ok(linked.startsWith('@import url("' + site + 'theme.css");'))
     assert.ok(linked.length < 19000)
+    assert.equal(linked.includes('--n-legend-bg:transparent'), settings.menuLabels === 'Линия')
     assert.deepEqual(restoreSettings(linked), settings)
     const expanded = linked.replace(/^@import url\("(.+)"\);$/gm, (_, url) => {
       assert.ok(url.startsWith(site))

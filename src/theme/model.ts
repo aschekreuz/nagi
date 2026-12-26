@@ -72,7 +72,7 @@ export const options = {
   contacts: ['Вместе', 'Раздельно'],
   socialMode: ['С именами', 'Аватары'],
   extrasMode: ['Ссылки', 'Карточки'],
-  menuLabels: ['Линия', 'Подложка'],
+  menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
   grouping: ['Вкладки', 'Два списка'],
 } as const
@@ -175,7 +175,7 @@ const author = {
   hideManga: 0,
   searchMode: 'Сбоку',
   grouping: 'Вкладки',
-  menuLabels: 'Линия',
+  menuLabels: 'Подложка',
   contacts: 'Вместе',
   feedHeight: 820,
   height: 208,

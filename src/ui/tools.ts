@@ -47,7 +47,8 @@ export const pages = {
   users: section('Пользователи', 'users-index'),
   contests: section('Турниры', 'contests-index'),
   calendar: section('Календарь', 'animes-calendar'),
-  info: section('О сайте', 'pages-show'),
+  info: section('О сайте', 'pages-about'),
+  moderation: section('Модерация', 'moderations-show'),
   socials: section('Мы в соц. сетях', 'topics-show'),
   faq: section('FAQ', 'topics-show'),
   site_rules: section('Правила сайта', 'topics-show'),
@@ -107,7 +108,7 @@ export const directory: [string, Page[]][] = [
       'chronology',
     ],
   ],
-  ['Сообщество', [...sections[1][1], 'info', 'socials', 'site_rules', 'faq']],
+  ['Сообщество', [...sections[1][1], 'info', 'moderation', 'socials', 'site_rules', 'faq']],
 ]
 export const pageLabel = (id: Page) =>
   id === 'list' ? 'Список аниме' : id === 'title' ? 'Тайтл аниме' : pages[id][0]

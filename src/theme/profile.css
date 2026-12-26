@@ -12,7 +12,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     opacity: 1;
   }
   &::after {
-    content: 'Nagi  2.7' !important;
+    content: 'Nagi  2.8' !important;
     box-sizing: border-box;
     width: 92px;
     text-align: right;

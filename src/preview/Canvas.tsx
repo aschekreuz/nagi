@@ -4,7 +4,9 @@ import { Arrange } from './Arrange'
 import { useLayoutEffect, useState, useRef, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Profile } from './Profile'
-import { List, Title, Recommendations } from './Pages'
+import { List } from './Library'
+import { About, Moderation } from './Site'
+import { Title, Recommendations } from './Pages'
 import { Fragment } from 'react'
 import { Extra, Franchise } from './Extra'
 import { sections, pageLabel, pages, type Page, type Tool } from '../ui/tools'
@@ -347,6 +349,10 @@ export function Canvas({ s, page, inspect, navigate, editing, arranging, change,
                   <Title
                     type={page === 'title' ? 'Аниме' : page === 'mangaTitle' ? 'Манга' : 'Ранобэ'}
                   />
+                ) : page === 'info' ? (
+                  <About />
+                ) : page === 'moderation' ? (
+                  <Moderation />
                 ) : page === 'reco' ? (
                   <Recommendations signed={signed} />
                 ) : (

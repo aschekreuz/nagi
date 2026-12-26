@@ -74,10 +74,10 @@ body{
     rules.push(selector + ' { ' + content + ' }')
   }
   const hide = (selector: string) => rule(selector, 'display:none !important;')
-  if (s.menuLabels === 'Подложка')
+  if (s.menuLabels === 'Линия')
     rule(
       'body .l-top_menu-v2',
-      '--n-legend-bg:var(--n-tint);--n-legend-ink:var(--m-accent);--n-legend-line:transparent;',
+      '--n-legend-bg:transparent;--n-legend-ink:var(--m-muted);--n-legend-line:var(--m-line);',
     )
   if (cover) {
     const header = profile + '.l-page .profile-head>.c-brief'

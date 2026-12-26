@@ -70,10 +70,11 @@ try {
   const legend = frame.locator('.menu-dropdown.profile .legend').first()
   await menuTrigger.click()
   const getColor = () => legend.evaluate((el) => getComputedStyle(el).backgroundColor)
-  assert.equal(await getColor(), 'rgba(0, 0, 0, 0)')
-  await decoration.selectOption('Подложка')
+  assert.equal(await decoration.inputValue(), 'Подложка')
   assert.notEqual(await getColor(), 'rgba(0, 0, 0, 0)')
   await decoration.selectOption('Линия')
+  assert.equal(await getColor(), 'rgba(0, 0, 0, 0)')
+  await decoration.selectOption('Подложка')
   if ((await menuTrigger.getAttribute('aria-expanded')) === 'true') await menuTrigger.click()
   const open = () => page.locator('.all-pages').evaluate((el) => el.click())
   for (const width of [1440, 320]) {
@@ -106,6 +107,70 @@ try {
           name,
         )
       }
+      if (['Список аниме', 'Список манги'].includes(name)) {
+        const tabs = frame.locator('.mylist > a')
+        assert.equal(await tabs.count(), 6)
+        assert.ok(
+          await tabs.evaluateAll((items) =>
+            items.every(
+              (t) =>
+                Math.abs(t.clientWidth - items[0].clientWidth) <= 1 &&
+                t.scrollWidth <= t.clientWidth + 1,
+            ),
+          ),
+        )
+        await tabs.nth(1).click()
+        assert.equal(await frame.locator('.list-groups header').count(), 1)
+        await tabs.nth(1).click()
+        const search = frame.getByLabel('Поиск по списку')
+        await search.fill('Тайтл 11')
+        assert.equal(await frame.locator('tr.user_rate').count(), 1)
+        await frame.getByTitle('Показать постеры').click()
+        const card = frame.locator('.list-posters .user_rate')
+        assert.equal(await card.count(), 1)
+        assert.ok(
+          await card
+            .locator('img')
+            .evaluate((img) => img.clientWidth > 80 && img.clientHeight > 100),
+        )
+        await frame.getByTitle('Показать список').click()
+        await search.fill('Нет такого тайтла')
+        assert.equal(await frame.locator('.list-groups header').count(), 0)
+        await frame.getByLabel('Очистить поиск').click()
+        assert.equal(await frame.locator('.list-groups header').count(), 6)
+        if (width === 320) {
+          const rail = frame.locator('.menu-toggler .toggler')
+          await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 600))
+          await page.waitForTimeout(300)
+          assert.ok(
+            await rail.evaluate((el) => el.getBoundingClientRect().top >= 0),
+            'filters scrolled out',
+          )
+          await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 0))
+          await page.waitForTimeout(300)
+        }
+      }
+      if (name === 'О сайте') {
+        assert.equal(await frame.locator('.l-page .cc-2a a.entry').count(), 6)
+        assert.equal(await frame.locator('.c-chart .highcharts-graph').count(), 2)
+        assert.ok(
+          await frame
+            .locator('.c-chart')
+            .first()
+            .evaluate(
+              (el) =>
+                el.getBoundingClientRect().bottom <=
+                el.ownerDocument.querySelector('.members-block').getBoundingClientRect().top,
+            ),
+        )
+      }
+      if (name === 'Модерация') {
+        assert.equal(await frame.locator('.fc-3 > .f-column').count(), 3)
+        const columns = await frame
+          .locator('.fc-3')
+          .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+        assert.equal(columns, width === 320 ? 1 : 3)
+      }
       if (width === 320 && ['Список аниме', 'Список манги'].includes(name)) {
         const rail = frame.locator('.menu-toggler .toggler')
         const unobscured = () =>
@@ -128,7 +193,8 @@ try {
         )
         await rail.click()
         assert.ok(await unobscured(), name)
-        await frame.locator('.l-menu a').nth(1).click()
+        await frame.getByLabel('Статус в списке').selectOption({ index: 2 })
+        await rail.click()
         assert.equal(await frame.locator('.l-page.menu-expanded').count(), 0)
         assert.equal(await frame.locator('.list-groups header').count(), 1)
         await page.waitForTimeout(330)

@@ -7,6 +7,7 @@ export function Entries({
   calendar = false,
   kind = 'Сериал',
   shift = 0,
+  number,
 }: {
   destination?: Page
   count?: number
@@ -14,6 +15,7 @@ export function Entries({
   calendar?: boolean
   kind?: string
   shift?: number
+  number?: number
 }) {
   return Array.from({ length: count }, (_, i) => {
     const [id, name, , , score] = titles[(i + shift) % titles.length]
@@ -24,7 +26,7 @@ export function Entries({
           <span className="image-decor">
             <span className="image-cutter">
               <picture>
-                <img src={poster(id)} alt="" />
+                <img src={poster(number ?? id)} alt="" />
               </picture>
             </span>
             <span className="collection_score">
@@ -32,7 +34,9 @@ export function Entries({
             </span>
           </span>
           <a href={'#' + destination} className="title left_aligned">
-            <span className="name-ru">{name}</span>
+            <span className="name-ru">
+              {number ? 'Тайтл ' + String(number).padStart(2, '0') : name}
+            </span>
           </a>
           <span className="misc">
             <span>{kind}</span>

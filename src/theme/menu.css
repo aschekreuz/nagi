@@ -58,15 +58,15 @@ body .l-top_menu-v2 .menu-dropdown:is(.main, .profile) > .submenu > .legend {
   gap: 10px;
   font-weight: 680;
   letter-spacing: 0.02em;
-  color: var(--n-legend-ink, var(--m-muted));
-  background: var(--n-legend-bg, transparent);
+  color: var(--n-legend-ink, var(--m-accent));
+  background: var(--n-legend-bg, var(--n-tint));
   border: 0;
   border-radius: 6px;
   &::after {
     content: '';
     height: 1px;
     flex: 1;
-    background: var(--n-legend-line, var(--m-line));
+    background: var(--n-legend-line, transparent);
   }
 }
 
@@ -114,5 +114,23 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
       background: var(--n-tint);
       border-color: var(--n-stroke);
     }
+  }
+}
+
+/* Keep the same clearance when the navigation moves to the bottom. */
+@media (min-width: 768px) {
+  body .l-top_menu-v2:not(.is-fullscreen-mode) {
+    margin-block-end: 10px;
+  }
+}
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  :root {
+    --nav-mobile-height: calc(
+      var(--nav-mobile-row) + 2 * var(--nav-mobile-pad) + var(--nav-mobile-safe) + 5px
+    );
+  }
+  body .l-top_menu-v2:not(.is-fullscreen-mode) {
+    margin: 0;
+    padding-block-end: calc(var(--nav-mobile-pad) + var(--nav-mobile-safe) + 5px);
   }
 }
