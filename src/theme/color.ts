@@ -12,6 +12,10 @@ export function mix(a: string, b: string, ratio: number) {
       .join('')
   )
 }
+// The short wave uses a second value of the disc's hue, even on monochrome schemes.
+export function glint(disc: string, background: string) {
+  return mix(disc, background, 0.44)
+}
 export function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5]
     .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

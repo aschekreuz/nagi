@@ -248,9 +248,17 @@ function Menu({
             <div className="legend" data-edit="interface" data-field="menuLabels">
               Аккаунт
             </div>
-            {(['list', 'mangaList', 'mail', 'achievements', 'myClubs', 'settings'] as Page[]).map(
-              link,
-            )}
+            {(
+              [
+                'profile',
+                'list',
+                'mangaList',
+                'mail',
+                'achievements',
+                'myClubs',
+                'settings',
+              ] as Page[]
+            ).map(link)}
             <div className="legend" data-edit="interface" data-field="menuLabels">
               Сайт
             </div>
@@ -303,7 +311,7 @@ export function Canvas({ s, page, inspect, navigate, editing, arranging, change,
     return () => doc.removeEventListener('keydown', key)
   }, [doc, editing, escape, arranging])
   function choose(e: MouseEvent) {
-    if ((e.target as Element).matches('.c-lists-info')) return
+    if ((e.target as Element).matches('.c-lists-info, .cc-2a, .cc-2a>.c-column')) return
     e.preventDefault()
 
     if (arranging) return

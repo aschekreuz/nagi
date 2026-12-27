@@ -26,7 +26,7 @@ import { buildTheme, type Format } from './theme/source'
 import { PageDirectory } from './ui/PageDirectory'
 import { primary, pages, pageLabel, type Page, type Tool } from './ui/tools'
 
-import { luminance, mix } from './theme/color'
+import { glint, luminance, mix } from './theme/color'
 import { defaults, restoreSettings } from './theme/model'
 import { clipboard, download } from './ui/files'
 import './ui/editor.css'
@@ -185,10 +185,7 @@ function App() {
       data-mobile={mobilePreview ? 'preview' : 'settings'}
     >
       <header className="top">
-        <Brand
-          disc={accent}
-          glint={luminance(s.positive) > 0.32 ? s.positive : mix(s.positive, '#ffffff', 0.6)}
-        />
+        <Brand disc={accent} glint={glint(accent, '#16161a')} />
         <nav className="pages">
           {(Object.keys(primary) as Page[]).map((id) => {
             const [name, Icon] = pages[id]

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
   fromSeed,
+  withBase,
+  options,
   customColors,
   schemeOf,
   schemes,
@@ -392,4 +394,29 @@ test('Cover shading can be switched off, made uniform or restored from old setti
   assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverGradient: 10 })))
   assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverDim: 56 })))
   assert.throws(() => parseSettings(JSON.stringify({ ...defaults, coverDim: 101 })))
+})
+
+test('The four surfaces retain all accents and survive export in both modes', () => {
+  for (const base of options.base)
+    for (const scheme of schemes) {
+      const t = { ...defaults, ...withBase(scheme, base), base }
+      assert.deepEqual(parseSettings(JSON.stringify(t)), t)
+      assert.equal(customColors(t), false)
+      for (const key of ['accent', 'alt', 'positive', 'alert', 'score'] as const) {
+        assert.equal(t[key], scheme[key])
+        for (const bg of [t.card, t.header, t.page]) assert.ok(contrast(bg, t[key]) >= 4.5)
+      }
+    }
+})
+test('Paired contacts occupy one slot only when both sections are enabled', () => {
+  for (const socialLayout of ['Вкладки', 'Вместе'] as const)
+    for (const mobile of [false, true]) {
+      const grouped = { ...defaults, socialLayout }
+      assert.ok(visibleGroups(grouped, mobile).includes('social'))
+      for (const hide of ['friends', 'clubs'] as const) {
+        const visible = visibleGroups({ ...grouped, [hide]: false }, mobile)
+        assert.ok(!visible.includes('social'))
+        assert.ok(visible.includes(hide === 'friends' ? 'clubs' : 'friends'))
+      }
+    }
 })

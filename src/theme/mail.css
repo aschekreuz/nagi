@@ -311,7 +311,7 @@ body:is(
       padding: 5px 10px 5px 13px;
       font-size: 0;
       line-height: 1;
-      color: var(--m-accent);
+      color: var(--n-key-ink);
       background: var(--n-key-fill);
       border: 0;
       border-radius: var(--n-key-radius);

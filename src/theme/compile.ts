@@ -2,7 +2,7 @@ import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 
-import { mix, luminance } from './color.ts'
+import { glint, mix, luminance } from './color.ts'
 export { mix, luminance, contrast } from './color.ts'
 import { statuses, statsShown } from './model.ts'
 // Composite the left shade over the uniform tint in a single CSS layer.
@@ -60,7 +60,7 @@ export function settingRules(s: Settings) {
  --m-hover:${mix(s.accent, s.text, 0.35)};
  --m-on:${luminance(s.accent) > 0.18 ? '#101413' : '#ffffff'};
  --n-disc:var(--m-accent);
- --n-glint:var(--m-positive);
+ --n-glint:${glint(s.accent, s.card)};
  --n-feed-height:${s.feedHeight}px;
  --m-gap:${s.gap}px;
  --m-radius:${s.radius}px;

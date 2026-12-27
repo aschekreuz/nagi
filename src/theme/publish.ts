@@ -36,6 +36,7 @@ export function assets(read: (name: string) => string) {
       'achievements',
       'characters',
       'components',
+      'navigation',
     ].map(read),
     // Typed attr() isn't available in all browsers. The site gives whole percentages.
     '.p-achievements .cc-achievements{' +
@@ -54,6 +55,8 @@ export function assets(read: (name: string) => string) {
     // Previously installed layouts may still request this URL.
     'swipe.css': read('splitContacts'),
     'motion.css': read('motion'),
+    'contacts.css': read('contactTabs'),
+    'sumi.css': read('sumi'),
     'tabs.css': read('grouped'),
     'layout.css': standardLayout,
   }
@@ -63,9 +66,11 @@ export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['theme.css']
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
-  files.push('split.css')
+  if (s.socialLayout === 'Раздельно' || !s.friends || !s.clubs) files.push('split.css')
+  else if (s.socialLayout === 'Вкладки') files.push('contacts.css')
   if (s.motion) files.push('motion.css')
   if (s.grouping === 'Вкладки' && s.hideAnime !== 31 && s.hideManga !== 31) files.push('tabs.css')
+  if (s.base === 'Суми') files.push('sumi.css')
   const layout = profileRows(s)
   const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))
   if (layout === standardLayout) files.push('layout.css')

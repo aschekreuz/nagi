@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { defaults, restoreSettings, schemes } from '../src/theme/model.ts'
+import { defaults, restoreSettings, schemes, withBase } from '../src/theme/model.ts'
 import { revision } from '../src/theme/release.ts'
 import { site } from '../src/theme/publish.ts'
 
@@ -36,7 +36,12 @@ try {
     defaults,
     {
       ...defaults,
-      ...schemes.find((s) => s.scheme === 'Полюс'),
+      ...withBase(
+        schemes.find((s) => s.scheme === 'Полюс'),
+        'Суми',
+      ),
+      base: 'Суми',
+      socialLayout: 'Вкладки',
       socialMode: 'Аватары',
       clubMode: 'Список',
       historyMode: 'Хронология',

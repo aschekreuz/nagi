@@ -118,6 +118,27 @@ async function check(engine, executablePath) {
     await page.waitForTimeout(460)
     assert.ok(await visible('.manga>.stat_names'), 'Keyboard navigation to manga')
     await page.locator('.pages button').nth(1).click()
+    const preview = page.locator('iframe')
+    const originalStyle = await preview.evaluate((e) => {
+      const css = e.style.cssText
+      e.style.cssText = 'width:1024px!important;height:768px!important;flex:none!important'
+      return css
+    })
+    await by('.entries').waitFor()
+    assert.deepEqual(
+      await by('html').evaluate((e) => {
+        const win = e.ownerDocument.defaultView
+        return [win.innerWidth, win.innerHeight]
+      }),
+      [1024, 768],
+    )
+    const avatar = await by('.menu-dropdown.profile img').boundingBox()
+    await page.mouse.click(avatar.x + avatar.width / 2, avatar.y + avatar.height / 2)
+    await by('.c-brief').waitFor()
+    await preview.evaluate((e, style) => {
+      e.style.cssText = style
+    }, originalStyle)
+    await page.locator('.pages button').nth(1).click()
     await record('table', ['.entries', '.mylist', '.list-lines .user_rate'])
     await page.locator('.pages button').nth(2).click()
     await record('title', [

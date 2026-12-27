@@ -81,6 +81,12 @@ function savedOrder(s: Settings, mobile: boolean): Group[] {
 }
 // A legacy order stores a single social slot. A split order stores both cards.
 export function orderFor(s: Settings, mobile: boolean): Group[] {
+  if (s.socialLayout !== 'Раздельно' && s.friends && s.clubs)
+    return [
+      ...new Set(
+        savedOrder(s, mobile).map((id) => (id === 'friends' || id === 'clubs' ? 'social' : id)),
+      ),
+    ]
   return savedOrder(s, mobile).flatMap<Group>((id) =>
     id === 'social' ? ['friends', 'clubs'] : [id],
   )

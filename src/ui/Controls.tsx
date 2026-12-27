@@ -283,7 +283,7 @@ export function Controls({
                       {choice('grouping', 'Списки в профиле')}
                       <p>
                         {s.grouping === 'Вкладки'
-                          ? 'На телефоне листайте списки свайпом, как время и активность. На компьютере выберите вкладку кликом или наведением.'
+                          ? 'Нажмите вкладку или листайте свайпом. В браузерах без поддержки кнопок прокрутки наведите курсор на вкладку.'
                           : 'У каждого списка своя карточка. На телефоне они идут друг под другом.'}
                       </p>
                       {switches('stats')}
@@ -299,6 +299,7 @@ export function Controls({
                       {s.history && choice('historyMode', 'История')}
                       {(s.friends || s.clubs) && (
                         <>
+                          {s.friends && s.clubs && choice('socialLayout', 'Друзья и клубы')}
                           {s.friends && choice('socialMode', 'Вид друзей')}
                           {s.clubs && choice('clubMode', 'Вид клубов')}
                         </>
@@ -312,6 +313,12 @@ export function Controls({
                       )}
                       <h3 className="legend-title">Общение и коллекции</h3>
                       {switches('friends', 'clubs', 'favorites', 'achievements')}
+                      {(s.friends || s.clubs) && (
+                        <p>
+                          До 6 друзей и 4 клубов в ряд. Остальные доступны по ссылке в заголовке или
+                          прокруткой.
+                        </p>
+                      )}
                       {switches('about', 'comments')}
                       {s.about && (
                         <p>

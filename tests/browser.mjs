@@ -108,11 +108,22 @@ try {
   assert.notEqual(await page.locator('.brand img').getAttribute('src'), beforeLogo)
   assert.equal(await css('body', '--n-disc'), await css('body', '--m-accent'))
   const surface = await css('body', '--m-page')
+  const wave = await css('body', '--n-glint')
+  await click('Основа · Суми')
+  await click('Янтарь')
+  assert.notEqual(await css('body', '--n-glint'), wave)
+  assert.equal(
+    await page.getByRole('button', { name: 'Основа · Суми' }).getAttribute('aria-pressed'),
+    'true',
+  )
+  await click('Полюс')
   const ink = await css('body', '--m-accent')
   await click('Основа · Тушь')
   assert.equal(await css('body', '--m-page'), '#000000')
   assert.equal(await css('body', '--m-accent'), ink)
   await click('Основа · По схеме')
+  assert.equal(await css('body', '--m-page'), '#090e17')
+  await click('Основа · Классика')
   assert.equal(await css('body', '--m-page'), surface)
   await page.locator('.seed-box summary').click()
   await page.getByLabel('HEX для генератора').fill('446688')
@@ -497,7 +508,14 @@ try {
         assert.ok(
           await frame
             .locator(sel)
-            .evaluate((el) => el.clientWidth && el.scrollWidth === el.clientWidth),
+            .evaluate(
+              (el) =>
+                el.clientWidth &&
+                (el.matches('.cc-friends, .b-clubs')
+                  ? el.scrollHeight <= el.clientHeight + 1 &&
+                    getComputedStyle(el).overflowX === 'auto'
+                  : el.scrollWidth === el.clientWidth),
+            ),
           name,
         )
         await control.click()

@@ -17,6 +17,8 @@ function init(): State {
   try {
     const current =
       localStorage.getItem(storageKey) ??
+      localStorage.getItem('nagi:2.9.3') ??
+      localStorage.getItem('nagi:2.9.4') ??
       localStorage.getItem('nagi:2.9.2') ??
       localStorage.getItem('nagi:2.9.1') ??
       localStorage.getItem('nagi:2.9')

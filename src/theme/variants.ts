@@ -84,17 +84,12 @@ export function variants(s: Settings) {
     `,
       )
     if (mode === 'Список') {
-      style(
-        group,
-        'grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;padding-block:14px;&>.subheadline{grid-area:auto}',
-      )
+      style(group, 'gap:9px;')
       style(
         items,
         `
-        display:grid;grid-area:auto;align-self:stretch;
-        grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));
-        gap:6px;max-height:158px;overflow:auto;align-content:start;
-        ${item}{min-width:0;width:100%;max-width:100%!important}
+        gap:6px;
+        ${item}{min-width:0;width:min(100%,260px)}
         ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:6px 9px;flex-direction:row;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
         ${item}>a img{width:32px;height:32px}
         ${item}>a[title]::after{max-width:100%!important;white-space:nowrap!important;display:block!important;font-size:12px}

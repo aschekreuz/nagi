@@ -361,7 +361,7 @@ try {
     }
     for (const [group, count] of [
       ['main', 17],
-      ['profile', 9],
+      ['profile', 10],
     ]) {
       await frame.locator('.' + group + ' .submenu-triangle').click()
       const menu = frame.locator('.' + group + ' .submenu')

@@ -68,6 +68,8 @@ export const options = {
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
+  base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
+  socialLayout: ['Раздельно', 'Вместе', 'Вкладки'],
   grouping: ['Вкладки', 'Два списка'],
 } as const
 export type Settings = Record<Color, string> &
@@ -201,10 +203,59 @@ export function makeScheme(scheme: string, seed: string, light: boolean): Scheme
         }),
   }
 }
-export const schemes = Object.entries(editions).flatMap(([name, pair]) =>
+const originals = Object.entries(editions).flatMap(([name, pair]) =>
   pair.map((value) => unpack(value.replaceAll(' ', ''), name)),
 )
 export const isLight = (s: Pick<Settings, 'page'>) => luminance(s.page) > 0.45
+// Keep 2.9.1 surface tints independent of subsequent accent changes.
+const classicSeeds = [
+  ['Сакура', '#eea5b1', '#983c58'],
+  ['Сумерки', '#bcaaf1', '#6545a0'],
+  ['Лёд', '#97c3f4', '#295c99'],
+  ['Мята', '#87d5bc', '#156551'],
+  ['Янтарь', '#e6b778', '#875219'],
+  ['Вишня', '#f18c9a', '#a62c46'],
+  ['Прибой', '#75ccdf', '#12627b'],
+  ['Хвоя', '#adc992', '#43652f'],
+  ['Лён', '#d6bba1', '#805236'],
+  ['Графит', '#bfc9d7', '#465767'],
+  ['Ирис', '#dfaaf1', '#843d89'],
+  ['Терракота', '#f3ac8e', '#984327'],
+] as const
+// A base controls surfaces and typography only. Accents remain the user's own.
+export function surfacesFor(p: Scheme, base: Settings['base']) {
+  const light = isLight(p)
+  const { scheme, accent } = p
+  const native = originals.find((t) => t.scheme === scheme && isLight(t) === light) ?? p
+  const tint = classicSeeds.find(([name]) => name === scheme)?.[light ? 2 : 1] ?? accent
+  const { page, card, header, text, muted } =
+    base === 'По схеме' ? native : makeScheme(scheme, tint, light)
+  if (base === 'Тушь')
+    return light
+      ? { page: '#eeeeee', card: '#ffffff', header: '#e5e5e5', text: '#000000', muted: '#4a4a4a' }
+      : { page: '#000000', card: '#101010', header: '#1c1c1c', text: '#ffffff', muted: '#bcbcbc' }
+  if (base === 'Суми')
+    return light
+      ? {
+          page: '#e9e9eb',
+          card: '#fdfdfd',
+          header: mix('#e3e3e5', accent, 0.04),
+          text: '#131316',
+          muted: '#4d4d56',
+        }
+      : {
+          page: '#0c0c0e',
+          card: '#1b1b1f',
+          header: mix('#27272d', accent, 0.045),
+          text: '#fafafc',
+          muted: '#bebec6',
+        }
+  return { page, card, header, text, muted }
+}
+export function withBase<T extends Scheme>(p: T, base: Settings['base']) {
+  return { ...p, ...surfacesFor(p, base) }
+}
+export const schemes = originals.map((p) => withBase(p, 'Классика'))
 export const customName = 'Генератор'
 export const pack = (theme: Record<Color, string>) => keys.map((k) => theme[k].slice(1)).join('')
 export function fromSeed(seed: string, light: boolean) {
@@ -216,6 +267,8 @@ const author = {
   hideAnime: 0,
   hideManga: 0,
   searchMode: 'Сбоку',
+  base: 'Классика',
+  socialLayout: 'Раздельно',
   grouping: 'Вкладки',
   menuLabels: 'Подложка',
   feedHeight: 820,
@@ -259,8 +312,11 @@ export function unpack(generated: string, scheme = generatedName): Scheme {
 }
 export function schemeOf(s: Settings) {
   if ([generatedName, customName].includes(s.scheme) && s.generated)
-    return unpack(s.generated, s.scheme)
-  return schemes.find((t) => t.scheme === s.scheme && isLight(t) === isLight(s)) ?? schemes[0]
+    return withBase(unpack(s.generated, s.scheme), s.base)
+  return withBase(
+    schemes.find((t) => t.scheme === s.scheme && isLight(t) === isLight(s)) ?? schemes[0],
+    s.base,
+  )
 }
 export function customColors(s: Settings) {
   const p = schemeOf(s)
@@ -303,6 +359,20 @@ export function parseSettings(raw: string): Settings {
   if (o.extrasMode === 'По шаблону') o.extrasMode = 'Ссылки'
   if (o.socialMode === 'Портреты') o.socialMode = 'С именами'
   if (o.clubMode === 'Портреты') o.clubMode = 'С именами'
+  o.socialLayout ??= defaults.socialLayout
+  if (o.socialLayout === 'Слитно') o.socialLayout = 'Вместе'
+  if (o.base === undefined || o.base === 'Стандартная') {
+    // Old exports stored the actual colours, without a separate base name.
+    const native = originals.find(
+      (p) => p.scheme === o.scheme && p.page === o.page && p.card === o.card,
+    )
+    o.base =
+      native && o.scheme !== 'Сакура'
+        ? 'По схеме'
+        : o.page === '#000000' || o.page === '#eeeeee'
+          ? 'Тушь'
+          : defaults.base
+  }
   if (o.scheme === 'Маскот') o.scheme = 'Полюс'
   if (
     o.gradientEnabled === undefined &&

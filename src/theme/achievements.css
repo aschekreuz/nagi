@@ -23,7 +23,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     grid-template-columns: minmax(0, 1fr) max-content max-content;
     align-items: center;
     gap: 14px 8px;
-    margin: 0 0 clamp(26px, 4vw, 48px);
+    margin: 0 0 clamp(20px, 2.4vw, 32px);
     &::before,
     &::after {
       content: none;
@@ -96,7 +96,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
-  & :is(.cc-achievements, .cc-authors, .c-franchises .cc) {
+  & :is(.cc-achievements, .cc-authors, :where(.c-franchises) .cc) {
     display: grid;
     gap: clamp(10px, 1.3vw, 16px);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
@@ -163,139 +163,166 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
+  /* An illustrated index. Each fan reads from left to right, like the site's
+     progress bar. No clipping descriptions or shrinking the 2:1 artwork. */
+  & .cc-achievements {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
+    gap: 12px;
+  }
   & .cc-achievements > .b-achievement:not(.is-badge) {
+    container-type: inline-size;
     --stripe: var(--medal);
-    --paper-tint: color-mix(in srgb, var(--m-card) 94%, var(--stripe));
+    --wash: color-mix(in srgb, var(--stripe) 8%, var(--m-card));
+    display: grid;
     position: relative;
     isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: calc(var(--m-radius) + 3px);
-    padding: 0;
-    background: linear-gradient(160deg, var(--paper-tint), var(--m-card) 95%);
+    grid-template-columns: 32% minmax(0, 1fr);
+    grid-template-rows: auto minmax(44px, 1fr);
+    column-gap: 14px;
+    row-gap: 9px;
+    padding: 13px;
+    height: auto;
+    border-radius: var(--pg-card-radius);
+    background: linear-gradient(112deg, var(--wash) 0 29%, var(--m-card) 29.2%);
     &::before,
     &::after {
       content: none;
     }
-    &:nth-child(3n + 2) {
-      --stripe: var(--m-alt);
-    }
-    &:nth-child(3n) {
-      --stripe: var(--m-positive);
-    }
     &[data-progress='100'] {
       --stripe: var(--m-positive);
+      & > .c-about > .title::after {
+        content: '✓';
+        display: inline-grid;
+        place-items: center;
+        vertical-align: 2px;
+        margin-left: 6px;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        color: var(--m-page);
+        background: var(--stripe);
+        font: 800 11px/1 system-ui;
+      }
+    }
+    &:has(a:is(:hover, :focus-visible)) .c-about > .title {
+      color: var(--stripe);
     }
     & > .c-image {
-      order: -1;
-      flex: none;
-      border-radius: inherit;
-      border-end-end-radius: 0;
-      border-end-start-radius: 0;
-      overflow: hidden;
+      grid-area: 1/1;
+      width: 100%;
       background: var(--m-raised);
+      border-radius: min(9px, var(--m-radius));
       & .inner a :is(img, .no-image) {
-        border-radius: 0;
+        border-radius: min(9px, var(--m-radius));
       }
     }
     & > .c-about {
-      margin: 0;
-      padding: 19px 18px 17px;
-      box-sizing: border-box;
+      grid-area: 1/2/3/3;
+      width: auto;
       min-width: 0;
-      width: 100%;
       height: auto;
       float: none;
-      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      flex: 1;
-      & .title {
-        display: block;
-        position: static;
-        float: none;
-        margin: 0 40px 0 0;
-        font: 780 18px/1.26 var(--font-main);
-        letter-spacing: -0.03em;
-        color: var(--m-text);
-        border: 0;
-        overflow-wrap: anywhere;
-        white-space: normal;
-        text-wrap: balance;
-        &:hover {
-          color: var(--stripe);
-        }
+      position: static;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      &::before,
+      &::after {
+        content: none;
       }
-      & .percent {
+      & > .percent {
         position: absolute;
-        inset: -28px 13px auto auto;
-        display: grid;
-        place-items: center;
-        width: 51px;
-        height: 51px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        align-self: start;
+        justify-self: center;
+        width: min(84px, 27%);
+        height: 44px;
         margin: 0;
         padding: 0;
-        border-radius: 50%;
-        background: var(--m-card);
-        color: var(--m-text);
-        box-shadow: 0 0 0 4px var(--m-card);
-        font: 800 13px/1 var(--font-main);
-        letter-spacing: -0.045em;
+        inset: auto auto 13px calc(13px + (100% - 26px) * 0.16);
+        translate: -50% 0;
+        float: none;
+        font: 800 clamp(11px, 4.7cqw, 13px)/1 var(--font-main);
         font-variant-numeric: tabular-nums;
+        color: var(--stripe);
         &::before {
           content: '';
           position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          background: conic-gradient(var(--stripe) var(--completion, 0%), var(--m-line) 0);
-          mask: radial-gradient(
-            closest-side,
-            transparent calc(100% - 4.5px),
-            black calc(100% - 3.5px)
+          width: 100%;
+          aspect-ratio: 2/1;
+          bottom: 0;
+          border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+          background: conic-gradient(
+            from 270deg at 50% 100%,
+            var(--stripe) calc(var(--completion, 0%) * 0.5),
+            color-mix(in srgb, var(--stripe) 16%, var(--m-card)) 0
           );
+
+          mask:
+            radial-gradient(circle at 50% 100%, transparent 0 39%, black 40%),
+            repeating-conic-gradient(
+              from 270deg at 50% 100%,
+              black 0deg 7.5deg,
+              transparent 7.5deg 9deg
+            );
+          mask-composite: intersect;
+          pointer-events: none;
         }
       }
-      & .hint {
+      & > .title,
+      & > .hint,
+      & > .text,
+      & > .progress {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        position: static;
+        float: none;
+        border: 0;
+        background: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      & > .title {
         display: block;
+        font: 780 clamp(14px, 5.9cqw, 16px)/1.26 var(--font-main);
+        letter-spacing: -0.03em;
+        color: var(--m-text);
+      }
+      & > .hint {
         color: var(--stripe);
-        font: 680 12px/1.5 var(--font-main);
-        margin: 5px 0 0;
-        overflow-wrap: anywhere;
+        font: 680 12px/1.4 var(--font-main);
       }
-      & .text {
+      & > .text {
+        padding-bottom: 6px;
+        font: 500 12px/1.46 var(--font-main);
         color: var(--m-muted);
-        font: 500 13px/1.53 var(--font-main);
-        margin: 11px 0 15px;
-        overflow-wrap: anywhere;
-        text-wrap: pretty;
       }
-      & .progress {
+      & > .progress {
+        margin-top: auto;
         order: 1;
-        margin: auto 0 0;
-        height: 5px;
+        height: 3px;
         width: 100%;
+        border-radius: 8px;
         background: var(--m-line);
-        border-radius: 4px;
         overflow: hidden;
-        mask: repeating-linear-gradient(
-          90deg,
-          black 0 calc(10% - 3px),
-          transparent calc(10% - 3px) 10%
-        );
-        & .bar {
-          background: var(--stripe);
+        & > .bar {
           height: 100%;
           max-width: 100%;
           border: 0;
-          border-radius: 0;
+          border-radius: inherit;
+          background: var(--stripe);
         }
       }
     }
   }
-  & :is(.cc-authors, .c-franchises .cc) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(132px, 15vw, 164px)), 1fr));
+
+  & :is(.cc-authors, :where(.c-franchises) .cc) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(122px, 13vw, 146px)), 1fr));
     gap: 12px;
     & > :is(.b-achievement, .b-badge) {
       display: flex;
@@ -306,7 +333,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       width: auto;
       min-width: 0;
       max-width: none;
-      padding: 0 0 12px;
+      padding: 0 0 9px;
       border-radius: var(--m-radius);
       background: var(--m-card);
       & .c-image {

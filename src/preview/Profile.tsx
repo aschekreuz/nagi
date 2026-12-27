@@ -31,6 +31,13 @@ function Stats({ anime = false }: { anime?: boolean }) {
       <a className="title" tabIndex={0} data-jump={anime ? 'list' : 'mangaList'}>
         Список {anime ? 'аниме' : 'манги'}
       </a>
+      {sample === 1 && !anime && (
+        <div className="compatibility">
+          <span className="link-replacement">
+            <span className="text zero">нет совместимости</span>
+          </span>
+        </div>
+      )}
       {!sample && (
         <div className="compatibility">
           <a data-jump={anime ? 'list' : 'mangaList'} title="Совместимость списков">
@@ -169,8 +176,23 @@ function Social() {
               </div>
             ) : (
               (i
-                ? ['Мастерская анимации', 'Клуб любителей музыки из аниме и игр']
-                : ['Друг 01', 'Друг 02', 'Друг 03']
+                ? [
+                    'Мастерская анимации',
+                    'Клуб любителей музыки из аниме и игр',
+                    'Киноклуб',
+                    'Студия рисования',
+                    'Библиотека',
+                  ]
+                : [
+                    'Друг 01',
+                    'Друг 02',
+                    'Друг 03',
+                    'Друг 04',
+                    'Друг 05',
+                    'Друг 06',
+                    'Друг 07',
+                    'Друг 08',
+                  ]
               )
                 .slice(0, sample ? 1 : undefined)
                 .map((name, n) => (

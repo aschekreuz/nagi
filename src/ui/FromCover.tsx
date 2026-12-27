@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Pipette, RotateCcw } from 'lucide-react'
 import { sampleCover } from '../theme/extract'
 import { luminance } from '../theme/compile'
-import { unpack, generatedName, customColors } from '../theme/model'
+import { withBase, unpack, generatedName, customColors } from '../theme/model'
 import type { Editor } from './useEditor'
 export function FromCover({ s, change, openCover }: { openCover?: () => void } & Editor) {
   const [status, setStatus] = useState<'ready' | 'busy' | 'blocked' | 'error' | 'done'>('ready')
@@ -25,7 +25,7 @@ export function FromCover({ s, change, openCover }: { openCover?: () => void } &
     try {
       const patch = await sampleCover(url, light)
       if (id === request.current) {
-        change(patch)
+        change(withBase(patch, s.base))
         setStatus('done')
       }
     } catch {
@@ -62,7 +62,11 @@ export function FromCover({ s, change, openCover }: { openCover?: () => void } &
         ) : null}
       </div>
       {s.generated && s.scheme === generatedName && !active && (
-        <button type="button" className="link" onClick={() => change(unpack(s.generated))}>
+        <button
+          type="button"
+          className="link"
+          onClick={() => change(withBase(unpack(s.generated), s.base))}
+        >
           <RotateCcw size={14} /> Вернуть схему из обложки
         </button>
       )}

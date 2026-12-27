@@ -1582,6 +1582,12 @@ dialog:has(.directory) {
   grid-column: 1/-1;
 }
 
+.base-hint {
+  margin: 0 0 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-size: 12px;
+}
 .base-tones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

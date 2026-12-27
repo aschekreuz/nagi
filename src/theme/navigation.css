@@ -1,0 +1,106 @@
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+  & > .compatibility > :is(a, .link-replacement):has(.text.zero):not(:has(.rate)) {
+    color: var(--m-muted);
+    & .text {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    &::after {
+      content: '0%';
+      font-weight: 800;
+    }
+    &::before {
+      mask: none;
+      clip-path: polygon(
+        47% 12%,
+        37% 40%,
+        53% 47%,
+        42% 72%,
+        67% 42%,
+        51% 35%,
+        60% 10%,
+        74% 5%,
+        88% 10%,
+        99% 25%,
+        99% 43%,
+        90% 58%,
+        50% 96%,
+        10% 58%,
+        1% 43%,
+        1% 25%,
+        12% 10%,
+        28% 5%
+      );
+    }
+  }
+}
+/* The profile URL is a native menu link. Its fixed containing block is the
+   account trigger, so the hit area follows the avatar at any page width. */
+@media (min-width: 1024px),
+  (min-width: 768px) and (hover: hover),
+  (min-width: 768px) and (pointer: fine) {
+  body .l-top_menu-v2:not(.is-fullscreen-mode) .menu-dropdown.profile {
+    transform: translateZ(0);
+    --nav-account-bg: var(--nav-surface);
+    --nav-account-fg: var(--m-text);
+    & > :is(span, summary) > .submenu-triangle {
+      &::before,
+      &::after {
+        background: var(--nav-surface);
+      }
+      & .nickname {
+        background: var(--nav-surface);
+        color: var(--m-text);
+      }
+      &:is(:hover, :focus-visible) .nickname {
+        background: var(--nav-hover-bg);
+        color: var(--nav-hover-fg);
+      }
+    }
+    &:has(> .submenu > a.icon-profile:is(:hover, :focus-visible))
+      > :is(span, summary)
+      > .submenu-triangle::after {
+      background: var(--nav-hover-bg);
+    }
+    & > .submenu {
+      transform: none;
+      contain: none;
+      filter: none;
+      backdrop-filter: none;
+      & > a.icon-profile[href]:not([hidden], .hidden) {
+        position: fixed;
+        inset: 0 0 auto auto !important;
+        display: block !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        width: var(--nav-end-width);
+        height: var(--top-menu-height, 46px);
+        min-height: 0;
+        min-width: 0;
+        background: transparent !important;
+        color: transparent !important;
+        font-size: 0;
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 2;
+        &::before,
+        &::after {
+          content: none !important;
+        }
+        & > * {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+      }
+    }
+  }
+}
