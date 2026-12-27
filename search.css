@@ -30,3 +30,7 @@
     }
   }
 }
+
+body#profiles_show {
+  --n-handle-gap: 0px;
+}

@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-horizon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==")}
-:root{--n-signature:"Nagi  2.9.3"}
+:root{--n-signature:"Nagi  2.9.5"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -6327,11 +6327,11 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
   min-width: 0;
   display: grid;
   align-self: stretch;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   grid-auto-rows: 1fr;
   box-sizing: border-box;
   align-items: stretch;
-  gap: 0;
+  gap: 12px;
   background: var(--m-card);
   border: 0;
   border-radius: var(--pg-card-radius);
@@ -6342,9 +6342,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     display: none;
   }
   & > .c-column:has(:is(.cc-friends, .b-clubs)) {
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(98px, 0.29fr) minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 10px;
     box-sizing: border-box;
     width: 100%;
@@ -6353,12 +6353,16 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     min-height: 62px;
     float: none;
     margin: 0;
-    padding: 10px 0;
+    padding: 14px 0;
     border: none;
     border-radius: 0;
     background: none;
     & + .c-column {
       border-top: 0;
+    }
+    & > .subheadline:has(a) + .cc-friends > :nth-child(n + 7 of .b-user),
+    & > .subheadline:has(a) + .b-clubs > :nth-child(n + 5 of .b-club) {
+      display: none !important;
     }
     & > .subheadline {
       border: 0;
@@ -6382,26 +6386,41 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
+    & > .subheadline:not(:has(a)) + :is(.cc-friends, .b-clubs) {
+      --n-rail-cap: 1;
+    }
     & > :is(.cc-friends, .b-clubs) {
       display: flex;
       flex-flow: row nowrap;
       justify-content: flex-start;
-      align-self: center;
+      align-self: stretch;
       align-items: center;
       gap: 7px;
       width: 100%;
       min-width: 0;
       max-width: none;
-      min-height: 38px;
-      height: auto;
-      max-height: none;
+      box-sizing: border-box;
+      height: 56px;
       overflow-x: auto;
       overflow-y: hidden;
       margin: 0;
       padding: 2px 0;
       scrollbar-width: thin;
       scrollbar-color: var(--m-line) transparent;
-      scroll-snap-type: x proximity;
+      scroll-snap-type: x mandatory;
+      /* Without a link to the full list keep every entry reachable.
+         Size the viewport for six friends or four clubs at most. */
+      &:has(> :nth-child(7 of .b-user)) > .b-user {
+        min-width: calc((100% - 20px) / 6 * var(--n-rail-cap, 0));
+      }
+      &:has(> :nth-child(5 of .b-club)) > .b-club {
+        min-width: calc((100% - 12px) / 4 * var(--n-rail-cap, 0));
+      }
+      & > .b-nothing_here {
+        white-space: normal;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
       &::before,
       &::after {
         content: none;
@@ -6420,7 +6439,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           align-items: center;
           gap: 7px;
           box-sizing: border-box;
-          max-width: min(100%, 170px);
+          max-width: min(100%, 255px);
           min-width: 0;
           width: auto;
           height: auto;
@@ -6437,7 +6456,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           content: attr(title);
           display: block;
           text-overflow: ellipsis;
-          max-width: min(15ch, 120px);
+          max-width: min(27ch, 200px);
           min-width: 0;
           overflow: hidden;
           white-space: nowrap;
@@ -6465,10 +6484,10 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           margin: 0;
         }
         &.b-club > a {
-          max-width: min(100%, 222px);
+          max-width: min(100%, 335px);
         }
         &.b-club > a::after {
-          max-width: min(22ch, 164px);
+          max-width: min(36ch, 275px);
         }
         &.b-club > a img {
           background: var(--n-logo-bg);
@@ -6476,57 +6495,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           border-radius: 7px;
         }
       }
-    }
-  }
-}
-@container contacts (min-width:680px) {
-  body#profiles_show.p-profiles-show
-    .l-page
-    .profile-content
-    .c-right
-    > .cc-2a
-    > .c-column:has(:is(.cc-friends, .b-clubs)) {
-    &:first-child:has(+ .c-column) {
-      padding-right: 14px;
-    }
-    & + .c-column {
-      padding-left: 14px;
-      border: 0;
-      border-left: 0;
-    }
-  }
-}
-
-/* Shrink the labels first. Extra contacts wrap onto a second row and remain
-   accessible by wheel, keyboard and touch without Chromium-only controls. */
-@media (min-width: 768px) {
-  body#profiles_show.p-profiles-show
-    .l-page
-    .profile-content
-    .c-right
-    > .cc-2a
-    > .c-column:has(:is(.cc-friends, .b-clubs))
-    > :is(.cc-friends, .b-clubs) {
-    flex-wrap: wrap;
-    max-height: 88px;
-    align-self: center;
-    overflow: auto;
-    scroll-snap-type: y proximity;
-    gap: 4px;
-    & > :is(.b-user, .b-club) {
-      flex: 0 1 auto;
-      min-width: 0;
-      scroll-snap-align: start;
-      & a {
-        max-width: 100%;
-        padding-inline: 4px;
-      }
-    }
-    &:has(> .b-club + .b-club) > .b-club {
-      max-width: calc(50% - 2px);
-    }
-    &:has(> .b-user + .b-user + .b-user) > .b-user {
-      max-width: calc(33.333% - 3px);
     }
   }
 }
@@ -9536,7 +9504,7 @@ body:is(
       padding: 5px 10px 5px 13px;
       font-size: 0;
       line-height: 1;
-      color: var(--m-accent);
+      color: var(--n-key-ink);
       background: var(--n-key-fill);
       border: 0;
       border-radius: var(--n-key-radius);
@@ -9773,7 +9741,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     grid-template-columns: minmax(0, 1fr) max-content max-content;
     align-items: center;
     gap: 14px 8px;
-    margin: 0 0 clamp(26px, 4vw, 48px);
+    margin: 0 0 clamp(20px, 2.4vw, 32px);
     &::before,
     &::after {
       content: none;
@@ -9846,7 +9814,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
-  & :is(.cc-achievements, .cc-authors, .c-franchises .cc) {
+  & :is(.cc-achievements, .cc-authors, :where(.c-franchises) .cc) {
     display: grid;
     gap: clamp(10px, 1.3vw, 16px);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
@@ -9913,139 +9881,166 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
+  /* An illustrated index. Each fan reads from left to right, like the site's
+     progress bar. No clipping descriptions or shrinking the 2:1 artwork. */
+  & .cc-achievements {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
+    gap: 12px;
+  }
   & .cc-achievements > .b-achievement:not(.is-badge) {
+    container-type: inline-size;
     --stripe: var(--medal);
-    --paper-tint: color-mix(in srgb, var(--m-card) 94%, var(--stripe));
+    --wash: color-mix(in srgb, var(--stripe) 8%, var(--m-card));
+    display: grid;
     position: relative;
     isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: calc(var(--m-radius) + 3px);
-    padding: 0;
-    background: linear-gradient(160deg, var(--paper-tint), var(--m-card) 95%);
+    grid-template-columns: 32% minmax(0, 1fr);
+    grid-template-rows: auto minmax(44px, 1fr);
+    column-gap: 14px;
+    row-gap: 9px;
+    padding: 13px;
+    height: auto;
+    border-radius: var(--pg-card-radius);
+    background: linear-gradient(112deg, var(--wash) 0 29%, var(--m-card) 29.2%);
     &::before,
     &::after {
       content: none;
     }
-    &:nth-child(3n + 2) {
-      --stripe: var(--m-alt);
-    }
-    &:nth-child(3n) {
-      --stripe: var(--m-positive);
-    }
     &[data-progress='100'] {
       --stripe: var(--m-positive);
+      & > .c-about > .title::after {
+        content: '✓';
+        display: inline-grid;
+        place-items: center;
+        vertical-align: 2px;
+        margin-left: 6px;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        color: var(--m-page);
+        background: var(--stripe);
+        font: 800 11px/1 system-ui;
+      }
+    }
+    &:has(a:is(:hover, :focus-visible)) .c-about > .title {
+      color: var(--stripe);
     }
     & > .c-image {
-      order: -1;
-      flex: none;
-      border-radius: inherit;
-      border-end-end-radius: 0;
-      border-end-start-radius: 0;
-      overflow: hidden;
+      grid-area: 1/1;
+      width: 100%;
       background: var(--m-raised);
+      border-radius: min(9px, var(--m-radius));
       & .inner a :is(img, .no-image) {
-        border-radius: 0;
+        border-radius: min(9px, var(--m-radius));
       }
     }
     & > .c-about {
-      margin: 0;
-      padding: 19px 18px 17px;
-      box-sizing: border-box;
+      grid-area: 1/2/3/3;
+      width: auto;
       min-width: 0;
-      width: 100%;
       height: auto;
       float: none;
-      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      flex: 1;
-      & .title {
-        display: block;
-        position: static;
-        float: none;
-        margin: 0 40px 0 0;
-        font: 780 18px/1.26 var(--font-main);
-        letter-spacing: -0.03em;
-        color: var(--m-text);
-        border: 0;
-        overflow-wrap: anywhere;
-        white-space: normal;
-        text-wrap: balance;
-        &:hover {
-          color: var(--stripe);
-        }
+      position: static;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      &::before,
+      &::after {
+        content: none;
       }
-      & .percent {
+      & > .percent {
         position: absolute;
-        inset: -28px 13px auto auto;
-        display: grid;
-        place-items: center;
-        width: 51px;
-        height: 51px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        align-self: start;
+        justify-self: center;
+        width: min(84px, 27%);
+        height: 44px;
         margin: 0;
         padding: 0;
-        border-radius: 50%;
-        background: var(--m-card);
-        color: var(--m-text);
-        box-shadow: 0 0 0 4px var(--m-card);
-        font: 800 13px/1 var(--font-main);
-        letter-spacing: -0.045em;
+        inset: auto auto 13px calc(13px + (100% - 26px) * 0.16);
+        translate: -50% 0;
+        float: none;
+        font: 800 clamp(11px, 4.7cqw, 13px)/1 var(--font-main);
         font-variant-numeric: tabular-nums;
+        color: var(--stripe);
         &::before {
           content: '';
           position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          background: conic-gradient(var(--stripe) var(--completion, 0%), var(--m-line) 0);
-          mask: radial-gradient(
-            closest-side,
-            transparent calc(100% - 4.5px),
-            black calc(100% - 3.5px)
+          width: 100%;
+          aspect-ratio: 2/1;
+          bottom: 0;
+          border-radius: 100% 100% 0 0 / 200% 200% 0 0;
+          background: conic-gradient(
+            from 270deg at 50% 100%,
+            var(--stripe) calc(var(--completion, 0%) * 0.5),
+            color-mix(in srgb, var(--stripe) 16%, var(--m-card)) 0
           );
+
+          mask:
+            radial-gradient(circle at 50% 100%, transparent 0 39%, black 40%),
+            repeating-conic-gradient(
+              from 270deg at 50% 100%,
+              black 0deg 7.5deg,
+              transparent 7.5deg 9deg
+            );
+          mask-composite: intersect;
+          pointer-events: none;
         }
       }
-      & .hint {
+      & > .title,
+      & > .hint,
+      & > .text,
+      & > .progress {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        position: static;
+        float: none;
+        border: 0;
+        background: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      & > .title {
         display: block;
+        font: 780 clamp(14px, 5.9cqw, 16px)/1.26 var(--font-main);
+        letter-spacing: -0.03em;
+        color: var(--m-text);
+      }
+      & > .hint {
         color: var(--stripe);
-        font: 680 12px/1.5 var(--font-main);
-        margin: 5px 0 0;
-        overflow-wrap: anywhere;
+        font: 680 12px/1.4 var(--font-main);
       }
-      & .text {
+      & > .text {
+        padding-bottom: 6px;
+        font: 500 12px/1.46 var(--font-main);
         color: var(--m-muted);
-        font: 500 13px/1.53 var(--font-main);
-        margin: 11px 0 15px;
-        overflow-wrap: anywhere;
-        text-wrap: pretty;
       }
-      & .progress {
+      & > .progress {
+        margin-top: auto;
         order: 1;
-        margin: auto 0 0;
-        height: 5px;
+        height: 3px;
         width: 100%;
+        border-radius: 8px;
         background: var(--m-line);
-        border-radius: 4px;
         overflow: hidden;
-        mask: repeating-linear-gradient(
-          90deg,
-          black 0 calc(10% - 3px),
-          transparent calc(10% - 3px) 10%
-        );
-        & .bar {
-          background: var(--stripe);
+        & > .bar {
           height: 100%;
           max-width: 100%;
           border: 0;
-          border-radius: 0;
+          border-radius: inherit;
+          background: var(--stripe);
         }
       }
     }
   }
-  & :is(.cc-authors, .c-franchises .cc) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(132px, 15vw, 164px)), 1fr));
+
+  & :is(.cc-authors, :where(.c-franchises) .cc) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(122px, 13vw, 146px)), 1fr));
     gap: 12px;
     & > :is(.b-achievement, .b-badge) {
       display: flex;
@@ -10056,7 +10051,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       width: auto;
       min-width: 0;
       max-width: none;
-      padding: 0 0 12px;
+      padding: 0 0 9px;
       border-radius: var(--m-radius);
       background: var(--m-card);
       & .c-image {
@@ -10475,6 +10470,113 @@ body .l-page {
   }
 }
 
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+  & > .compatibility > :is(a, .link-replacement):has(.text.zero):not(:has(.rate)) {
+    color: var(--m-muted);
+    & .text {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    &::after {
+      content: '0%';
+      font-weight: 800;
+    }
+    &::before {
+      mask: none;
+      clip-path: polygon(
+        47% 12%,
+        37% 40%,
+        53% 47%,
+        42% 72%,
+        67% 42%,
+        51% 35%,
+        60% 10%,
+        74% 5%,
+        88% 10%,
+        99% 25%,
+        99% 43%,
+        90% 58%,
+        50% 96%,
+        10% 58%,
+        1% 43%,
+        1% 25%,
+        12% 10%,
+        28% 5%
+      );
+    }
+  }
+}
+/* The profile URL is a native menu link. Its fixed containing block is the
+   account trigger, so the hit area follows the avatar at any page width. */
+@media (min-width: 1024px),
+  (min-width: 768px) and (hover: hover),
+  (min-width: 768px) and (pointer: fine) {
+  body .l-top_menu-v2:not(.is-fullscreen-mode) .menu-dropdown.profile {
+    transform: translateZ(0);
+    --nav-account-bg: var(--nav-surface);
+    --nav-account-fg: var(--m-text);
+    & > :is(span, summary) > .submenu-triangle {
+      &::before,
+      &::after {
+        background: var(--nav-surface);
+      }
+      & .nickname {
+        background: var(--nav-surface);
+        color: var(--m-text);
+      }
+      &:is(:hover, :focus-visible) .nickname {
+        background: var(--nav-hover-bg);
+        color: var(--nav-hover-fg);
+      }
+    }
+    &:has(> .submenu > a.icon-profile:is(:hover, :focus-visible))
+      > :is(span, summary)
+      > .submenu-triangle::after {
+      background: var(--nav-hover-bg);
+    }
+    & > .submenu {
+      transform: none;
+      contain: none;
+      filter: none;
+      backdrop-filter: none;
+      & > a.icon-profile[href]:not([hidden], .hidden) {
+        position: fixed;
+        inset: 0 0 auto auto !important;
+        display: block !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        width: var(--nav-end-width);
+        height: var(--top-menu-height, 46px);
+        min-height: 0;
+        min-width: 0;
+        background: transparent !important;
+        color: transparent !important;
+        font-size: 0;
+        overflow: hidden;
+        cursor: pointer;
+        z-index: 2;
+        &::before,
+        &::after {
+          content: none !important;
+        }
+        & > * {
+          position: absolute;
+          clip-path: inset(50%);
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+      }
+    }
+  }
+}
+
 .p-achievements .cc-achievements{&>[data-progress="0"]{--completion:0%}&>[data-progress="1"]{--completion:1%}&>[data-progress="2"]{--completion:2%}&>[data-progress="3"]{--completion:3%}&>[data-progress="4"]{--completion:4%}&>[data-progress="5"]{--completion:5%}&>[data-progress="6"]{--completion:6%}&>[data-progress="7"]{--completion:7%}&>[data-progress="8"]{--completion:8%}&>[data-progress="9"]{--completion:9%}&>[data-progress="10"]{--completion:10%}&>[data-progress="11"]{--completion:11%}&>[data-progress="12"]{--completion:12%}&>[data-progress="13"]{--completion:13%}&>[data-progress="14"]{--completion:14%}&>[data-progress="15"]{--completion:15%}&>[data-progress="16"]{--completion:16%}&>[data-progress="17"]{--completion:17%}&>[data-progress="18"]{--completion:18%}&>[data-progress="19"]{--completion:19%}&>[data-progress="20"]{--completion:20%}&>[data-progress="21"]{--completion:21%}&>[data-progress="22"]{--completion:22%}&>[data-progress="23"]{--completion:23%}&>[data-progress="24"]{--completion:24%}&>[data-progress="25"]{--completion:25%}&>[data-progress="26"]{--completion:26%}&>[data-progress="27"]{--completion:27%}&>[data-progress="28"]{--completion:28%}&>[data-progress="29"]{--completion:29%}&>[data-progress="30"]{--completion:30%}&>[data-progress="31"]{--completion:31%}&>[data-progress="32"]{--completion:32%}&>[data-progress="33"]{--completion:33%}&>[data-progress="34"]{--completion:34%}&>[data-progress="35"]{--completion:35%}&>[data-progress="36"]{--completion:36%}&>[data-progress="37"]{--completion:37%}&>[data-progress="38"]{--completion:38%}&>[data-progress="39"]{--completion:39%}&>[data-progress="40"]{--completion:40%}&>[data-progress="41"]{--completion:41%}&>[data-progress="42"]{--completion:42%}&>[data-progress="43"]{--completion:43%}&>[data-progress="44"]{--completion:44%}&>[data-progress="45"]{--completion:45%}&>[data-progress="46"]{--completion:46%}&>[data-progress="47"]{--completion:47%}&>[data-progress="48"]{--completion:48%}&>[data-progress="49"]{--completion:49%}&>[data-progress="50"]{--completion:50%}&>[data-progress="51"]{--completion:51%}&>[data-progress="52"]{--completion:52%}&>[data-progress="53"]{--completion:53%}&>[data-progress="54"]{--completion:54%}&>[data-progress="55"]{--completion:55%}&>[data-progress="56"]{--completion:56%}&>[data-progress="57"]{--completion:57%}&>[data-progress="58"]{--completion:58%}&>[data-progress="59"]{--completion:59%}&>[data-progress="60"]{--completion:60%}&>[data-progress="61"]{--completion:61%}&>[data-progress="62"]{--completion:62%}&>[data-progress="63"]{--completion:63%}&>[data-progress="64"]{--completion:64%}&>[data-progress="65"]{--completion:65%}&>[data-progress="66"]{--completion:66%}&>[data-progress="67"]{--completion:67%}&>[data-progress="68"]{--completion:68%}&>[data-progress="69"]{--completion:69%}&>[data-progress="70"]{--completion:70%}&>[data-progress="71"]{--completion:71%}&>[data-progress="72"]{--completion:72%}&>[data-progress="73"]{--completion:73%}&>[data-progress="74"]{--completion:74%}&>[data-progress="75"]{--completion:75%}&>[data-progress="76"]{--completion:76%}&>[data-progress="77"]{--completion:77%}&>[data-progress="78"]{--completion:78%}&>[data-progress="79"]{--completion:79%}&>[data-progress="80"]{--completion:80%}&>[data-progress="81"]{--completion:81%}&>[data-progress="82"]{--completion:82%}&>[data-progress="83"]{--completion:83%}&>[data-progress="84"]{--completion:84%}&>[data-progress="85"]{--completion:85%}&>[data-progress="86"]{--completion:86%}&>[data-progress="87"]{--completion:87%}&>[data-progress="88"]{--completion:88%}&>[data-progress="89"]{--completion:89%}&>[data-progress="90"]{--completion:90%}&>[data-progress="91"]{--completion:91%}&>[data-progress="92"]{--completion:92%}&>[data-progress="93"]{--completion:93%}&>[data-progress="94"]{--completion:94%}&>[data-progress="95"]{--completion:95%}&>[data-progress="96"]{--completion:96%}&>[data-progress="97"]{--completion:97%}&>[data-progress="98"]{--completion:98%}&>[data-progress="99"]{--completion:99%}&>[data-progress="100"]{--completion:100%}}
 :root{
  --m-page:#101013;
@@ -10497,7 +10599,7 @@ body .l-page {
  --m-hover:#efbfc6;
  --m-on:#101413;
  --n-disc:var(--m-accent);
- --n-glint:var(--m-positive);
+ --n-glint:#906770;
  --n-feed-height:820px;
  --m-gap:20px;
  --m-radius:15px;

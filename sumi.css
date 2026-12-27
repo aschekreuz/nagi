@@ -1,0 +1,61 @@
+/* Sumi: ink and paper are reversible. The selected accent marks the fold. */
+body {
+  --n-key-fill: var(--m-text);
+  --n-key-ink: var(--m-card);
+  --n-fold: linear-gradient(
+    124deg,
+    transparent 58%,
+    color-mix(in srgb, var(--m-text) 4%, transparent) 58.2% 74%,
+    transparent 74.2%
+  );
+  --n-tab: linear-gradient(
+    120deg,
+    var(--m-text) calc(100% - 32px),
+    var(--m-accent) calc(100% - 31px) calc(100% - 22px),
+    var(--m-text) calc(100% - 21px)
+  );
+  --n-logo-bg: color-mix(in srgb, var(--m-accent) 20%, white);
+  --pg-stat-fill1: var(--m-text);
+  --pg-stat-fill2: var(--m-muted);
+  --pg-stat-fill3: var(--m-accent);
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-content .cc-2 > .c-left > .lifetime {
+    background-image: var(--n-fold);
+  }
+  & .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+    & > .stat_names .stat_name[data-type] a .size {
+      color: var(--m-text);
+    }
+    &
+      > .stat_names
+      .stat_name[data-type]:is(:has(:hover, :focus-visible), [data-type*='watching'])
+      .size {
+      color: var(--m-accent);
+    }
+  }
+  & .profile-head > .c-info,
+  & .profile-content .c-right > .cc-2a {
+    --n-key-fill: var(--n-tab);
+  }
+  & .profile-content .c-right > .cc-2a > .c-column > .subheadline a:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+body
+  .l-page
+  :is(
+    .b-button:not(.is-error, .red, .cancel, .disabled),
+    .b-shiki_editor input[type='submit'],
+    .editor-container button[type='submit']
+  ):not(:hover, :focus-visible) {
+  color: var(--m-card);
+  background: var(--n-tab);
+}
+body.p-achievements
+  .l-page
+  .cc-achievements
+  > .b-achievement:not(.is-badge):not([data-progress='100']) {
+  --stripe: var(--m-accent);
+}
