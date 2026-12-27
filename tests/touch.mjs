@@ -18,6 +18,17 @@ try {
   const f = page.frameLocator('iframe')
   await f.locator('.c-brief').waitFor()
   await page.waitForTimeout(400)
+  const account = f.locator('.menu-dropdown.profile')
+  await account.locator('.nickname').tap()
+  await account.locator('.submenu').waitFor()
+  await account.locator('.icon-achievements').tap()
+  const awards = f.locator('.cc-achievements').first()
+  await awards.waitFor()
+  assert.equal(await f.locator('.block2>.b-options-floated:visible').count(), 4)
+  assert.ok(await awards.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+  const avatar = await account.locator('img').boundingBox()
+  await page.touchscreen.tap(avatar.x + avatar.width / 2, avatar.y + avatar.height / 2)
+  await f.locator('.c-brief').waitFor()
 
   const boxes = await f.locator('body').evaluate((el) =>
     ['.c-brief', '.cc-2>.c-left', '.c-info'].map((sel) => {
@@ -34,17 +45,17 @@ try {
   )
   assert.equal(boxes[0][0], 160)
   assert.ok(boxes[1][1] > boxes[0][1] && boxes[1][1] < boxes[2][1])
-  for (const item of boxes.slice(1)) {
-    assert.deepEqual(item.slice(2), boxes[1].slice(2))
-    assert.notEqual(item[4], 'none')
-  }
+  assert.notEqual(boxes[1][4], 'none')
+  const anime = await f.locator('.c-lists-info>.anime').boundingBox()
+  const manga = await f.locator('.c-lists-info>.manga').boundingBox()
+  assert.ok(manga.y >= anime.y + anime.height)
   const cards = await f
     .locator('.cc-2a>.c-column')
     .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().y))
   assert.ok(cards[1] > cards[0])
   const cdp = await page.context().newCDPSession(page)
   const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
-  for (const selector of ['.c-lists-info', '.cc-2>.c-left']) {
+  for (const selector of ['.cc-2>.c-left']) {
     const list = f.locator(selector)
     await list.evaluate((el) => el.scrollIntoView({ block: 'center' }))
     await page.waitForTimeout(280)

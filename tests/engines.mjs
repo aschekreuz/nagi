@@ -106,13 +106,8 @@ async function check(engine, executablePath) {
         const d = el.ownerDocument
         return el.contains(d.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
       })
-    await page.mouse.click(box.x + box.width * 0.75, box.y + 25)
-    await page.waitForTimeout(460)
-    await page.mouse.move(box.x + box.width * 0.48, box.y + 74, { steps: 10 })
-    assert.ok(await visible('.manga>.stat_names'), 'Manga lost while crossing tab gap')
-    await page.mouse.click(box.x + box.width * 0.25, box.y + 25)
-    await page.waitForTimeout(460)
     assert.ok(await visible('.anime>.stat_names'))
+    assert.ok(await visible('.manga>.stat_names'))
     await page.mouse.move(0, 0)
     await by('.manga>.title').focus()
     await page.waitForTimeout(460)
@@ -149,7 +144,14 @@ async function check(engine, executablePath) {
     ])
     for (const [label, selectors] of [
       ['Персонажи', ['.b-catalog_entry.c-character', '.image-cutter', '.cover .title']],
-      ['Достижения', ['.cc-achievements', '.b-achievement .c-image', '.b-achievement .progress']],
+      [
+        'Достижения',
+        [
+          '.b-options-floated',
+          '.c-franchises .b-options-floated',
+          '.block2:has(.cc-authors) .b-options-floated',
+        ],
+      ],
       ['Почта', ['.l-page .b-options-floated', '.b-dialog', '.b-dialog .body']],
     ]) {
       await page.locator('.all-pages').evaluate((el) => el.click())
@@ -200,7 +202,12 @@ async function check(engine, executablePath) {
       ({ release, defaults }) => {
         localStorage.setItem(
           'nagi:' + release,
-          JSON.stringify({ ...defaults, grouping: 'Два списка' }),
+          JSON.stringify({
+            ...defaults,
+            grouping: 'Вкладки',
+            socialLayout: 'Вкладки',
+            hideManga: 31,
+          }),
         )
       },
       { release, defaults },

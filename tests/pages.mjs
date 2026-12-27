@@ -224,21 +224,55 @@ try {
       }
       if (name === 'Достижения') {
         const grid = frame.locator('.cc-achievements').first()
-        const columns = await grid.evaluate(
-          (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
+        const totals = frame.locator('.block2 > .b-options-floated')
+        const rows = await totals.evaluateAll((items) =>
+          items.map((el) => Math.round(el.getBoundingClientRect().top)),
         )
-        assert.equal(columns, width === 320 ? 1 : 3)
-        assert.ok(
-          await grid
-            .locator('.c-image img')
-            .first()
-            .evaluate((e) => Math.abs(e.clientWidth - e.clientHeight * 2) <= 2),
+        assert.equal(rows.length, 4)
+        assert.equal(new Set(rows).size, width === 320 ? 2 : 1)
+        assert.ok(Math.max(...rows) < (await grid.boundingBox()).y)
+        const bounds = await totals.evaluateAll((items) =>
+          items.map((el) => {
+            const { x, y, width, height } = el.getBoundingClientRect()
+            return { x, y, width, height, label: getComputedStyle(el, '::after').content }
+          }),
         )
+        assert.deepEqual(
+          bounds.map((b) => JSON.parse(b.label)),
+          ['Общие', 'Жанровые', 'Франшизы', 'Авторы'],
+        )
+        for (const [i, b] of bounds.entries()) {
+          assert.equal(b.height, width === 320 ? 48 : 56)
+          assert.ok(Math.abs(b.width - bounds[0].width) < 1)
+          assert.ok(
+            bounds
+              .slice(i + 1)
+              .every((other) => other.y >= b.y + b.height || other.x >= b.x + b.width),
+          )
+        }
+        assert.equal(await totals.locator('a').count(), 2)
+        assert.ok(await grid.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
         assert.ok(
-          await grid
-            .locator('.progress .bar')
-            .first()
-            .evaluate((e) => Math.abs(e.clientWidth / e.parentElement.clientWidth - 0.76) < 0.02),
+          await frame
+            .locator('.c-genres .text')
+            .last()
+            .evaluate((el) => getComputedStyle(el).webkitLineClamp === 'none'),
+        )
+        const badges = frame.locator('.c-franchises .b-badge')
+        await frame.locator('.c-franchises .switcher.progress').click()
+        assert.deepEqual(
+          await badges.evaluateAll((items) => items.map((el) => Number(el.dataset.progress))),
+          [100, 100, 81, 62, 54, 30],
+        )
+        await frame.locator('.cc-franchises-genres .switcher.alphabet').click()
+        assert.equal(await badges.first().getAttribute('title'), 'Городской охотник')
+        assert.equal(
+          await frame.locator('.cc-authors .is-badge').first().getAttribute('data-title'),
+          'Хаяо Миядзаки',
+        )
+        assert.equal(
+          await badges.first().evaluate((el) => getComputedStyle(el, '::before').content),
+          'none',
         )
       }
       if (name === 'Персонажи') {

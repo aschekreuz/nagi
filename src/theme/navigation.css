@@ -52,10 +52,12 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
         background: var(--nav-surface);
       }
       & .nickname {
+        pointer-events: auto;
         background: var(--nav-surface);
         color: var(--m-text);
       }
-      &:is(:hover, :focus-visible) .nickname {
+      & .nickname:hover,
+      &:focus-visible .nickname {
         background: var(--nav-hover-bg);
         color: var(--nav-hover-fg);
       }
@@ -65,7 +67,36 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
       > .submenu-triangle::after {
       background: var(--nav-hover-bg);
     }
+    & .nickname,
+    & > :is(span, summary) > .submenu-triangle {
+      transition: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    /* Shikimori sets .active on the entire account area, including the
+       avatar, and clears it after a delay. Only the name and actual menu
+       are mouse targets for opening it. Keep keyboard and touch access. */
+    &:has(> .submenu > a.icon-profile:hover) > .submenu,
+    &:has(> :is(span, summary) img:hover) > .submenu {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    @media (hover: hover) {
+      &:not(:has(.nickname:hover, > .submenu:hover, :focus-visible:not(.icon-profile))) > .submenu {
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      &:is(details):has(> summary .nickname:hover) > .submenu,
+      & > .submenu:hover {
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
     & > .submenu {
+      /* Even a transient translate creates a new containing block for
+         the fixed avatar link, moving it under the pointer on mouseenter. */
+      animation: none;
+      translate: none;
       transform: none;
       contain: none;
       filter: none;

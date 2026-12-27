@@ -63,6 +63,8 @@ body .l-page {
       color: var(--n-key-ink);
     }
   }
+}
+body:where(:not(.p-achievements)) .l-page {
   & :is(.subheadline, .subheadline-buttons) .b-list_switchers {
     display: flex;
     align-items: center;
@@ -103,6 +105,8 @@ body .l-page {
       color: var(--n-key-ink);
     }
   }
+}
+body .l-page {
   & :is(a, button, .switcher, .b-button, input[type='submit']):focus-visible {
     outline: 2px solid var(--m-accent);
     outline-offset: 3px;

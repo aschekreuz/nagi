@@ -1,7 +1,6 @@
 import { Layouts } from './Layouts'
 import { Cover } from './Cover'
 import { Palette } from './Palette'
-import { StatusCards } from './StatusCards'
 import { FromCover } from './FromCover'
 import { useEffect, useRef, useState } from 'react'
 import { CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
@@ -108,9 +107,7 @@ export function Controls({
           onClick={() => change({ [k]: preset[k] })}
         >
           {s[k] !== preset[k] && <RotateCcw size={12} />}
-          {['height', 'avatarSize', 'gap'].includes(k) && s[k] === defaults[k]
-            ? 'Авто'
-            : s[k] + unit}
+          {['height', 'gap'].includes(k) && s[k] === defaults[k] ? 'Авто' : s[k] + unit}
         </button>
       </div>
       <input
@@ -273,39 +270,17 @@ export function Controls({
                           </button>
                         ))}
                       </div>
-                      {slider('avatarSize', 'Размер аватара')}
                       {switches('avatarFrame')}
                     </>
                   )}
                   {id === 'blocks' && (
                     <>
                       <h3 className="legend-title">Списки и история</h3>
-                      {choice('grouping', 'Списки в профиле')}
-                      <p>
-                        {s.grouping === 'Вкладки'
-                          ? 'Нажмите вкладку или листайте свайпом. В браузерах без поддержки кнопок прокрутки наведите курсор на вкладку.'
-                          : 'У каждого списка своя карточка. На телефоне они идут друг под другом.'}
-                      </p>
                       {switches('stats')}
-                      {(s.stats || s.favorites || s.achievements) && (
-                        <details className="seed-box">
-                          <summary>Карточки</summary>
-                          {s.stats && <StatusCards {...editor} />}
-                          {(s.favorites || s.achievements) &&
-                            choice('extrasMode', 'Избранное и награды')}
-                        </details>
-                      )}
                       {slider('gap', 'Между блоками')}
                       {s.history && choice('historyMode', 'История')}
-                      {(s.friends || s.clubs) && (
-                        <>
-                          {s.friends && s.clubs && choice('socialLayout', 'Друзья и клубы')}
-                          {s.friends && choice('socialMode', 'Вид друзей')}
-                          {s.clubs && choice('clubMode', 'Вид клубов')}
-                        </>
-                      )}
-                      {switches('history', 'lifetime', 'activity')}
-                      {s.lifetime && s.activity && (
+                      {switches('history', 'activity')}
+                      {s.activity && (
                         <p>
                           На телефоне смахните время просмотра влево, чтобы увидеть график
                           активности.
@@ -313,12 +288,16 @@ export function Controls({
                       )}
                       <h3 className="legend-title">Общение и коллекции</h3>
                       {switches('friends', 'clubs', 'favorites', 'achievements')}
+                      {s.friends && choice('socialMode', 'Вид друзей')}
+                      {s.clubs && choice('clubMode', 'Вид клубов')}
                       {(s.friends || s.clubs) && (
                         <p>
                           До 6 друзей и 4 клубов в ряд. Остальные доступны по ссылке в заголовке или
                           прокруткой.
                         </p>
                       )}
+                      {(s.favorites || s.achievements) &&
+                        choice('extrasMode', 'Избранное и награды')}
                       {switches('about', 'comments')}
                       {s.about && (
                         <p>
@@ -336,10 +315,7 @@ export function Controls({
                         onClick={() =>
                           change({
                             stats: true,
-                            hideAnime: 0,
-                            hideManga: 0,
                             history: true,
-                            lifetime: true,
                             activity: true,
                             friends: true,
                             clubs: true,

@@ -136,12 +136,19 @@ try {
   await click('Сакура')
   const held = frame.locator('.anime .stat_name[data-type=on_hold] a')
   await held.hover()
-  assert.match(await frame.locator('.inspect-tip').innerText(), /Карточки/)
+  assert.match(await frame.locator('.inspect-tip').innerText(), /Статистика списков/)
   await held.click()
-  await page.getByLabel('Аниме · Отложено').click()
-  assert.equal(await frame.locator('.anime .stat_name:visible').count(), 4)
-  assert.equal(await frame.locator('.manga .stat_name:visible').count(), 5)
-  await click('Показать все статусы')
+  assert.equal(
+    await page
+      .locator('[data-option=statusCards], [data-option=grouping], [data-option=socialLayout]')
+      .count(),
+    0,
+  )
+  const stats = page.getByRole('switch', { name: 'Статистика списков' })
+  await stats.click()
+  assert.equal(await frame.locator('.stat_name:visible').count(), 0)
+  await stats.click()
+  assert.equal(await frame.locator('.stat_name:visible').count(), 10)
   await page.locator('.pick').click()
   await held.hover()
   assert.equal(await frame.locator('.inspect-tip').count(), 0)
@@ -156,7 +163,6 @@ try {
   if ((await page.locator('[data-tool=blocks] .section').getAttribute('aria-expanded')) === 'false')
     await tool('blocks')
   const gallery = page.locator('[data-option=extrasMode] select')
-  if (!(await gallery.isVisible())) await page.locator('[data-tool=blocks] summary').click()
   await gallery.selectOption('Карточки')
   const postersVisible = async () => {
     const sizes = await frame
@@ -195,8 +201,6 @@ try {
   await toggle.click()
   assert.equal(await frame.locator('.b-comments:visible').count(), 1)
   console.log('30 color variants, custom seed, linked hover and status visibility passed')
-  const grouping = page.locator('[data-option=grouping] select')
-  await grouping.selectOption('Два списка')
   const cards = frame.locator('.stat_names>.stat_name[data-type]>a')
   const sizes = await cards.evaluateAll((links) =>
     links.map((a) => [a.offsetWidth, a.offsetHeight]),
@@ -219,18 +223,9 @@ try {
       if (!sample.clientWidth) throw Error('Private list compatibility lost')
       sample.remove()
     })
-  await grouping.selectOption('Вкладки')
-  const panel = frame.locator('.profile-head>.c-info')
-  const lists = panel.locator('.c-lists-info')
-  const width = await panel.evaluate((e) => e.clientWidth)
-  await panel.click({ position: { x: width * 0.75, y: 25 } })
-  await page.waitForFunction(
-    () =>
-      document.querySelector('iframe').contentDocument.querySelector('.c-lists-info').scrollLeft >
-      100,
+  assert.ok(
+    await frame.locator('.c-lists-info').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
   )
-  await page.waitForTimeout(500)
-  assert.ok(await lists.evaluate((e) => e.scrollLeft >= e.clientWidth - 2))
   const checkFeed = async () => {
     const result = await frame.locator('.profile-content .b-comments').evaluate(async (list) => {
       const card = list.closest('.block')
@@ -257,7 +252,7 @@ try {
   await page.locator('#feedHeight').fill('320')
   await checkFeed()
   await page.locator('#feedHeight').fill('820')
-  console.log('Status geometry, group tabs, compatibility and comment scroll passed')
+  console.log('Status geometry, separate lists, compatibility and comment scroll passed')
   await frame.locator('.c-brief .avatar img').click()
   const imageSel = '.c-brief .avatar img'
   assert.equal(await css(imageSel, 'box-shadow'), 'none')
@@ -268,9 +263,9 @@ try {
     await shape.click()
     radii.add(await css(imageSel, 'border-radius'))
   }
-  assert.equal(radii.size, 6)
-  await page.locator('#avatarSize').fill('98')
-  assert.equal(await css('.c-brief .avatar img', 'width'), '98px')
+  assert.equal(radii.size, 3)
+  assert.equal(await page.locator('#avatarSize').count(), 0)
+  assert.equal(await css(imageSel, 'width'), originalAvatar)
   await page.locator('.comparison').click()
   assert.equal(await css('.c-brief .avatar img', 'width'), originalAvatar)
   await page.locator('.comparison').click()
@@ -375,6 +370,14 @@ try {
     const source = frame.locator('#move-' + a + ' button').first()
     const target = frame.locator('#move-' + b)
     await source.waitFor()
+    await frame.locator('.l-page .c-brief').evaluate(
+      (el, id) => {
+        const doc = el.ownerDocument
+        doc.querySelector(id).scrollIntoView({ block: 'center', behavior: 'instant' })
+      },
+      a === 'clubs' ? '.cc-2a .b-clubs' : '.c-brief',
+    )
+    await page.waitForTimeout(100)
     const start = await source.boundingBox(),
       end = await target.boundingBox()
     await page.mouse.move(start.x + 12, start.y + 15)
@@ -494,12 +497,14 @@ try {
     }
     if (width === 390) {
       await tool('blocks')
-      if (!(await gallery.isVisible())) await page.locator('[data-tool=blocks] summary').click()
       await gallery.selectOption('Карточки')
       await postersVisible()
+      const activity = page.getByRole('switch', { name: 'Время и график активности', exact: true })
+      await activity.click()
+      assert.equal(await frame.locator('.cc-2>.c-left :is(.lifetime,.activity):visible').count(), 0)
+      await activity.click()
+      assert.equal(await frame.locator('.cc-2>.c-left :is(.lifetime,.activity):visible').count(), 2)
       for (const [name, sel] of [
-        ['Время за аниме и мангой', '.cc-2>.c-left'],
-        ['График активности', '.cc-2>.c-left'],
         ['Друзья', '.cc-2a .b-clubs'],
         ['Клубы', '.cc-2a .cc-friends'],
       ]) {

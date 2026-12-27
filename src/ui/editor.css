@@ -1386,33 +1386,6 @@ dialog:has(.directory) {
 :is(.color-details, .seed-box) summary:hover {
   color: var(--accent);
 }
-.status-cards {
-  border-block: 1px solid var(--border);
-  padding: 10px 0;
-  margin: 6px 0;
-}
-.status-cards > div {
-  display: grid;
-  grid-template-columns: 1fr 54px 54px;
-  align-items: center;
-  gap: 2px;
-  min-height: 36px;
-  font-size: 12px;
-}
-.status-cards b,
-.status-cards input {
-  justify-self: center;
-}
-.status-cards b {
-  font-size: 11px;
-  color: var(--muted);
-}
-.status-cards > div > span {
-  overflow-wrap: anywhere;
-}
-.status-cards .link {
-  margin: 10px 0 4px;
-}
 [data-tool] [data-linked] {
   color: var(--accent, #eea5b1);
   background: rgba(238, 165, 177, 0.08);

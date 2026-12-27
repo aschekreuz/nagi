@@ -65,9 +65,9 @@ const drawing = (size: string, content: string) =>
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}">${content}</svg>`,
   )
-// The demo's six scenes stand in for Shikimori's 2:1 award illustrations.
-export function awardArt(i: number) {
-  const [ink, mid, light] = inks[i % inks.length]
+// Franchise badges use a taller 3:2 frame than the 2:1 award illustrations.
+export function awardArt(i: number, franchise = false) {
+  const [ink, mid, light] = inks[(i + (franchise ? 3 : 0)) % inks.length]
   const pine =
     '<path d="M0 0 -7 18 -4 17 -10 28 -6 27 -12 39 -1 36 -1 46 1 46 1 36 12 39 5 27 9 28 3 17 7 18Z"/>'
   const seats = Array.from(
@@ -100,13 +100,14 @@ export function awardArt(i: number) {
     <g transform="translate(26 11) scale(1.4)">${pine}</g><g transform="translate(141 24)">${pine}</g></g><path stroke="${light}" d="M75 64H89M70 69H94M62 75H102"/>`,
     `<circle cx="111" cy="27" r="20" fill="${light}"/><path fill="${mid}" d="M0 47 43 21 91 56 160 32V80H0Z"/><path fill="${ink}" d="M0 28 36 52 77 41 116 58 160 47V80H0Z"/><path fill="${light}" d="m43 21 14 10-7-1-2 4-5-5-14 1Z"/><g transform="translate(24 8) scale(1.6)" fill="${ink}">${pine}</g>`,
     `<circle cx="66" cy="47" r="28" fill="${light}"/><path fill="${ink}" d="M0 41H10V26H22V54H29V22L39 15 49 22V54H87V37H99V30H112V44H124V13H136V48H142V20H160V80H0Z"/><path stroke="${light}" stroke-width="5" stroke-dasharray="4 2" d="M29 30H49M29 38H49M142 32H160M90 42H110M125 21H135M125 28H135"/><path stroke="${mid}" d="M4 13Q70 46 152 6" fill="none"/>`,
+    `<circle cx="80" cy="33" r="24" fill="${light}"/><path fill="${ink}" d="M0 65Q39 50 72 60T160 45V80H0Z"/><g transform="translate(40 14)" fill="${ink}"><path d="M0 25 40 1 80 25 45 14H35ZM7 28H73V31H7ZM14 31H18V60H14ZM62 31H66V60H62ZM30 31H50V58H30Z"/><path fill="${light}" d="M35 37H38V43H35ZM42 37H45V43H42Z"/></g>`,
   ]
   return drawing(
-    '160 80',
+    franchise ? '120 80' : '160 80',
     `<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${ink}"/><stop offset="1" stop-color="${mid}"/></linearGradient></defs>
     <rect width="160" height="80" fill="url(#sky)"/>
     <g fill="${light}"><circle cx="123" cy="7" r=".7"/><circle cx="16" cy="18" r="1.2"/><circle cx="39" cy="12" r="1"/><circle cx="81" cy="19" r="1"/><circle cx="24" cy="24" r=".7"/><circle cx="120" cy="22" r=".8"/></g>
-    ${scenes[i % scenes.length]}`,
+    <g transform="translate(${franchise ? -20 : 0} 0)">${scenes[i % scenes.length]}</g>`,
   )
 }
 

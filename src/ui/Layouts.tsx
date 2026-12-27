@@ -38,7 +38,7 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
       <SampleControl />
       <div className="layout-options">
         {layouts.map((layout) => {
-          const patch = applyLayout(s, mobile, layout)
+          const patch = applyLayout(mobile, layout)
           const preview = { ...s, ...patch }
           const rows = mobile
             ? visibleGroups(preview, true).map((id) => [id])
@@ -71,9 +71,7 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
                         time: 'График сразу под обложкой',
                         history: 'Последние записи наверху',
                       }[layout.id]
-                    : layout.id === 'classic' && s.grouping === 'Два списка'
-                      ? 'Сначала оба списка'
-                      : layout.note}
+                    : layout.note}
                 </small>
               </span>
               {active === layout && <Check size={16} aria-hidden="true" />}

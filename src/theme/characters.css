@@ -19,8 +19,8 @@ body:is(
       .cc-entries
     ):has(> .b-catalog_entry.c-character) {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(128px, 10.2vw, 160px)), 1fr));
-    gap: clamp(14px, 1.8vw, 22px) clamp(10px, 1.4vw, 16px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(122px, 10vw, 150px)), 1fr));
+    gap: clamp(9px, 1vw, 14px);
     align-items: start;
     margin: 0 !important;
     padding: 0;
@@ -45,21 +45,25 @@ body:is(
       grid-column: 1/-1;
     }
     @media (max-width: 600px) {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 106px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 93px), 1fr));
     }
   }
   &
     :is(.l-content .c-characters, .cc-characters, .cc-8, .cc-6, .cc-entries)
     .b-catalog_entry.c-character
     > .cover {
-    display: flex;
-    flex-flow: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: 3/4;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
     align-items: stretch;
     gap: 0;
     position: relative;
-    background: none;
+    background: var(--m-card);
     border: 0;
-    border-radius: 0;
+    border-radius: var(--pg-card-radius);
     box-shadow: none;
     padding: 0;
     margin: 0;
@@ -70,28 +74,28 @@ body:is(
     box-sizing: border-box;
     & > .image-decor {
       display: block;
-      position: relative;
       min-width: 0;
       max-width: none;
       width: 100%;
-      height: auto;
       flex: none;
       margin: 0;
       padding: 0;
       background: var(--m-card);
       border: 0;
-      border-radius: calc(var(--m-radius) * 1.45) calc(var(--m-radius) * 1.45)
-        var(--pg-control-radius) var(--pg-control-radius);
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      border-radius: inherit;
       & > .image-cutter {
         position: relative;
         display: block;
-        aspect-ratio: 4/5;
+        aspect-ratio: auto;
         padding: 0;
         overflow: hidden;
         border: 0;
         border-radius: inherit;
         width: 100%;
-        height: auto !important;
+        height: 100% !important;
         max-height: none;
         line-height: 0;
         & picture {
@@ -117,28 +121,27 @@ body:is(
     & > .title {
       display: block;
       position: relative;
-      inset: auto;
       z-index: 1;
-      margin: -9px auto 0;
-      padding: 7px 10px 8px;
-      width: fit-content;
+      inset: auto;
+      align-self: end;
       box-sizing: border-box;
-      min-width: 0;
-      max-width: 95%;
+      width: 100%;
       height: auto;
       max-height: none;
+      min-width: 0;
       overflow: visible;
       white-space: normal;
       overflow-wrap: anywhere;
       text-wrap: balance;
-      color: var(--m-text);
-      text-align: center;
-      text-decoration: none;
-      font: 690 13px/1.35 var(--font-main);
-      background: var(--m-card);
-      border: 0;
-      border-radius: var(--pg-control-radius);
-      box-shadow: 0 -3px 12px #0001;
+      color: #fff;
+      font: 700 clamp(12px, 9cqi, 14px)/1.3 var(--font-main);
+      text-align: left;
+      text-shadow: 0 1px 3px #000b;
+      padding: 27% 8% 8%;
+      margin: 0;
+      background: linear-gradient(transparent, rgba(9, 10, 16, 0.78) 58%, rgba(9, 10, 16, 0.96));
+      border: none;
+      border-radius: 0;
       & :is(.name-ru, .name-en) {
         color: inherit;
         white-space: normal;
@@ -146,12 +149,9 @@ body:is(
       }
     }
     &:is(:hover, :focus-visible) {
-      background: none;
-      border: 0;
-      box-shadow: none;
+      box-shadow: 0 0 0 2px var(--m-accent);
       & > .title {
-        color: var(--m-on);
-        background: var(--m-accent);
+        color: white;
       }
     }
   }
@@ -180,23 +180,14 @@ body:is(
 /* Preserve position and image size on hover, including native poster effects. */
 body
   .l-page
-  :is(
-    .b-catalog_entry,
-    .b-news_wall-topic,
-    .b-db_entry-poster,
-    .reco-tile,
-    .b-achievement,
-    .b-badge,
-    .b-club,
-    .b-user
-  )
+  :is(.b-catalog_entry, .b-news_wall-topic, .b-db_entry-poster, .reco-tile, .b-club, .b-user)
   :is(.cover, .image-decor, .image-cutter, img) {
   scale: none !important;
   transition-property: background-color, box-shadow, color, opacity, filter;
 }
 body
   .l-page
-  :is(.b-catalog_entry, .b-news_wall-topic, .reco-tile, .b-achievement, .b-badge)
+  :is(.b-catalog_entry, .b-news_wall-topic, .reco-tile)
   :is(.image-cutter img, .image-decor img, .c-image img) {
   transform: none !important;
 }

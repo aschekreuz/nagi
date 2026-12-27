@@ -25,8 +25,7 @@ export const blocks = {
   homeUpdates: 'Обновления аниме',
   stats: 'Статистика списков',
   history: 'История',
-  activity: 'График активности',
-  lifetime: 'Время за аниме и мангой',
+  activity: 'Время и график активности',
   friends: 'Друзья',
   clubs: 'Клубы',
   favorites: 'Избранное',
@@ -39,7 +38,6 @@ export const blocks = {
 }
 export const ranges = {
   radius: [0, 24],
-  avatarSize: [56, 112],
   height: [96, 300],
   position: [0, 100],
   mobileY: [0, 100],
@@ -48,15 +46,10 @@ export const ranges = {
   coverDim: [0, 55],
   gap: [8, 28],
   feedHeight: [320, 1200],
-  hideAnime: [0, 31],
-  hideManga: [0, 31],
 } as const
 export const avatarShapes = {
   Круг: '50%',
   'Скруглённый квадрат': '27%',
-  Арка: '50% 50% 14% 14%',
-  Лепесток: '48% 15%',
-  Капля: '50% 50% 12% 50%',
   Квадрат: '5%',
 } as const
 export const options = {
@@ -69,8 +62,6 @@ export const options = {
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
-  socialLayout: ['Раздельно', 'Вместе', 'Вкладки'],
-  grouping: ['Вкладки', 'Два списка'],
 } as const
 export type Settings = Record<Color, string> &
   Record<keyof typeof ranges, number> &
@@ -93,9 +84,6 @@ export const statuses = [
   { type: 'on_hold', anime: 'Отложено', manga: 'Отложено' },
   { type: 'dropped', anime: 'Брошено', manga: 'Брошено' },
 ] as const
-export function statsShown(s: Settings) {
-  return s.stats && (s.hideAnime !== 31 || s.hideManga !== 31)
-}
 type Scheme = Record<Color, string> & { scheme: string }
 // Each pair specifies the three surfaces, ink, caption and all semantic accents.
 const editions: Record<string, [string, string]> = {
@@ -264,16 +252,11 @@ export function fromSeed(seed: string, light: boolean) {
   return { ...one, generated: pack(one), partner: pack(two) }
 }
 const author = {
-  hideAnime: 0,
-  hideManga: 0,
   searchMode: 'Сбоку',
   base: 'Классика',
-  socialLayout: 'Раздельно',
-  grouping: 'Вкладки',
   menuLabels: 'Подложка',
   feedHeight: 820,
   height: 208,
-  avatarSize: 112,
   gap: 20,
   historyMode: 'С обложками',
   socialMode: 'С именами',
@@ -347,9 +330,9 @@ export function parseSettings(raw: string): Settings {
   if (typeof o !== 'object') throw Error()
   if (o.historyMode === 'Компактно') o.historyMode = defaults.historyMode
   if (o.socialMode === 'Компактно') o.socialMode = defaults.socialMode
-  if (o.hideAnime === undefined) o.hideAnime = 0
-  if (o.hideManga === undefined) o.hideManga = 0
-  if (o.grouping === undefined) o.grouping = o.template === 'Оригинал' ? 'Вкладки' : 'Два списка'
+  // Keep old saves usable without restoring retired presentation options.
+  if (['Арка', 'Лепесток', 'Капля'].includes(o.shape)) o.shape = defaults.shape
+  if (o.activity === false && o.lifetime === true) o.activity = true
   if (o.menuLabels === undefined) o.menuLabels = defaults.menuLabels
   if (
     o.feedHeight === undefined ||
@@ -359,8 +342,6 @@ export function parseSettings(raw: string): Settings {
   if (o.extrasMode === 'По шаблону') o.extrasMode = 'Ссылки'
   if (o.socialMode === 'Портреты') o.socialMode = 'С именами'
   if (o.clubMode === 'Портреты') o.clubMode = 'С именами'
-  o.socialLayout ??= defaults.socialLayout
-  if (o.socialLayout === 'Слитно') o.socialLayout = 'Вместе'
   if (o.base === undefined || o.base === 'Стандартная') {
     // Old exports stored the actual colours, without a separate base name.
     const native = originals.find(
@@ -409,13 +390,15 @@ export function parseSettings(raw: string): Settings {
     'coverDim',
   ] as const)
     if (o[key] === undefined) o[key] = defaults[key]
-  for (const key of ['order', 'mobileOrder'])
+  for (const key of ['order', 'mobileOrder']) {
     if (
       typeof o[key] === 'string' &&
       o[key].split(',').length === 7 &&
       !o[key].includes('comments')
     )
       o[key] += ',comments'
+    if (typeof o[key] === 'string') o[key] = o[key].replace(/(^|,)social(?=,|$)/, '$1friends,clubs')
+  }
   const { order = '', mobileOrder = '', generated = '' } = o
   if (
     !validOrder(order) ||

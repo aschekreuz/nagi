@@ -56,7 +56,7 @@ function Stats({ anime = false }: { anime?: boolean }) {
           />
         ))}
       </div>
-      <div className="stat_names" data-edit="blocks" data-field="statusCards">
+      <div className="stat_names" data-edit="blocks" data-field="stats">
         {sample !== 2 &&
           labels.map(
             (label, i) =>
@@ -101,7 +101,7 @@ function Activity() {
   const sample = useSample()
   return (
     <div className="c-column c-left">
-      <div className="lifetime b-stats_bar" data-edit="blocks" data-field="lifetime">
+      <div className="lifetime b-stats_bar" data-edit="blocks" data-field="activity">
         <div className="title">
           {sample === 2 ? (
             'Нет данных о времени просмотра'
@@ -228,7 +228,7 @@ export function Profile({ accent }: { accent: string }) {
             </div>
           </header>
         </div>
-        <div className="c-info" data-edit="blocks" data-field="statusCards">
+        <div className="c-info" data-edit="blocks" data-field="stats">
           <div className="c-lists-info">
             <Stats anime />
             <Stats />

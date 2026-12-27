@@ -24,8 +24,6 @@ export function variants(s: Settings) {
       'min-height:' + s.mobileHeight + 'px;padding-block:12px',
       '(max-width:767px)',
     )
-  if (s.avatarSize !== defaults.avatarSize)
-    style('.l-page ' + brief, '--profile-avatar-size:min(' + s.avatarSize + 'px,21vw)')
   const radius = avatarShapes[s.shape]
   style(
     '.l-page ' + brief + ' >.avatar>img',
@@ -97,25 +95,6 @@ export function variants(s: Settings) {
       `,
       )
     }
-  }
-  if (!s.lifetime || !s.activity)
-    style(
-      '.profile-content .cc-2>.c-left>:is(.lifetime,.activity)',
-      'border-radius:var(--m-radius);border:0',
-    )
-  if (s.activity !== s.lifetime)
-    style(
-      '.l-page .profile-content .cc-2>.c-left:not(:has(>.' +
-        (s.activity ? 'activity' : 'lifetime') +
-        '))',
-      'display:none!important',
-    )
-  if (!s.lifetime || !s.activity) {
-    style(
-      '.l-page .profile-content .cc-2>.c-left:has(>.lifetime):has(>.activity)',
-      'display:block;overflow:visible;border:0;background:none;&>:is(.lifetime,.activity){background:var(--paper);border:0;border-radius:var(--pg-card-radius);margin:0!important}',
-      '(max-width:767px)',
-    )
   }
   return additions.join('\n')
 }

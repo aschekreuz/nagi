@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { defaults, restoreSettings, schemes, withBase } from '../src/theme/model.ts'
+import { defaults, parseSettings, restoreSettings, schemes, withBase } from '../src/theme/model.ts'
 import { revision } from '../src/theme/release.ts'
 import { site } from '../src/theme/publish.ts'
 
@@ -80,7 +80,9 @@ try {
     assert.ok(linked.startsWith('@import url("' + site + 'theme.css' + revision + '");'))
     assert.ok(linked.length < 19000)
     assert.equal(linked.includes('--n-legend-bg:transparent'), settings.menuLabels === 'Линия')
-    assert.deepEqual(restoreSettings(linked), settings)
+    const migrated = parseSettings(JSON.stringify(settings))
+    assert.deepEqual(restoreSettings(linked), migrated)
+    assert.doesNotMatch(linked, /(?:contacts|tabs|split|swipe)\.css/)
     const expanded = linked.replace(/^@import url\("(.+)"\);$/gm, (_, url) => {
       assert.ok(url.startsWith(site))
       assert.equal(new URL(url).search, revision)
@@ -93,7 +95,7 @@ try {
     await format.selectOption('snapshot')
     const snapshot = await css.inputValue()
     assert.ok(snapshot === expanded, 'Inlining all linked files must exactly match the snapshot')
-    assert.deepEqual(restoreSettings(snapshot), settings)
+    assert.deepEqual(restoreSettings(snapshot), migrated)
     await page.locator('.code-view button').last().click()
     assert.ok((await page.evaluate(() => navigator.clipboard.readText())) === snapshot)
     await page.locator('[title="Просмотр"]').click()

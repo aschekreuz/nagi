@@ -26,6 +26,7 @@ export function assets(read: (name: string) => string) {
       'forum',
       'cards',
       'social',
+      'splitContacts',
       'menu',
       'library',
       'statistics',
@@ -38,26 +39,19 @@ export function assets(read: (name: string) => string) {
       'components',
       'navigation',
     ].map(read),
-    // Typed attr() isn't available in all browsers. The site gives whole percentages.
-    '.p-achievements .cc-achievements{' +
-      Array.from(
-        { length: 101 },
-        (_, p) => '&>[data-progress="' + p + '"]{--completion:' + p + '%}',
-      ).join('') +
-      '}',
     ...baseRules,
   ]
   return {
     'theme.css': common.join('\n'),
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
-    'split.css': read('splitContacts'),
-    // Previously installed layouts may still request this URL.
-    'swipe.css': read('splitContacts'),
     'motion.css': read('motion'),
-    'contacts.css': read('contactTabs'),
     'sumi.css': read('sumi'),
-    'tabs.css': read('grouped'),
+    // Old linked exports still import these URLs. The base now separates both pairs.
+    'split.css': '/* Included in theme.css */',
+    'swipe.css': '/* Included in theme.css */',
+    'contacts.css': '/* Included in theme.css */',
+    'tabs.css': '/* Included in theme.css */',
     'layout.css': standardLayout,
   }
 }
@@ -66,10 +60,7 @@ export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['theme.css']
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
-  if (s.socialLayout === 'Раздельно' || !s.friends || !s.clubs) files.push('split.css')
-  else if (s.socialLayout === 'Вкладки') files.push('contacts.css')
   if (s.motion) files.push('motion.css')
-  if (s.grouping === 'Вкладки' && s.hideAnime !== 31 && s.hideManga !== 31) files.push('tabs.css')
   if (s.base === 'Суми') files.push('sumi.css')
   const layout = profileRows(s)
   const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))

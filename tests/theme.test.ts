@@ -72,7 +72,7 @@ test('Imports only read validated settings', () => {
   assert.deepEqual(restoreSettings('body{color:red}/* Mori:1 ' + raw + ' */'), defaults)
   for (const bad of [
     { header: 'red;}' },
-    { hideAnime: 32 },
+    { shape: 'Неизвестная' },
     { stats: 'false' },
     { height: -1 },
     { coverTone: 'url(x)' },
@@ -188,7 +188,6 @@ test('Every combination of hidden profile widgets preserves order and full rows'
   const flags = [
     'stats',
     'history',
-    'lifetime',
     'activity',
     'friends',
     'clubs',
@@ -196,28 +195,24 @@ test('Every combination of hidden profile widgets preserves order and full rows'
     'achievements',
     'comments',
   ] as const
-  for (const contacts of ['Вместе', 'Раздельно'] as const) {
-    const ids = Object.keys(groups).filter((id) =>
-      contacts === 'Вместе' ? !['friends', 'clubs'].includes(id) : id !== 'social',
-    )
-    for (let mask = 0; mask < 2 ** flags.length; mask++)
-      for (let offset = 0; offset < ids.length; offset++) {
-        const s = {
-          ...defaults,
-          contacts,
-          order: offset ? [...ids.slice(offset), ...ids.slice(0, offset)].join() : '',
-        }
-        flags.forEach((key, i) => (s[key] = !!(mask & (1 << i))))
-        const rows = desktopRows(s)
-        assert.deepEqual(rows.flat(), visibleGroups(s, false))
-        for (const row of rows) {
-          assert.ok(row.length === 1 || row.length === 2)
-          if (row.includes('stats')) assert.equal(row.length, 1)
-          if (row.includes('banner') || row.includes('comments')) assert.equal(row.length, 1)
-          if (row.includes('history') && row.length > 1) assert.ok(!row.includes('social'))
-        }
+  const ids = Object.keys(groups)
+  for (let mask = 0; mask < 2 ** flags.length; mask++)
+    for (let offset = 0; offset < ids.length; offset++) {
+      const s = {
+        ...defaults,
+        order: offset ? [...ids.slice(offset), ...ids.slice(0, offset)].join() : '',
       }
-  }
+      flags.forEach((key, i) => (s[key] = !!(mask & (1 << i))))
+      const rows = desktopRows(s)
+      assert.deepEqual(rows.flat(), visibleGroups(s, false))
+      for (const row of rows) {
+        assert.ok(row.length === 1 || row.length === 2)
+        if (row.includes('stats') || row.includes('banner') || row.includes('comments'))
+          assert.equal(row.length, 1)
+        if (row.length === 2 && (row.includes('friends') || row.includes('clubs')))
+          assert.deepEqual([...row].sort(), ['clubs', 'friends'])
+      }
+    }
 })
 test('Legacy settings import without exposing old labels or actions', () => {
   const s = restoreSettings(
@@ -265,15 +260,15 @@ test('Legacy projects append comments and ignore the old signature switch', () =
     statsLabel: 'Кандзи',
   }
   const saved = restoreSettings('/* Mori:4 ' + JSON.stringify(old) + ' */')
-  assert.equal(saved.order, old.order + ',comments')
+  assert.equal(saved.order, old.order.replace('social', 'friends,clubs') + ',comments')
   assert.equal(saved.comments, true)
   assert.equal('signature' in saved, false)
   assert.equal('statsLabel' in saved, false)
 })
 
-test('New profiles group lists by default but older projects keep their layout', () => {
+test('Lists and contacts are always separate, including in imported projects', () => {
   assert.equal(defaults.searchMode, 'Сбоку')
-  assert.equal(defaults.grouping, 'Вкладки')
+  assert.ok(!('grouping' in defaults))
   assert.deepEqual(desktopRows(defaults).slice(0, 4), [
     ['banner'],
     ['stats'],
@@ -283,17 +278,17 @@ test('New profiles group lists by default but older projects keep their layout',
   const old = parseSettings(
     JSON.stringify({
       ...defaults,
-      grouping: undefined,
+      grouping: 'Вкладки',
       feedHeight: undefined,
       searchMode: 'В меню',
     }),
   )
-  assert.equal(old.grouping, 'Два списка')
+  assert.ok(!('grouping' in old))
   assert.deepEqual(desktopRows(old)[1], ['stats'])
   assert.equal(old.searchMode, 'В меню')
   assert.equal(old.feedHeight, 820)
   assert.match(overrides({ ...old, feedHeight: 472 }), /--n-feed-height:472px/)
-  for (const bad of [{ feedHeight: 1300 }, { feedHeight: 310 }, { grouping: 'test' }]) {
+  for (const bad of [{ feedHeight: 1300 }, { feedHeight: 310 }]) {
     assert.throws(() => parseSettings(JSON.stringify({ ...defaults, ...bad })))
   }
 })
@@ -334,8 +329,8 @@ test('Each desktop and phone preset survives export, split contacts and individu
         const saved = parseSettings(
           JSON.stringify({
             ...s,
-            ...applyLayout(s, false, desktop),
-            ...applyLayout(s, true, mobile),
+            ...applyLayout(false, desktop),
+            ...applyLayout(true, mobile),
           }),
         )
         assert.equal(selectedLayout(saved, false), desktop)
@@ -343,7 +338,7 @@ test('Each desktop and phone preset survives export, split contacts and individu
         assert.equal(selectedLayout({ ...saved, order: '' }, true), mobile)
         assert.equal(selectedLayout({ ...saved, mobileOrder: '' }, false), desktop)
         assert.deepEqual(
-          visibleGroups({ ...saved, activity: false, lifetime: false }, true),
+          visibleGroups({ ...saved, activity: false }, true),
           orderFor(saved, true).filter((id) => id !== 'activity'),
         )
       }
@@ -408,15 +403,37 @@ test('The four surfaces retain all accents and survive export in both modes', ()
       }
     }
 })
-test('Paired contacts occupy one slot only when both sections are enabled', () => {
-  for (const socialLayout of ['Вкладки', 'Вместе'] as const)
-    for (const mobile of [false, true]) {
-      const grouped = { ...defaults, socialLayout }
-      assert.ok(visibleGroups(grouped, mobile).includes('social'))
-      for (const hide of ['friends', 'clubs'] as const) {
-        const visible = visibleGroups({ ...grouped, [hide]: false }, mobile)
-        assert.ok(!visible.includes('social'))
-        assert.ok(visible.includes(hide === 'friends' ? 'clubs' : 'friends'))
+test('Old avatar, status and contact controls cannot leak into new exports', () => {
+  assert.deepEqual(options.shape, ['Круг', 'Скруглённый квадрат', 'Квадрат'])
+  for (const shape of ['Арка', 'Лепесток', 'Капля'])
+    for (const activity of [true, false])
+      for (const lifetime of [true, false]) {
+        const source = {
+          ...defaults,
+          shape,
+          avatarSize: 60,
+          hideAnime: 3,
+          hideManga: 31,
+          grouping: 'Вкладки',
+          socialLayout: 'Вместе',
+          activity,
+          lifetime,
+        }
+        const saved = parseSettings(JSON.stringify(source))
+        assert.deepEqual(saved, { ...defaults, activity: activity || lifetime })
+        assert.deepEqual(parseSettings(JSON.stringify(saved)), saved)
+        for (const mobile of [true, false]) {
+          const ids = visibleGroups(saved, mobile)
+          assert.equal(ids.includes('activity'), activity || lifetime)
+          assert.ok(ids.includes('friends') && ids.includes('clubs'))
+        }
       }
-    }
+})
+test('Achievement styles keep only palette rules and category counters', () => {
+  const css = readFileSync('src/theme/achievements.css', 'utf8')
+  assert.match(css, /b-options-floated/)
+  assert.doesNotMatch(
+    css,
+    /header\.head|data-progress|data-title|line-clamp|\.b-badge|\.subheadline-buttons|\.cc-achievements/,
+  )
 })

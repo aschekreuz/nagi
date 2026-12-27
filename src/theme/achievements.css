@@ -1,439 +1,157 @@
-/* Shikimori uses 2:1 illustrations. Keep the artwork intact even at phone widths. */
+/* Use the four native totals. Shikimori supplies plain text for the first
+   two and links for franchises and authors. Leave the collections in flow. */
 body.p-achievements:not(.p-profiles-show) .l-page {
-  --medal: var(--m-accent);
-  & header.head {
-    margin-bottom: clamp(18px, 2.4vw, 32px);
+  & :is(.headline, .midheadline, .subheadline) {
+    background-color: var(--m-card);
+    border-color: var(--m-accent);
+    color: var(--m-text);
   }
-  & .cc-franchises-genres,
-  & .cc-franchises-genres > :is(.c-genres, .c-franchises) {
-    display: block;
-    float: none;
-    margin: 0;
-    width: auto;
-    min-width: 0;
-  }
-  & .c-genres {
-    --medal: var(--m-alt);
-  }
-  & .c-franchises {
-    --medal: var(--m-positive);
-  }
-  & .block2:has(> .cc-achievements, > .cc-authors, > .cc > .b-badge) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content max-content;
-    align-items: center;
-    gap: 14px 8px;
-    margin: 0 0 clamp(20px, 2.4vw, 32px);
-    &::before,
-    &::after {
-      content: none;
+  & .b-achievement .c-about .progress {
+    background-color: var(--m-line);
+    & .bar {
+      background-color: var(--m-accent);
     }
-    & > h2 {
-      grid-area: 1/1;
-      margin: 0;
-      padding: 0;
-      background: none;
-      font: 750 clamp(18px, 2vw, 22px)/1.3 var(--font-main);
-      letter-spacing: -0.04em;
-      color: var(--m-text);
-      overflow-wrap: anywhere;
-      white-space: normal;
-      display: flex;
-      gap: 10px;
+  }
+  & .b-achievement .c-image .border {
+    border-color: var(--m-line);
+  }
+
+  & .block:has(> .cc-franchises-genres) {
+    position: relative;
+    padding-top: 70px;
+    --award-col: 0;
+    --award-label: 'Общие';
+    --award-icon: var(--pg-i-award);
+    --award-color: var(--m-accent);
+
+    /* Shikimori positions the totals relative to each section by default. */
+    & > .block2,
+    & > .cc-franchises-genres,
+    & > .cc-franchises-genres > :is(.c-genres, .c-franchises),
+    & > .cc-franchises-genres > :is(.c-genres, .c-franchises) > .block2 {
+      position: static;
+    }
+    & .c-genres {
+      --award-col: 1;
+      --award-label: 'Жанровые';
+      --award-icon: var(--pg-i-sparkles);
+      --award-color: var(--m-alt);
+    }
+    & .c-franchises {
+      --award-col: 2;
+      --award-label: 'Франшизы';
+      --award-icon: var(--pg-i-screen);
+      --award-color: var(--m-positive);
+    }
+    & > .block2:has(> .cc-authors) {
+      --award-col: 3;
+      --award-label: 'Авторы';
+      --award-icon: var(--pg-i-pencil);
+      --award-color: var(--m-score);
+    }
+    & .block2 > .b-options-floated {
+      position: absolute;
+      inset: 0 auto auto calc(var(--award-col) * (25% + 2px));
+      width: calc(25% - 6px);
+      height: 56px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: 16px 21px;
+      box-sizing: border-box;
       align-items: center;
+      align-content: center;
+      column-gap: 9px;
+      padding: 0 12px;
+      margin: 0;
+      border: none;
+      border-radius: min(12px, var(--m-radius));
+      background: var(--m-card);
+      color: var(--m-text);
+      font: 760 17px/21px var(--font-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+      text-align: left;
       &::before {
         content: '';
-        width: 20px;
-        height: 20px;
-        flex: none;
-        background: var(--medal);
-        mask: var(--pg-i-award) center/contain no-repeat;
+        grid-area: 1/1/3;
+        width: 21px;
+        height: 21px;
+        background: var(--award-color);
+        mask: var(--award-icon) center / contain no-repeat;
       }
-    }
-    & > .b-options-floated,
-    & > .subheadline-buttons {
-      float: none;
-      display: flex;
-      align-items: center;
-      position: static;
-      inset: auto;
-      margin: 0;
-      &::before,
       &::after {
-        content: none;
-      }
-    }
-    & > .b-options-floated {
-      grid-area: 1/3;
-      & a {
-        font: 700 13px/1.5 var(--font-main);
-        font-variant-numeric: tabular-nums;
-        color: var(--medal);
-        border: 0;
-        background: color-mix(in srgb, var(--medal) 10%, var(--m-card));
-        border-radius: var(--pg-chip-radius);
-        padding: 5px 10px;
-      }
-    }
-    & > .subheadline-buttons {
-      grid-area: 1/2;
-      & .b-list_switchers {
-        float: none;
-        margin: 0;
-      }
-    }
-    & > :is(.cc, .cc-achievements, .cc-authors) {
-      grid-column: 1/-1;
-    }
-    @media (max-width: 465px) {
-      &:has(> .subheadline-buttons) {
-        & > .subheadline-buttons {
-          grid-area: 2/1/3/4;
-        }
-        & > .b-options-floated {
-          grid-column: 2/4;
-        }
-      }
-    }
-  }
-  & :is(.cc-achievements, .cc-authors, :where(.c-franchises) .cc) {
-    display: grid;
-    gap: clamp(10px, 1.3vw, 16px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
-    min-width: 0;
-    margin: 0;
-    width: 100%;
-    &::before,
-    &::after {
-      content: none;
-    }
-    & > :is(.b-nothing_here, .b-ajax, .b-show_more, .b-postloader) {
-      grid-column: 1/-1;
-    }
-  }
-  & :is(.b-achievement, .b-badge) {
-    float: none;
-    clear: none;
-    min-width: 0;
-    box-sizing: border-box;
-    margin: 0;
-    width: auto;
-    border: 0;
-    filter: none;
-    &.level-0,
-    &.unavailable {
-      filter: none;
-      & img {
-        filter: saturate(0.6);
-        opacity: 0.82;
-      }
-    }
-    & .c-image {
-      float: none;
-      order: -1;
-      position: relative;
-      min-width: 0;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      aspect-ratio: 2/1;
-      & .inner,
-      & .inner a {
-        position: static;
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-      & .inner a :is(img, .no-image) {
-        display: block;
-        object-fit: contain;
-        opacity: 1;
-        width: 100%;
-        height: 100%;
-        border-radius: var(--pg-control-radius);
-      }
-      & .inner a .no-image {
-        background: var(--m-raised);
-      }
-      & .inner a .border {
-        inset: 0;
-        border: 0;
-        border-radius: var(--pg-control-radius);
+        content: var(--award-label);
+        grid-area: 1/2;
+        font: 620 12px/16px var(--font-main);
+        letter-spacing: 0;
+        color: var(--m-muted);
         pointer-events: none;
       }
-    }
-  }
-  /* An illustrated index. Each fan reads from left to right, like the site's
-     progress bar. No clipping descriptions or shrinking the 2:1 artwork. */
-  & .cc-achievements {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
-    gap: 12px;
-  }
-  & .cc-achievements > .b-achievement:not(.is-badge) {
-    container-type: inline-size;
-    --stripe: var(--medal);
-    --wash: color-mix(in srgb, var(--stripe) 8%, var(--m-card));
-    display: grid;
-    position: relative;
-    isolation: isolate;
-    grid-template-columns: 32% minmax(0, 1fr);
-    grid-template-rows: auto minmax(44px, 1fr);
-    column-gap: 14px;
-    row-gap: 9px;
-    padding: 13px;
-    height: auto;
-    border-radius: var(--pg-card-radius);
-    background: linear-gradient(112deg, var(--wash) 0 29%, var(--m-card) 29.2%);
-    &::before,
-    &::after {
-      content: none;
-    }
-    &[data-progress='100'] {
-      --stripe: var(--m-positive);
-      & > .c-about > .title::after {
-        content: '✓';
-        display: inline-grid;
-        place-items: center;
-        vertical-align: 2px;
-        margin-left: 6px;
-        border-radius: 50%;
-        width: 16px;
-        height: 16px;
-        color: var(--m-page);
-        background: var(--stripe);
-        font: 800 11px/1 system-ui;
-      }
-    }
-    &:has(a:is(:hover, :focus-visible)) .c-about > .title {
-      color: var(--stripe);
-    }
-    & > .c-image {
-      grid-area: 1/1;
-      width: 100%;
-      background: var(--m-raised);
-      border-radius: min(9px, var(--m-radius));
-      & .inner a :is(img, .no-image) {
-        border-radius: min(9px, var(--m-radius));
-      }
-    }
-    & > .c-about {
-      grid-area: 1/2/3/3;
-      width: auto;
-      min-width: 0;
-      height: auto;
-      float: none;
-      display: flex;
-      flex-direction: column;
-      position: static;
-      gap: 4px;
-      margin: 0;
-      padding: 0;
-      &::before,
-      &::after {
-        content: none;
-      }
-      & > .percent {
-        position: absolute;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        align-self: start;
-        justify-self: center;
-        width: min(84px, 27%);
-        height: 44px;
+      & > a {
+        grid-area: 2/2;
+        color: inherit;
+        background: none;
+        font: inherit;
         margin: 0;
         padding: 0;
-        inset: auto auto 13px calc(13px + (100% - 26px) * 0.16);
-        translate: -50% 0;
-        float: none;
-        font: 800 clamp(11px, 4.7cqw, 13px)/1 var(--font-main);
-        font-variant-numeric: tabular-nums;
-        color: var(--stripe);
+        border: 0;
+        position: static;
+        text-decoration: none;
         &::before {
           content: '';
+          display: block;
           position: absolute;
-          width: 100%;
-          aspect-ratio: 2/1;
-          bottom: 0;
-          border-radius: 100% 100% 0 0 / 200% 200% 0 0;
-          background: conic-gradient(
-            from 270deg at 50% 100%,
-            var(--stripe) calc(var(--completion, 0%) * 0.5),
-            color-mix(in srgb, var(--stripe) 16%, var(--m-card)) 0
-          );
-
-          mask:
-            radial-gradient(circle at 50% 100%, transparent 0 39%, black 40%),
-            repeating-conic-gradient(
-              from 270deg at 50% 100%,
-              black 0deg 7.5deg,
-              transparent 7.5deg 9deg
-            );
-          mask-composite: intersect;
-          pointer-events: none;
-        }
-      }
-      & > .title,
-      & > .hint,
-      & > .text,
-      & > .progress {
-        min-width: 0;
-        margin: 0;
-        padding: 0;
-        position: static;
-        float: none;
-        border: 0;
-        background: none;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      & > .title {
-        display: block;
-        font: 780 clamp(14px, 5.9cqw, 16px)/1.26 var(--font-main);
-        letter-spacing: -0.03em;
-        color: var(--m-text);
-      }
-      & > .hint {
-        color: var(--stripe);
-        font: 680 12px/1.4 var(--font-main);
-      }
-      & > .text {
-        padding-bottom: 6px;
-        font: 500 12px/1.46 var(--font-main);
-        color: var(--m-muted);
-      }
-      & > .progress {
-        margin-top: auto;
-        order: 1;
-        height: 3px;
-        width: 100%;
-        border-radius: 8px;
-        background: var(--m-line);
-        overflow: hidden;
-        & > .bar {
-          height: 100%;
-          max-width: 100%;
-          border: 0;
+          inset: 0;
           border-radius: inherit;
-          background: var(--stripe);
+        }
+        &::after {
+          content: '';
+          display: block;
+          width: 13px;
+          height: 13px;
+          position: absolute;
+          right: 8px;
+          top: 8px;
+          mask: var(--pg-i-chevron-right) center / contain no-repeat;
+          background: var(--m-muted);
         }
       }
+      &:has(a):is(:hover, :focus-within) {
+        background: color-mix(in srgb, var(--award-color) 12%, var(--m-card));
+        color: var(--award-color);
+      }
     }
-  }
 
-  & :is(.cc-authors, :where(.c-franchises) .cc) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(122px, 13vw, 146px)), 1fr));
-    gap: 12px;
-    & > :is(.b-achievement, .b-badge) {
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      gap: 8px;
-      margin: 0;
-      width: auto;
-      min-width: 0;
-      max-width: none;
-      padding: 0 0 9px;
-      border-radius: var(--m-radius);
-      background: var(--m-card);
-      & .c-image {
-        overflow: hidden;
-        border-radius: inherit;
+    @media (max-width: 740px) {
+      padding-top: 120px;
+      & .c-franchises {
+        --award-col: 0;
+        --award-top: 56px;
       }
-      & > :is(img, .no-image) {
-        order: -1;
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 2/1;
-        object-fit: contain;
-        border-radius: inherit;
-        background: var(--m-card);
+      & > .block2:has(> .cc-authors) {
+        --award-col: 1;
+        --award-top: 56px;
       }
-      &::before {
-        content: attr(data-title);
-        order: 1;
-        position: static;
-        display: block;
-        text-align: start;
-        background: none;
-        height: auto;
-        width: 100%;
-        min-width: 0;
-        margin: 0;
-        padding: 2px 12px;
-        box-sizing: border-box;
-        font: 650 13px/1.4 var(--font-main);
-        white-space: normal;
-        overflow-wrap: anywhere;
-        color: var(--m-text);
-        opacity: 1;
+      & .block2 > .b-options-floated {
+        width: calc(50% - 4px);
+        left: calc(var(--award-col) * (50% + 4px));
+        top: var(--award-top, 0px);
+        height: 48px;
+        padding: 0 8px;
+        column-gap: 6px;
+        font-size: 15px;
+        &::before {
+          width: 18px;
+          height: 18px;
+        }
+        &::after {
+          font-size: 11px;
+        }
+        & > a::after {
+          right: 4px;
+          top: 6px;
+        }
       }
-      &:is(.b-badge)::before {
-        content: attr(title);
-      }
-      &:is(.b-badge)[data-original-title]::before {
-        content: attr(data-original-title);
-      }
-      &:is(.b-badge)[original-title]::before {
-        content: attr(original-title);
-      }
-      &:is(.b-badge):not([title], [data-original-title], [original-title])::before {
-        content: none;
-      }
-      &:hover::before {
-        color: var(--medal);
-      }
-      &::after {
-        content: attr(data-progress) '%';
-        display: block;
-        position: absolute;
-        inset: 6px 6px auto auto;
-        z-index: 1;
-        pointer-events: none;
-        opacity: 1;
-        font: 750 11px/1.45 var(--font-main);
-        border-radius: 20px;
-        width: auto;
-        height: auto;
-        padding: 1px 5px;
-        color: var(--m-text);
-        background: color-mix(in srgb, var(--m-card) 94%, transparent);
-      }
-      &:not([data-progress])::after,
-      &[data-progress='0']::after {
-        content: none;
-      }
-      &[data-progress='100']::after {
-        content: '✓';
-        color: var(--m-positive);
-        opacity: 1;
-      }
-    }
-  }
-  & .cc-group {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: 15px;
-    &::after,
-    &::before {
-      content: none;
-    }
-    & > .b-list.c-column {
-      float: none;
-      margin: 0;
-      width: auto;
-      padding: 16px;
-      background: var(--m-card);
-      border-radius: var(--m-radius);
-    }
-    & li {
-      min-width: 0;
-      overflow-wrap: anywhere;
-      padding-block: 6px;
-    }
-    & .level {
-      color: var(--m-muted);
     }
   }
 }

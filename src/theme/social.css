@@ -173,4 +173,14 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       }
     }
   }
+  @container contacts (min-width:305px) and (max-width:660px) {
+    & > .c-column:has(> .cc-friends, > .b-clubs) {
+      flex-direction: row;
+      align-items: center;
+      padding-block: 5px;
+      & > .subheadline {
+        flex: 0 0 clamp(86px, 20cqw, 110px);
+      }
+    }
+  }
 }

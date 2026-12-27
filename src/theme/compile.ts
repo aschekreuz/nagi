@@ -4,7 +4,6 @@ import { defaults, keys, normalizeURL, type Settings } from './model.ts'
 
 import { glint, mix, luminance } from './color.ts'
 export { mix, luminance, contrast } from './color.ts'
-import { statuses, statsShown } from './model.ts'
 // Composite the left shade over the uniform tint in a single CSS layer.
 // Round the two alphas separately to retain the original ef/ca/55 stops.
 export function coverOverlay({ coverDim, coverGradient, gradientEnabled, coverTone }: Settings) {
@@ -153,41 +152,7 @@ body{
   rule(home + '.v2', '--n-poster:112px;')
   rule('body#profiles_show.p-profiles-show', '--n-chart-pad:16px;--n-chart-height:62px;')
   const info = profile + '.l-page .profile-head > .c-info'
-  if (!statsShown(s)) hide(info)
-  else if (s.hideAnime === 31 || s.hideManga === 31)
-    hide(
-      info +
-        ':not(:has(.b-nothing_here,.c-lists-info>.' +
-        (s.hideAnime === 31 ? 'manga' : 'anime') +
-        '))',
-    )
-  for (const [kind, mask] of [
-    ['anime', s.hideAnime],
-    ['manga', s.hideManga],
-  ] as const) {
-    const group = info + ' .c-lists-info > .b-stats_bar.' + kind
-    if (mask === 31) hide(group)
-    else if (mask) {
-      const remaining = statuses
-        .filter((_, i) => !(mask & (1 << i)))
-        .map(({ type }) => '[data-type*="' + type + '"]')
-        .join(',')
-      rule(
-        group + ' .stat_names:not(:has(.b-nothing_here,>:is(' + remaining + ')))::before',
-        'content:"Нет записей в выбранных статусах"!important;display:flex!important;align-items:center;font:500 12px/1.5 var(--font-main);border:0;color:var(--m-muted);min-height:54px;',
-      )
-      statuses.forEach(({ type }, i) => {
-        if (mask & (1 << i))
-          hide(group + ' .stat_names > .stat_name[data-type*="' + type + '"]:is(.stat_name)')
-      })
-    }
-  }
-  if (s.friends !== s.clubs)
-    rule(
-      profile + '.l-page .profile-content .cc-2a>.c-column:has(:is(.b-clubs,.cc-friends))',
-      'border-block-start:0;',
-    )
-
+  if (!s.stats) hide(info)
   if (!s.history) hide(profile + '.profile-head > .c-history')
   if (!s.friends && !s.clubs) hide(profile + '.profile-content .c-right > .cc-2a')
   else if (!s.friends || !s.clubs)
@@ -211,12 +176,8 @@ body{
         profile +
         '.profile-content:not(:has(> .achievements))::after',
     )
-  if (!s.activity && !s.lifetime)
+  if (!s.activity)
     hide(profile + '.l-page .profile-content .cc-2>.c-left:has(.lifetime,.activity):is(.c-left)')
-  else if (!s.activity || !s.lifetime) {
-    hide(profile + '.profile-content .cc-2>.c-left > ' + (s.activity ? '.lifetime' : '.activity'))
-    hide(profile + '.profile-content .cc-2>.c-left:has(.lifetime,.activity)::after')
-  }
   if (s.sticky) rule('body', '--n-settings-top:calc(var(--top-menu-height,44px) + 12px)')
   if (s.sticky)
     rules.push(
