@@ -102,55 +102,150 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       background: transparent !important;
     }
   }
+  /* A point keeps the site's inline percentage height. The narrow, centered
+     track scales that height to a diameter. Vertical offsets carry no data. */
   & > .activity .graph {
     display: flex !important;
-    align-items: stretch;
-    gap: clamp(2px, 0.41vw, 7px);
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
     height: var(--n-chart-height) !important;
-    min-height: var(--n-chart-height) !important;
     min-width: 0;
-    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
     background: transparent;
+    border-radius: 0;
     overflow: visible;
-    margin: 9px 0 0 !important;
+    margin: 3px 0 0 !important;
+    padding: 0 4px 21px;
+    border: 0;
+    container-type: inline-size;
+    &:has(.line)::after {
+      content: '';
+      position: absolute;
+      inset: auto 3px 20px;
+      height: 1px;
+      background: var(--m-line);
+    }
     & > .line {
+      --drift: 0px;
+      border: 0;
       flex: 1 1 0;
-      display: block;
+      display: grid;
+      place-items: center;
       min-width: 0;
       height: 100%;
       padding: 0;
       margin: 0;
       float: none;
       position: relative;
+      overflow: visible;
+      &:nth-child(6n + 1) {
+        --drift: -12px;
+      }
+      &:nth-child(6n + 2) {
+        --drift: 15px;
+      }
+      &:nth-child(6n + 3) {
+        --drift: -1px;
+      }
+      &:nth-child(6n + 4) {
+        --drift: -18px;
+      }
+      &:nth-child(6n + 5) {
+        --drift: 15px;
+      }
+      &:nth-child(6n) {
+        --drift: -2px;
+      }
+      &:nth-child(11n) {
+        --drift: -16px;
+      }
     }
     & .bar-container {
       display: flex;
-      align-items: flex-end;
-      height: 100% !important;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      height: clamp(13px, 4.4cqw, 26px) !important;
       width: 100%;
       min-width: 0;
+      overflow: visible;
       position: static;
+      transform: translateY(var(--drift));
       margin: 0;
       padding: 0;
+      border: 0;
+      background: none;
     }
     & .bar-container > .bar {
-      width: 100%;
-      min-height: 2px;
+      width: auto !important;
+      flex: none;
+      min-height: 4px;
       max-height: 100%;
+      min-width: 0;
+      aspect-ratio: 1;
       display: block;
       position: relative;
-      bottom: auto;
+      inset: auto;
       margin: 0;
       padding: 0;
       background: var(--m-accent) !important;
-      border-radius: 20px;
-      opacity: 0.88;
+      border: 0;
+      border-radius: 50%;
+      opacity: 0.84;
+      &.s1 {
+        opacity: 0.72;
+      }
+      &.s2 {
+        opacity: 0.55;
+      }
+      &.s3 {
+        opacity: 0.36;
+      }
+      &[style*='height: 0%'] {
+        opacity: 0;
+      }
     }
-    & .bar-container > .bar:hover {
+    & .line:hover .bar-container > .bar:not([style*='height: 0%']) {
       opacity: 1;
+      box-shadow: 0 0 0 4px var(--n-tint);
     }
-    & :is(.x_label, .value) {
-      display: none;
+    & .value {
+      display: none !important;
+    }
+    & .line > .x_label {
+      position: absolute;
+      display: block;
+      inset: auto auto -20px 50%;
+      translate: -50% 0;
+      white-space: nowrap;
+      width: max-content;
+      padding: 0;
+      margin: 0;
+      font: 550 10px/15px var(--font-main);
+      color: var(--m-muted);
+    }
+    & .line:first-child:not(:only-child) .x_label {
+      left: 0;
+      translate: none;
+    }
+    & .line:last-child:not(:only-child) .x_label {
+      left: auto;
+      right: 0;
+      translate: none;
+    }
+    @container (max-width: 410px) {
+      &:has(.line:nth-child(6 of .line:has(> .x_label:not(:empty))))
+        .line:nth-child(even of .line:has(> .x_label:not(:empty))):not(:last-child)
+        > .x_label {
+        display: none;
+      }
+      &
+        .line:nth-last-child(-n + 4):not(:last-child):has(~ .line:last-child .x_label:not(:empty))
+        > .x_label {
+        display: none;
+      }
     }
     &:empty::before {
       content: 'Нет данных об активности';
@@ -355,13 +450,6 @@ body#profiles_show.p-profiles-show .l-page {
     & .lifetime .bar > .first {
       border-radius: inherit;
     }
-    & .activity .graph .line .bar-container {
-      background: color-mix(in srgb, var(--m-accent) 5%, transparent);
-      border-radius: 16px;
-    }
-    & .activity .graph .line:hover .bar-container {
-      background: var(--n-tint);
-    }
   }
   & .profile-head > .c-history {
     padding: clamp(14px, 1.45vw, 20px);
@@ -558,7 +646,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     .profile-content
     .cc-2
     > .c-left {
-    --n-chart-height: 38px;
+    --n-chart-height: 83px;
     --n-chart-pad: 10px;
   }
 }

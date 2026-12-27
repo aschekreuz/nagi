@@ -41,6 +41,25 @@ try {
           getComputedStyle(el, '::after').content.includes('Nagi'),
       ),
   )
+  const dots = await frame.locator('.activity .graph .bar').evaluateAll((bars) =>
+    bars.map((bar) => {
+      const { width, height, y } = bar.getBoundingClientRect()
+      return {
+        width,
+        height,
+        y: y + height / 2,
+        percent: parseFloat(bar.style.height),
+        title: bar.title,
+      }
+    }),
+  )
+  assert.ok(
+    dots.length > 1 &&
+      dots.every((d) => d.title && d.width > 0 && Math.abs(d.width - d.height) < 1),
+  )
+  assert.ok(new Set(dots.map((d) => Math.round(d.y))).size > 3)
+  dots.sort((a, b) => a.percent - b.percent)
+  assert.ok(dots.at(-1).width > dots[0].width)
   await click('Шаблоны профиля')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')
@@ -152,6 +171,81 @@ try {
         )
       }
       if (['Список аниме', 'Список манги'].includes(name)) {
+        if (name === 'Список аниме' && width === 1440) {
+          const charts = await frame.locator('.mini-charts').evaluate((original) => {
+            const panel = original.cloneNode(true)
+            original.after(panel)
+            function stats(id, values, names) {
+              const el = panel.querySelector('#' + id)
+              el.dataset.stats = JSON.stringify(
+                values.map((value, i) => ({ name: names[i], value })),
+              )
+              el.innerHTML = values
+                .map(
+                  (v, i) =>
+                    '<div class="line"><div class="x_label">' +
+                    names[i] +
+                    '</div><div class="bar-container"><div class="bar s1 min" style="width: ' +
+                    (v / Math.max(...values)) * 100 +
+                    '%" title="' +
+                    v +
+                    '"><div class="value ' +
+                    (v > 99 ? 'mini' : '') +
+                    '">' +
+                    v +
+                    '</div></div></div></div>',
+                )
+                .join('')
+            }
+            stats(
+              'scores',
+              [5, 37, 154, 208, 107, 98, 50, 20, 7, 4],
+              ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1'],
+            )
+            stats(
+              'types',
+              [554, 60, 48, 15, 24, 6, 1],
+              ['Сериал', 'Фильм', 'OVA', 'ONA', 'Спешл', 'TV Спешл', 'Клип'],
+            )
+            stats('ratings', [6, 1, 424, 177, 99, 1], ['G', 'PG', 'PG-13', 'R-17', 'R+', 'Rx'])
+            const numbers = (selector) =>
+              getComputedStyle(panel.querySelector(selector), '::after').counterReset
+            try {
+              const mosaic = getComputedStyle(panel.querySelector('#scores'), '::before')
+              const result = {
+                average: numbers('#scores'),
+                type: numbers('#types .line'),
+                rating: numbers('#ratings'),
+                grid:
+                  parseFloat(mosaic.width) > 200 &&
+                  mosaic.maskImage !== 'none' &&
+                  mosaic.backgroundImage.startsWith('linear-gradient'),
+                ring: getComputedStyle(
+                  panel.querySelector('#ratings'),
+                  '::before',
+                ).backgroundImage.startsWith('conic-gradient'),
+              }
+              stats('scores', [2, 1, 1], [10, 7, 2])
+              const sparse = numbers('#scores')
+              stats('scores', [2000, 1000], [9, 6])
+              return {
+                ...result,
+                sparse,
+                large: getComputedStyle(panel.querySelector('#scores')).getPropertyValue(
+                  '--approx',
+                ),
+              }
+            } finally {
+              panel.remove()
+            }
+          })
+          assert.ok(charts.grid && charts.ring)
+          assert.match(charts.average, /score 6 decimals 49/)
+          assert.match(charts.type, /whole 78 fraction 2/)
+          assert.match(charts.rating, /whole 59 fraction 9/)
+          assert.match(charts.sparse, /score 7 decimals 25/)
+          assert.match(charts.large, /≈/)
+        }
         const tabs = frame.locator('.mylist > a')
         assert.equal(await tabs.count(), 6)
         assert.ok(

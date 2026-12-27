@@ -19,15 +19,16 @@ function Chart({
   values: number[]
 }) {
   const max = Math.max(1, ...values)
+  const stats = values.map((value, i) => ({ name: labels[i], value })).filter((s) => s.value > 0)
   return (
     <div className={id + ' block'}>
       <div className="subheadline m5">{chartTitles[id]}</div>
-      <div id={id} className="bar simple horizontal">
-        {values.map((value, i) => {
-          const percent = Math.round((100 * value) / max)
+      <div id={id} data-stats={JSON.stringify(stats)} className="bar simple horizontal">
+        {stats.map(({ name, value }) => {
+          const percent = Math.floor((10000 * value) / max) / 100
           return (
-            <div className="line" key={labels[i]}>
-              <div className="x_label">{labels[i]}</div>
+            <div className="line" key={name}>
+              <div className="x_label">{name}</div>
               <div className="bar-container">
                 <div
                   className={
@@ -38,7 +39,9 @@ function Chart({
                   title={String(value)}
                   style={{ width: percent + '%' }}
                 >
-                  <div className="value">{percent > 20 ? value : ''}</div>
+                  <div className={value > 99 ? 'value mini' : 'value'}>
+                    {percent > 20 ? value : ''}
+                  </div>
                 </div>
               </div>
             </div>

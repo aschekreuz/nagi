@@ -135,7 +135,7 @@ function Activity() {
         {sample === 2 ? (
           <div className="b-nothing_here">Нет данных об активности</div>
         ) : (
-          <div className="graph x34">
+          <div className="graph x34 bar simple vertical">
             {(sample
               ? [100]
               : [
@@ -144,8 +144,15 @@ function Activity() {
                 ]
             ).map((v, i) => (
               <div className="line" key={i}>
+                <div className="x_label">
+                  {i % 8 === 0 || i === 31 ? 2018 + 2 * Math.round(i / 8) : ''}
+                </div>
                 <div className="bar-container">
-                  <div className="bar" style={{ height: v + '%' }} />
+                  <div
+                    className={'bar min s' + (v > 80 ? 0 : v > 60 ? 1 : v > 30 ? 2 : 3)}
+                    title={v + ' ч'}
+                    style={{ height: v + '%' }}
+                  />
                 </div>
               </div>
             ))}

@@ -150,7 +150,7 @@ body{
   }))
     if (!s[key as keyof Settings]) hide(home + selector)
   rule(home + '.v2', '--n-poster:112px;')
-  rule('body#profiles_show.p-profiles-show', '--n-chart-pad:16px;--n-chart-height:62px;')
+  rule('body#profiles_show.p-profiles-show', '--n-chart-pad:16px;--n-chart-height:92px;')
   const info = profile + '.l-page .profile-head > .c-info'
   if (!s.stats) hide(info)
   if (!s.history) hide(profile + '.profile-head > .c-history')

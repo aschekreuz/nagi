@@ -482,7 +482,7 @@ body#user_rates_index.p-user_rates-index .l-page {
     }
     & .menu-slide-outer.x199 > .menu-slide-inner {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(268px, 23vw, 304px);
+      grid-template-columns: minmax(0, 1fr) clamp(294px, 26vw, 348px);
       gap: var(--n-lib-gap);
       align-items: start;
       width: 100%;

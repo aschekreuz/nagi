@@ -1,3 +1,4 @@
+import { charts } from './charts.ts'
 import { release } from './release.ts'
 import { horizon } from './horizon.ts'
 import { defaults, type Settings } from './model.ts'
@@ -39,6 +40,7 @@ export function assets(read: (name: string) => string) {
       'components',
       'navigation',
     ].map(read),
+    charts,
     ...baseRules,
   ]
   return {
