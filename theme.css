@@ -2466,7 +2466,8 @@ body.p-recommendations .reco{
 }
 
 :root{--n-horizon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==")}
-:root{--n-signature:"Nagi  2.9.6"}
+:root{--n-trophy:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMjIwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZWRnZSIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSg1NyAuNSAuNSkiPgo8c3RvcCBvZmZzZXQ9IjAuMDAwIiBzdG9wLWNvbG9yPSIjNGMzYTg0Ii8+PHN0b3Agb2Zmc2V0PSIwLjE2NyIgc3RvcC1jb2xvcj0iI2RjYTRmZiIvPjxzdG9wIG9mZnNldD0iMC4zMzMiIHN0b3AtY29sb3I9IiM4MzU5YTQiLz48c3RvcCBvZmZzZXQ9IjAuNTAwIiBzdG9wLWNvbG9yPSIjNTgzZTkxIi8+PHN0b3Agb2Zmc2V0PSIwLjY2NyIgc3RvcC1jb2xvcj0iI2ZiYjBiYyIvPjxzdG9wIG9mZnNldD0iMC44MzMiIHN0b3AtY29sb3I9IiNmZmQ2YjIiLz48c3RvcCBvZmZzZXQ9IjEuMDAwIiBzdG9wLWNvbG9yPSIjODAzZDczIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2lsdmVyIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDY0IC41IC41KSI+CjxzdG9wIG9mZnNldD0iMC4wMDAiIHN0b3AtY29sb3I9IiNkM2ZhZmYiLz48c3RvcCBvZmZzZXQ9IjAuMTQzIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIwLjI4NiIgc3RvcC1jb2xvcj0iI2U0Y2RmZiIvPjxzdG9wIG9mZnNldD0iMC40MjkiIHN0b3AtY29sb3I9IiM5MTg2ZWMiLz48c3RvcCBvZmZzZXQ9IjAuNTcxIiBzdG9wLWNvbG9yPSIjNTUzYjkwIi8+PHN0b3Agb2Zmc2V0PSIwLjcxNCIgc3RvcC1jb2xvcj0iI2YxYTRjOSIvPjxzdG9wIG9mZnNldD0iMC44NTciIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz48c3RvcCBvZmZzZXQ9IjEuMDAwIiBzdG9wLWNvbG9yPSIjZDM4ZmQxIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmV2ZWwiIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoLTUzIC41IC41KSI+CjxzdG9wIG9mZnNldD0iMC4wMDAiIHN0b3AtY29sb3I9IiM5NjY1YzMiLz48c3RvcCBvZmZzZXQ9IjAuMTY3IiBzdG9wLWNvbG9yPSIjZmZmZmU1Ii8+PHN0b3Agb2Zmc2V0PSIwLjMzMyIgc3RvcC1jb2xvcj0iIzlmOGFkZCIvPjxzdG9wIG9mZnNldD0iMC41MDAiIHN0b3AtY29sb3I9IiM2MDQyYWEiLz48c3RvcCBvZmZzZXQ9IjAuNjY3IiBzdG9wLWNvbG9yPSIjYjQ4MGYyIi8+PHN0b3Agb2Zmc2V0PSIwLjgzMyIgc3RvcC1jb2xvcj0iI2ZiZDBkZCIvPjxzdG9wIG9mZnNldD0iMS4wMDAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJmb2lsIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDc4IC41IC41KSI+CjxzdG9wIG9mZnNldD0iMC4wMDAiIHN0b3AtY29sb3I9IiNmZmVkY2EiLz48c3RvcCBvZmZzZXQ9IjAuMjUwIiBzdG9wLWNvbG9yPSIjZmY4Zjg5Ii8+PHN0b3Agb2Zmc2V0PSIwLjUwMCIgc3RvcC1jb2xvcj0iI2Q2NGU4MCIvPjxzdG9wIG9mZnNldD0iMC43NTAiIHN0b3AtY29sb3I9IiM5ODM4ODEiLz48c3RvcCBvZmZzZXQ9IjEuMDAwIiBzdG9wLWNvbG9yPSIjN2Q1MzlmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZW5hbWVsIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDU1IC41IC41KSI+CjxzdG9wIG9mZnNldD0iMC4wMDAiIHN0b3AtY29sb3I9IiM1NDI0NmIiLz48c3RvcCBvZmZzZXQ9IjAuMzMzIiBzdG9wLWNvbG9yPSIjOTYzYjgzIi8+PHN0b3Agb2Zmc2V0PSIwLjY2NyIgc3RvcC1jb2xvcj0iI2VjNmI5MyIvPjxzdG9wIG9mZnNldD0iMS4wMDAiIHN0b3AtY29sb3I9IiNmY2E5NmYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJvcmJpdCIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgtOSAuNSAuNSkiPgo8c3RvcCBvZmZzZXQ9IjAuMDAwIiBzdG9wLWNvbG9yPSIjZDZhOWZmIi8+PHN0b3Agb2Zmc2V0PSIwLjMzMyIgc3RvcC1jb2xvcj0iI2ZmYzQ5NCIvPjxzdG9wIG9mZnNldD0iMC42NjciIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9IjEuMDAwIiBzdG9wLWNvbG9yPSIjYmVkYWZmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xhc3MiIGN4PSIuMjgiIGN5PSIuMSIgcj0iLjkyIj4KPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iLjQzIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4wNCIvPjxzdG9wIG9mZnNldD0iLjg4IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmRmZWYiIHN0b3Atb3BhY2l0eT0iLjU1Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0ibGlnaHQiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZWVhZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAgLTFRLjA2IC0uMDUgLjg0IDBRLjA2IC4wNSAwIDFRLS4wNiAuMDUgLS44NCAwUS0uMDYgLS4wNSAwIC0xIi8+CjxwYXRoIGlkPSJhcmMiIGQ9Ik0xOTggMTQ4QzEzNiA4NCA1OTkgLTggNTkxIDY4UzIzOSAxOTcgMTk4IDE0OFoiIGZpbGw9Im5vbmUiLz4KPC9kZWZzPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjb3JiaXQpIj4KPGNpcmNsZSBjeD0iNDE0IiBjeT0iMTA2IiByPSIxMTUiIG9wYWNpdHk9Ii4yOCIgc3Ryb2tlLWRhc2hhcnJheT0iMSA1Ii8+CjxjaXJjbGUgY3g9IjQxNCIgY3k9IjEwNiIgcj0iMTI5IiBvcGFjaXR5PSIuMTUiLz4KPGNpcmNsZSBjeD0iNDE0IiBjeT0iMTA2IiByPSIxNjIiIG9wYWNpdHk9Ii4xIi8+CjxwYXRoIGQ9Ik0wIDIwNFEzMjEgMTY5IDU5MiAtMjBNNjAgMjIwUTMxMCAyMDYgNjQ4IDI4IiBvcGFjaXR5PSIuMTYiLz4KPHVzZSBocmVmPSIjYXJjIiBvcGFjaXR5PSIuMzIiLz4KPHVzZSBocmVmPSIjYXJjIiB0cmFuc2Zvcm09InJvdGF0ZSgtOSA0MTMgMTEyKSIgb3BhY2l0eT0iLjE1Ii8+CjwvZz4KPGcgZmlsbD0id2hpdGUiPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MiAxNDMpIHNjYWxlKDQpIi8+PHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NCA4Mikgc2NhbGUoNykiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTk4IDE1NSkgc2NhbGUoMikiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYxIDQ0KSBzY2FsZSgzKSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTMgMTgwKSBzY2FsZSg4KSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzEgODQpIHNjYWxlKDUpIi8+PHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1NyAxOSkgc2NhbGUoMikiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDg2IDE3Mykgc2NhbGUoMykiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTE4IDU4KSBzY2FsZSgxMSkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTU4IDE0NSkgc2NhbGUoNSkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc0IDk1KSBzY2FsZSgyKSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDMgMzApIHNjYWxlKDIpIi8+PHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzOSAxMTApIHNjYWxlKDQpIi8+PHVzZSBocmVmPSIjc3BhcmsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ5IDYxKSBzY2FsZSgyKSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODAgMTg5KSBzY2FsZSgzKSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDExIDEwNikgcm90YXRlKDEzKSBzY2FsZSguOTEgMSkiPgo8Y2lyY2xlIGN4PSI4IiBjeT0iNCIgcj0iODUiIGZpbGw9InVybCgjZWRnZSkiIHN0cm9rZT0iI2ZmZGZlZiIvPgo8Y2lyY2xlIHI9Ijg1IiBmaWxsPSJ1cmwoI3NpbHZlcikiIHN0cm9rZT0iI2ZmZjVlYyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGNpcmNsZSByPSI3OSIgZmlsbD0idXJsKCNiZXZlbCkiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii43Ii8+CjxjaXJjbGUgcj0iNzMiIGZpbGw9InVybCgjc2lsdmVyKSIgc3Ryb2tlPSIjODk2MDk5Ii8+CjxjaXJjbGUgcj0iNjgiIGZpbGw9InVybCgjZm9pbCkiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIHI9IjYyIiBmaWxsPSJ1cmwoI2VuYW1lbCkiIHN0cm9rZT0iI2ZmZGFiNiIvPgo8Y2lyY2xlIHI9IjU3IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmU4YjUiIHN0cm9rZS1kYXNoYXJyYXk9IjEgNSIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjxwb2x5Z29uIHBvaW50cz0iMC4wMCwtNTIuMDAgMTQuNjksLTIwLjIzIDQ5LjQ1LC0xNi4wNyAyMy43OCw3LjczIDMwLjU2LDQyLjA3IDAuMDAsMjUuMDAgLTMwLjU2LDQyLjA3IC0yMy43OCw3LjczIC00OS40NSwtMTYuMDcgLTE0LjY5LC0yMC4yMyIgZmlsbD0iIzk3Mzk1NSIgc3Ryb2tlPSIjOGIzMzUxIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgNSkiLz4KPHBvbHlnb24gcG9pbnRzPSIwLjAwLC01Mi4wMCAxNC42OSwtMjAuMjMgNDkuNDUsLTE2LjA3IDIzLjc4LDcuNzMgMzAuNTYsNDIuMDcgMC4wMCwyNS4wMCAtMzAuNTYsNDIuMDcgLTIzLjc4LDcuNzMgLTQ5LjQ1LC0xNi4wNyAtMTQuNjksLTIwLjIzIiBmaWxsPSIjZmZkOGE5IiBzdHJva2U9IiNmZmYxZDIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMCAwTDAuMDAsLTUyLjAwIDE0LjY5LC0yMC4yM1oiIGZpbGw9IiNmZmZiZWEiLz48cGF0aCBkPSJNMCAwTDE0LjY5LC0yMC4yMyA0OS40NSwtMTYuMDdaIiBmaWxsPSIjZmZjMDhhIi8+PHBhdGggZD0iTTAgMEw0OS40NSwtMTYuMDcgMjMuNzgsNy43M1oiIGZpbGw9IiNmZmY4ZGMiLz48cGF0aCBkPSJNMCAwTDIzLjc4LDcuNzMgMzAuNTYsNDIuMDdaIiBmaWxsPSIjZmZiMWEzIi8+PHBhdGggZD0iTTAgMEwzMC41Niw0Mi4wNyAwLjAwLDI1LjAwWiIgZmlsbD0iI2ZmZTRiZSIvPjxwYXRoIGQ9Ik0wIDBMMC4wMCwyNS4wMCAtMzAuNTYsNDIuMDdaIiBmaWxsPSIjZmE5Yjg5Ii8+PHBhdGggZD0iTTAgMEwtMzAuNTYsNDIuMDcgLTIzLjc4LDcuNzNaIiBmaWxsPSIjZmZlMGJjIi8+PHBhdGggZD0iTTAgMEwtMjMuNzgsNy43MyAtNDkuNDUsLTE2LjA3WiIgZmlsbD0iI2ZmZjVjYyIvPjxwYXRoIGQ9Ik0wIDBMLTQ5LjQ1LC0xNi4wNyAtMTQuNjksLTIwLjIzWiIgZmlsbD0iI2ZmYzE4OCIvPjxwYXRoIGQ9Ik0wIDBMLTE0LjY5LC0yMC4yMyAwLjAwLC01Mi4wMFoiIGZpbGw9IiNmZmZmZmYiLz4KPGNpcmNsZSByPSI4NSIgZmlsbD0idXJsKCNnbGFzcykiLz4KPHBhdGggZD0iTS04MyAxNUE4NCA4NCAwIDAgMSA3NyAtMzVRNTEgLTQ1IDE1IC0yMFQtODMgMTUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuMTQiLz4KPC9nPgo8ZyBmaWxsPSJ3aGl0ZSI+CjxjaXJjbGUgY3g9IjM1MyIgY3k9IjU0IiByPSIzMCIgZmlsbD0idXJsKCNsaWdodCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzUzIDU0KSBzY2FsZSgyMykiLz4KPGNpcmNsZSBjeD0iNDY1IiBjeT0iMTcyIiByPSIyMSIgZmlsbD0idXJsKCNsaWdodCkiLz48dXNlIGhyZWY9IiNzcGFyayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY1IDE3Mikgc2NhbGUoMTUpIi8+CjxjaXJjbGUgY3g9IjI1NCIgY3k9IjgyIiByPSIzIiBmaWxsPSJ1cmwoI3NpbHZlcikiLz48Y2lyY2xlIGN4PSI1NDIiIGN5PSIxMTEiIHI9IjUiIGZpbGw9InVybCgjc2lsdmVyKSIvPgo8L2c+Cjwvc3ZnPg==")}
+:root{--n-signature:"Nagi  2.10.0"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -9726,108 +9727,327 @@ body:is(
   }
 }
 
-/* Shikimori uses 2:1 illustrations. Keep the artwork intact even at phone widths. */
+/* The profile header contains the owner's name. Keep the two native paths
+   back to the profile, and leave the site's global achievements index alone. */
 body.p-achievements:not(.p-profiles-show) .l-page {
-  --medal: var(--m-accent);
-  & header.head {
-    margin-bottom: clamp(18px, 2.4vw, 32px);
-  }
-  & .cc-franchises-genres,
-  & .cc-franchises-genres > :is(.c-genres, .c-franchises) {
-    display: block;
-    float: none;
-    margin: 0;
-    width: auto;
-    min-width: 0;
-  }
-  & .c-genres {
-    --medal: var(--m-alt);
-  }
-  & .c-franchises {
-    --medal: var(--m-positive);
-  }
-  & .block2:has(> .cc-achievements, > .cc-authors, > .cc > .b-badge) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  --award-gap: clamp(12px, var(--m-gap), 20px);
+  --award-color: var(--m-accent);
+  --award-icon: var(--pg-i-award);
+  --award-label: 'Общие';
+
+  & header.head:has(+ .block > .cc-franchises-genres) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
     align-items: center;
-    gap: 14px 8px;
-    margin: 0 0 clamp(20px, 2.4vw, 32px);
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(150px, 17vw, 212px);
+    padding: 24px 37% 30px clamp(18px, 4vw, 52px);
+    gap: 8px 12px;
+    margin: 0 0 12px;
+    border-radius: var(--m-radius);
+    background:
+      radial-gradient(ellipse 32% 124% at 82% 86%, #f9729275, transparent),
+      radial-gradient(ellipse 52% 168% at 73% 10%, #766dce80, transparent),
+      linear-gradient(118deg, #191621, color-mix(in srgb, var(--m-accent) 24%, #181324));
+    color: #fff;
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      visibility: visible;
+      z-index: -1;
+      background: var(--n-trophy) right center / auto 100% no-repeat;
+      pointer-events: none;
+      mask-image: linear-gradient(90deg, transparent 31%, black 57%);
+    }
+    &::after {
+      content: 'Достижения';
+      flex-basis: 100%;
+      height: auto;
+      visibility: visible;
+      display: block;
+      font: 800 clamp(28px, 5vw, 62px)/1.12 var(--font-main);
+      letter-spacing: -0.055em;
+      color: #fff;
+    }
+    & > h1,
+    & > .b-breadcrumbs,
+    & > .notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: static;
+      padding: 0;
+      margin: 0;
+      width: auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      white-space: normal;
+      font: 690 15px/1.35 var(--font-main);
+      letter-spacing: 0;
+      color: inherit;
+    }
+    & .back {
+      display: grid;
+      place-items: center;
+      position: static;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      background: #ffffff19;
+      color: #fff;
+      &::before {
+        content: '';
+        position: static;
+        display: block;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        mask: var(--pg-i-back) center / contain no-repeat;
+        background: currentColor;
+      }
+      &::after {
+        content: none;
+      }
+      &:hover {
+        background: #ffffff35;
+      }
+    }
+    & .b-breadcrumbs {
+      font-size: 13px;
+      color: #e2dce8;
+      &::before {
+        content: '/';
+        opacity: 0.6;
+      }
+      & a {
+        color: inherit;
+      }
+    }
+    @media (max-width: 600px) {
+      min-height: 126px;
+      padding: 18px 30% 20px 15px;
+      gap: 6px;
+      &::before {
+        background-size: auto min(100%, 30vw);
+        background-position: right -7vw center;
+        mask-image: linear-gradient(90deg, transparent 50%, black 70%);
+      }
+      &::after {
+        font-size: clamp(22px, 7.3vw, 36px);
+      }
+      & > h1 {
+        font-size: 13px;
+        gap: 7px;
+      }
+      & .b-breadcrumbs {
+        font-size: 11px;
+        gap: 5px;
+      }
+    }
+  }
+
+  /* Flatten only the four index groups. Their real totals form a single
+     strip of links, while each sorter stays beside its own heading. */
+  & .block:has(> .cc-franchises-genres) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-items: center;
+    gap: 12px;
+    & :is(.block2, .cc-franchises-genres, .c-genres, .c-franchises) {
+      display: contents;
+    }
+    &::before,
+    &::after,
+    & :is(.block2, .cc-franchises-genres, .c-genres, .c-franchises)::before,
+    & :is(.block2, .cc-franchises-genres, .c-genres, .c-franchises)::after {
+      content: none;
+    }
+    & .c-genres {
+      --award-label: 'Жанровые';
+      --award-icon: var(--pg-i-sparkles);
+      --award-color: var(--m-alt);
+    }
+    & .c-franchises {
+      --award-label: 'Франшизы';
+      --award-icon: var(--pg-i-screen);
+      --award-color: var(--m-positive);
+    }
+    & > .block2:has(> .cc-authors) {
+      --award-label: 'Авторы';
+      --award-icon: var(--pg-i-pencil);
+      --award-color: var(--m-score);
+    }
+    & .block2 > .b-options-floated {
+      order: -1;
+      display: grid;
+      position: relative;
+      grid-template-columns: auto minmax(0, 1fr);
+      box-sizing: border-box;
+      min-width: 0;
+      align-items: center;
+      column-gap: 12px;
+      padding: 14px clamp(12px, 1.65vw, 22px);
+      margin: 0;
+      inset: auto;
+      border: none;
+      border-radius: var(--m-radius);
+      background: var(--m-card);
+      color: var(--m-text);
+      font: 760 clamp(17px, 1.9vw, 23px)/1.3 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.035em;
+      text-align: left;
+      &::before {
+        content: '';
+        grid-area: 1/1/3;
+        width: 29px;
+        height: 29px;
+        background: var(--award-color);
+        mask: var(--award-icon) center / contain no-repeat;
+      }
+      &::after {
+        content: var(--award-label);
+        grid-area: 1/2;
+        font: 620 13px/1.5 var(--font-main);
+        letter-spacing: 0;
+        color: var(--m-muted);
+        pointer-events: none;
+      }
+      & > a {
+        grid-area: 2/2;
+        color: inherit;
+        background: none;
+        font: inherit;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        position: static;
+        text-decoration: none;
+        &::before {
+          content: '';
+          display: block;
+          position: absolute;
+          inset: 0;
+          border-radius: var(--m-radius);
+        }
+        &::after {
+          content: '';
+          display: block;
+          width: 15px;
+          height: 15px;
+          position: absolute;
+          right: 12px;
+          top: 14px;
+          mask: var(--pg-i-chevron-right) center / contain no-repeat;
+          background: var(--m-muted);
+        }
+      }
+      &:has(a):is(:hover, :focus-within) {
+        background: color-mix(in srgb, var(--award-color) 12%, var(--m-card));
+        color: var(--award-color);
+      }
+    }
+    & .block2 > :is(h2, .b-nothing_here, .cc, .cc-authors, .cc-achievements) {
+      grid-column: 1/-1;
+    }
+    & .block2 > .subheadline-buttons {
+      grid-column: 3/-1;
+      justify-self: end;
+      margin-top: var(--award-gap);
+      & + h2 {
+        grid-column: 1/3;
+      }
+    }
+    @media (max-width: 740px) {
+      column-gap: 9px;
+      row-gap: 10px;
+      & .block2 > .b-options-floated {
+        grid-column: span 2;
+        padding: 11px;
+        column-gap: 9px;
+        &::before {
+          width: 20px;
+          height: 20px;
+        }
+        &::after {
+          font-size: 11px;
+        }
+        & > a::after {
+          right: 6px;
+          top: 11px;
+          width: 12px;
+        }
+      }
+    }
+  }
+
+  & :is(.block2, .block):has(> .subheadline-buttons, > .cc-achievements, > .b-nothing_here) > h2 {
+    scroll-margin-top: calc(var(--top-menu-height, 46px) + 10px);
+    margin: var(--award-gap) 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--m-text);
+    font: 780 clamp(20px, 2.5vw, 28px)/1.3 var(--font-main);
+    letter-spacing: -0.045em;
+    text-transform: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
     &::before,
     &::after {
       content: none;
     }
-    & > h2 {
-      grid-area: 1/1;
-      margin: 0;
-      padding: 0;
-      background: none;
-      font: 750 clamp(18px, 2vw, 22px)/1.3 var(--font-main);
-      letter-spacing: -0.04em;
-      color: var(--m-text);
-      overflow-wrap: anywhere;
-      white-space: normal;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      &::before {
-        content: '';
-        width: 20px;
-        height: 20px;
-        flex: none;
-        background: var(--medal);
-        mask: var(--pg-i-award) center/contain no-repeat;
-      }
-    }
-    & > .b-options-floated,
-    & > .subheadline-buttons {
+  }
+
+  & .subheadline-buttons {
+    position: static;
+    margin: 0;
+    padding: 0;
+    & .b-list_switchers {
       float: none;
-      display: flex;
-      align-items: center;
-      position: static;
-      inset: auto;
+      width: auto;
       margin: 0;
-      &::before,
-      &::after {
-        content: none;
+      & > .switcher {
+        margin: 0 !important;
       }
-    }
-    & > .b-options-floated {
-      grid-area: 1/3;
-      & a {
-        font: 700 13px/1.5 var(--font-main);
-        font-variant-numeric: tabular-nums;
-        color: var(--medal);
-        border: 0;
-        background: color-mix(in srgb, var(--medal) 10%, var(--m-card));
-        border-radius: var(--pg-chip-radius);
-        padding: 5px 10px;
-      }
-    }
-    & > .subheadline-buttons {
-      grid-area: 1/2;
-      & .b-list_switchers {
-        float: none;
+      & > .switcher::before {
+        content: '';
+        display: block;
+        width: 17px;
+        height: 17px;
         margin: 0;
+        background: currentColor;
+        mask: var(--pg-i-star) center / contain no-repeat;
       }
-    }
-    & > :is(.cc, .cc-achievements, .cc-authors) {
-      grid-column: 1/-1;
-    }
-    @media (max-width: 465px) {
-      &:has(> .subheadline-buttons) {
-        & > .subheadline-buttons {
-          grid-area: 2/1/3/4;
-        }
-        & > .b-options-floated {
-          grid-column: 2/4;
-        }
+      & > .progress::before {
+        mask-image: var(--pg-i-chart);
+      }
+      & > .alphabet::before {
+        content: 'АЯ';
+        font: 780 11px/17px var(--font-main);
+        mask: none;
+        background: none;
       }
     }
   }
-  & :is(.cc-achievements, .cc-authors, :where(.c-franchises) .cc) {
+
+  & :is(.cc-achievements, .cc-authors, .c-franchises .cc),
+  &:is(.p-achievements-franchise .l-page, .p-achievements-author .l-page) .block > .cc {
     display: grid;
-    gap: clamp(10px, 1.3vw, 16px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     min-width: 0;
     margin: 0;
     width: 100%;
@@ -9839,311 +10059,360 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       grid-column: 1/-1;
     }
   }
-  & :is(.b-achievement, .b-badge) {
+
+  /* At tablet widths avoid leaving a single card on a row of its own.
+     A partial next card makes the touch strip discoverable on phones. */
+  @media (min-width: 541px) and (max-width: 990px) {
+    & .block > .block2 > .cc-achievements:has(> .b-achievement:nth-child(4):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 540px) {
+    & .block > .block2 > .cc-achievements:has(> .b-achievement + .b-achievement) {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(84%, 320px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--m-line) transparent;
+      padding: 3px 3px 9px;
+      box-sizing: border-box;
+      & > .b-achievement {
+        scroll-snap-align: start;
+      }
+    }
+  }
+
+  & .block:has(> .cc-franchises-genres) .b-nothing_here {
+    margin: 0;
+    padding: 18px;
+    background: var(--m-card);
+    border-radius: var(--m-radius);
+    color: var(--m-muted);
+  }
+
+  /* Shikimori's cinematic illustrations are 2:1, franchise badges 3:2.
+     Preserve their framing and reserve space even before lazy loading. */
+  & :is(.cc-achievements, .cc-authors, .cc) > :is(.b-achievement, .b-badge) {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    width: auto;
     float: none;
     clear: none;
-    min-width: 0;
-    box-sizing: border-box;
     margin: 0;
-    width: auto;
     border: 0;
+    padding: 0;
+    box-sizing: border-box;
     filter: none;
-    &.level-0,
-    &.unavailable {
+    background: var(--m-card);
+    border-radius: var(--m-radius);
+    color: var(--m-text);
+    text-decoration: none;
+    &::before,
+    &::after {
+      content: none;
+    }
+    &.level-0:not(:hover),
+    &.unavailable:not(:hover) {
       filter: none;
       & img {
-        filter: saturate(0.6);
-        opacity: 0.82;
+        opacity: 0.8;
+        filter: saturate(0.52);
       }
     }
     & .c-image {
-      float: none;
-      order: -1;
       position: relative;
-      min-width: 0;
+      order: -1;
       width: 100%;
+      aspect-ratio: 2;
       margin: 0;
       padding: 0;
-      aspect-ratio: 2/1;
+      float: none;
+      min-width: 0;
+      align-self: start;
       & .inner,
       & .inner a {
         position: static;
         display: block;
-        width: 100%;
         height: 100%;
-      }
-      & .inner a :is(img, .no-image) {
-        display: block;
-        object-fit: contain;
-        opacity: 1;
         width: 100%;
-        height: 100%;
-        border-radius: var(--pg-control-radius);
       }
-      & .inner a .no-image {
-        background: var(--m-raised);
-      }
-      & .inner a .border {
-        inset: 0;
-        border: 0;
-        border-radius: var(--pg-control-radius);
-        pointer-events: none;
+      & .border {
+        display: none;
       }
     }
-  }
-  /* Each column flows independently, so a short category never leaves
-     an empty band between two sections. Keep the native reading order. */
-  & .block:has(> .cc-franchises-genres) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--m-gap);
-    align-items: start;
-    &::before,
-    &::after {
-      content: none;
+    & .c-image .inner a :is(img, .no-image),
+    & > :is(img, .no-image) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      object-fit: contain;
+      background: var(--m-raised);
+      padding: 0;
+      border-radius: var(--m-radius) var(--m-radius) 0 0;
     }
-    & > .cc-franchises-genres {
-      display: grid;
-      min-width: 0;
-      gap: var(--m-gap);
-      &::before,
-      &::after {
-        content: none;
-      }
-    }
-    @media (min-width: 920px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: max-content max-content 1fr;
-      row-gap: 0;
-      & > .block2 {
-        grid-column: 1;
-        margin-bottom: var(--m-gap);
-      }
-      & > .cc-franchises-genres {
-        grid-area: 1/2/4/3;
-      }
-    }
-  }
-  & .block2:has(> .cc-achievements, > .cc-authors, > .cc > .b-badge) {
-    background: var(--m-card);
-    border-radius: var(--pg-card-radius);
-    padding: clamp(10px, 1.3vw, 18px);
-    min-width: 0;
-    gap: 12px 6px;
-    margin: 0;
-    & > h2 {
-      font-size: 17px;
-      padding-left: 3px;
-      gap: 8px;
-    }
-    & > h2::before {
-      width: 17px;
-      height: 17px;
-    }
-    & > .b-options-floated a {
-      background: none;
-      padding: 2px 4px;
-    }
-    & > .subheadline-buttons .b-list_switchers {
-      display: flex;
-      gap: 4px;
-      width: auto;
-    }
-  }
-  & .block > .block2:has(+ .cc-franchises-genres) {
-    margin-bottom: 0;
-  }
-  @media (min-width: 920px) {
-    & .block > .block2:has(+ .cc-franchises-genres) {
-      margin-bottom: var(--m-gap);
-    }
-  }
-  & .block2 > .b-options-floated.mobile-phone {
-    margin: 0;
-    justify-self: end;
-    padding: 0;
-  }
-  & .block2 > .subheadline-buttons .b-list_switchers {
-    padding: 0;
-    & > .switcher::before {
+    & .no-image::before {
       content: '';
       display: block;
-      width: 16px;
-      height: 16px;
-      background: currentColor;
-      mask: var(--pg-i-star) center/contain no-repeat;
+      height: 100%;
+      background: var(--m-muted);
+      mask: var(--pg-i-award) center / 28px no-repeat;
     }
-    & > .progress::before {
-      mask-image: var(--pg-i-chart);
+    &[data-progress='100'] {
+      --award-color: var(--m-positive);
     }
-    & > .alphabet::before {
-      content: 'АЯ';
-      font: 750 11px/16px var(--font-main);
-      mask: none;
-      background: none;
+    &:is(:hover, :focus-within) {
+      box-shadow: 0 0 0 2px var(--award-color);
+      color: var(--award-color);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        box-shadow 0.18s,
+        color 0.18s;
     }
   }
-  & .cc-achievements {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 7px;
-  }
+
+  /* Common goals. Place progress on a common baseline, regardless of the
+     amount of text. The bar's width belongs to Shikimori. */
   & .cc-achievements > .b-achievement:not(.is-badge) {
-    display: grid;
-    position: relative;
-    isolation: isolate;
-    &::before,
-    &::after {
-      content: none;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    & .c-image::after {
+      content: 'Ур. ' var(--level);
+      position: absolute;
+      inset: 10px auto auto 10px;
+      padding: 5px 9px;
+      border-radius: var(--pg-chip-radius);
+      font: 760 12px/1.2 var(--font-main);
+      background: #100e19cb;
+      color: #fff;
+      pointer-events: none;
     }
-    grid-template-columns: clamp(68px, 7vw, 92px) minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-    background: var(--m-page);
-    padding: 12px;
-    border-radius: var(--pg-control-radius);
-    height: auto;
-    min-height: 0;
-    & .c-image {
-      align-self: center;
+    & .title[href]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--m-radius);
     }
     & .c-about {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) max-content;
-      align-items: baseline;
+      position: static;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 5px 12px;
+      float: none;
+      min-width: 0;
+      min-height: 0;
+      width: auto;
+      margin: 0;
+      padding: clamp(13px, 1.4vw, 18px);
       &::before,
       &::after {
         content: none;
       }
-      gap: 3px 8px;
-      float: none;
-      width: auto;
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      min-height: 0;
-      position: static;
       & > :is(.title, .hint, .text, .percent) {
         display: block;
-        margin: 0;
-        padding: 0;
-        background: none;
         position: static;
+        grid-column: 1/-1;
+        font: 510 13px/1.5 var(--font-main);
+        background: none;
+        color: var(--m-muted);
         float: none;
-        text-align: left;
+        padding: 0;
+        margin: 0;
+        height: auto;
         white-space: normal;
         overflow-wrap: anywhere;
-        height: auto;
-        font: 500 12px/1.45 var(--font-main);
-        color: var(--m-muted);
+        text-align: left;
       }
       & > .title {
-        color: var(--m-text);
-        font-size: 15px;
-        font-weight: 740;
-      }
-      & > .percent {
-        color: var(--medal);
-        font-weight: 750;
-        font-variant-numeric: tabular-nums;
-      }
-      & > :is(.hint, .text) {
-        grid-column: 1/-1;
+        grid-row: 1;
+        font: 780 18px/1.24 var(--font-main);
+        letter-spacing: -0.035em;
+        color: inherit;
+        text-decoration: none;
       }
       & > .hint {
+        grid-row: 2;
+        font-weight: 650;
         color: var(--m-text);
-        font-weight: 600;
+      }
+      & > .text {
+        grid-row: 3;
+        margin-bottom: 10px;
+      }
+      & > .percent {
+        grid-area: 4/2;
+        color: var(--award-color);
+        font-weight: 770;
+        font-variant-numeric: tabular-nums;
       }
       & > .progress {
+        grid-area: 4/1;
+        align-self: center;
         display: block;
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
         margin: 0;
-        padding: 0;
-        width: auto;
-        height: auto;
+        width: 100%;
+        height: 6px;
         border: 0;
-        border-radius: var(--pg-control-radius);
-        background: none;
+        border-radius: 6px;
+        background: var(--m-line);
         overflow: hidden;
-        z-index: -1;
         & .bar {
           height: 100%;
           max-width: 100%;
-          background: color-mix(in srgb, var(--medal) 13%, transparent);
+          background: linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--award-color) 67%, var(--m-alt)),
+            var(--award-color)
+          );
           border: 0;
-          border-radius: 0;
+          border-radius: inherit;
         }
       }
     }
-    &:is(:hover, :focus-within) .title {
-      color: var(--medal);
-    }
-    @media (max-width: 520px) {
-      grid-template-columns: 66px minmax(0, 1fr);
-      gap: 7px 10px;
-      padding: 10px;
-      & .c-about {
-        display: contents;
-      }
+  }
+
+  /* A compact second collection for genre milestones. */
+  & .c-genres .cc-achievements {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    & > .b-achievement:not(.is-badge) {
+      grid-template-columns: clamp(96px, 11vw, 138px) minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-items: center;
+      gap: 15px;
+      padding: 14px;
       & .c-image {
-        grid-area: 1/1/3/2;
+        align-self: center;
+        & .inner a :is(img, .no-image) {
+          border-radius: var(--pg-control-radius);
+        }
+        &::after {
+          content: none;
+        }
       }
-      & .c-about > .title {
-        grid-area: 1/2;
-        font-size: 14px;
+      & .c-about {
+        grid-template-rows: auto auto 1fr;
+        padding: 0;
+        gap: 4px 10px;
+        & > :is(.title, .hint) {
+          grid-column: 1;
+        }
+        & > .title {
+          font-size: 16px;
+        }
+        & > .text {
+          margin: 0;
+        }
+        & > .percent {
+          grid-area: 1/2/3/3;
+          display: grid;
+          place-items: center;
+          align-self: center;
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background:
+            radial-gradient(closest-side, var(--m-card) 80%, transparent 83%),
+            conic-gradient(var(--award-color) var(--completion, 0%), var(--m-line) 0);
+          font-size: 12px;
+        }
+        & > .progress {
+          display: none;
+        }
       }
-      & .c-about > .hint {
-        grid-area: 2/2;
-      }
-      & .c-about > .percent {
-        grid-area: 3/1;
-        justify-self: center;
-      }
-      & .c-about > .text {
-        grid-area: 3/2;
+      @media (max-width: 510px) {
+        grid-template-columns: clamp(68px, 23vw, 100px) minmax(0, 1fr) auto;
+        grid-template-rows: auto auto 1fr;
+        padding: 12px;
+        gap: 3px 9px;
+        & .c-image {
+          grid-area: 1/1/3/2;
+        }
+        & .c-about {
+          display: contents;
+          & > :is(.title, .hint) {
+            grid-column: 2;
+          }
+          & > .percent {
+            grid-column: 3;
+            width: 42px;
+            height: 42px;
+            font-size: 11px;
+          }
+          & > .text {
+            margin-top: 6px;
+          }
+        }
       }
     }
   }
-  & :is(.cc-authors, :where(.c-franchises) .cc) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 6px;
+
+  /* Franchise and creator artwork stays readable even when hundreds of
+     badges are returned. The label survives Tipsy's title attribute move. */
+  & :is(.cc-authors, .c-franchises .cc),
+  &:is(.p-achievements-franchise .l-page, .p-achievements-author .l-page) .block > .cc {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr));
+    @media (max-width: 430px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     & > :is(.b-achievement.is-badge, .b-badge) {
-      --fill: color-mix(in srgb, var(--medal) 13%, var(--m-page));
-      display: grid;
-      grid-template-columns: 34px minmax(0, 1fr) auto;
-      gap: 9px;
-      align-items: center;
-      padding: 6px 10px 6px 6px;
-      min-height: 46px;
-      height: auto;
-      position: relative;
-      border-radius: var(--pg-control-radius);
-      background: linear-gradient(to right, var(--fill) var(--completion, 0%), var(--m-page) 0);
-      text-decoration: none;
-      color: var(--m-text);
+      --art-ratio: 2;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      background:
+        linear-gradient(to right, var(--award-color) var(--completion, 0%), var(--m-line) 0) left
+          bottom / 100% 3px no-repeat,
+        var(--m-card);
+      &.b-badge {
+        --art-ratio: 1.5;
+      }
+      & > :is(img, .no-image, .c-image) {
+        grid-area: 1/1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: var(--art-ratio);
+      }
+      & .c-image {
+        position: static;
+      }
+      & .c-image .inner a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+      }
       &::before,
       &::after {
-        position: static;
         display: block;
-        padding: 0;
+        position: static;
+        grid-column: 1;
         margin: 0;
-        opacity: 1;
-        background: none;
         border: 0;
-        transform: none;
-        height: auto;
         width: auto;
-        font: 650 12px/1.35 var(--font-main);
-        color: inherit;
+        height: auto;
+        opacity: 1;
+        transform: none;
+        pointer-events: none;
         text-align: left;
+        text-overflow: clip;
         white-space: normal;
         overflow-wrap: anywhere;
-        pointer-events: none;
       }
       &::before {
         content: attr(data-title);
-        grid-column: 2;
+        grid-row: 2;
+        font: 680 13px/1.35 var(--font-main);
+        padding: 10px 12px 14px;
+        background: none;
+        color: inherit;
       }
       &.b-badge::before {
         content: attr(title);
@@ -10154,40 +10423,26 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       &.b-badge[original-title]::before {
         content: attr(original-title);
       }
-      &::after {
+      &[data-progress]::after {
         content: attr(data-progress) '%';
-        color: var(--medal);
+        grid-row: 1;
+        place-self: end end;
+        z-index: 1;
+        border-radius: var(--pg-chip-radius);
+        margin: 7px;
+        font: 750 11px/1.3 var(--font-main);
         font-variant-numeric: tabular-nums;
-      }
-      &:not([data-progress])::after {
-        content: none;
+        color: white;
+        padding: 4px 7px;
+        background: #0c0c14d9;
       }
       &[data-progress='100']::after {
         content: '✓';
         font-size: 15px;
+        line-height: 16px;
         color: var(--m-positive);
-      }
-      &:is(:hover, :focus-within) {
-        color: var(--medal);
-      }
-      & > :is(.c-image, img, .no-image) {
-        grid-area: 1/1;
-        width: 34px;
-        height: 34px;
-        aspect-ratio: 1;
-      }
-      & > img,
-      & .c-image .inner a img {
-        object-fit: cover;
+        background: var(--m-card);
         border-radius: 50%;
-      }
-      & .c-image {
-        position: static;
-      }
-      & .inner a::after {
-        content: '';
-        position: absolute;
-        inset: 0;
       }
     }
   }
@@ -10586,10 +10841,12 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
         background: var(--nav-surface);
       }
       & .nickname {
+        pointer-events: auto;
         background: var(--nav-surface);
         color: var(--m-text);
       }
-      &:is(:hover, :focus-visible) .nickname {
+      & .nickname:hover,
+      &:focus-visible .nickname {
         background: var(--nav-hover-bg);
         color: var(--nav-hover-fg);
       }
@@ -10605,21 +10862,30 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
       transform: none !important;
       animation: none !important;
     }
-    /* The avatar link is a child of the menu. A native hover on that
-       link also sets :hover on its ancestors, even with a closed menu. */
+    /* Shikimori sets .active on the entire account area, including the
+       avatar, and clears it after a delay. Only the name and actual menu
+       are mouse targets for opening it. Keep keyboard and touch access. */
     &:has(> .submenu > a.icon-profile:hover) > .submenu,
-    &:not(.active, [open]):not(:has(> :is(span, summary) .nickname:hover)) > .submenu:not(:hover) {
+    &:has(> :is(span, summary) img:hover) > .submenu {
       visibility: hidden !important;
       pointer-events: none !important;
     }
     @media (hover: hover) {
-      &:is(details):has(> :is(span, summary) .nickname:hover) > .submenu,
-      & > .submenu:hover:not(:has(> .icon-profile:hover)) {
+      &:not(:has(.nickname:hover, > .submenu:hover, :focus-visible:not(.icon-profile))) > .submenu {
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      &:is(details):has(> summary .nickname:hover) > .submenu,
+      & > .submenu:hover {
         visibility: visible;
         pointer-events: auto;
       }
     }
     & > .submenu {
+      /* Even a transient translate creates a new containing block for
+         the fixed avatar link, moving it under the pointer on mouseenter. */
+      animation: none;
+      translate: none;
       transform: none;
       contain: none;
       filter: none;
@@ -10659,7 +10925,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
   }
 }
 
-.p-achievements :is(.cc-authors,.c-franchises .cc){&>[data-progress="0"]{--completion:0%}&>[data-progress="1"]{--completion:1%}&>[data-progress="2"]{--completion:2%}&>[data-progress="3"]{--completion:3%}&>[data-progress="4"]{--completion:4%}&>[data-progress="5"]{--completion:5%}&>[data-progress="6"]{--completion:6%}&>[data-progress="7"]{--completion:7%}&>[data-progress="8"]{--completion:8%}&>[data-progress="9"]{--completion:9%}&>[data-progress="10"]{--completion:10%}&>[data-progress="11"]{--completion:11%}&>[data-progress="12"]{--completion:12%}&>[data-progress="13"]{--completion:13%}&>[data-progress="14"]{--completion:14%}&>[data-progress="15"]{--completion:15%}&>[data-progress="16"]{--completion:16%}&>[data-progress="17"]{--completion:17%}&>[data-progress="18"]{--completion:18%}&>[data-progress="19"]{--completion:19%}&>[data-progress="20"]{--completion:20%}&>[data-progress="21"]{--completion:21%}&>[data-progress="22"]{--completion:22%}&>[data-progress="23"]{--completion:23%}&>[data-progress="24"]{--completion:24%}&>[data-progress="25"]{--completion:25%}&>[data-progress="26"]{--completion:26%}&>[data-progress="27"]{--completion:27%}&>[data-progress="28"]{--completion:28%}&>[data-progress="29"]{--completion:29%}&>[data-progress="30"]{--completion:30%}&>[data-progress="31"]{--completion:31%}&>[data-progress="32"]{--completion:32%}&>[data-progress="33"]{--completion:33%}&>[data-progress="34"]{--completion:34%}&>[data-progress="35"]{--completion:35%}&>[data-progress="36"]{--completion:36%}&>[data-progress="37"]{--completion:37%}&>[data-progress="38"]{--completion:38%}&>[data-progress="39"]{--completion:39%}&>[data-progress="40"]{--completion:40%}&>[data-progress="41"]{--completion:41%}&>[data-progress="42"]{--completion:42%}&>[data-progress="43"]{--completion:43%}&>[data-progress="44"]{--completion:44%}&>[data-progress="45"]{--completion:45%}&>[data-progress="46"]{--completion:46%}&>[data-progress="47"]{--completion:47%}&>[data-progress="48"]{--completion:48%}&>[data-progress="49"]{--completion:49%}&>[data-progress="50"]{--completion:50%}&>[data-progress="51"]{--completion:51%}&>[data-progress="52"]{--completion:52%}&>[data-progress="53"]{--completion:53%}&>[data-progress="54"]{--completion:54%}&>[data-progress="55"]{--completion:55%}&>[data-progress="56"]{--completion:56%}&>[data-progress="57"]{--completion:57%}&>[data-progress="58"]{--completion:58%}&>[data-progress="59"]{--completion:59%}&>[data-progress="60"]{--completion:60%}&>[data-progress="61"]{--completion:61%}&>[data-progress="62"]{--completion:62%}&>[data-progress="63"]{--completion:63%}&>[data-progress="64"]{--completion:64%}&>[data-progress="65"]{--completion:65%}&>[data-progress="66"]{--completion:66%}&>[data-progress="67"]{--completion:67%}&>[data-progress="68"]{--completion:68%}&>[data-progress="69"]{--completion:69%}&>[data-progress="70"]{--completion:70%}&>[data-progress="71"]{--completion:71%}&>[data-progress="72"]{--completion:72%}&>[data-progress="73"]{--completion:73%}&>[data-progress="74"]{--completion:74%}&>[data-progress="75"]{--completion:75%}&>[data-progress="76"]{--completion:76%}&>[data-progress="77"]{--completion:77%}&>[data-progress="78"]{--completion:78%}&>[data-progress="79"]{--completion:79%}&>[data-progress="80"]{--completion:80%}&>[data-progress="81"]{--completion:81%}&>[data-progress="82"]{--completion:82%}&>[data-progress="83"]{--completion:83%}&>[data-progress="84"]{--completion:84%}&>[data-progress="85"]{--completion:85%}&>[data-progress="86"]{--completion:86%}&>[data-progress="87"]{--completion:87%}&>[data-progress="88"]{--completion:88%}&>[data-progress="89"]{--completion:89%}&>[data-progress="90"]{--completion:90%}&>[data-progress="91"]{--completion:91%}&>[data-progress="92"]{--completion:92%}&>[data-progress="93"]{--completion:93%}&>[data-progress="94"]{--completion:94%}&>[data-progress="95"]{--completion:95%}&>[data-progress="96"]{--completion:96%}&>[data-progress="97"]{--completion:97%}&>[data-progress="98"]{--completion:98%}&>[data-progress="99"]{--completion:99%}&>[data-progress="100"]{--completion:100%}}
+.p-achievements:not(.p-profiles-show) :is(.cc-authors,.cc-achievements,.cc){&>[data-progress="0"]{--completion:0%}&>[data-progress="1"]{--completion:1%}&>[data-progress="2"]{--completion:2%}&>[data-progress="3"]{--completion:3%}&>[data-progress="4"]{--completion:4%}&>[data-progress="5"]{--completion:5%}&>[data-progress="6"]{--completion:6%}&>[data-progress="7"]{--completion:7%}&>[data-progress="8"]{--completion:8%}&>[data-progress="9"]{--completion:9%}&>[data-progress="10"]{--completion:10%}&>[data-progress="11"]{--completion:11%}&>[data-progress="12"]{--completion:12%}&>[data-progress="13"]{--completion:13%}&>[data-progress="14"]{--completion:14%}&>[data-progress="15"]{--completion:15%}&>[data-progress="16"]{--completion:16%}&>[data-progress="17"]{--completion:17%}&>[data-progress="18"]{--completion:18%}&>[data-progress="19"]{--completion:19%}&>[data-progress="20"]{--completion:20%}&>[data-progress="21"]{--completion:21%}&>[data-progress="22"]{--completion:22%}&>[data-progress="23"]{--completion:23%}&>[data-progress="24"]{--completion:24%}&>[data-progress="25"]{--completion:25%}&>[data-progress="26"]{--completion:26%}&>[data-progress="27"]{--completion:27%}&>[data-progress="28"]{--completion:28%}&>[data-progress="29"]{--completion:29%}&>[data-progress="30"]{--completion:30%}&>[data-progress="31"]{--completion:31%}&>[data-progress="32"]{--completion:32%}&>[data-progress="33"]{--completion:33%}&>[data-progress="34"]{--completion:34%}&>[data-progress="35"]{--completion:35%}&>[data-progress="36"]{--completion:36%}&>[data-progress="37"]{--completion:37%}&>[data-progress="38"]{--completion:38%}&>[data-progress="39"]{--completion:39%}&>[data-progress="40"]{--completion:40%}&>[data-progress="41"]{--completion:41%}&>[data-progress="42"]{--completion:42%}&>[data-progress="43"]{--completion:43%}&>[data-progress="44"]{--completion:44%}&>[data-progress="45"]{--completion:45%}&>[data-progress="46"]{--completion:46%}&>[data-progress="47"]{--completion:47%}&>[data-progress="48"]{--completion:48%}&>[data-progress="49"]{--completion:49%}&>[data-progress="50"]{--completion:50%}&>[data-progress="51"]{--completion:51%}&>[data-progress="52"]{--completion:52%}&>[data-progress="53"]{--completion:53%}&>[data-progress="54"]{--completion:54%}&>[data-progress="55"]{--completion:55%}&>[data-progress="56"]{--completion:56%}&>[data-progress="57"]{--completion:57%}&>[data-progress="58"]{--completion:58%}&>[data-progress="59"]{--completion:59%}&>[data-progress="60"]{--completion:60%}&>[data-progress="61"]{--completion:61%}&>[data-progress="62"]{--completion:62%}&>[data-progress="63"]{--completion:63%}&>[data-progress="64"]{--completion:64%}&>[data-progress="65"]{--completion:65%}&>[data-progress="66"]{--completion:66%}&>[data-progress="67"]{--completion:67%}&>[data-progress="68"]{--completion:68%}&>[data-progress="69"]{--completion:69%}&>[data-progress="70"]{--completion:70%}&>[data-progress="71"]{--completion:71%}&>[data-progress="72"]{--completion:72%}&>[data-progress="73"]{--completion:73%}&>[data-progress="74"]{--completion:74%}&>[data-progress="75"]{--completion:75%}&>[data-progress="76"]{--completion:76%}&>[data-progress="77"]{--completion:77%}&>[data-progress="78"]{--completion:78%}&>[data-progress="79"]{--completion:79%}&>[data-progress="80"]{--completion:80%}&>[data-progress="81"]{--completion:81%}&>[data-progress="82"]{--completion:82%}&>[data-progress="83"]{--completion:83%}&>[data-progress="84"]{--completion:84%}&>[data-progress="85"]{--completion:85%}&>[data-progress="86"]{--completion:86%}&>[data-progress="87"]{--completion:87%}&>[data-progress="88"]{--completion:88%}&>[data-progress="89"]{--completion:89%}&>[data-progress="90"]{--completion:90%}&>[data-progress="91"]{--completion:91%}&>[data-progress="92"]{--completion:92%}&>[data-progress="93"]{--completion:93%}&>[data-progress="94"]{--completion:94%}&>[data-progress="95"]{--completion:95%}&>[data-progress="96"]{--completion:96%}&>[data-progress="97"]{--completion:97%}&>[data-progress="98"]{--completion:98%}&>[data-progress="99"]{--completion:99%}&>[data-progress="100"]{--completion:100%}}
+.p-achievements .cc-achievements{&>.level-1{--level:"1"}&>.level-2{--level:"2"}&>.level-3{--level:"3"}&>.level-4{--level:"4"}&>.level-5{--level:"5"}&>.level-6{--level:"6"}&>.level-7{--level:"7"}&>.level-8{--level:"8"}&>.level-9{--level:"9"}&>.level-10{--level:"10"}&>.level-11{--level:"11"}&>.level-12{--level:"12"}&>.level-13{--level:"13"}&>.level-14{--level:"14"}&>.level-15{--level:"15"}&>.level-16{--level:"16"}&>.level-17{--level:"17"}&>.level-18{--level:"18"}&>.level-19{--level:"19"}&>.level-20{--level:"20"}}
 :root{
  --m-page:#101013;
 --m-card:#19191e;
