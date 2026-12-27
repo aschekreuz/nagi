@@ -65,9 +65,9 @@ const drawing = (size: string, content: string) =>
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size}">${content}</svg>`,
   )
-// The demo's six scenes stand in for Shikimori's 2:1 award illustrations.
-export function awardArt(i: number) {
-  const [ink, mid, light] = inks[i % inks.length]
+// Franchise badges use a taller 3:2 frame than the 2:1 award illustrations.
+export function awardArt(i: number, franchise = false) {
+  const [ink, mid, light] = inks[(i + (franchise ? 3 : 0)) % inks.length]
   const pine =
     '<path d="M0 0 -7 18 -4 17 -10 28 -6 27 -12 39 -1 36 -1 46 1 46 1 36 12 39 5 27 9 28 3 17 7 18Z"/>'
   const seats = Array.from(
@@ -102,11 +102,11 @@ export function awardArt(i: number) {
     `<circle cx="66" cy="47" r="28" fill="${light}"/><path fill="${ink}" d="M0 41H10V26H22V54H29V22L39 15 49 22V54H87V37H99V30H112V44H124V13H136V48H142V20H160V80H0Z"/><path stroke="${light}" stroke-width="5" stroke-dasharray="4 2" d="M29 30H49M29 38H49M142 32H160M90 42H110M125 21H135M125 28H135"/><path stroke="${mid}" d="M4 13Q70 46 152 6" fill="none"/>`,
   ]
   return drawing(
-    '160 80',
+    franchise ? '120 80' : '160 80',
     `<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${ink}"/><stop offset="1" stop-color="${mid}"/></linearGradient></defs>
     <rect width="160" height="80" fill="url(#sky)"/>
     <g fill="${light}"><circle cx="123" cy="7" r=".7"/><circle cx="16" cy="18" r="1.2"/><circle cx="39" cy="12" r="1"/><circle cx="81" cy="19" r="1"/><circle cx="24" cy="24" r=".7"/><circle cx="120" cy="22" r=".8"/></g>
-    ${scenes[i % scenes.length]}`,
+    <g transform="translate(${franchise ? -20 : 0} 0)">${scenes[i % scenes.length]}</g>`,
   )
 }
 

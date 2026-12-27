@@ -68,9 +68,33 @@ try {
   assert.equal(await bg(), base)
   assert.deepEqual(await nick.boundingBox(), nicknameBox)
   assert.equal(await menu.isVisible(), false)
-  await menu.evaluate((e) => e.parentElement.classList.add('active'))
-  assert.equal(await menu.isVisible(), false)
-  await menu.evaluate((e) => e.parentElement.classList.remove('active'))
+  // Shikimori activates the entire dropdown on mouseenter, focuses the
+  // hovered link and only clears .active 200ms after mouseleave.
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await p.emulateMedia({ reducedMotion })
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await menu.evaluate((e) => {
+      e.parentElement.classList.add('active')
+      e.querySelector('.icon-profile').focus()
+    })
+    const hit = await avatar.evaluate(async (img) => {
+      const { x, y, width, height } = img.getBoundingClientRect()
+      const doc = img.ownerDocument
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      return doc.elementFromPoint(x + width / 2, y + height / 2).closest('a').className
+    })
+    assert.match(hit, /icon-profile/, 'The profile link must stay on the avatar during opening')
+    assert.equal(await menu.isVisible(), false)
+    await nick.hover()
+    assert.equal(await menu.isVisible(), true)
+    await menu.locator('.icon-mail').hover()
+    assert.equal(await menu.isVisible(), true)
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    assert.equal(await menu.isVisible(), false)
+    await p.mouse.move(box.x, box.y + 500)
+    assert.equal(await menu.isVisible(), false, 'Delayed .active must not flash the menu')
+    await menu.evaluate((e) => e.parentElement.classList.remove('active'))
+  }
   await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await f.locator('.c-brief').waitFor({ timeout: 4000 })
   await nick.click()

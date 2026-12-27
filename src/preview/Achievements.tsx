@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { awardArt } from './data'
+
 const categories = [
   [
     [
@@ -6,55 +8,87 @@ const categories = [
       'Посмотреть 100 аниме',
       76,
       'От коротких историй до больших путешествий. Осталось 24 тайтла.',
+      3,
     ],
     [
       'Киномарафон',
       'Завершить 30 сериалов',
       100,
       'Личная коллекция сериалов, просмотренных до конца.',
+      5,
     ],
     [
       'В полном метре',
       'Посмотреть 50 фильмов',
       42,
       'Длинные вечера в компании полнометражной анимации.',
+      2,
     ],
-    ['Открывая новое', 'Попробовать 10 жанров', 90, 'Ещё один жанр до следующего уровня.'],
+    ['Открывая новое', 'Попробовать 10 жанров', 90, 'Ещё один жанр до следующего уровня.', 1],
   ],
   [
-    ['За горизонтом', 'Приключения второго уровня', 36, 'Посмотреть 25 приключенческих историй.'],
-    ['Между строк', 'Повседневность третьего уровня', 64, 'Собрать 50 историй о простых вещах.'],
+    [
+      'За горизонтом',
+      'Приключения второго уровня',
+      36,
+      'Посмотреть 25 приключенческих историй.',
+      2,
+    ],
+    ['Между строк', 'Повседневность третьего уровня', 64, 'Собрать 50 историй о простых вещах.', 3],
   ],
 ] as const
-function Medallion({ i }: { i: number }) {
+
+function Artwork({ i, name }: { i: number; name: string }) {
   return (
     <div className="c-image">
       <div className="inner">
         <a>
           <div className="border" />
-          <img src={awardArt(i)} alt="" />
+          <img src={awardArt(i)} alt={name} />
         </a>
       </div>
     </div>
   )
 }
+
+// In the offline editor the native category links jump to the sample collection.
+function Total({ label, count }: { label: string; count: string }) {
+  return (
+    <div className="b-options-floated mobile-phone">
+      <a
+        href={'#' + label}
+        aria-label={label + ' · ' + count}
+        onClick={(event) => {
+          event.preventDefault()
+          event.stopPropagation()
+          event.currentTarget.ownerDocument
+            .getElementById(label)
+            ?.scrollIntoView({ block: 'start' })
+        }}
+      >
+        {count}
+      </a>
+    </div>
+  )
+}
+
 function Section({ genre = false }: { genre?: boolean }) {
   const cards = categories[Number(genre)]
+  const label = genre ? 'Жанровые' : 'Общие'
   return (
     <div className="block2">
-      <div className="b-options-floated mobile-phone">
-        <a>{genre ? '2 / 19' : '4 / 15'}</a>
-      </div>
-      <h2 className={genre ? 'subheadline orange' : 'headline blue'}>
-        {genre ? 'Жанровые' : 'Общие'}
+      <Total label={label} count={genre ? '2 / 19' : '4 / 15'} />
+      <h2 id={label} className={genre ? 'subheadline orange' : 'headline blue'}>
+        {label}
       </h2>
       <div className="cc-achievements">
-        {cards.map(([name, hint, percent, text], i) => (
+        {cards.map(([name, hint, percent, text, level], i) => (
           <div
-            className="b-achievement level-2"
+            className={'b-achievement level-' + level}
             key={name}
             data-progress={percent}
             data-title={name}
+            data-hint={hint}
           >
             <div className="c-about">
               <a className="title">{name}</a>
@@ -65,35 +99,81 @@ function Section({ genre = false }: { genre?: boolean }) {
               </div>
               <div className="text">{text}</div>
             </div>
-            <Medallion i={genre ? i + 4 : i} />
+            <Artwork name={name} i={genre ? i + 4 : i} />
           </div>
         ))}
       </div>
     </div>
   )
 }
+
+const orders = [
+  ['popularity', 'По популярности'],
+  ['alphabet', 'По алфавиту'],
+  ['progress', 'По прогрессу'],
+] as const
 function Gallery({ authors = false }: { authors?: boolean }) {
+  const [sort, setSort] = useState('popularity')
+  const label = authors ? 'Авторы' : 'Франшизы'
+  const names = authors
+    ? [
+        'Хаяо Миядзаки',
+        'Макото Синкай',
+        'Сатоси Кон',
+        'Исао Такахата',
+        'Хидэаки Анно',
+        'Мамору Хосода',
+      ]
+    : [
+        'Стальной алхимик',
+        'Ковбой Бибоп',
+        'Сага о Винланде',
+        'Мастер муси',
+        'Городской охотник',
+        'Психопаспорт',
+      ]
+  const badges = names.map((name, i) => ({ name, i, percent: [100, 100, 54, 81, 30, 62][i] }))
+  if (sort === 'alphabet') badges.sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+  if (sort === 'progress') badges.sort((a, b) => b.percent - a.percent)
   return (
     <div className="block2">
-      <div className="b-options-floated mobile-phone">
-        <a>{authors ? '2 / 51' : '2 / 286'}</a>
+      <Total label={label} count={authors ? '2 / 51' : '2 / 286'} />
+      <div className="subheadline-buttons">
+        <div className="b-list_switchers">
+          {orders.map(([value, title]) => (
+            <button
+              type="button"
+              className={'switcher ' + value + (sort === value ? ' selected' : '')}
+              key={value}
+              title={title}
+              aria-pressed={sort === value}
+              onClick={(event) => {
+                event.stopPropagation()
+                setSort(value)
+              }}
+            />
+          ))}
+        </div>
       </div>
-      <h2 className="subheadline green">{authors ? 'Авторы' : 'Франшизы'}</h2>
+      <h2 className="subheadline green" id={label}>
+        {label}
+      </h2>
       <div className={authors ? 'cc-authors' : 'cc'}>
-        {[100, 100, 81, 62, 54, 30].map((p, i) => {
-          const cl = p === 100 ? 'level-1' : 'level-0'
+        {badges.map(({ name, i, percent }) => {
+          const cl = percent === 100 ? 'level-1' : 'level-0'
           return authors ? (
             <div
-              key={i}
+              key={name}
               className={'b-achievement is-badge ' + cl}
-              data-progress={p}
-              data-title={'Автор ' + (i + 1)}
+              data-progress={percent}
+              data-title={name}
+              data-hint={name}
             >
-              <Medallion i={5 - i} />
+              <Artwork name={name} i={5 - i} />
             </div>
           ) : (
-            <a key={i} className={'b-badge ' + cl} title={'Серия ' + (i + 1)} data-progress={p}>
-              <img src={awardArt(i)} alt="" />
+            <a key={name} className={'b-badge ' + cl} title={name} data-progress={percent}>
+              <img src={awardArt(i, true)} alt={name} />
             </a>
           )
         })}
@@ -101,19 +181,35 @@ function Gallery({ authors = false }: { authors?: boolean }) {
     </div>
   )
 }
+
 export function Achievements() {
   return (
-    <div className="block">
-      <Section />
-      <div className="cc-franchises-genres">
-        <div className="c-genres">
-          <Section genre />
+    <>
+      <header className="head misc">
+        <h1>
+          <a className="back" data-jump="profile" href="#profile" aria-label="Назад" />
+          Nagi
+        </h1>
+        <div className="b-breadcrumbs">
+          <span>
+            <a className="b-link" data-jump="profile" href="#profile">
+              Профиль
+            </a>
+          </span>
         </div>
-        <div className="c-franchises">
-          <Gallery />
+      </header>
+      <div className="block">
+        <Section />
+        <div className="cc-franchises-genres">
+          <div className="c-genres">
+            <Section genre />
+          </div>
+          <div className="c-franchises">
+            <Gallery />
+          </div>
         </div>
+        <Gallery authors />
       </div>
-      <Gallery authors />
-    </div>
+    </>
   )
 }

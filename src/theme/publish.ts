@@ -1,5 +1,6 @@
 import { release } from './release.ts'
 import { horizon } from './horizon.ts'
+import { trophy } from './trophy.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -14,6 +15,7 @@ export function assets(read: (name: string) => string) {
   const common = [
     surfaces(read('core')),
     horizon,
+    trophy,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
       'design',
@@ -39,11 +41,15 @@ export function assets(read: (name: string) => string) {
       'navigation',
     ].map(read),
     // Typed attr() isn't available in all browsers. The site gives whole percentages.
-    '.p-achievements :is(.cc-authors,.c-franchises .cc){' +
+    '.p-achievements:not(.p-profiles-show) :is(.cc-authors,.cc-achievements,.cc){' +
       Array.from(
         { length: 101 },
         (_, p) => '&>[data-progress="' + p + '"]{--completion:' + p + '%}',
       ).join('') +
+      '}',
+    // The title describes the next goal. The earned level is a class, not the percentage.
+    '.p-achievements .cc-achievements{' +
+      Array.from({ length: 20 }, (_, i) => `&>.level-${i + 1}{--level:"${i + 1}"}`).join('') +
       '}',
     ...baseRules,
   ]

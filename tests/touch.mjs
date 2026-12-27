@@ -18,6 +18,30 @@ try {
   const f = page.frameLocator('iframe')
   await f.locator('.c-brief').waitFor()
   await page.waitForTimeout(400)
+  const account = f.locator('.menu-dropdown.profile')
+  await account.locator('.nickname').tap()
+  await account.locator('.submenu').waitFor()
+  await account.locator('.icon-achievements').tap()
+  const awards = f.locator('.cc-achievements').first()
+  await awards.waitFor()
+  const bounds = await awards.boundingBox()
+  const swipe = await page.context().newCDPSession(page)
+  const y = bounds.y + 55
+  await swipe.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: bounds.x + bounds.width * 0.8, y }],
+  })
+  for (let i = 1; i <= 12; i++)
+    await swipe.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x: bounds.x + bounds.width * (0.8 - i * 0.055), y }],
+    })
+  await swipe.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await page.waitForTimeout(500)
+  assert.ok(await awards.evaluate((el) => el.scrollLeft >= el.firstElementChild.clientWidth - 1))
+  const avatar = await account.locator('img').boundingBox()
+  await page.touchscreen.tap(avatar.x + avatar.width / 2, avatar.y + avatar.height / 2)
+  await f.locator('.c-brief').waitFor()
 
   const boxes = await f.locator('body').evaluate((el) =>
     ['.c-brief', '.cc-2>.c-left', '.c-info'].map((sel) => {

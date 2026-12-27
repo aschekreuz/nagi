@@ -478,7 +478,6 @@ function Section({ page }: { page: Page }) {
         </div>
       ),
     )
-  if (page === 'achievements') return <Achievements />
   if (page === 'contests')
     return (
       <div className="contests">
@@ -517,6 +516,7 @@ function Section({ page }: { page: Page }) {
 }
 export function Extra({ page, signed }: { page: Page; signed: boolean }) {
   if (page === 'mail') return <Mail />
+  if (page === 'achievements') return <Achievements />
   if (page === 'home') return <Home signed={signed} />
   if (page === 'forum') return <Forum />
   if (page === 'clubs') return <ClubDirectory />

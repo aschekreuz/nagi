@@ -224,10 +224,22 @@ try {
       }
       if (name === 'Достижения') {
         const grid = frame.locator('.cc-achievements').first()
-        const columns = await grid.evaluate(
-          (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
+        const totals = frame.locator('.block2 > .b-options-floated')
+        const rows = await totals.evaluateAll((items) =>
+          items.map((el) => Math.round(el.getBoundingClientRect().top)),
         )
-        assert.equal(columns, 1)
+        assert.equal(rows.length, 4)
+        assert.equal(new Set(rows).size, width === 320 ? 2 : 1)
+        assert.ok(Math.max(...rows) < (await grid.boundingBox()).y)
+        assert.ok(
+          await grid.evaluate((el) =>
+            el.clientWidth < 500
+              ? el.scrollWidth > el.clientWidth &&
+                getComputedStyle(el).scrollSnapType === 'x mandatory'
+              : getComputedStyle(el).gridTemplateColumns.split(' ').length >= 2 &&
+                el.scrollWidth <= el.clientWidth + 1,
+          ),
+        )
         assert.ok(
           await grid
             .locator('.c-image img')
@@ -240,6 +252,36 @@ try {
             .first()
             .evaluate((e) => Math.abs(e.clientWidth / e.parentElement.clientWidth - 0.76) < 0.02),
         )
+        assert.equal(
+          await grid
+            .locator('.c-image')
+            .first()
+            .evaluate((el) => getComputedStyle(el, '::after').content.includes('3')),
+          true,
+        )
+        const ring = frame.locator('.c-genres .percent').first()
+        assert.match(
+          await ring.evaluate((el) => getComputedStyle(el).backgroundImage),
+          /conic-gradient.*36%/,
+        )
+        const badges = frame.locator('.c-franchises .b-badge')
+        await frame.locator('.c-franchises .switcher.progress').click()
+        assert.deepEqual(
+          await badges.evaluateAll((items) => items.map((el) => Number(el.dataset.progress))),
+          [100, 100, 81, 62, 54, 30],
+        )
+        await frame.locator('.cc-franchises-genres .switcher.alphabet').click()
+        assert.equal(await badges.first().getAttribute('title'), 'Городской охотник')
+        assert.equal(
+          await frame.locator('.cc-authors .is-badge').first().getAttribute('data-title'),
+          'Хаяо Миядзаки',
+        )
+        const title = await badges.first().evaluate((el) => {
+          el.setAttribute('original-title', el.title)
+          el.removeAttribute('title')
+          return getComputedStyle(el, '::before').content
+        })
+        assert.match(title, /Городской охотник/)
       }
       if (name === 'Персонажи') {
         const picture = frame.locator('.c-character .image-cutter img').first()
