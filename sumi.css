@@ -53,9 +53,3 @@ body
   color: var(--m-card);
   background: var(--n-tab);
 }
-body.p-achievements
-  .l-page
-  .cc-achievements
-  > .b-achievement:not(.is-badge):not([data-progress='100']) {
-  --stripe: var(--m-accent);
-}

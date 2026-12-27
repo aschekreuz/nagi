@@ -22,12 +22,13 @@ body#profiles_show.p-profiles-show
     border-start-start-radius: 0;
     border-start-end-radius: 0;
     &::scroll-marker-group {
-      order: inherit;
+      order: var(--n-marker-order, inherit);
       position: relative;
       z-index: 1;
       box-sizing: content-box;
-      height: 32px;
-      grid-column: 1/-1;
+      min-height: 32px;
+      align-items: flex-start;
+      grid-column: inherit;
       display: flex;
       gap: 6px;
       min-width: 0;
