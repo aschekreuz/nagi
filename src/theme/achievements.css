@@ -21,10 +21,17 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     margin: 0 0 12px;
     border-radius: var(--m-radius);
     background:
-      radial-gradient(ellipse 32% 124% at 82% 86%, #f9729275, transparent),
-      radial-gradient(ellipse 52% 168% at 73% 10%, #766dce80, transparent),
-      linear-gradient(118deg, #191621, color-mix(in srgb, var(--m-accent) 24%, #181324));
-    color: #fff;
+      radial-gradient(
+        ellipse 42% 140% at 76% 88%,
+        color-mix(in srgb, var(--m-accent) 24%, transparent),
+        transparent
+      ),
+      linear-gradient(
+        110deg,
+        var(--m-card) 15%,
+        color-mix(in srgb, var(--m-alt) 20%, var(--m-card))
+      );
+    color: var(--m-text);
     &::before {
       content: '';
       display: block;
@@ -34,9 +41,24 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       height: auto;
       visibility: visible;
       z-index: -1;
-      background: var(--n-trophy) right center / auto 100% no-repeat;
       pointer-events: none;
-      mask-image: linear-gradient(90deg, transparent 31%, black 57%);
+      background: linear-gradient(
+          115deg,
+          var(--m-alt) 20%,
+          var(--m-accent) 51%,
+          var(--m-score) 76%,
+          var(--m-accent)
+        )
+        18% 50% / 180% 100%;
+      mask-image: var(--n-horizon), linear-gradient(90deg, transparent 34%, black 65%);
+      mask-size:
+        auto 100%,
+        100% 100%;
+      mask-position:
+        right bottom,
+        center;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
     }
     &::after {
       content: 'Достижения';
@@ -46,7 +68,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       display: block;
       font: 800 clamp(28px, 5vw, 62px)/1.12 var(--font-main);
       letter-spacing: -0.055em;
-      color: #fff;
+      color: inherit;
     }
     & > h1,
     & > .b-breadcrumbs,
@@ -75,8 +97,8 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       padding: 0;
       margin: 0;
       border-radius: 50%;
-      background: #ffffff19;
-      color: #fff;
+      background: var(--m-raised);
+      color: inherit;
       &::before {
         content: '';
         position: static;
@@ -91,12 +113,12 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         content: none;
       }
       &:hover {
-        background: #ffffff35;
+        background: var(--m-line);
       }
     }
     & .b-breadcrumbs {
       font-size: 13px;
-      color: #e2dce8;
+      color: var(--m-muted);
       &::before {
         content: '/';
         opacity: 0.6;
@@ -105,14 +127,25 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         color: inherit;
       }
     }
+    @media (max-width: 980px) {
+      &::before {
+        mask-position:
+          calc(100% + 48px) bottom,
+          center;
+      }
+    }
     @media (max-width: 600px) {
       min-height: 126px;
       padding: 18px 30% 20px 15px;
       gap: 6px;
       &::before {
-        background-size: auto min(100%, 30vw);
-        background-position: right -7vw center;
-        mask-image: linear-gradient(90deg, transparent 50%, black 70%);
+        mask-size:
+          auto min(100%, 30vw),
+          100% 100%;
+        mask-position:
+          calc(100% + 19vw) bottom,
+          center;
+        mask-image: var(--n-horizon), linear-gradient(90deg, transparent 53%, black 76%);
       }
       &::after {
         font-size: clamp(22px, 7.3vw, 36px);
@@ -314,7 +347,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     }
   }
 
-  & :is(.cc-achievements, .cc-authors, .c-franchises .cc),
+  & :where(.cc-achievements, .cc-authors, .c-franchises .cc),
   &:is(.p-achievements-franchise .l-page, .p-achievements-author .l-page) .block > .cc {
     display: grid;
     gap: clamp(10px, 1.4vw, 18px);
@@ -331,11 +364,30 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     }
   }
 
-  /* At tablet widths avoid leaving a single card on a row of its own.
-     A partial next card makes the touch strip discoverable on phones. */
-  @media (min-width: 541px) and (max-width: 990px) {
-    & .block > .block2 > .cc-achievements:has(> .b-achievement:nth-child(4):last-child) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Equal bases let the last row centre itself, including 4 + 3 or 3 + 2. */
+  @media (min-width: 541px) {
+    & .block > .block2 > .cc-achievements {
+      --award-columns: 4;
+      --award-gutter: clamp(10px, 1.4vw, 18px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--award-gutter);
+      & > .b-achievement {
+        flex: 0 0 calc((100% + var(--award-gutter)) / var(--award-columns) - var(--award-gutter));
+      }
+      & > :is(.b-nothing_here, .b-ajax, .b-show_more, .b-postloader) {
+        flex-basis: 100%;
+      }
+      @media (max-width: 920px) {
+        --award-columns: 3;
+        &:has(> .b-achievement:nth-child(4):last-child) {
+          --award-columns: 2;
+        }
+      }
+      @media (max-width: 750px) {
+        --award-columns: 2;
+      }
     }
   }
   @media (max-width: 540px) {
@@ -476,7 +528,7 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       display: grid;
       position: static;
       grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: 22px 19px 38px 21px;
       gap: 5px 12px;
       float: none;
       min-width: 0;
@@ -499,13 +551,16 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         padding: 0;
         margin: 0;
         height: auto;
-        white-space: normal;
-        overflow-wrap: anywhere;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        line-height: 19px;
         text-align: left;
       }
       & > .title {
         grid-row: 1;
-        font: 780 18px/1.24 var(--font-main);
+        font: 780 18px/22px var(--font-main);
         letter-spacing: -0.035em;
         color: inherit;
         text-decoration: none;
@@ -517,7 +572,12 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
       & > .text {
         grid-row: 3;
-        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-height: 38px;
       }
       & > .percent {
         grid-area: 4/2;
@@ -551,15 +611,16 @@ body.p-achievements:not(.p-profiles-show) .l-page {
     }
   }
 
-  /* A compact second collection for genre milestones. */
+  /* Keep the ring centred on all three lines. No text can grow a row. */
   & .c-genres .cc-achievements {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 12px;
     & > .b-achievement:not(.is-badge) {
-      grid-template-columns: clamp(96px, 11vw, 138px) minmax(0, 1fr);
-      grid-template-rows: auto;
+      grid-template-columns: clamp(100px, 10vw, 132px) minmax(0, 1fr);
+      grid-template-rows: 66px;
       align-items: center;
-      gap: 15px;
-      padding: 14px;
+      gap: 14px;
+      padding: 12px;
       & .c-image {
         align-self: center;
         & .inner a :is(img, .no-image) {
@@ -570,20 +631,22 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         }
       }
       & .c-about {
-        grid-template-rows: auto auto 1fr;
+        grid-template-rows: 20px 19px 19px;
         padding: 0;
-        gap: 4px 10px;
-        & > :is(.title, .hint) {
+        gap: 4px 12px;
+        & > :is(.title, .hint, .text) {
           grid-column: 1;
         }
         & > .title {
           font-size: 16px;
+          line-height: 20px;
         }
         & > .text {
-          margin: 0;
+          display: block;
+          white-space: nowrap;
         }
         & > .percent {
-          grid-area: 1/2/3/3;
+          grid-area: 1/2/4/3;
           display: grid;
           place-items: center;
           align-self: center;
@@ -600,10 +663,10 @@ body.p-achievements:not(.p-profiles-show) .l-page {
         }
       }
       @media (max-width: 510px) {
-        grid-template-columns: clamp(68px, 23vw, 100px) minmax(0, 1fr) auto;
-        grid-template-rows: auto auto 1fr;
-        padding: 12px;
-        gap: 3px 9px;
+        grid-template-columns: clamp(64px, 21vw, 96px) minmax(0, 1fr) auto;
+        grid-template-rows: 21px 20px 19px;
+        padding: 11px;
+        gap: 4px 9px;
         & .c-image {
           grid-area: 1/1/3/2;
         }
@@ -613,108 +676,156 @@ body.p-achievements:not(.p-profiles-show) .l-page {
             grid-column: 2;
           }
           & > .percent {
-            grid-column: 3;
+            grid-area: 1/3/3/4;
             width: 42px;
             height: 42px;
             font-size: 11px;
           }
           & > .text {
-            margin-top: 6px;
+            grid-column: 1/-1;
+            font-size: 12px;
           }
         }
       }
     }
   }
 
-  /* Franchise and creator artwork stays readable even when hundreds of
-     badges are returned. The label survives Tipsy's title attribute move. */
-  & :is(.cc-authors, .c-franchises .cc),
-  &:is(.p-achievements-franchise .l-page, .p-achievements-author .l-page) .block > .cc {
+  /* A single 3:2 tile per franchise. Keep the title in the shaded part
+     of the illustration, including after Tipsy moves the title attribute. */
+  & .c-franchises .cc,
+  &:is(.p-achievements-franchise .l-page) .block > .cc {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+    gap: 12px;
+    @media (max-width: 430px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  & .cc > .b-badge {
+    aspect-ratio: 1.5;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: min(13px, var(--m-radius));
+    background:
+      linear-gradient(to right, var(--award-color) var(--completion, 0%), #ffffff38 0) center bottom
+        7px / calc(100% - 20px) 2px no-repeat,
+      #0d0e16;
+    & > :is(img, .no-image) {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      border-radius: 0;
+      mask-image: linear-gradient(black 24%, #0005 calc(100% - 36px), transparent calc(100% - 9px));
+    }
+    &::before {
+      content: attr(title);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      grid-area: 1/1;
+      place-self: end stretch;
+      min-width: 0;
+      max-height: 32px;
+      margin: 0 10px 14px;
+      font: 690 13px/16px var(--font-main);
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      overflow: hidden;
+      text-shadow: 0 1px 4px #000b;
+      color: #fff;
+    }
+    &[data-original-title]::before {
+      content: attr(data-original-title);
+    }
+    &[original-title]::before {
+      content: attr(original-title);
+    }
+    &[data-progress='100'] {
+      background: #0d0e16;
+    }
+    &[data-progress]::after {
+      grid-area: 1/1;
+      place-self: start end;
+    }
+  }
+
+  & .cc-authors,
+  &:is(.p-achievements-author .l-page) .block > .cc {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr));
     @media (max-width: 430px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    & > :is(.b-achievement.is-badge, .b-badge) {
-      --art-ratio: 2;
+    & > .b-achievement.is-badge {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       background:
         linear-gradient(to right, var(--award-color) var(--completion, 0%), var(--m-line) 0) left
           bottom / 100% 3px no-repeat,
         var(--m-card);
-      &.b-badge {
-        --art-ratio: 1.5;
-      }
-      & > :is(img, .no-image, .c-image) {
-        grid-area: 1/1;
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        aspect-ratio: var(--art-ratio);
-      }
       & .c-image {
+        grid-area: 1/1;
         position: static;
-      }
-      & .c-image .inner a::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-      }
-      &::before,
-      &::after {
-        display: block;
-        position: static;
-        grid-column: 1;
-        margin: 0;
-        border: 0;
-        width: auto;
-        height: auto;
-        opacity: 1;
-        transform: none;
-        pointer-events: none;
-        text-align: left;
-        text-overflow: clip;
-        white-space: normal;
-        overflow-wrap: anywhere;
+        & .inner a::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+        }
       }
       &::before {
         content: attr(data-title);
-        grid-row: 2;
-        font: 680 13px/1.35 var(--font-main);
-        padding: 10px 12px 14px;
-        background: none;
+        grid-area: 2/1;
+        font: 680 13px/18px var(--font-main);
+        margin: 10px 12px 14px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
         color: inherit;
       }
-      &.b-badge::before {
-        content: attr(title);
-      }
-      &.b-badge[data-original-title]::before {
-        content: attr(data-original-title);
-      }
-      &.b-badge[original-title]::before {
-        content: attr(original-title);
-      }
       &[data-progress]::after {
-        content: attr(data-progress) '%';
-        grid-row: 1;
+        grid-area: 1/1;
         place-self: end end;
-        z-index: 1;
-        border-radius: var(--pg-chip-radius);
-        margin: 7px;
-        font: 750 11px/1.3 var(--font-main);
-        font-variant-numeric: tabular-nums;
-        color: white;
-        padding: 4px 7px;
-        background: #0c0c14d9;
       }
-      &[data-progress='100']::after {
-        content: '✓';
-        font-size: 15px;
-        line-height: 16px;
-        color: var(--m-positive);
-        background: var(--m-card);
-        border-radius: 50%;
-      }
+    }
+  }
+
+  & :is(.cc > .b-badge, .cc-authors > .b-achievement.is-badge) {
+    &::before,
+    &::after {
+      position: static;
+      inset: auto;
+      z-index: 1;
+      border: 0;
+      width: auto;
+      height: auto;
+      padding: 0;
+      background: none;
+      opacity: 1;
+      transform: none;
+      pointer-events: none;
+    }
+    &[data-progress]::after {
+      content: attr(data-progress) '%';
+      display: grid;
+      place-content: center;
+      border-radius: var(--pg-chip-radius);
+      margin: 7px;
+      font: 750 11px/14px var(--font-main);
+      font-variant-numeric: tabular-nums;
+      color: white;
+      padding: 3px 6px;
+      background: #0c0c14d9;
+    }
+    &[data-progress='100']::after {
+      content: '✓';
+      font-size: 14px;
+      width: 21px;
+      height: 21px;
+      padding: 0;
+      color: var(--m-positive);
+      background: var(--m-card);
+      border-radius: 50%;
     }
   }
   & .cc-group {

@@ -1,6 +1,5 @@
 import { release } from './release.ts'
 import { horizon } from './horizon.ts'
-import { trophy } from './trophy.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -15,7 +14,6 @@ export function assets(read: (name: string) => string) {
   const common = [
     surfaces(read('core')),
     horizon,
-    trophy,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
       'design',

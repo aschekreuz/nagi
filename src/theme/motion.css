@@ -23,3 +23,18 @@
       box-shadow 0.18s;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nagi-dusk {
+    from {
+      background-position: 18% 50%;
+    }
+    to {
+      background-position: 95% 50%;
+    }
+  }
+  body.p-achievements:not(.p-profiles-show)
+    .l-page
+    header.head:has(+ .block > .cc-franchises-genres)::before {
+    animation: nagi-dusk 16s ease-in-out infinite alternate;
+  }
+}

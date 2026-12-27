@@ -231,15 +231,46 @@ try {
         assert.equal(rows.length, 4)
         assert.equal(new Set(rows).size, width === 320 ? 2 : 1)
         assert.ok(Math.max(...rows) < (await grid.boundingBox()).y)
-        assert.ok(
-          await grid.evaluate((el) =>
-            el.clientWidth < 500
-              ? el.scrollWidth > el.clientWidth &&
-                getComputedStyle(el).scrollSnapType === 'x mandatory'
-              : getComputedStyle(el).gridTemplateColumns.split(' ').length >= 2 &&
-                el.scrollWidth <= el.clientWidth + 1,
-          ),
+        const layout = await grid.evaluate((el) => {
+          const cards = [...el.children].map((c) => c.getBoundingClientRect())
+          const bounds = el.getBoundingClientRect()
+          return {
+            swipe:
+              el.scrollWidth > el.clientWidth &&
+              getComputedStyle(el).scrollSnapType === 'x mandatory',
+            heights: cards.map((c) => c.height),
+            widths: cards.map((c) => c.width),
+            firstRow: cards.filter((c) => c.top === cards[0].top).length,
+            centre: cards[4].left + cards[6].right - bounds.left - bounds.right,
+          }
+        })
+        assert.equal(layout.swipe, width === 320)
+        const spread = (values) => Math.max(...values) - Math.min(...values)
+        assert.ok(spread(layout.heights) < 1 && spread(layout.widths) < 1)
+        if (width > 540) {
+          assert.equal(layout.firstRow, 4)
+          assert.ok(Math.abs(layout.centre) < 1)
+        }
+        // Real titles and descriptions can be several lines longer than the examples.
+        const sizes = await frame.locator('.cc-achievements').evaluateAll((groups) =>
+          groups.map((group) => {
+            const measure = () =>
+              [...group.querySelectorAll('.b-achievement')].map((card) => {
+                const box = card.getBoundingClientRect()
+                const percent = card.querySelector('.percent').getBoundingClientRect()
+                return [box.height, percent.y - box.y, box.right - percent.right]
+              })
+            const before = measure()
+            for (const el of group.querySelectorAll('.title, .hint, .text')) {
+              el.textContent = 'Длинное описание '.repeat(24)
+            }
+            return { before, after: measure() }
+          }),
         )
+        for (const { before, after } of sizes) {
+          assert.deepEqual(after, before)
+          for (const row of after) assert.ok(row.every((n, i) => Math.abs(n - after[0][i]) < 1))
+        }
         assert.ok(
           await grid
             .locator('.c-image img')
@@ -282,6 +313,19 @@ try {
           return getComputedStyle(el, '::before').content
         })
         assert.match(title, /Городской охотник/)
+        const compact = await badges.first().evaluate((el) => {
+          const before = el.getBoundingClientRect()
+          el.setAttribute(
+            'original-title',
+            'Как и ожидалось, моя школьная романтическая жизнь не удалась',
+          )
+          return (
+            Math.abs(before.width / before.height - 1.5) < 0.02 &&
+            before.height === el.getBoundingClientRect().height &&
+            getComputedStyle(el, '::before').webkitLineClamp === '2'
+          )
+        })
+        assert.ok(compact)
       }
       if (name === 'Персонажи') {
         const picture = frame.locator('.c-character .image-cutter img').first()
