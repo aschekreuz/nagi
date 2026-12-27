@@ -174,7 +174,35 @@
         }
         & > .title {
           grid-area: 2/1;
-          font: 650 12px/1.4 var(--font-main) !important;
+          /* Keep the native link as the target even when Shikimori replaces
+             its text with an inline editor or a translated label. */
+          font-size: 0 !important;
+          line-height: 1 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          gap: 0 !important;
+          position: relative;
+          inset: auto;
+          overflow: visible !important;
+          & > * {
+            display: none !important;
+          }
+          &::after {
+            content: 'Список аниме' !important;
+            display: block !important;
+            position: static !important;
+            width: auto !important;
+            height: auto !important;
+            padding: 0 !important;
+            margin: 0 0 0 7px !important;
+            background: none !important;
+            mask: none !important;
+            transform: none !important;
+            font: 650 12px/18px var(--font-main) !important;
+            letter-spacing: normal;
+            color: inherit !important;
+            opacity: 1 !important;
+          }
           min-width: 0;
           width: fit-content !important;
           justify-self: start;
@@ -190,7 +218,12 @@
           text-indent: 0 !important;
           overflow-wrap: anywhere;
           color: var(--m-muted) !important;
-          gap: 6px;
+        }
+        &.manga > .title::after {
+          content: 'Список манги' !important;
+        }
+        &.manga > .title::before {
+          --list-symbol: var(--pg-i-book);
         }
         & > .title::before {
           content: '' !important;
@@ -198,7 +231,11 @@
           position: static !important;
           inset: auto !important;
           transform: none !important;
-          mask-position: center !important;
+          box-sizing: border-box !important;
+          border: 0 !important;
+          padding: 0 !important;
+          background: none !important;
+          mask: var(--list-symbol, var(--pg-i-screen)) center/contain no-repeat !important;
           mask-size: contain !important;
           background-color: currentColor !important;
           flex: 0 0 15px !important;

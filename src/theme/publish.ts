@@ -39,7 +39,7 @@ export function assets(read: (name: string) => string) {
       'navigation',
     ].map(read),
     // Typed attr() isn't available in all browsers. The site gives whole percentages.
-    '.p-achievements .cc-achievements{' +
+    '.p-achievements :is(.cc-authors,.c-franchises .cc){' +
       Array.from(
         { length: 101 },
         (_, p) => '&>[data-progress="' + p + '"]{--completion:' + p + '%}',

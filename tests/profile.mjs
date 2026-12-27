@@ -59,9 +59,18 @@ try {
   const box = await avatar.boundingBox()
   const bg = () => nick.evaluate((el) => getComputedStyle(el).backgroundColor)
   const base = await bg()
+  const nicknameBox = await nick.boundingBox()
+  const menu = f.locator('.menu-dropdown.profile .submenu')
+  await nick.hover()
+  assert.deepEqual(await nick.boundingBox(), nicknameBox)
   await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await p.waitForTimeout(300)
   assert.equal(await bg(), base)
+  assert.deepEqual(await nick.boundingBox(), nicknameBox)
+  assert.equal(await menu.isVisible(), false)
+  await menu.evaluate((e) => e.parentElement.classList.add('active'))
+  assert.equal(await menu.isVisible(), false)
+  await menu.evaluate((e) => e.parentElement.classList.remove('active'))
   await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await f.locator('.c-brief').waitFor({ timeout: 4000 })
   await nick.click()
@@ -80,6 +89,25 @@ try {
       await contacts.evaluate((e) => Math.round(e.scrollLeft / e.clientWidth)),
       Number(right),
     )
+  }
+  const panel = await f.locator('.profile-head>.c-info').boundingBox()
+  const group = await contacts.boundingBox()
+  assert.ok(Math.abs(panel.width - group.width) < 2 && group.x >= panel.x + panel.width)
+  assert.ok(Math.abs(panel.y + panel.height - group.y - group.height) < 2)
+  for (const [kind, text] of [
+    ['anime', 'Список аниме'],
+    ['manga', 'Список манги'],
+  ]) {
+    const label = f.locator('.' + kind + '>.title')
+    const result = await label.evaluate((el) => {
+      el.textContent = ''
+      const after = getComputedStyle(el, '::after')
+      const before = getComputedStyle(el, '::before')
+      return [after.content, el.offsetWidth, before.width, before.height]
+    })
+    assert.equal(result[0], JSON.stringify(text))
+    assert.ok(result[1] > 88)
+    assert.equal(result[2], result[3])
   }
   await tab(true)
   await tab(false)

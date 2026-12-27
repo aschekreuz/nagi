@@ -163,251 +163,303 @@ body.p-achievements:not(.p-profiles-show) .l-page {
       }
     }
   }
-  /* An illustrated index. Each fan reads from left to right, like the site's
-     progress bar. No clipping descriptions or shrinking the 2:1 artwork. */
-  & .cc-achievements {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr));
-    gap: 12px;
-  }
-  & .cc-achievements > .b-achievement:not(.is-badge) {
-    container-type: inline-size;
-    --stripe: var(--medal);
-    --wash: color-mix(in srgb, var(--stripe) 8%, var(--m-card));
+  /* Each column flows independently, so a short category never leaves
+     an empty band between two sections. Keep the native reading order. */
+  & .block:has(> .cc-franchises-genres) {
     display: grid;
-    position: relative;
-    isolation: isolate;
-    grid-template-columns: 32% minmax(0, 1fr);
-    grid-template-rows: auto minmax(44px, 1fr);
-    column-gap: 14px;
-    row-gap: 9px;
-    padding: 13px;
-    height: auto;
-    border-radius: var(--pg-card-radius);
-    background: linear-gradient(112deg, var(--wash) 0 29%, var(--m-card) 29.2%);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--m-gap);
+    align-items: start;
     &::before,
     &::after {
       content: none;
     }
-    &[data-progress='100'] {
-      --stripe: var(--m-positive);
-      & > .c-about > .title::after {
-        content: '✓';
-        display: inline-grid;
-        place-items: center;
-        vertical-align: 2px;
-        margin-left: 6px;
-        border-radius: 50%;
-        width: 16px;
-        height: 16px;
-        color: var(--m-page);
-        background: var(--stripe);
-        font: 800 11px/1 system-ui;
-      }
-    }
-    &:has(a:is(:hover, :focus-visible)) .c-about > .title {
-      color: var(--stripe);
-    }
-    & > .c-image {
-      grid-area: 1/1;
-      width: 100%;
-      background: var(--m-raised);
-      border-radius: min(9px, var(--m-radius));
-      & .inner a :is(img, .no-image) {
-        border-radius: min(9px, var(--m-radius));
-      }
-    }
-    & > .c-about {
-      grid-area: 1/2/3/3;
-      width: auto;
+    & > .cc-franchises-genres {
+      display: grid;
       min-width: 0;
-      height: auto;
-      float: none;
-      display: flex;
-      flex-direction: column;
-      position: static;
-      gap: 4px;
-      margin: 0;
-      padding: 0;
+      gap: var(--m-gap);
       &::before,
       &::after {
         content: none;
       }
-      & > .percent {
-        position: absolute;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        align-self: start;
-        justify-self: center;
-        width: min(84px, 27%);
-        height: 44px;
-        margin: 0;
-        padding: 0;
-        inset: auto auto 13px calc(13px + (100% - 26px) * 0.16);
-        translate: -50% 0;
-        float: none;
-        font: 800 clamp(11px, 4.7cqw, 13px)/1 var(--font-main);
-        font-variant-numeric: tabular-nums;
-        color: var(--stripe);
-        &::before {
-          content: '';
-          position: absolute;
-          width: 100%;
-          aspect-ratio: 2/1;
-          bottom: 0;
-          border-radius: 100% 100% 0 0 / 200% 200% 0 0;
-          background: conic-gradient(
-            from 270deg at 50% 100%,
-            var(--stripe) calc(var(--completion, 0%) * 0.5),
-            color-mix(in srgb, var(--stripe) 16%, var(--m-card)) 0
-          );
-
-          mask:
-            radial-gradient(circle at 50% 100%, transparent 0 39%, black 40%),
-            repeating-conic-gradient(
-              from 270deg at 50% 100%,
-              black 0deg 7.5deg,
-              transparent 7.5deg 9deg
-            );
-          mask-composite: intersect;
-          pointer-events: none;
-        }
+    }
+    @media (min-width: 920px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: max-content max-content 1fr;
+      row-gap: 0;
+      & > .block2 {
+        grid-column: 1;
+        margin-bottom: var(--m-gap);
       }
-      & > .title,
-      & > .hint,
-      & > .text,
-      & > .progress {
-        min-width: 0;
-        margin: 0;
-        padding: 0;
-        position: static;
-        float: none;
-        border: 0;
-        background: none;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      & > .title {
-        display: block;
-        font: 780 clamp(14px, 5.9cqw, 16px)/1.26 var(--font-main);
-        letter-spacing: -0.03em;
-        color: var(--m-text);
-      }
-      & > .hint {
-        color: var(--stripe);
-        font: 680 12px/1.4 var(--font-main);
-      }
-      & > .text {
-        padding-bottom: 6px;
-        font: 500 12px/1.46 var(--font-main);
-        color: var(--m-muted);
-      }
-      & > .progress {
-        margin-top: auto;
-        order: 1;
-        height: 3px;
-        width: 100%;
-        border-radius: 8px;
-        background: var(--m-line);
-        overflow: hidden;
-        & > .bar {
-          height: 100%;
-          max-width: 100%;
-          border: 0;
-          border-radius: inherit;
-          background: var(--stripe);
-        }
+      & > .cc-franchises-genres {
+        grid-area: 1/2/4/3;
       }
     }
   }
-
-  & :is(.cc-authors, :where(.c-franchises) .cc) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(122px, 13vw, 146px)), 1fr));
-    gap: 12px;
-    & > :is(.b-achievement, .b-badge) {
-      display: flex;
-      flex-direction: column;
-      position: relative;
+  & .block2:has(> .cc-achievements, > .cc-authors, > .cc > .b-badge) {
+    background: var(--m-card);
+    border-radius: var(--pg-card-radius);
+    padding: clamp(10px, 1.3vw, 18px);
+    min-width: 0;
+    gap: 12px 6px;
+    margin: 0;
+    & > h2 {
+      font-size: 17px;
+      padding-left: 3px;
       gap: 8px;
-      margin: 0;
+    }
+    & > h2::before {
+      width: 17px;
+      height: 17px;
+    }
+    & > .b-options-floated a {
+      background: none;
+      padding: 2px 4px;
+    }
+    & > .subheadline-buttons .b-list_switchers {
+      display: flex;
+      gap: 4px;
+      width: auto;
+    }
+  }
+  & .block > .block2:has(+ .cc-franchises-genres) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 920px) {
+    & .block > .block2:has(+ .cc-franchises-genres) {
+      margin-bottom: var(--m-gap);
+    }
+  }
+  & .block2 > .b-options-floated.mobile-phone {
+    margin: 0;
+    justify-self: end;
+    padding: 0;
+  }
+  & .block2 > .subheadline-buttons .b-list_switchers {
+    padding: 0;
+    & > .switcher::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      background: currentColor;
+      mask: var(--pg-i-star) center/contain no-repeat;
+    }
+    & > .progress::before {
+      mask-image: var(--pg-i-chart);
+    }
+    & > .alphabet::before {
+      content: 'АЯ';
+      font: 750 11px/16px var(--font-main);
+      mask: none;
+      background: none;
+    }
+  }
+  & .cc-achievements {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  & .cc-achievements > .b-achievement:not(.is-badge) {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    &::before,
+    &::after {
+      content: none;
+    }
+    grid-template-columns: clamp(68px, 7vw, 92px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    background: var(--m-page);
+    padding: 12px;
+    border-radius: var(--pg-control-radius);
+    height: auto;
+    min-height: 0;
+    & .c-image {
+      align-self: center;
+    }
+    & .c-about {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content;
+      align-items: baseline;
+      &::before,
+      &::after {
+        content: none;
+      }
+      gap: 3px 8px;
+      float: none;
       width: auto;
       min-width: 0;
-      max-width: none;
-      padding: 0 0 9px;
-      border-radius: var(--m-radius);
-      background: var(--m-card);
-      & .c-image {
-        overflow: hidden;
-        border-radius: inherit;
-      }
-      & > :is(img, .no-image) {
-        order: -1;
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      position: static;
+      & > :is(.title, .hint, .text, .percent) {
         display: block;
-        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: none;
+        position: static;
+        float: none;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
         height: auto;
-        aspect-ratio: 2/1;
-        object-fit: contain;
-        border-radius: inherit;
-        background: var(--m-card);
+        font: 500 12px/1.45 var(--font-main);
+        color: var(--m-muted);
+      }
+      & > .title {
+        color: var(--m-text);
+        font-size: 15px;
+        font-weight: 740;
+      }
+      & > .percent {
+        color: var(--medal);
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+      }
+      & > :is(.hint, .text) {
+        grid-column: 1/-1;
+      }
+      & > .hint {
+        color: var(--m-text);
+        font-weight: 600;
+      }
+      & > .progress {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        margin: 0;
+        padding: 0;
+        width: auto;
+        height: auto;
+        border: 0;
+        border-radius: var(--pg-control-radius);
+        background: none;
+        overflow: hidden;
+        z-index: -1;
+        & .bar {
+          height: 100%;
+          max-width: 100%;
+          background: color-mix(in srgb, var(--medal) 13%, transparent);
+          border: 0;
+          border-radius: 0;
+        }
+      }
+    }
+    &:is(:hover, :focus-within) .title {
+      color: var(--medal);
+    }
+    @media (max-width: 520px) {
+      grid-template-columns: 66px minmax(0, 1fr);
+      gap: 7px 10px;
+      padding: 10px;
+      & .c-about {
+        display: contents;
+      }
+      & .c-image {
+        grid-area: 1/1/3/2;
+      }
+      & .c-about > .title {
+        grid-area: 1/2;
+        font-size: 14px;
+      }
+      & .c-about > .hint {
+        grid-area: 2/2;
+      }
+      & .c-about > .percent {
+        grid-area: 3/1;
+        justify-self: center;
+      }
+      & .c-about > .text {
+        grid-area: 3/2;
+      }
+    }
+  }
+  & :is(.cc-authors, :where(.c-franchises) .cc) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 6px;
+    & > :is(.b-achievement.is-badge, .b-badge) {
+      --fill: color-mix(in srgb, var(--medal) 13%, var(--m-page));
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      padding: 6px 10px 6px 6px;
+      min-height: 46px;
+      height: auto;
+      position: relative;
+      border-radius: var(--pg-control-radius);
+      background: linear-gradient(to right, var(--fill) var(--completion, 0%), var(--m-page) 0);
+      text-decoration: none;
+      color: var(--m-text);
+      &::before,
+      &::after {
+        position: static;
+        display: block;
+        padding: 0;
+        margin: 0;
+        opacity: 1;
+        background: none;
+        border: 0;
+        transform: none;
+        height: auto;
+        width: auto;
+        font: 650 12px/1.35 var(--font-main);
+        color: inherit;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        pointer-events: none;
       }
       &::before {
         content: attr(data-title);
-        order: 1;
-        position: static;
-        display: block;
-        text-align: start;
-        background: none;
-        height: auto;
-        width: 100%;
-        min-width: 0;
-        margin: 0;
-        padding: 2px 12px;
-        box-sizing: border-box;
-        font: 650 13px/1.4 var(--font-main);
-        white-space: normal;
-        overflow-wrap: anywhere;
-        color: var(--m-text);
-        opacity: 1;
+        grid-column: 2;
       }
-      &:is(.b-badge)::before {
+      &.b-badge::before {
         content: attr(title);
       }
-      &:is(.b-badge)[data-original-title]::before {
+      &.b-badge[data-original-title]::before {
         content: attr(data-original-title);
       }
-      &:is(.b-badge)[original-title]::before {
+      &.b-badge[original-title]::before {
         content: attr(original-title);
-      }
-      &:is(.b-badge):not([title], [data-original-title], [original-title])::before {
-        content: none;
-      }
-      &:hover::before {
-        color: var(--medal);
       }
       &::after {
         content: attr(data-progress) '%';
-        display: block;
-        position: absolute;
-        inset: 6px 6px auto auto;
-        z-index: 1;
-        pointer-events: none;
-        opacity: 1;
-        font: 750 11px/1.45 var(--font-main);
-        border-radius: 20px;
-        width: auto;
-        height: auto;
-        padding: 1px 5px;
-        color: var(--m-text);
-        background: color-mix(in srgb, var(--m-card) 94%, transparent);
+        color: var(--medal);
+        font-variant-numeric: tabular-nums;
       }
-      &:not([data-progress])::after,
-      &[data-progress='0']::after {
+      &:not([data-progress])::after {
         content: none;
       }
       &[data-progress='100']::after {
         content: '✓';
+        font-size: 15px;
         color: var(--m-positive);
-        opacity: 1;
+      }
+      &:is(:hover, :focus-within) {
+        color: var(--medal);
+      }
+      & > :is(.c-image, img, .no-image) {
+        grid-area: 1/1;
+        width: 34px;
+        height: 34px;
+        aspect-ratio: 1;
+      }
+      & > img,
+      & .c-image .inner a img {
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      & .c-image {
+        position: static;
+      }
+      & .inner a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
       }
     }
   }

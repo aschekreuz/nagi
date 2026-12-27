@@ -133,16 +133,17 @@ function position(id: Group, index: number, column: string) {
 export function desktopRows(s: Settings) {
   const preset = selectedLayout(s, false)?.id
   const showcase = expanded(s)
-  const collection = showcase ? 'collection' : 'strip'
-  const sizes: Record<Group, 'wide' | 'strip' | 'panel' | 'feature' | 'collection' | 'contact'> = {
+  const collection = showcase ? 'feature' : 'strip'
+  const summary = s.grouping === 'Вкладки' || s.hideAnime === 31 || s.hideManga === 31
+  const sizes: Record<Group, 'wide' | 'strip' | 'feature' | 'summary' | 'contact'> = {
     banner: 'wide',
     comments: 'wide',
     friends: 'contact',
     clubs: 'contact',
-    stats: 'wide',
-    social: 'wide',
+    stats: summary ? 'summary' : 'wide',
+    social: summary ? 'summary' : 'wide',
     history: preset === 'history' ? 'wide' : 'feature',
-    activity: s.lifetime && s.activity ? 'feature' : 'panel',
+    activity: 'feature',
     favorites: collection,
     badges: collection,
   }
@@ -166,14 +167,14 @@ function full(id: Group, s: Settings) {
   const area = 'grid-column:1 / -1;'
   const inner: Partial<Record<Group, string>> = {
     history: `
-    &>div:has(>.entry){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--m-gap);min-width:0}
+    &>div:has(>.entry){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:var(--m-gap);min-width:0}
     &>div>.entry{width:auto;min-width:0;padding:6px 0;margin:0;border-top:0;overflow-wrap:anywhere}
     & .entry :is(.title,.misc){white-space:normal;overflow-wrap:anywhere}
    `,
     activity:
       s.lifetime && s.activity
         ? `
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--m-gap);align-items:stretch;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--m-gap);align-items:stretch;
     &>:is(.activity,.lifetime){border:0;border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}
     &:not(:has(>.lifetime))>.activity,&:not(:has(>.activity))>.lifetime{grid-column:1/-1}
    `
@@ -215,6 +216,34 @@ export function profileRows(s: Settings) {
     'body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-content)'
   const rules: string[] = []
 
+  // Native contact markers take one grid track before their scroller.
+  // Reserve both tracks for the neighbouring panel, including reverse order.
+  for (const [index, row] of layout.entries()) {
+    if (row.includes('stats') && row.includes('social') && s.socialLayout === 'Вкладки') {
+      const first = (index * 2 - 20) * 2
+      rules.push(`@supports selector(::scroll-marker:target-current){
+        &:has(${presence('friends', s)}):has(${presence('clubs', s)}):has(${presence('stats', s)}) {
+          & ${groups.stats[1]}{grid-row:span 2}
+          & ${groups.social[1]}{--n-marker-order:${first + (row[0] === 'social' ? -1 : 1)};order:${first + 3}}
+        }
+      }`)
+    }
+    const next = layout[index + 1]
+    if (
+      row.length === 1 &&
+      row[0] === 'stats' &&
+      s.grouping === 'Вкладки' &&
+      next?.includes('friends') &&
+      next.includes('clubs')
+    ) {
+      rules.push(`@media(min-width:920px){
+        &:has(${presence('friends', s)}):has(${presence('clubs', s)}):has(${presence('stats', s)}) {
+          & ${groups.stats[1]}{grid-column:1;grid-row:span 2}
+          & ${groups.friends[1]}, & ${groups.clubs[1]} {grid-column:2;--n-inline-contact:row;--n-contact-pad:7px 14px}
+        }
+      }`)
+    }
+  }
   const desktop = layout.flatMap((row, index) =>
     row.map((id, col) => {
       const other = row[1 - col]

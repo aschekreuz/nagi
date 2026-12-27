@@ -66,13 +66,19 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
   }
   & .c-right > .block .cc-favourites {
     display: var(--n-gallery, grid) !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* Keep a single shelf at any width. Further posters stay reachable. */
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 40px) / 5);
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--m-line) transparent;
     gap: 10px;
     align-content: start;
     min-width: 0;
     margin: 16px 0 0;
     padding: 0;
-    overflow: visible;
+    overflow: auto hidden;
     &::before,
     &::after {
       display: none;
@@ -85,9 +91,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
       float: none;
       margin: 0;
       padding: 0;
-    }
-    & > .c-column:nth-child(n + 6) {
-      display: none;
+      scroll-snap-align: start;
     }
     & :is(.cover, .image-decor, .image-cutter) {
       display: block;
@@ -243,11 +247,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
 @container gallery (max-width:385px) {
   body#profiles_show.p-profiles-show .l-page .profile-content {
     & .c-right > .block .cc-favourites {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: calc((100% - 16px) / 3);
       gap: 8px;
-      & > .c-column:nth-child(n + 4) {
-        display: none;
-      }
     }
     & > .achievements > .cc-2 {
       grid-template-columns: minmax(0, 1fr);
@@ -273,10 +274,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
 @container gallery (min-width:720px) {
   body#profiles_show.p-profiles-show .l-page .profile-content {
     & .c-right > .block .cc-favourites {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
-      & > .c-column:nth-child(-n + 8) {
-        display: block;
-      }
+      grid-auto-columns: calc((100% - 70px) / 8);
     }
     & > .achievements > .cc-2 {
       grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -462,8 +462,8 @@ body.p-profiles-show{
 }
 body .l-top_menu-v2 .menu-dropdown.profile:is(.active,[open],:focus-within),body .l-top_menu-v2 .menu-dropdown.profile:has(> .submenu > a.icon-profile:active){--nav-account-bg:var(--nav-hover-bg);--nav-account-fg:var(--nav-hover-fg);}
 @media (hover: hover){body .l-top_menu-v2{
-& details.menu-dropdown:hover > .submenu{visibility:visible;pointer-events:auto;}& .menu-dropdown{
-&.main:hover > .submenu-triangle{background:var(--nav-hover-bg);color:var(--nav-hover-fg);}&.profile:hover{--nav-account-bg:var(--nav-hover-bg);--nav-account-fg:var(--nav-hover-fg);}
+& details.menu-dropdown:not(.profile):hover > .submenu{visibility:visible;pointer-events:auto;}& .menu-dropdown{
+&.main:hover > .submenu-triangle{background:var(--nav-hover-bg);color:var(--nav-hover-fg);}
 }
 }
 }

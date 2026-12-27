@@ -65,6 +65,26 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
       > .submenu-triangle::after {
       background: var(--nav-hover-bg);
     }
+    & .nickname,
+    & > :is(span, summary) > .submenu-triangle {
+      transition: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    /* The avatar link is a child of the menu. A native hover on that
+       link also sets :hover on its ancestors, even with a closed menu. */
+    &:has(> .submenu > a.icon-profile:hover) > .submenu,
+    &:not(.active, [open]):not(:has(> :is(span, summary) .nickname:hover)) > .submenu:not(:hover) {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    @media (hover: hover) {
+      &:is(details):has(> :is(span, summary) .nickname:hover) > .submenu,
+      & > .submenu:hover:not(:has(> .icon-profile:hover)) {
+        visibility: visible;
+        pointer-events: auto;
+      }
+    }
     & > .submenu {
       transform: none;
       contain: none;

@@ -64,6 +64,7 @@ const links = await refresh(
       file + '?v=2.9.1',
       file + '?v=2.9.2',
       file + '?v=2.9.3',
+      file + '?v=2.9.5',
       file + revision,
     ]),
 )

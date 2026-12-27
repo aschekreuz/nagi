@@ -227,7 +227,7 @@ try {
         const columns = await grid.evaluate(
           (e) => getComputedStyle(e).gridTemplateColumns.split(' ').length,
         )
-        assert.equal(columns, width === 320 ? 1 : 3)
+        assert.equal(columns, 1)
         assert.ok(
           await grid
             .locator('.c-image img')

@@ -99,7 +99,10 @@ async function check(engine, executablePath) {
     const panel = by('.profile-head>.c-info')
     const social = await by('.cc-2a>.c-column').boundingBox()
     const box = await panel.boundingBox()
-    assert.ok(social.y >= box.y + box.height && Math.abs(2 * social.width - box.width) < 32)
+    if (await by('html').evaluate((el) => el.ownerDocument.defaultView.innerWidth >= 920)) {
+      assert.ok(social.x >= box.x + box.width && Math.abs(social.width - box.width) < 2)
+      assert.ok(Math.abs(social.y - box.y) < 2)
+    } else assert.ok(social.y >= box.y + box.height && Math.abs(2 * social.width - box.width) < 32)
     const visible = (selector) =>
       by(selector).evaluate((el) => {
         const r = el.getBoundingClientRect()

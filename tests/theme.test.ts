@@ -196,15 +196,15 @@ test('Every combination of hidden profile widgets preserves order and full rows'
     'achievements',
     'comments',
   ] as const
-  for (const contacts of ['Вместе', 'Раздельно'] as const) {
+  for (const contacts of ['Вместе', 'Раздельно', 'Вкладки'] as const) {
     const ids = Object.keys(groups).filter((id) =>
-      contacts === 'Вместе' ? !['friends', 'clubs'].includes(id) : id !== 'social',
+      contacts !== 'Раздельно' ? !['friends', 'clubs'].includes(id) : id !== 'social',
     )
     for (let mask = 0; mask < 2 ** flags.length; mask++)
       for (let offset = 0; offset < ids.length; offset++) {
         const s = {
           ...defaults,
-          contacts,
+          socialLayout: contacts,
           order: offset ? [...ids.slice(offset), ...ids.slice(0, offset)].join() : '',
         }
         flags.forEach((key, i) => (s[key] = !!(mask & (1 << i))))
@@ -212,7 +212,7 @@ test('Every combination of hidden profile widgets preserves order and full rows'
         assert.deepEqual(rows.flat(), visibleGroups(s, false))
         for (const row of rows) {
           assert.ok(row.length === 1 || row.length === 2)
-          if (row.includes('stats')) assert.equal(row.length, 1)
+          if (row.includes('stats') && row.length === 2) assert.ok(row.includes('social'))
           if (row.includes('banner') || row.includes('comments')) assert.equal(row.length, 1)
           if (row.includes('history') && row.length > 1) assert.ok(!row.includes('social'))
         }
