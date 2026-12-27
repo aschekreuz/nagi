@@ -8,13 +8,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {ord
 body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .block:has(.cc-favourites) {order:-24;grid-row:auto;grid-column:1;min-width:0;}
 body#profiles_show.p-profiles-show .l-page .profile-content > .achievements {order:-22;grid-row:auto;grid-column:2;min-width:0;}
 body#profiles_show.p-profiles-show .l-page .profile-content>.about{order:-21}body#profiles_show.p-profiles-show .l-page .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]) {order:-20;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-content){@media(min-width:920px){
-        &:has(.profile-content .c-right>.cc-2a>.c-column>.cc-friends):has(.profile-content .c-right>.cc-2a>.c-column>.b-clubs):has(.profile-head>.c-info .b-nothing_here,.profile-head>.c-info>.c-lists-info>:is(.anime,.manga)) {
-          & .profile-head > .c-info{grid-column:1;grid-row:span 2}
-          & .profile-content .c-right > .cc-2a > .c-column:has(>.cc-friends), & .profile-content .c-right > .cc-2a > .c-column:has(>.b-clubs) {grid-column:2;--n-inline-contact:row;--n-contact-pad:7px 14px}
-        }
-      }
-& .profile-head > .c-brief{grid-column:1 / -1;}
+body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-content){& .profile-head > .c-brief{grid-column:1 / -1;}
 & .profile-head > .c-info{grid-column:1 / -1;}
 &:not(:has(.profile-content .c-right>.cc-2a>.c-column>.b-clubs)){& .profile-content .c-right > .cc-2a > .c-column:has(>.cc-friends){grid-column:1 / -1;}}
 &:not(:has(.profile-content .c-right>.cc-2a>.c-column>.cc-friends)){& .profile-content .c-right > .cc-2a > .c-column:has(>.b-clubs){grid-column:1 / -1;}}
