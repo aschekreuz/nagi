@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-horizon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==")}
-:root{--n-signature:"Nagi  2.13.2"}
+:root{--n-signature:"Nagi  2.14.0"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -4483,11 +4483,19 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       --t: 0.5;
       --n-orbit-offset: 0px;
     }
+    /* Hit the untitled parent, including the raised dots in the mirror view.
+       The dot still supplies attr(title) to the in-theme tooltip. */
+    & .bar-container::before {
+      content: var(--n-mirror, none);
+      position: absolute;
+      inset: -220% 0 0;
+    }
     & .bar-container:hover {
       z-index: 5;
       cursor: help;
     }
     & .bar-container > .bar {
+      pointer-events: none !important;
       width: auto !important;
       flex: none;
       min-height: 5px;
@@ -6294,11 +6302,6 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
     }
   }
 }
-@media (max-width: 767px) {
-  body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info {
-    gap: 12px !important;
-  }
-}
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -6555,20 +6558,9 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
 }
 
 body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
-  container: contacts / inline-size;
-  min-width: 0;
-  display: grid;
-  align-self: stretch;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  grid-auto-rows: 1fr;
-  box-sizing: border-box;
-  align-items: stretch;
-  gap: 12px;
-  background: var(--m-card);
-  border: 0;
-  border-radius: var(--pg-card-radius);
-  padding: 0 14px;
-  overflow: hidden;
+  display: contents;
+  container-type: normal;
+  container-name: none;
   &::before,
   &::after {
     display: none;
@@ -6577,24 +6569,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    container: contacts / inline-size;
+    align-self: stretch;
+    justify-content: flex-start;
     gap: 10px;
     box-sizing: border-box;
     width: 100%;
     max-width: none;
     min-width: 0;
-    min-height: 62px;
     float: none;
     margin: 0;
-    padding: 14px 0;
-    border: none;
-    border-radius: 0;
-    background: none;
+    padding: 15px 16px;
+    background: var(--m-card);
+    border-radius: var(--pg-card-radius);
+    border: 0;
     & + .c-column {
-      border-top: 0;
-    }
-    & > .subheadline:has(a) + .cc-friends > :nth-child(n + 7 of .b-user),
-    & > .subheadline:has(a) + .b-clubs > :nth-child(n + 5 of .b-club) {
-      display: none !important;
+      border: 0;
     }
     & > .subheadline {
       border: 0;
@@ -6606,7 +6596,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       background: none;
       margin: 0;
       padding: 0;
-      font: 690 14px/1.35 var(--font-main);
+      font: 710 clamp(14px, 1.3vw, 16px)/1.35 var(--font-main);
       color: var(--m-text);
     }
     & > .subheadline a {
@@ -6618,37 +6608,38 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    & > .subheadline:not(:has(a)) + :is(.cc-friends, .b-clubs) {
-      --n-rail-cap: 1;
-    }
+    /* A bounded sample even when Shikimori supplies a plain heading.
+       Only the two panels swipe, never the individual contacts. */
     & > :is(.cc-friends, .b-clubs) {
-      display: flex;
-      flex-flow: row nowrap;
-      justify-content: flex-start;
-      align-self: stretch;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
       align-items: center;
-      gap: 7px;
+      gap: 5px 8px;
       width: 100%;
       min-width: 0;
-      max-width: none;
       box-sizing: border-box;
-      height: 56px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      height: auto;
+      max-height: none;
+      overflow: clip;
       margin: 0;
-      padding: 2px 0;
-      scrollbar-width: thin;
-      scrollbar-color: var(--m-line) transparent;
-      scroll-snap-type: x mandatory;
-      /* Without a link to the full list keep every entry reachable.
-         Size the viewport for six friends or four clubs at most. */
-      &:has(> :nth-child(7 of .b-user)) > .b-user {
-        min-width: calc((100% - 20px) / 6 * var(--n-rail-cap, 0));
+      padding: 0;
+      & > :nth-child(n + 7 of .b-user),
+      & > :nth-child(n + 5 of .b-club) {
+        display: none !important;
       }
-      &:has(> :nth-child(5 of .b-club)) > .b-club {
-        min-width: calc((100% - 12px) / 4 * var(--n-rail-cap, 0));
+      @container contacts (min-width: 410px) {
+        &.cc-friends {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @container contacts (max-width: 409.99px) {
+        & > :nth-child(n + 5 of .b-user) {
+          display: none !important;
+        }
       }
       & > .b-nothing_here {
+        grid-column: 1/-1;
         white-space: normal;
         line-height: 1.35;
         overflow-wrap: anywhere;
@@ -6665,22 +6656,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         min-width: 0;
         margin: 0;
         padding: 0;
-        scroll-snap-align: start;
+        scroll-snap-align: none;
         & > a {
           display: flex;
           align-items: center;
           gap: 7px;
           box-sizing: border-box;
-          max-width: min(100%, 255px);
+          max-width: 100%;
           min-width: 0;
           width: auto;
           height: auto;
-          min-height: 36px;
+          min-height: 42px;
           border: 1px solid transparent;
           border-radius: 9px;
           background: transparent;
           color: var(--m-text);
-          padding: 3px 9px 3px 4px;
+          padding: 3px;
           margin: 0;
           overflow: hidden;
         }
@@ -6688,7 +6679,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           content: attr(title);
           display: block;
           text-overflow: ellipsis;
-          max-width: min(27ch, 200px);
+          max-width: 15ch;
           min-width: 0;
           overflow: hidden;
           white-space: nowrap;
@@ -6707,19 +6698,16 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         }
         & > a img {
           display: block;
-          width: 30px;
-          height: 30px;
+          width: 33px;
+          height: 33px;
           flex: none;
           border-radius: 50%;
           object-fit: cover;
           float: none;
           margin: 0;
         }
-        &.b-club > a {
-          max-width: min(100%, 335px);
-        }
         &.b-club > a::after {
-          max-width: min(36ch, 275px);
+          max-width: 20ch;
         }
         &.b-club > a img {
           background: var(--n-logo-bg);
@@ -6729,56 +6717,62 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       }
     }
   }
-  @container contacts (min-width:305px) and (max-width:660px) {
-    & > .c-column:has(> .cc-friends, > .b-clubs) {
-      flex-direction: row;
-      align-items: center;
-      padding-block: 5px;
-      & > .subheadline {
-        flex: 0 0 clamp(86px, 20cqw, 110px);
-      }
-    }
-  }
 }
 
-/* Each native child becomes an independently ordered profile grid item. */
-body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
-  display: contents;
-  container-type: normal;
-  container-name: none;
-  & > .c-column:has(> .cc-friends, > .b-clubs) {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: 12px;
-    padding: 15px 16px;
-    box-sizing: border-box;
-    background: var(--m-card);
-    border: 0;
-    border-radius: var(--pg-card-radius);
-    & + .c-column {
-      border: 0;
-    }
-    & > .subheadline {
-      flex: none;
-      font-size: clamp(13px, 1.3vw, 16px);
-      max-width: 100%;
-    }
-    & > :is(.cc-friends, .b-clubs) {
+/* Each mobile pair is one grid item. Keep the second page in the native
+   tab order, with no gesture handler competing with vertical scrolling. */
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show .l-page {
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga),
+    & .profile-content .c-right > .cc-2a {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: stretch;
+      box-sizing: border-box;
+      min-width: 0;
       width: 100%;
-      justify-content: flex-start;
-      gap: 8px;
-      overflow: auto hidden;
-      scroll-padding-inline: 1px;
+      margin: 0;
+      padding: 0;
+      gap: 0 !important;
+      border: 0;
+      border-radius: var(--pg-card-radius);
+      background: var(--m-card) !important;
+      overflow: auto hidden !important;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      & > :is(.b-stats_bar, .c-column) {
+        flex: 0 0 100%;
+        min-width: 0;
+        width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
     }
-    & > :is(.cc-friends, .b-clubs) > :is(.b-user, .b-club) > a {
-      min-height: 42px;
-    }
-    & > :is(.cc-friends, .b-clubs) > :is(.b-user, .b-club) > a img {
-      width: 33px;
-      height: 33px;
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
+    & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column {
+      --mark-left: var(--m-accent);
+      --mark-right: var(--m-line);
+      &:is(.manga, :has(> .b-clubs)) {
+        --mark-left: var(--m-line);
+        --mark-right: var(--m-accent);
+      }
+      padding-bottom: var(--n-foot, 23px) !important;
+      background-image: var(
+        --n-pager,
+        linear-gradient(
+          to right,
+          var(--mark-left) 0 16px,
+          transparent 16px 20px,
+          var(--mark-right) 20px
+        )
+      );
+      background-size: 36px 3px;
+      background-position: center bottom 10px;
+      background-repeat: no-repeat;
     }
   }
 }
@@ -8078,6 +8072,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
               grid-template-columns: 10000px;
             }
             & > .bar[title] {
+              pointer-events: none;
               anchor-name: var(--key);
               display: block;
               position: static;
@@ -8141,110 +8136,79 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         }
       }
       & #scores.horizontal:has(> .line) {
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(0, 1fr);
+        /* Keep all grades in a continuous ribbon. The equally spaced key
+           stays readable even when one grade only occupies a fraction of a pixel. */
+        --n-ribbon: 16px;
+        --cols: var(--rows);
+        --stride: 43px;
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        grid-auto-rows: var(--stride);
         gap: 0;
-
-        --n-ribbon: 42px;
-        padding: calc(var(--n-ribbon) + 8px) 0 17px;
+        padding: calc(var(--n-ribbon) + 10px) 0 0;
+        @container (max-width: 295px) {
+          &:has(> .line:nth-child(8)) {
+            --cols: round(up, var(--rows) / 2, 1);
+          }
+        }
         & .line {
-          --position: calc((var(--row) - 1) / max(1, var(--rows) - 1));
-          --shade: calc(100% * var(--position));
+          align-items: start;
+          justify-content: center;
+          --slot: mod(var(--row) - 1, var(--cols));
+          --level: round(down, (var(--row) - 1) / var(--cols), 1);
+          --shade: calc(100% * (var(--row) - 1) / max(1, var(--rows) - 1));
           --tone: color-mix(
             in srgb,
             var(--tone1) calc(100% - var(--shade)),
             color-mix(in srgb, var(--m-accent) 35%, var(--m-card))
           ) !important;
-          justify-content: center;
+          & .bar-container > .bar[title] > .value {
+            left: calc(100% * tan(atan2(var(--before), var(--total))));
+            width: calc(100% * tan(atan2(var(--amount), var(--total))));
+            &::before {
+              content: '';
+              position: absolute;
+              inset: 0 0 auto;
+              height: var(--n-ribbon);
+              background: var(--tone);
+            }
+          }
+          &:first-child .bar-container > .bar[title] > .value::before {
+            border-start-start-radius: min(5px, 100cqw);
+            border-end-start-radius: min(5px, 100cqw);
+          }
+          &:last-child .bar-container > .bar[title] > .value::before {
+            border-start-end-radius: min(5px, 100cqw);
+            border-end-end-radius: min(5px, 100cqw);
+          }
+          &:hover .value::before {
+            box-shadow: inset 0 0 0 1px var(--m-text);
+          }
           & .x_label {
-            font-size: 11px;
+            display: grid;
+            place-items: center;
+            background: var(--tone);
+            color: color-mix(
+              in srgb,
+              var(--m-card),
+              var(--m-text) clamp(0%, (var(--shade) - 48%) * 100, 100%)
+            );
+            width: min(24px, 90%);
+            height: 19px;
+            padding: 0;
+            font: 750 11px/1 var(--font-main);
+            border-radius: 6px;
             &::before {
               content: none;
             }
           }
           & .bar-container > .bar[title]::after {
-            inset: auto auto 0 calc(100% * (var(--row) - 1) / var(--rows));
+            inset: calc(var(--n-ribbon) + 33px + var(--level) * var(--stride)) auto auto
+              calc(100% * var(--slot) / var(--cols));
             translate: none;
-            width: calc(100% / var(--rows));
+            width: calc(100% / var(--cols));
             text-align: center;
-            font-size: clamp(9px, 3.8cqw, 11px);
-          }
-          & .bar-container > .bar[title] > .value {
-            /* Width determines the ribbon, height encodes hundredths of the mean. */
-            left: calc(100% * (tan(atan2(var(--before), var(--total)))));
-            width: calc(100% * (tan(atan2(var(--amount), var(--total)))));
-            height: 0;
-            &::before {
-              counter-reset: grade var(--grade);
-              content: counter(grade);
-              display: grid;
-              place-items: center;
-              position: absolute;
-              inset: 0 min(1px, 10%) auto;
-              height: var(--n-ribbon);
-              border-radius: min(7px, 15cqw);
-              background: var(--tone);
-              font: 760 clamp(0px, (100cqw - 17px) * 100, 14px)/1 var(--font-main);
-              color: var(--m-card);
-              overflow: hidden;
-            }
-          }
-          &:nth-child(n + 4 of .line) .bar-container > .bar[title] > .value::before {
-            color: var(--m-text);
-          }
-          &:hover .value::before {
-            box-shadow: inset 0 0 0 1px var(--m-text);
-          }
-        }
-        /* Dense distributions have their own colour key. Keep the ribbon
-           continuous so even a subpixel grade cannot leave a dark notch. */
-        &:has(> .line:nth-child(7)) {
-          --n-ribbon: 16px;
-          --cols: var(--rows);
-          --stride: 43px;
-          display: grid;
-          grid-auto-flow: row;
-          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-          grid-auto-rows: var(--stride);
-          padding: calc(var(--n-ribbon) + 10px) 0 0;
-          @container (max-width: 295px) {
-            --cols: round(up, var(--rows) / 2, 1);
-          }
-          & .line {
-            align-items: start;
-            --slot: mod(var(--row) - 1, var(--cols));
-            --level: round(down, (var(--row) - 1) / var(--cols), 1);
-            & .bar-container > .bar[title] > .value::before {
-              content: '';
-              inset: 0 0 auto;
-              border-radius: 0;
-            }
-            &:first-child .bar-container > .bar[title] > .value::before {
-              border-radius: min(6px, 100cqw) 0 0 min(6px, 100cqw);
-            }
-            &:last-child .bar-container > .bar[title] > .value::before {
-              border-radius: 0 min(6px, 100cqw) min(6px, 100cqw) 0;
-            }
-            & .x_label {
-              display: grid;
-              place-items: center;
-              background: var(--tone);
-              color: var(--m-card);
-              width: min(24px, 90%);
-              height: 19px;
-              padding: 0;
-              font: 750 11px/1 var(--font-main);
-              border-radius: 6px;
-            }
-            &:nth-child(n + 6) .x_label {
-              color: var(--m-text);
-            }
-            & .bar-container > .bar[title]::after {
-              inset: calc(var(--n-ribbon) + 33px + var(--level) * var(--stride)) auto auto
-                calc(100% * var(--slot) / var(--cols));
-              width: calc(100% / var(--cols));
-              font-size: clamp(9px, 3.25cqw, 11px);
-            }
+            font-size: clamp(9px, 3.25cqw, 11px);
           }
         }
         & .line:last-child .bar-container > .bar[title] > .value {
@@ -8268,9 +8232,14 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
       & #types.horizontal:has(> .line) {
         --tone1: var(--m-alt);
         --tone2: color-mix(in srgb, var(--m-alt) 83%, var(--m-card));
-        --tone3: color-mix(in srgb, var(--m-alt) 59%, var(--m-card));
+        --tone3: color-mix(in srgb, var(--m-alt) 74%, var(--m-card));
+        --tone4: color-mix(in srgb, var(--m-alt) 50%, var(--m-card));
         --n-map-height: 112px;
-        --main-w: clamp(42%, 100% * (tan(atan2(var(--largest), var(--total)))), 100% - 78px);
+        --main-w: clamp(
+          42%,
+          100% * (tan(atan2(var(--largest), var(--total)))),
+          100% - min(47%, 112px)
+        );
         --rest: max(1px, var(--total) - var(--largest));
         display: flex;
         flex-flow: row wrap;
@@ -8299,8 +8268,6 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           --skip: 0px;
           --top: calc(tan(atan2((var(--before) - var(--skip)), var(--rest))));
           --part: calc(tan(atan2(var(--amount), var(--rest))));
-          --tile-y: calc(var(--top) * var(--n-map-height));
-          --tile-h: calc(var(--part) * var(--n-map-height));
           flex: 0 0 0;
           height: 0;
           &::before {
@@ -8321,7 +8288,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
           & .x_label {
             position: absolute;
-            inset: calc(var(--tile-y) + var(--tile-h) / 2) 32px auto calc(var(--main-w) + 8px);
+            left: calc(var(--main-w) + 8px);
             display: block;
             translate: 0 -50%;
             overflow: hidden;
@@ -8333,7 +8300,6 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             }
           }
           & .bar-container > .bar[title]::after {
-            inset: calc(var(--tile-y) + var(--tile-h) / 2) 9px auto auto;
             color: var(--m-card);
             font-weight: 760;
           }
@@ -8383,68 +8349,48 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             }
           }
         }
-        /* Split the label and number on tall tiles. */
-        &:not(:has(> .line:nth-child(4))) > .line:not(:has([style*='100%'])) {
-          --room: clamp(0, (var(--part) - 0.45) * 100, 1);
-          --tile-h: clamp(28px, var(--part) * var(--n-map-height), var(--n-map-height) - 28px);
-          --tile-y: calc(min(1, var(--top) * 10000) * (var(--n-map-height) - var(--tile-h)));
+        /* Give each secondary tile a readable baseline. Distribute the
+           remaining height by count, skipping the first maximum wherever
+           it occurs (including ties). */
+        --tile-min: 23px;
+        --extra: max(0px, var(--n-map-height) - (var(--rows) - 1) * var(--tile-min));
+        &:has(> .line:nth-child(4)) {
+          --n-map-height: max(126px, (var(--rows) - 1) * var(--tile-min) + 52px);
+          --n-type-scale: 18cqw;
+        }
+        & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
+          --slot: calc(var(--row) - 1 - var(--after-main, 0));
+          --tile-y: calc(var(--slot) * var(--tile-min) + var(--top) * var(--extra));
+          --tile-h: calc(var(--tile-min) + var(--part) * var(--extra));
+          --mid: calc(var(--tile-y) + var(--tile-h) / 2);
+          --room: 0;
+          --ink: var(--m-card);
+          &:nth-child(n + 4) {
+            --ink: var(--m-text);
+          }
+          &:nth-child(6) {
+            --tone: color-mix(in srgb, var(--m-alt) 33%, var(--m-card));
+          }
+          &:nth-child(n + 7) {
+            --tone: color-mix(in srgb, var(--m-alt) 25%, var(--m-card));
+          }
           & .x_label {
-            top: calc(var(--tile-y) + var(--tile-h) / 2 - 11px * var(--room));
-            right: calc(30px - var(--room) * 24px);
+            top: calc(var(--mid) - 11px * var(--room));
+            right: calc(38px - var(--room) * 30px);
+            color: var(--ink);
           }
           & .bar-container > .bar[title]::after {
-            top: calc(var(--tile-y) + var(--tile-h) / 2 + 10px * var(--room));
-            left: calc(var(--main-w) + 8px + (100% - var(--main-w) - 42px) * (1 - var(--room)));
-            right: auto;
+            top: calc(var(--mid) + 9px * var(--room));
+            right: 9px;
+            color: var(--ink);
+          }
+        }
+        &:not(:has(> .line:nth-child(4)))
+          > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
+          --room: clamp(0, tan(atan2(var(--tile-h) - 45px, 1px)), 1);
+          & .bar-container > .bar[title]::after {
+            left: calc(var(--main-w) + 8px + (100% - var(--main-w) - 46px) * (1 - var(--room)));
             text-align: left;
-          }
-          &:nth-child(3) .x_label,
-          &:nth-child(3) .bar-container > .bar[title]::after {
-            color: var(--m-text);
-          }
-        }
-        &:not(:has(> .line:nth-child(3))) > .line:not(:has([style*='100%'])) {
-          --tile-h: var(--n-map-height);
-        }
-        /* Preserve one full label and count for every secondary type.
-           The main tile can occur anywhere in the native order. */
-        &:has(> .line:nth-child(4)) {
-          --main-w: 46%;
-          --n-type-scale: 19cqw;
-          --n-map-height: max(112px, (var(--rows) - 1) * 28px);
-          & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
-            --slot: calc(var(--row) - 1 - var(--after-main, 0));
-            --stride: calc(var(--n-map-height) / (var(--rows) - 1));
-            --mid: calc((var(--slot) + 0.5) * var(--stride) - 3px);
-            --offset: calc(var(--main-w) + 14px);
-            &::before,
-            &::after {
-              content: '';
-              display: block;
-              position: absolute;
-              inset: calc(var(--mid) + 10px) 0 auto var(--offset);
-              border: 0;
-              height: 3px;
-              border-radius: 4px;
-              background: var(--m-line);
-              box-shadow: none;
-            }
-            &::after {
-              right: auto;
-              width: max(3px, (100% - var(--offset)) * var(--part));
-              background: var(--m-alt);
-            }
-            & .x_label {
-              inset: var(--mid) 37px auto var(--offset);
-              color: var(--m-muted);
-              font-size: 11px;
-              font-weight: 580;
-            }
-            & .bar-container > .bar[title]::after {
-              inset: var(--mid) 0 auto auto;
-              color: var(--m-text);
-              font-weight: 680;
-            }
           }
         }
       }
@@ -8491,7 +8437,10 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             &::before {
               --start: calc(1turn * (tan(atan2(100cqw, 100px))));
               --sweep: calc(1turn * (tan(atan2(100cqh, 100px))));
-              --seam: clamp(0deg, (var(--sweep) - 3deg) / 2, 0.9deg);
+              /* Fade over one pixel at the middle of the stroke. Keep
+                 sub-degree slices visible even at the twelve o’clock seam. */
+              --aa: min(atan2(0.52px, var(--n-ring) * 0.45), var(--sweep) / 4);
+              --seam: clamp(0deg, (var(--sweep) - 2deg) / 2, 1deg);
               display: block;
               content: '';
               position: absolute;
@@ -8501,16 +8450,21 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
               height: var(--n-ring);
               border-radius: 50%;
               background: conic-gradient(
-                from var(--start),
+                from calc(var(--start) - var(--aa)),
                 transparent var(--seam),
-                var(--tone) var(--seam) calc(var(--sweep) - var(--seam)),
-                transparent calc(var(--sweep) - var(--seam))
+                var(--tone) calc(var(--seam) + 2 * var(--aa)) calc(var(--sweep) - var(--seam)),
+                transparent calc(var(--sweep) - var(--seam) + 2 * var(--aa))
               );
-              mask: radial-gradient(closest-side, transparent 80%, #000 81%);
+              mask: radial-gradient(
+                closest-side,
+                transparent calc(81% - 0.5px),
+                #000 calc(81% + 0.5px) calc(100% - 1px),
+                transparent
+              );
             }
           }
-          &:only-child .value::before {
-            --seam: 0deg !important;
+          &:only-child .bar-container > .bar[title] > .value::before {
+            background: var(--tone);
           }
         }
         &:not(:has(.line:hover)) .line:has([style*='100%']):not(.line:has([style*='100%']) ~ .line),
@@ -11987,61 +11941,51 @@ body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   &>.line:nth-child(1) {
     --row:1;--key:--n-bin1;--amount:anchor-size(--n-bin1 width,0px);
     --before:calc(0px);
-    --grade:var(--n-grade1);
   }
   &:has(>.line:last-child:nth-child(1)){--rows:1}
   &>.line:nth-child(2) {
     --row:2;--key:--n-bin2;--amount:anchor-size(--n-bin2 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px));
-    --grade:var(--n-grade2);
   }
   &:has(>.line:last-child:nth-child(2)){--rows:2}
   &>.line:nth-child(3) {
     --row:3;--key:--n-bin3;--amount:anchor-size(--n-bin3 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px));
-    --grade:var(--n-grade3);
   }
   &:has(>.line:last-child:nth-child(3)){--rows:3}
   &>.line:nth-child(4) {
     --row:4;--key:--n-bin4;--amount:anchor-size(--n-bin4 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px));
-    --grade:var(--n-grade4);
   }
   &:has(>.line:last-child:nth-child(4)){--rows:4}
   &>.line:nth-child(5) {
     --row:5;--key:--n-bin5;--amount:anchor-size(--n-bin5 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px));
-    --grade:var(--n-grade5);
   }
   &:has(>.line:last-child:nth-child(5)){--rows:5}
   &>.line:nth-child(6) {
     --row:6;--key:--n-bin6;--amount:anchor-size(--n-bin6 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px));
-    --grade:var(--n-grade6);
   }
   &:has(>.line:last-child:nth-child(6)){--rows:6}
   &>.line:nth-child(7) {
     --row:7;--key:--n-bin7;--amount:anchor-size(--n-bin7 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px) + anchor-size(--n-bin6 width,0px));
-    --grade:var(--n-grade7);
   }
   &:has(>.line:last-child:nth-child(7)){--rows:7}
   &>.line:nth-child(8) {
     --row:8;--key:--n-bin8;--amount:anchor-size(--n-bin8 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px) + anchor-size(--n-bin6 width,0px) + anchor-size(--n-bin7 width,0px));
-    --grade:var(--n-grade8);
   }
   &:has(>.line:last-child:nth-child(8)){--rows:8}
   &>.line:nth-child(9) {
     --row:9;--key:--n-bin9;--amount:anchor-size(--n-bin9 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px) + anchor-size(--n-bin6 width,0px) + anchor-size(--n-bin7 width,0px) + anchor-size(--n-bin8 width,0px));
-    --grade:var(--n-grade9);
   }
   &:has(>.line:last-child:nth-child(9)){--rows:9}
   &>.line:nth-child(10) {
     --row:10;--key:--n-bin10;--amount:anchor-size(--n-bin10 width,0px);
     --before:calc(anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px) + anchor-size(--n-bin6 width,0px) + anchor-size(--n-bin7 width,0px) + anchor-size(--n-bin8 width,0px) + anchor-size(--n-bin9 width,0px));
-    --grade:var(--n-grade10);
   }
   &:has(>.line:last-child:nth-child(10)){--rows:10}
 }

@@ -29,10 +29,9 @@ body#profiles_show.p-profiles-show .l-page>div:has(>.profile-head + .profile-con
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {order:-40;grid-row:auto;grid-column:1 / -1;min-width:0;}
 body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {order:-38;grid-row:auto;grid-column:1 / -1;min-width:0;}
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {order:-36;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a > .c-column:has(>.cc-friends) {order:-34;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a > .c-column:has(>.b-clubs) {order:-32;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-head > .c-history {order:-30;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .block:has(.cc-favourites) {order:-28;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-content > .achievements {order:-26;grid-row:auto;grid-column:1 / -1;min-width:0;}
-body#profiles_show.p-profiles-show .l-page .profile-content>.about{order:-25}body#profiles_show.p-profiles-show .l-page .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]) {order:-24;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {order:-34;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-history {order:-32;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .block:has(.cc-favourites) {order:-30;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content > .achievements {order:-28;grid-row:auto;grid-column:1 / -1;min-width:0;}
+body#profiles_show.p-profiles-show .l-page .profile-content>.about{order:-27}body#profiles_show.p-profiles-show .l-page .profile-content > :is(.block:has(>[data-dynamic="topic"],>.b-comments,>.b-topic,>#comments-head,>.subheadline a[href$="/feed"]),.b-comments,.b-topic,[data-dynamic="topic"]) {order:-26;grid-row:auto;grid-column:1 / -1;min-width:0;}
 }
