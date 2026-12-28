@@ -1,8 +1,8 @@
-import { mountFrost } from '../theme/frost'
+import { mountFrost } from '../../userscripts/frost/editor'
 import { Fragment, useLayoutEffect, useState, useRef, useEffect, memo } from 'react'
 import { RailButton } from './Community'
 import { statuses } from '../theme/model'
-import { avatar, titles } from './data'
+import { avatar, poster, titles } from './data'
 import { Entries } from './Home'
 
 const groups = [...statuses, { type: 'rewatching', anime: 'Пересматриваю', manga: 'Перечитываю' }]
@@ -149,21 +149,63 @@ type EntryFields = {
   note: string
 }
 
+type LibraryRow = EntryFields & {
+  id: number
+  name: string
+  total: number
+  studio: string
+  category: string
+  type: string
+}
+
 function RateEditor({
   row,
+  frost,
+  modal,
   manga,
   labels,
   close,
   save,
 }: {
-  row: EntryFields & { total: number; name: string }
+  row: LibraryRow
+  frost: boolean
+  modal: boolean
   manga: boolean
   labels: string[]
   close: () => void
   save: (edit: EntryFields | null) => void
 }) {
   const form = useRef<HTMLFormElement>(null)
-  useLayoutEffect(() => mountFrost(form.current!), [])
+  const popup = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    if (frost) return mountFrost(form.current!)
+  }, [frost])
+  useLayoutEffect(() => {
+    const dialog = popup.current
+    if (!dialog) return
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  function finish(change?: EntryFields | null) {
+    const el = form.current!
+    if (el.classList.contains('animated-collapse')) return
+    const surface = popup.current?.querySelector('.inner') || el.closest('tr')!
+    el.classList.add('animated-collapse')
+    function complete() {
+      if (form.current !== el) return
+      if (change === undefined) close()
+      else save(change)
+    }
+    // Let the same CSS that collapses a Shikimori row drive the preview.
+    // With motion disabled there is no transition to await.
+    const exit = surface.getAnimations().map((animation) => animation.finished)
+    if (!exit.length) return complete()
+    const deadline = window.setTimeout(complete, 260)
+    void Promise.allSettled(exit).then(() => {
+      window.clearTimeout(deadline)
+      complete()
+    })
+  }
   const [note, setNote] = useState(row.note)
   const length = Array.from(note).length
   const number = (key: string, label: string, value: number, max?: number) => (
@@ -172,101 +214,181 @@ function RateEditor({
       <input id={'edit-' + key} name={key} type="number" min={0} max={max} defaultValue={value} />
     </div>
   )
-  return (
-    <tr className="edit-form">
-      <td colSpan={5}>
-        <form
-          ref={form}
-          className="b-form rate-edit"
-          aria-label={'Редактирование записи ' + row.name}
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              e.stopPropagation()
-              close()
-            }
-          }}
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (length > 8192) return
-            const fields = new FormData(e.currentTarget)
-            save({
-              note,
-              score: Number(fields.get('score')),
-              tab: Number(fields.get('status')),
-              current: Number(fields.get(manga ? 'chapters' : 'episodes')),
-              volumes: Number(fields.get('volumes')),
-              repeat: Number(fields.get('rewatches')),
-            })
-          }}
+  const fields = (
+    <form
+      ref={form}
+      className="b-form rate-edit"
+      aria-label={'Редактирование записи ' + row.name}
+      onClick={(e) => e.stopPropagation()}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          finish()
+        }
+      }}
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (length > 8192) return
+        const fields = new FormData(e.currentTarget)
+        finish({
+          note,
+          score: Number(fields.get('score')),
+          tab: Number(fields.get('status')),
+          current: Number(fields.get(manga ? 'chapters' : 'episodes')),
+          volumes: Number(fields.get('volumes')),
+          repeat: Number(fields.get('rewatches')),
+        })
+      }}
+    >
+      <div className="b-input select user_rate_status">
+        <label htmlFor="edit-status">{manga ? 'Статус чтения' : 'Статус просмотра'}</label>
+        <select id="edit-status" name="status" defaultValue={row.tab}>
+          {sequence.map((i) => (
+            <option key={i} value={i}>
+              {i === 2 ? (manga ? 'Прочитано' : 'Просмотрено') : labels[i]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="b-input select user_rate_score">
+        <label htmlFor="edit-score">Оценка</label>
+        <select id="edit-score" name="score" defaultValue={row.score}>
+          <option value={0}>Без оценки</option>
+          {Array.from({ length: 10 }, (_, i) => (
+            <option key={i} value={10 - i}>
+              {10 - i}
+            </option>
+          ))}
+        </select>
+      </div>
+      {number(
+        manga ? 'chapters' : 'episodes',
+        manga ? 'Прочитано глав' : 'Просмотрено эпизодов',
+        row.current,
+        row.total,
+      )}
+      {manga && number('volumes', 'Прочитано томов', row.volumes)}
+      {number('rewatches', manga ? 'Повторные прочтения' : 'Повторные просмотры', row.repeat)}
+      <div className="b-input text user_rate_text">
+        <label htmlFor="edit-text">Комментарий</label>
+        <textarea
+          id="edit-text"
+          placeholder="Ваши впечатления, заметки или мысли…"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          aria-invalid={length > 8192}
+        />
+        <div
+          className={'user-rate-note-limit ' + (length >= 8192 ? 'error' : 'hint')}
+          role="status"
         >
-          <div className="b-input select user_rate_status">
-            <label htmlFor="edit-status">{manga ? 'Статус чтения' : 'Статус просмотра'}</label>
-            <select id="edit-status" name="status" defaultValue={row.tab}>
-              {sequence.map((i) => (
-                <option key={i} value={i}>
-                  {i === 2 ? (manga ? 'Прочитано' : 'Просмотрено') : labels[i]}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="b-input select user_rate_score">
-            <label htmlFor="edit-score">Оценка</label>
-            <select id="edit-score" name="score" defaultValue={row.score}>
-              <option value={0}>Без оценки</option>
-              {Array.from({ length: 10 }, (_, i) => (
-                <option key={i} value={10 - i}>
-                  {10 - i}
-                </option>
-              ))}
-            </select>
-          </div>
-          {number(
-            manga ? 'chapters' : 'episodes',
-            manga ? 'Прочитано глав' : 'Просмотрено эпизодов',
-            row.current,
-            row.total,
-          )}
-          {manga && number('volumes', 'Прочитано томов', row.volumes)}
-          {number('rewatches', manga ? 'Повторные прочтения' : 'Повторные просмотры', row.repeat)}
-          <div className="b-input text user_rate_text">
-            <label htmlFor="edit-text">Комментарий</label>
-            <textarea
-              id="edit-text"
-              placeholder="Ваши впечатления, заметки или мысли…"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              aria-invalid={length > 8192}
-            />
-            <div
-              className={'user-rate-note-limit ' + (length >= 8192 ? 'error' : 'hint')}
-              role="status"
-            >
-              {length} / 8192
+          {length} / 8192
+        </div>
+      </div>
+      <div className="buttons">
+        <button type="button" className="b-js-link cancel" onClick={() => finish()}>
+          Отмена
+        </button>
+        <input type="submit" className="b-button" value="Сохранить" disabled={length > 8192} />
+      </div>
+      <button
+        type="button"
+        className="remove bottom"
+        aria-label="Удалить из списка"
+        title="Удалить из списка"
+        onClick={() => finish(null)}
+      >
+        Удалить из списка
+      </button>
+    </form>
+  )
+  if (!modal)
+    return (
+      <tr className="edit-form">
+        <td colSpan={5}>{fields}</td>
+      </tr>
+    )
+  const [id, , , , score] = titles[(row.id - 1) % titles.length]
+  const synopsis = [
+    'На берегу горного озера открывается дорога в город, исчезнувший много лет назад.',
+    'Соседи открывают маленькую кофейню и пытаются угодить её самому строгому гостю.',
+    'Старые друзья встречаются после долгой разлуки, чтобы закончить свой первый фильм.',
+  ][(row.id - 1) % 3]
+  return (
+    <dialog
+      ref={popup}
+      className="b-modal sample-rate"
+      aria-label={'Редактирование записи ' + row.name}
+      onCancel={(e) => {
+        e.preventDefault()
+        finish()
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') e.stopPropagation()
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          e.stopPropagation()
+          finish()
+        } else if (!(e.target as Element).closest('[data-jump]')) e.stopPropagation()
+      }}
+    >
+      <div className="inner">
+        <div className="b-user_rate-extended">
+          <div className="subheadline">{row.name}</div>
+          <div className="cc">
+            <div className="c-column">{fields}</div>
+            <div className="c-column">
+              <article className="b-catalog_entry">
+                <a
+                  className="cover"
+                  href="#title"
+                  data-jump={manga ? 'mangaTitle' : 'title'}
+                  aria-label={row.name}
+                >
+                  <span className="image-decor">
+                    <span className="image-cutter">
+                      <img src={poster(row.id)} alt="" />
+                    </span>
+                  </span>
+                </a>
+                <div className="b-catalog_entry-tooltip">
+                  <div className="inner">
+                    <div className="text">{synopsis}</div>
+                    <div className="line">
+                      <span className="value">
+                        {row.type} · {2016 + id} · {row.category}
+                      </span>
+                    </div>
+                    <div className="line">
+                      <span className="key">{manga ? 'Издатель' : 'Студия'} </span>
+                      <span className="value">{row.studio}</span>
+                    </div>
+                    <div className="line">
+                      <span className="key">{manga ? 'Главы' : 'Эпизоды'} </span>
+                      <span className="value">{row.total}</span>
+                    </div>
+                    <div className="rating">
+                      <span className="text">Рейтинг</span> {score.toFixed(2).replace('.', ',')}
+                    </div>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
-          <div className="buttons">
-            <button type="button" className="b-js-link cancel" onClick={close}>
-              Отмена
-            </button>
-            <input type="submit" className="b-button" value="Сохранить" disabled={length > 8192} />
-          </div>
-          <button
-            type="button"
-            className="remove bottom"
-            aria-label="Удалить из списка"
-            title="Удалить из списка"
-            onClick={() => save(null)}
-          >
-            Удалить из списка
-          </button>
-        </form>
-      </td>
-    </tr>
+        </div>
+      </div>
+    </dialog>
   )
 }
 
-export const List = memo(function List({ manga = false }: { manga?: boolean }) {
+export const List = memo(function List({
+  manga = false,
+  frost,
+}: {
+  manga?: boolean
+  frost: boolean
+}) {
   const [editing, setEditing] = useState<number | null>(null)
   const [edits, setEdits] = useState<Record<number, EntryFields | null>>({})
   const [closed, setClosed] = useState<number[]>([])
@@ -345,6 +467,24 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
               ? a.type.localeCompare(b.type, 'ru')
               : a.id - b.id,
     )
+  const edited = results.find((row) => row.id === editing)
+  function editor(row: LibraryRow) {
+    return (
+      <RateEditor
+        key={row.id}
+        modal={posters}
+        frost={frost}
+        row={row}
+        manga={manga}
+        labels={labels}
+        close={() => setEditing(null)}
+        save={(change) => {
+          setEdits((prev) => ({ ...prev, [row.id]: change }))
+          setEditing(null)
+        }}
+      />
+    )
+  }
   const firstGroup = sequence.find((index) => results.some((r) => r.tab === index))
   function field(
     name: string,
@@ -427,6 +567,7 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                       title={i ? 'Показать постеры' : 'Показать список'}
                       onClick={(e) => {
                         e.stopPropagation()
+                        setEditing(null)
                         setPosters(!!i)
                       }}
                     />
@@ -495,7 +636,22 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                         (posters ? (
                           <div className="list-posters cc-5">
                             {entries.map((row) => (
-                              <div className="c-column user_rate" key={row.id}>
+                              <div
+                                className="c-column user_rate editable"
+                                key={row.id}
+                                onClick={(e) => {
+                                  if ((e.target as Element).closest('a.title')) return
+                                  e.preventDefault()
+                                  e.stopPropagation()
+                                  setEditing(row.id)
+                                }}
+                              >
+                                <button
+                                  type="button"
+                                  className="sample-edit"
+                                  aria-haspopup="dialog"
+                                  aria-label={'Редактировать ' + row.name}
+                                />
                                 <Entries
                                   count={1}
                                   destination={manga ? 'mangaTitle' : 'title'}
@@ -542,7 +698,11 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                                     onClick={(e) => {
                                       if ((e.target as Element).closest('a')) return
                                       e.stopPropagation()
-                                      setEditing(editing === row.id ? null : row.id)
+                                      if (editing === row.id)
+                                        e.currentTarget.nextElementSibling
+                                          ?.querySelector<HTMLButtonElement>('.cancel')
+                                          ?.click()
+                                      else setEditing(row.id)
                                     }}
                                   >
                                     <td className="index">{row.id}</td>
@@ -580,18 +740,7 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                                     </td>
                                     <td className="num">{row.type}</td>
                                   </tr>
-                                  {editing === row.id && (
-                                    <RateEditor
-                                      row={row}
-                                      manga={manga}
-                                      labels={labels}
-                                      close={() => setEditing(null)}
-                                      save={(change) => {
-                                        setEdits({ ...edits, [row.id]: change })
-                                        setEditing(null)
-                                      }}
-                                    />
-                                  )}
+                                  {editing === row.id && editor(row)}
                                 </Fragment>
                               ))}
                             </tbody>
@@ -602,6 +751,7 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                 })}
               </div>
             </div>
+            {posters && edited && editor(edited)}
             <aside className="l-menu">
               <div className="block avatar">
                 <a title="Пользователь" data-jump="profile">

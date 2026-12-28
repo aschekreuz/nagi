@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { setTimeout as wait } from 'node:timers/promises'
 import { assets, site } from '../src/theme/publish.ts'
 import { revision } from '../src/theme/release.ts'
@@ -10,9 +10,10 @@ const styles = assets(
   (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
   (file) => readFileSync('public/' + file).toString('base64'),
 )
+const addons = readdirSync('dist/userscripts').filter((file) => file.endsWith('.user.js'))
 const files = [
   'index.html',
-  'nagi-frost.user.js',
+  ...addons.map((file) => 'userscripts/' + file),
   '.nojekyll',
   'nagi-axis.woff',
   'nagi-total.woff',
@@ -22,15 +23,28 @@ const version = JSON.parse(readFileSync('package.json', 'utf8')).version
 const bytes = (file) => readFileSync('dist/' + file)
 git(['fetch', 'origin', 'gh-pages'])
 const parent = git(['rev-parse', 'FETCH_HEAD'])
-const existing = git(['ls-tree', '--name-only', parent]).split('\n')
-if (existing.some((file) => !files.includes(file)))
+const existing = git(['ls-tree', '-r', '--name-only', parent]).split('\n')
+if (existing.some((file) => !files.includes(file) && file !== 'nagi-frost.user.js'))
   throw Error('Refusing to remove existing Pages files')
-const entries = files.map((file) => {
-  const hash = git(['hash-object', '-w', '--stdin'], bytes(file))
-  return '100644 blob ' + hash + '\t' + file + '\n'
-})
-const tree = git(['mktree'], entries.join(''))
-const changed = git(['diff', '--name-only', parent, tree]).split('\n').filter(Boolean)
+function blobs(names, prefix = '') {
+  return names
+    .map((name) => {
+      const hash = git(['hash-object', '-w', '--stdin'], bytes(prefix + name))
+      return '100644 blob ' + hash + '\t' + name + '\n'
+    })
+    .join('')
+}
+const userscripts = git(['mktree'], blobs(addons, 'userscripts/'))
+const tree = git(
+  ['mktree'],
+  blobs(files.filter((file) => !file.includes('/'))) +
+    '040000 tree ' +
+    userscripts +
+    '\tuserscripts\n',
+)
+const changed = git(['diff', '--name-only', '--diff-filter=ACMRT', parent, tree])
+  .split('\n')
+  .filter(Boolean)
 if (!changed.length) {
   console.log('Pages is up to date.')
   process.exit(0)
@@ -76,6 +90,7 @@ const links = await refresh(
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.16.0',
       file + '?v=2.15.0',
       file + '?v=2.14.0',
       file + '?v=2.13.2',

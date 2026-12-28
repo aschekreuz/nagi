@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
-import { release } from '../src/theme/release.ts'
+import { release } from '../../src/theme/release.ts'
 
 export function userscript() {
-  const code = readFileSync('src/theme/frost.ts', 'utf8')
+  const code = readFileSync('userscripts/frost/editor.ts', 'utf8')
   return `// ==UserScript==
 // @name         Nagi Frost
 // @description  Живая шкала прогресса и кнопки счётчиков в редакторе Nagi
 // @namespace    https://aschekreuz.github.io/nagi/
+// @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
+// @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
 // @version      ${release}
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
@@ -29,7 +31,10 @@ function scan(node) {
 }
 scan(document.body)
 new MutationObserver(records => {
-  for (const record of records) record.addedNodes.forEach(scan)
+  for (const record of records) {
+    record.addedNodes.forEach(scan)
+    if (record.target === document.body) record.removedNodes.forEach(fadePoster)
+  }
 }).observe(document.documentElement, { childList:true, subtree:true })
 })()
 `

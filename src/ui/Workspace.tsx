@@ -122,6 +122,8 @@ export function Workspace({
   compareTo,
 }: Props) {
   const [width, setWidth] = useState(0)
+  const [frost, setFrost] = useState(false)
+  const library = page === 'list' || page === 'mangaList'
   const [zoom, setZoom] = useState(100)
   const [editing, setEditing] = useState(true)
   const wrap = useRef<HTMLDivElement>(null)
@@ -221,6 +223,7 @@ export function Workspace({
           >
             <div className="viewport" style={{ zoom: factor || 1 }}>
               <Canvas
+                frost={frost}
                 page={page}
                 navigate={navigate}
                 s={compare ? defaults : s}
@@ -273,7 +276,17 @@ export function Workspace({
             </>
           ) : (
             <>
-              {!canMove && !full && !compare && (
+              {library && (
+                <button
+                  className="frost-toggle"
+                  aria-pressed={frost}
+                  title="Предпросмотр надстройки Frost"
+                  onClick={() => setFrost(!frost)}
+                >
+                  Frost
+                </button>
+              )}
+              {!library && !canMove && !full && !compare && (
                 <span className="model-note">
                   {['mail', 'settings', 'franchise', 'reco', 'moderation'].includes(page)
                     ? 'Упрощённый макет'

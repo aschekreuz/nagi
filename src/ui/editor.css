@@ -1672,3 +1672,29 @@ dialog:has(.directory) {
     max-width: none;
   }
 }
+.inspector .frost-toggle {
+  gap: 6px;
+  padding-inline: 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.inspector .frost-toggle::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+}
+.inspector .frost-toggle[aria-pressed='true'] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.inspector .frost-toggle[aria-pressed='true']::before {
+  opacity: 1;
+}
+@media (max-width: 480px) {
+  .inspector:has(.frost-toggle) .pick span {
+    display: none;
+  }
+}

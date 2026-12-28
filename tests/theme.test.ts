@@ -13,7 +13,7 @@ import {
   parseSettings,
   restoreSettings,
 } from '../src/theme/model.ts'
-import { frostScale } from '../src/theme/frost.ts'
+import { frostScale } from '../userscripts/frost/editor.ts'
 import { sceneKey } from '../src/theme/landscapes.ts'
 import { contrast, mix, overrides } from '../src/theme/compile.ts'
 

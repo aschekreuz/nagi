@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { userscript } from './scripts/frost.ts'
+import { userscript } from './userscripts/frost/build.ts'
 import { assets } from './src/theme/publish.ts'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -19,7 +19,11 @@ export default defineConfig({
         )
         for (const [fileName, source] of Object.entries(styles))
           this.emitFile({ type: 'asset', fileName, source })
-        this.emitFile({ type: 'asset', fileName: 'nagi-frost.user.js', source: userscript() })
+        this.emitFile({
+          type: 'asset',
+          fileName: 'userscripts/nagi-frost.user.js',
+          source: userscript(),
+        })
         this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
       },
     },

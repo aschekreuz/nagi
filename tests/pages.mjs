@@ -328,7 +328,31 @@ try {
             .locator('img')
             .evaluate((img) => img.clientWidth > 80 && img.clientHeight > 100),
         )
+        await card.locator('.sample-edit').click()
+        const popup = frame.locator('dialog.b-modal')
+        const details = popup.locator('.b-catalog_entry')
+        const fields = popup.locator('form')
+        assert.equal(await popup.locator('.subheadline').textContent(), 'Тайтл 11')
+        assert.ok(await details.locator('img').isVisible())
+        assert.ok(await details.locator('.text').first().isVisible())
+        const picture = await details.boundingBox()
+        const controls = await fields.boundingBox()
+        assert.ok(
+          width === 320
+            ? picture.y + picture.height <= controls.y + 1
+            : picture.x + picture.width <= controls.x + 1,
+        )
+        assert.ok(
+          await popup.locator('> .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        )
+        await fields.locator('textarea').press('Escape')
+        await popup.waitFor({ state: 'detached' })
+        await card.locator('.sample-edit').click()
+        await fields.locator('.user_rate_score select').selectOption('8')
+        await fields.locator('[type=submit]').click()
+        await popup.waitFor({ state: 'detached' })
         await frame.getByTitle('Показать список').click()
+        assert.equal(await frame.locator('tr.user_rate [data-field=score]').textContent(), '8')
         await search.fill('Нет такого тайтла')
         assert.equal(await frame.locator('.list-groups header').count(), 0)
         await frame.getByLabel('Очистить поиск').click()
@@ -342,6 +366,26 @@ try {
         const edit = frame.getByRole('button', { name: 'Изменить оценку Тайтл 01' })
         await edit.click()
         const editor = frame.locator('.edit-form .rate-edit')
+        assert.ok(
+          await editor.evaluate((el) => {
+            const row = el.closest('tr')
+            return (
+              row.getBoundingClientRect().bottom <=
+              row.previousElementSibling.getBoundingClientRect().top + 1
+            )
+          }),
+          'Selected title follows its editor',
+        )
+        assert.equal(await editor.locator('.n-step').count(), 0)
+        await editor.locator('.user_rate_score select').selectOption('7')
+        const stock = await editor.evaluate((el) => [
+          getComputedStyle(el.querySelector('.user_rate_score'), '::before').content,
+          getComputedStyle(el.querySelector('.user_rate_text'), '::before').backgroundSize,
+        ])
+        assert.equal(stock[0], '"7"')
+        assert.match(stock[1], /^70%/)
+        const toggle = page.locator('.frost-toggle')
+        await toggle.click()
         const bar = editor.getByRole('progressbar')
         const unit = editor.locator('.user_rate_episodes, .user_rate_chapters')
         const initial = Number(await bar.getAttribute('aria-valuenow'))
@@ -349,7 +393,7 @@ try {
         assert.equal(await bar.getAttribute('aria-valuenow'), String(initial + 1))
         await unit.locator('.n-less').click()
         assert.equal(await bar.getAttribute('aria-valuenow'), String(initial))
-        const stable = await editor.evaluate((form) => {
+        const stable = await editor.evaluate(async (form) => {
           const row = form.closest('tr')
           const size = () => [
             form.offsetHeight,
@@ -363,30 +407,43 @@ try {
           form.classList.add('animated-expand')
           const expanded = size()
           form.classList.replace('animated-expand', 'animated-collapse')
+          const transition = row
+            .getAnimations()
+            .find((a) => a.transitionProperty === 'grid-template-rows')
+          if (!transition) throw Error('Expected animated close')
+          transition.pause()
+          transition.currentTime = transition.effect.getTiming().duration / 2
+          const middle = row.offsetHeight
+          transition.finish()
           const hidden = row.offsetHeight
           form.classList.remove('animated-collapse')
+          for (const a of row.getAnimations()) a.finish()
           form.removeAttribute('style')
-          return { initial, expanded, hidden }
+          return { initial, expanded, hidden, middle }
         })
         assert.deepEqual(stable.initial, stable.expanded)
+        assert.ok(stable.middle > 0 && stable.middle < stable.initial[0])
         assert.equal(stable.hidden, 0)
+        await toggle.click()
         assert.ok(stable.initial[2] <= stable.initial[1] + 1)
         await editor.locator('textarea').fill('Тест 🌸')
         assert.equal(await editor.locator('.user-rate-note-limit').textContent(), '6 / 8192')
         assert.ok((await editor.locator('textarea').boundingBox()).height >= 80)
         await editor.locator('.cancel').click()
-        assert.equal(await editor.count(), 0)
+        await editor.waitFor({ state: 'detached' })
         await edit.click()
         const editorWidth = await editor.evaluate((e) => e.clientWidth)
         await editor.click({ position: { x: editorWidth - 23, y: 23 } })
-        assert.equal(await editor.count(), 0)
+        await editor.waitFor({ state: 'detached' })
         await edit.click()
         await editor.locator('.user_rate_score select').selectOption('9')
         await editor.locator('[type=submit]').click()
+        await editor.waitFor({ state: 'detached' })
         assert.equal(await edit.textContent(), '9')
         await edit.click()
         await editor.locator('.user_rate_score select').selectOption('0')
         await editor.locator('[type=submit]').click()
+        await editor.waitFor({ state: 'detached' })
         if (width === 320) {
           const rail = frame.locator('.menu-toggler .toggler')
           await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 600))

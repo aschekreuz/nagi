@@ -20,3 +20,30 @@
       box-shadow 0.18s;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  body#user_rates_index {
+    --n-editor-close: 185ms;
+  }
+  @keyframes nagi-rate-enter {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended):not([data-frost-exit]) {
+    animation: nagi-rate-enter 145ms ease-out;
+  }
+  body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended .rate-edit.animated-collapse) {
+    animation: none;
+    opacity: 0;
+    translate: 0 5px;
+    pointer-events: none;
+    transition:
+      opacity 145ms ease-in,
+      translate 145ms ease;
+  }
+}

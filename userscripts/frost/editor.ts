@@ -48,6 +48,18 @@ export function mountFrost(form: HTMLFormElement) {
   } catch {
     /* Some title pages omit episode metadata. */
   }
+  // Some poster dialogs only include the total in the catalog metadata.
+  // Ignore ongoing counts such as "8 / ?" and unrelated numbers (year, score).
+  const details = form.closest('.b-user_rate-extended')
+  const totals: Record<string, number> = {}
+  for (const line of details?.querySelectorAll('.b-catalog_entry-tooltip .line') || []) {
+    const label = line.querySelector('.key')?.textContent?.trim().replace(/:$/, '')
+    const value = line.querySelector('.value')?.textContent?.trim()
+    if (!label || !value || !/^\d+$/.test(value)) continue
+    if (/^(Эпизоды|Серии|Episodes)$/i.test(label)) totals.episodes = Number(value)
+    if (/^(Главы|Chapters)$/i.test(label)) totals.chapters = Number(value)
+    if (/^(Тома|Volumes)$/i.test(label)) totals.volumes = Number(value)
+  }
   const limits = new Map<HTMLInputElement, number>()
   const created: HTMLElement[] = []
   const add = (parent: Element, tag: string, cls: string) => {
@@ -64,7 +76,8 @@ export function mountFrost(form: HTMLFormElement) {
     if (!field) continue
     const known =
       Number(row?.querySelector('[data-field="' + key + '"]')?.getAttribute('data-max')) ||
-      Number(entry[key])
+      Number(entry[key]) ||
+      totals[key]
     const total = key === 'rewatches' ? 0 : known || Number(field.max)
     if (total > 0 && Number.isSafeInteger(total)) {
       limits.set(field, total)
@@ -154,4 +167,43 @@ export function mountFrost(form: HTMLFormElement) {
     for (const el of created) el.remove()
     delete form.dataset.nagiFrost
   }
+}
+
+// The site removes its poster dialog synchronously on save, Escape or cancel.
+// Fade an inert copy without intercepting those actions or resubmitting the form.
+function fadePoster(node: Node) {
+  if (
+    !(node instanceof HTMLElement) ||
+    node.isConnected ||
+    node.inert ||
+    !node.matches('.b-modal') ||
+    !node.querySelector('.b-user_rate-extended form[data-nagi-frost]')
+  )
+    return
+  if (!getComputedStyle(document.body).getPropertyValue('--n-editor-close').trim()) return
+  const copy = node.cloneNode(true) as HTMLElement
+  copy.inert = true
+  copy.setAttribute('aria-hidden', 'true')
+  copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'))
+  copy.querySelectorAll('select').forEach((el, i) => {
+    el.selectedIndex = node.querySelectorAll('select')[i].selectedIndex
+  })
+  const panel = copy.querySelector<HTMLElement>(':scope > .inner')
+  if (!panel) return
+  panel.dataset.frostExit = ''
+  panel.style.pointerEvents = 'none'
+  document.body.append(copy)
+  panel.scrollTop = node.querySelector(':scope > .inner')?.scrollTop || 0
+  const animation = copy.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(5px)' }], {
+    duration: 145,
+    easing: 'ease-out',
+    fill: 'forwards',
+  })
+  // A suspended WebKit timeline can leave finished unresolved after a resize.
+  const deadline = window.setTimeout(() => copy.remove(), 220)
+  const remove = () => {
+    window.clearTimeout(deadline)
+    copy.remove()
+  }
+  animation.finished.then(remove, remove)
 }

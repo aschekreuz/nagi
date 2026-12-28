@@ -35,6 +35,7 @@ ${policy.outerHTML}
 </head><body></body></html>`
 export type Inspect = (tool: Tool, field?: string) => void
 type Props = {
+  frost: boolean
   s: Settings
   page: Page
   inspect: Inspect
@@ -283,7 +284,17 @@ function Menu({
     </header>
   )
 }
-export function Canvas({ s, page, inspect, navigate, editing, arranging, change, escape }: Props) {
+export function Canvas({
+  frost,
+  s,
+  page,
+  inspect,
+  navigate,
+  editing,
+  arranging,
+  change,
+  escape,
+}: Props) {
   const [signed, setSigned] = useState(true)
   const overrides = useMemo(() => changes(s), [s])
   const [doc, setDoc] = useState<Document>()
@@ -353,7 +364,7 @@ export function Canvas({ s, page, inspect, navigate, editing, arranging, change,
                 {page === 'profile' ? (
                   <Profile accent={s.accent} />
                 ) : page === 'list' || page === 'mangaList' ? (
-                  <List manga={page === 'mangaList'} />
+                  <List manga={page === 'mangaList'} frost={frost} />
                 ) : page === 'title' || page === 'mangaTitle' || page === 'novelTitle' ? (
                   <Title
                     type={page === 'title' ? 'Аниме' : page === 'mangaTitle' ? 'Манга' : 'Ранобэ'}

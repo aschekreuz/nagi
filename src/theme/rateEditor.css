@@ -1,55 +1,344 @@
-/* Shikimori inserts an inline editor in the table, then writes a measured
-   height and padding twice. Keep it in its final geometry from frame one.
-   Remove the whole row from layout as soon as closing starts. */
+/* Shikimori relies on tr.next() for closing and saving. Reorder only
+   the visual boxes, leaving the selected record immediately before its form
+   in the DOM. Use the same tracks in open and closed states. */
 body#user_rates_index .list-lines tr.editable button.current-value {
   cursor: pointer;
 }
-body#user_rates_index .list-lines tr.edit-form {
-  overflow-anchor: none;
-  &:has(> td > form:is(.animated-collapse, .hidden, [hidden])) {
-    display: none !important;
-  }
-  & > td {
-    text-align: left;
-    vertical-align: top;
-  }
-  & > td > form.rate-edit {
-    position: relative;
-    height: auto !important;
-    transform: none;
-    margin: 4px 0 10px !important;
-    padding: var(--edit-pad) !important;
-    transition: none !important;
-    animation: none !important;
-    will-change: auto !important;
-    overflow-anchor: none;
+@container off (min-width:0px) {
+  body#user_rates_index.p-user_rates-index .l-page table.b-table.list-lines {
+    &:not(.hidden, [hidden]) {
+      display: block;
+    }
+    & > tbody.entries:not(.hidden, [hidden]) {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    @media (min-width: 621px) {
+      & > thead {
+        display: block;
+      }
+      & > thead > tr:not(.border, .hidden, [hidden]),
+      & > tbody.entries > tr.user_rate:not(.hidden, [hidden]) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        grid-auto-columns: max(88px, 11%);
+        align-items: stretch;
+        width: 100%;
+        box-sizing: border-box;
+        & > .index {
+          display: none !important;
+        }
+        & > .name {
+          width: auto;
+          min-width: 0;
+        }
+        & > .num {
+          width: auto;
+          min-width: 0;
+          align-content: center;
+        }
+      }
+      &
+        > tbody.entries
+        > tr.user_rate:not(:hover, :focus-within):nth-of-type(even)
+        > td:not(.index) {
+        background: transparent;
+      }
+      &
+        > tbody.entries
+        > tr.user_rate:not(:hover, :focus-within):nth-child(even of .user_rate)
+        > td:not(.index) {
+        background: color-mix(in srgb, var(--m-text) 2.4%, transparent);
+      }
+    }
   }
 }
+body#user_rates_index.p-user_rates-index .l-page .list-lines > tbody.entries {
+  & > tr.user_rate:has(+ tr.edit-form) {
+    order: 1;
+    & > td.name a {
+      color: var(--m-accent);
+    }
+  }
+  & > tr.edit-form ~ tr {
+    order: 2;
+  }
+  & > tr.edit-form ~ tr.user_rate:has(+ tr.edit-form) {
+    order: 3;
+  }
+  & > tr.edit-form:not(.hidden, [hidden]) {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-anchor: none;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    opacity: 1;
+    transition:
+      grid-template-rows var(--n-editor-close, 0s) cubic-bezier(0.32, 0, 0.22, 1),
+      opacity var(--n-editor-close, 0s) ease-in;
+    &:has(> td > form:is(.animated-collapse, .hidden, [hidden])) {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    & > td {
+      display: block;
+      text-align: left;
+      vertical-align: top;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    & > td > form.rate-edit {
+      /* Ignore the site's delayed inline height writes. The row clips the
+         editor at its natural size even after a textarea resize. */
+      position: relative;
+      height: auto !important;
+      transform: none;
+      margin: 5px 0 4px !important;
+      padding: var(--edit-pad) !important;
+      transition: none !important;
+      animation: none !important;
+      will-change: auto !important;
+      overflow-anchor: none;
+      background: color-mix(in srgb, var(--m-text) 1.7%, var(--m-card));
+    }
+  }
+}
+
+/* In poster mode the site's second column holds the real catalog entry.
+   Keep the subheadline as the single title, below the editor heading. */
 body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended) {
-  width: min(670px, 100%);
+  width: min(940px, 100%);
+  max-width: 100%;
   max-height: calc(100dvh - 24px);
   padding: 0;
   background: var(--m-card);
+  color: var(--m-text);
+  border: 1px solid var(--m-line);
   border-radius: var(--pg-card-radius);
   overscroll-behavior: contain;
+  overflow: auto;
   & .b-user_rate-extended {
+    --edit-pad: clamp(12px, 1.55vw, 18px);
+    position: relative;
     margin: 0;
+    padding: var(--edit-pad);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'title' 'fields';
+    column-gap: var(--edit-pad);
+    &:has(> .cc > .c-column:nth-child(2):not(:empty)) {
+      grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+      grid-template-areas: 'head head' 'title title' 'details fields';
+    }
+    &::before {
+      content: 'Редактирование записи';
+      grid-area: head;
+      font: 710 15px/22px var(--font-main);
+      padding: 0 32px 0 26px;
+      color: var(--m-text);
+    }
+    &::after {
+      grid-area: head;
+      content: '';
+      width: 18px;
+      height: 22px;
+      background: var(--m-accent);
+      mask: var(--pg-i-sliders) center/contain no-repeat;
+    }
     & > .subheadline {
+      grid-area: title;
       font: 650 14px/1.4 var(--font-main);
-      margin: 0;
-      padding: 13px 18px;
+      margin: 5px 0 16px;
+      padding: 0;
+      min-width: 0;
       overflow-wrap: anywhere;
-      background: transparent;
+      white-space: normal;
+      background: none;
+      color: var(--m-muted);
+      text-transform: none;
       border: 0;
+      &::before,
+      &::after {
+        content: none;
+      }
     }
-    & > .cc,
-    & > .cc > .c-column:first-child {
-      margin: 0 !important;
+    & > .cc {
+      display: contents;
+      &::before,
+      &::after {
+        content: none;
+      }
+      & > .c-column {
+        position: static;
+        float: none;
+        min-width: 0;
+        width: auto;
+        padding: 0;
+        margin: 0 !important;
+        &:first-child {
+          grid-area: fields;
+        }
+        &:nth-child(2):not(:empty) {
+          grid-area: details;
+          display: block;
+          box-sizing: border-box;
+          padding: 12px;
+          border-radius: 10px;
+          background: color-mix(in srgb, var(--m-text) 3%, transparent);
+          align-self: stretch;
+        }
+      }
+      & form.rate-edit {
+        position: static;
+        padding: 0;
+        margin: 0;
+        &::before,
+        &::after {
+          content: none;
+        }
+        & > .buttons > .cancel::after {
+          top: calc(var(--edit-pad) - 5px);
+          right: calc(var(--edit-pad) - 6px);
+        }
+      }
     }
-    & form.rate-edit {
-      position: relative;
-      padding: var(--edit-pad);
-      margin: 0;
+    & > .cc > .c-column:nth-child(2) {
+      --thumb: clamp(76px, 9.2vw, 100px);
+      font: 540 12px/1.5 var(--font-main);
+      overflow-wrap: anywhere;
+      color: var(--m-muted);
+      & .b-catalog_entry,
+      & .b-catalog_entry-tooltip,
+      & .b-catalog_entry-tooltip .inner,
+      & .entry-tooltip_container {
+        display: block;
+        position: static;
+        inset: auto;
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        background: none;
+        overflow: visible;
+        color: inherit;
+        font: inherit;
+      }
+      & .b-catalog_entry {
+        display: flow-root;
+      }
+      & :is(.b-catalog_entry > .cover, .entry-tooltip_container > .image-link) {
+        float: left;
+        display: block;
+        box-sizing: border-box;
+        width: var(--thumb) !important;
+        margin: 0 12px 8px 0;
+        border-radius: 7px;
+        background: var(--m-line);
+        overflow: hidden;
+        & :is(.title, .misc, .collection_score, .b-add_to_list) {
+          display: none;
+        }
+        & :is(.image-decor, .image-cutter, picture, img) {
+          display: block;
+          position: static;
+          width: 100%;
+          max-width: 100%;
+          height: auto !important;
+          aspect-ratio: 5/7;
+          object-fit: cover;
+          padding: 0;
+          margin: 0;
+          border: 0;
+        }
+      }
+      & .b-catalog_entry:has(> .cover) .entry-tooltip_container > .image-link,
+      & .b-catalog_entry-tooltip :is(a.name, .line.name, .b-add_to_list) {
+        display: none;
+      }
+      & .b-catalog_entry-tooltip .inner {
+        & .text:not(.rating .text) {
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 6;
+          line-clamp: 6;
+          overflow: hidden;
+          margin: 0 0 10px;
+          font: 540 12px/1.5 var(--font-main);
+          color: var(--m-text);
+        }
+        & .line {
+          clear: both;
+          margin: 4px 0 0;
+          color: var(--m-muted);
+          font: 540 12px/1.45 var(--font-main);
+          & .key {
+            color: var(--m-muted);
+            font-weight: 550;
+          }
+          & :is(.value, a) {
+            color: var(--m-text);
+            font: inherit;
+          }
+        }
+        & .rating {
+          clear: both;
+          position: static;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 8px;
+          color: var(--m-score);
+          font: 730 15px/1.3 var(--font-main);
+          & .text {
+            float: none;
+            color: var(--m-muted);
+            font: 540 12px/1.4 var(--font-main);
+            margin: 0;
+          }
+        }
+      }
+    }
+    @media (max-width: 795px) {
+      &:has(> .cc > .c-column:nth-child(2):not(:empty)) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'head' 'title' 'details' 'fields';
+      }
+      & > .cc > .c-column:nth-child(2):not(:empty) {
+        --thumb: 74px;
+        padding: 10px;
+        margin-bottom: 12px !important;
+        & :is(.b-catalog_entry > .cover, .entry-tooltip_container > .image-link) {
+          margin-bottom: 0;
+        }
+        & .b-catalog_entry-tooltip .inner {
+          & .text:not(.rating .text) {
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            margin-bottom: 4px;
+          }
+          & .line,
+          & .rating {
+            clear: none;
+            font-size: 11px;
+            margin-top: 2px;
+          }
+          & .rating {
+            font-size: 13px;
+          }
+        }
+      }
     }
   }
 }
@@ -227,7 +516,7 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       max-width: 58%;
       text-align: end;
       text-align-last: end;
-      padding: 0 23px 0 0;
+      padding: 0 23px 0 5px;
       height: 44px;
       width: auto;
       flex: 1;
@@ -297,24 +586,27 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
     --caption: 'Оценка';
     grid-area: score;
     color: var(--edit-violet);
-    & select {
-      width: min(130px, 100%);
-      padding-right: 18px;
-      font-size: 16px;
+    &:not(:has(.n-grade))::before {
+      content: var(--grade-text, '—');
     }
+    &:not(:has(.n-grade))::before,
     & .n-grade {
       font: 760 23px/1 var(--font-main);
       pointer-events: none;
       margin-right: 22px;
     }
-    &:has(.n-grade) select {
+    & select {
       position: absolute;
       inset: 0 0 20px;
       margin: auto;
       color: transparent;
-      width: 78px;
+      width: min(100%, 88px);
+      height: 38px;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 1;
     }
-    &:has(.n-grade)::after {
+    &::after {
       margin-left: -13px;
     }
   }
@@ -336,11 +628,23 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
     color: var(--edit-pink);
   }
   & .b-input input[type='number'] {
-    width: min(88px, 95%);
+    width: min(78px, 100%);
     font-size: 21px;
+    /* Keep the native click, hold and keyboard behavior of number fields. */
     &::-webkit-inner-spin-button {
+      appearance: none;
       opacity: 1;
+      width: 22px;
+      height: 38px;
       cursor: pointer;
+      border-radius: 7px;
+      --step-mark: linear-gradient(var(--m-text) 0 0);
+      --step-fill: color-mix(in srgb, var(--m-text) 8%, transparent);
+      background:
+        var(--step-mark) center 9px / 9px 1px no-repeat,
+        var(--step-mark) center 5px / 1px 9px no-repeat,
+        var(--step-mark) center 28px / 9px 1px no-repeat,
+        linear-gradient(var(--step-fill) 18px, transparent 18px 20px, var(--step-fill) 20px);
     }
   }
   & .b-input:has(.n-step) {
@@ -409,18 +713,78 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       }
     }
   }
+  /* With CSS alone only the checked score is live. Show a genuine ten-point
+     scale, also when the add-on can't obtain a series length. */
+  &:not(:has(> .n-frost)) {
+    --grade: 0;
+    --parts: 10;
+    --complete: calc(var(--grade) / 10);
+    --start: color-mix(in srgb, #8e84b0, #d791bb calc(var(--grade) * 10%));
+    --end: color-mix(in srgb, #b8a7d5, #f3c3d1 calc(var(--grade) * 10%));
+    & > .user_rate_text {
+      margin-top: 30px;
+    }
+  }
+  &:has(> .user_rate_score option[value='1']:checked) {
+    --grade: 1;
+    --grade-text: '1';
+  }
+  &:has(> .user_rate_score option[value='2']:checked) {
+    --grade: 2;
+    --grade-text: '2';
+  }
+  &:has(> .user_rate_score option[value='3']:checked) {
+    --grade: 3;
+    --grade-text: '3';
+  }
+  &:has(> .user_rate_score option[value='4']:checked) {
+    --grade: 4;
+    --grade-text: '4';
+  }
+  &:has(> .user_rate_score option[value='5']:checked) {
+    --grade: 5;
+    --grade-text: '5';
+  }
+  &:has(> .user_rate_score option[value='6']:checked) {
+    --grade: 6;
+    --grade-text: '6';
+  }
+  &:has(> .user_rate_score option[value='7']:checked) {
+    --grade: 7;
+    --grade-text: '7';
+  }
+  &:has(> .user_rate_score option[value='8']:checked) {
+    --grade: 8;
+    --grade-text: '8';
+  }
+  &:has(> .user_rate_score option[value='9']:checked) {
+    --grade: 9;
+    --grade-text: '9';
+  }
+  &:has(> .user_rate_score option[value='10']:checked) {
+    --grade: 10;
+    --grade-text: '10';
+  }
+
   & > .n-frost {
     grid-area: progress;
     height: 17px;
     position: relative;
     margin-bottom: 13px;
+  }
+  & > .n-frost,
+  &:not(:has(> .n-frost)) > .user_rate_text {
     --segments: min(var(--parts), max(1, round(down, tan(atan2(100cqw, 12px)), 1)));
     --gap: clamp(2px, 0.6cqw, 4px);
     --radius: min(4px, 0.15 * 100cqw / var(--segments));
     &::before {
       content: '';
       position: absolute;
-      inset: 0 calc(var(--gap) / -2);
+      pointer-events: none;
+      height: 17px;
+      width: auto;
+      inset: var(--track-offset, 0) calc(var(--gap) / -2) auto;
+      margin: 0;
       background:
         linear-gradient(to right, var(--start), var(--end)) left/ calc(var(--complete) * 100%) 100%
           no-repeat,
@@ -459,6 +823,7 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   }
   & > .user_rate_text {
     grid-area: note;
+    --track-offset: -30px;
     background: var(--edit-bg);
     border-radius: 9px;
     position: relative;
@@ -476,9 +841,14 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       mask: var(--pg-i-pencil) center/contain no-repeat;
     }
     & textarea {
-      padding: 11px 72px 10px 36px;
+      flex: 1 1 0;
+      padding: 11px 8px 10px 36px;
       height: 42px;
       min-height: 42px;
+      field-sizing: content;
+      &:not([placeholder]) {
+        max-height: 200px;
+      }
       color: var(--m-text);
       resize: vertical;
       font: 540 13px/20px var(--font-main);
@@ -487,18 +857,21 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         color: var(--m-muted);
       }
       &:focus,
-      &:not(:placeholder-shown) {
+      &[placeholder]:not(:placeholder-shown),
+      &:not([placeholder]):not(:empty) {
         min-height: 84px;
       }
     }
     & .user-rate-note-limit {
-      position: absolute;
-      right: 12px;
-      top: 13px;
+      position: static;
+      flex: 0 0 auto;
+      width: auto;
+      white-space: nowrap;
       pointer-events: none;
       padding: 0;
-      margin: 0;
+      margin: 13px 12px 0 0;
       font: 540 11px/16px var(--font-main);
+      text-align: right;
       color: var(--m-muted);
       &.error {
         color: var(--m-alert);
@@ -653,11 +1026,13 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         font-size: 18px;
       }
     }
-    & .b-input .n-grade {
+    & .b-input .n-grade,
+    & .b-input.user_rate_score:not(:has(.n-grade))::before {
       font-size: 20px;
     }
     & > .user_rate_text textarea {
       font-size: 16px;
+      padding-right: 6px;
     }
     & .b-input.user_rate_score select {
       font-size: 16px;
@@ -730,7 +1105,7 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       width: 100%;
     }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 880px) {
     &:has(> .user_rate_volumes) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-areas: 'head head' 'status status' 'score repeat' 'chapters volumes' 'progress progress' 'note note' 'remove actions';

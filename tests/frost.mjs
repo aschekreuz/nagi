@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
 const css = readFileSync('dist/theme.css', 'utf8').replaceAll('<', '')
-const addon = readFileSync('dist/nagi-frost.user.js', 'utf8')
+const addon = readFileSync('dist/userscripts/nagi-frost.user.js', 'utf8')
 const input = (key, value) => `<div class="b-input integer user_rate_${key}">
 <label for="${key}">${key}</label><input type="number" id="${key}" name="${key}" min="0" value="${value}"></div>`
 
@@ -21,7 +21,68 @@ async function check(engine, executablePath) {
     await page.setContent(`<!DOCTYPE html><html><body id="user_rates_index" class="p-user_rates-index">
       <main class="l-page"><div class="block"><div class="menu-slide-outer x199"><div class="menu-slide-inner"><div class="l-content"><div class="list-groups"><table class="b-table list-lines"><tbody class="entries"></tbody></table></div></div></div></div></div></main></body></html>`)
     await page.addStyleTag({ content: css })
+    await page.addStyleTag({ content: readFileSync('dist/motion.css', 'utf8') })
+    await page.setViewportSize({ width: 1120, height: 780 })
+    await page.evaluate(() => {
+      const dialog = document.createElement('div')
+      dialog.className = 'b-modal'
+      dialog.innerHTML = `<div class="inner"><div class="b-user_rate-extended">
+      <div class="subheadline">Название тайтла</div><div class="cc">
+      <div class="c-column"><form class="b-form rate-edit">
+      <div class="b-input user_rate_status"><label>Статус</label><select><option value="watching">Смотрю</option></select></div>
+      <div class="b-input user_rate_score"><label>Оценка</label><select><option value=""></option><option value="8">8 — Отлично</option></select></div>
+      <div class="b-input user_rate_episodes"><label>Эпизоды</label><input type="number" value="5"></div>
+      <div class="b-input user_rate_rewatches"><label>Повторы</label><input type="number" value="1"></div>
+      <div class="b-input user_rate_text"><label>Заметки</label><textarea></textarea><span class="user-rate-note-limit">0 / 8192 символов</span></div>
+      <div class="buttons"><a class="cancel">Отмена</a><input type="submit" value="Сохранить"></div></form></div>
+      <div class="c-column"><div class="b-catalog_entry"><a class="cover"><img alt="Обложка"></a>
+      <div class="b-catalog_entry-tooltip"><div class="inner"><div class="text">Краткое описание</div>
+      <div class="line"><span class="key">Эпизоды:</span> <span class="value">12</span></div></div></div>
+      </div></div></div></div></div>`
+      document.body.append(dialog)
+    })
+    const popup = page.locator('.b-modal')
+    const header = popup.locator('.subheadline')
+    const artwork = popup.locator('.cover')
+    const fields = popup.locator('.rate-edit')
+    const score = fields.locator('.user_rate_score')
+    const checked = () => score.evaluate((el) => getComputedStyle(el, '::before').content)
+    assert.equal(await checked(), '"—"')
+    await score.locator('select').selectOption('8')
+    assert.equal(await checked(), '"8"')
+    assert.match(
+      await fields
+        .locator('.user_rate_text')
+        .evaluate((el) => getComputedStyle(el, '::before').backgroundSize),
+      /80%/,
+    )
+    const counter = fields.locator('.user-rate-note-limit')
+    assert.ok((await counter.boundingBox()).height < 20)
+    const rect = await artwork.boundingBox()
+    assert.ok(rect.width > 60 && rect.x + rect.width <= (await fields.boundingBox()).x)
+    assert.ok((await header.boundingBox()).y < rect.y)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.addScriptTag({ content: addon })
+    assert.equal(await popup.getByRole('progressbar').getAttribute('aria-valuemax'), '12')
+    await page.setViewportSize({ width: 320, height: 700 })
+    assert.ok((await artwork.boundingBox()).y < (await fields.boundingBox()).y)
+    const note = await fields.locator('textarea').boundingBox()
+    const limit = await counter.boundingBox()
+    assert.ok(limit.height < 20 && limit.x >= note.x + note.width - 1)
+    assert.ok(
+      await popup.locator('> .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+    )
+    assert.ok(
+      await popup.evaluate(async (el) => {
+        el.remove()
+        await Promise.resolve()
+        const ghost = document.querySelector('.b-modal[inert]')
+        return !!ghost && ghost.getAnimations().length > 0
+      }),
+    )
+    await popup.waitFor({ state: 'detached' })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 780, height: 800 })
     const form = page.locator('.rate-edit')
     const bar = form.getByRole('progressbar')
     const insert = async (max, manga = false) => {
@@ -61,6 +122,21 @@ async function check(engine, executablePath) {
         }
       })
     await insert(12)
+    assert.ok(
+      await form.evaluate((el) => {
+        const tr = el.closest('tr')
+        if (
+          tr.getBoundingClientRect().bottom >
+          tr.previousElementSibling.getBoundingClientRect().top + 1
+        )
+          return false
+        el.classList.add('animated-collapse')
+        const zero = tr.offsetHeight === 0
+        el.classList.remove('animated-collapse')
+        return zero
+      }),
+      'Row order and reduced motion',
+    )
     const initial = await state()
     assert.equal(initial.current, '8')
     assert.equal(initial.total, '12')
