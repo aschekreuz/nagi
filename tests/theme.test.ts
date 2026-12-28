@@ -454,13 +454,19 @@ test('Chart rules scale with the ten grades and never enumerate title counts', (
   assert.doesNotMatch(charts, /\[title=/)
 })
 
+import { assets } from '../src/theme/publish.ts'
 test('Published charts survive Shikimori CSS rewriting', () => {
   const read = (name: string) => readFileSync('src/theme/' + name + '.css', 'utf8')
-  const css = [charts, ...['library', 'profile', 'statistics', 'totals'].map(read)].join('\n')
+  const css = assets(read, (file) => readFileSync('public/' + file).toString('base64'))['theme.css']
   assert.doesNotMatch(css, /<|data:font\/|data:image\/svg\+xml,%/)
   for (const name of ['axis', 'total']) {
     const file = 'nagi-' + name + '.woff'
-    assert.ok(css.includes('//aschekreuz.github.io/nagi/' + file))
+    assert.ok(!css.includes('//aschekreuz.github.io/nagi/' + file))
+    assert.ok(
+      css.includes(
+        'data:application/octet-stream;base64,' + readFileSync('public/' + file).toString('base64'),
+      ),
+    )
     assert.equal(readFileSync('public/' + file).toString('ascii', 0, 4), 'wOFF')
   }
 })

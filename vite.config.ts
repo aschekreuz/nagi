@@ -12,7 +12,10 @@ export default defineConfig({
       name: 'nagi-stylesheets',
       enforce: 'post',
       generateBundle() {
-        const styles = assets((name) => readFileSync('src/theme/' + name + '.css', 'utf8'))
+        const styles = assets(
+          (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+          (file) => readFileSync('public/' + file).toString('base64'),
+        )
         for (const [fileName, source] of Object.entries(styles))
           this.emitFile({ type: 'asset', fileName, source })
         this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })

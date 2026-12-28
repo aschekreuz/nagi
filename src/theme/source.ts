@@ -7,7 +7,15 @@ const sources = import.meta.glob<string>('./*.css', {
   query: '?raw',
   import: 'default',
 })
-const sheets = assets((name) => sources['./' + name + '.css'])
+const chartFonts = import.meta.glob<string>('../../public/nagi-*.woff', {
+  eager: true,
+  query: '?inline',
+  import: 'default',
+})
+const sheets = assets(
+  (name) => sources['./' + name + '.css'],
+  (file) => chartFonts['../../public/' + file].split(',')[1],
+)
 const core = sheets['theme.css']
 
 // Only the embedded SVGs used as non-mask backgrounds require recoloring.
@@ -30,20 +38,10 @@ function iconRules(accent: string) {
     '}\n'
   )
 }
-// The installed CSS uses hosted fonts because Shikimori removes font data URLs.
-// Embed the same bytes in the offline editor.
-const chartFonts = import.meta.glob<string>('../../public/nagi-*.woff', {
-  eager: true,
-  query: '?inline',
-  import: 'default',
-})
-
-export const previewBase = core
-  .replace(/^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm, '')
-  .replace(
-    /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
-    (_, file) => chartFonts['../../public/' + file],
-  )
+export const previewBase = core.replace(
+  /^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm,
+  '',
+)
 
 function resolve(s: Settings) {
   const { files, custom } = plan(s)

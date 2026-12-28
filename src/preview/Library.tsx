@@ -139,7 +139,132 @@ function TypeFilter({
   )
 }
 
+type EntryFields = {
+  tab: number
+  score: number
+  current: number
+  volumes: number
+  repeat: number
+  note: string
+}
+
+function RateEditor({
+  row,
+  manga,
+  labels,
+  close,
+  save,
+}: {
+  row: EntryFields & { total: number; name: string }
+  manga: boolean
+  labels: string[]
+  close: () => void
+  save: (edit: EntryFields | null) => void
+}) {
+  const [note, setNote] = useState(row.note)
+  const length = Array.from(note).length
+  const number = (key: string, label: string, value: number, max?: number) => (
+    <div className={'b-input integer user_rate_' + key}>
+      <label htmlFor={'edit-' + key}>{label}</label>
+      <input id={'edit-' + key} name={key} type="number" min={0} max={max} defaultValue={value} />
+    </div>
+  )
+  return (
+    <tr className="edit-form">
+      <td colSpan={5}>
+        <form
+          className="b-form rate-edit"
+          aria-label={'Редактирование записи ' + row.name}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation()
+              close()
+            }
+          }}
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (length > 8192) return
+            const fields = new FormData(e.currentTarget)
+            save({
+              note,
+              score: Number(fields.get('score')),
+              tab: Number(fields.get('status')),
+              current: Number(fields.get(manga ? 'chapters' : 'episodes')),
+              volumes: Number(fields.get('volumes')),
+              repeat: Number(fields.get('rewatches')),
+            })
+          }}
+        >
+          <div className="b-input select user_rate_status">
+            <label htmlFor="edit-status">Статус</label>
+            <select id="edit-status" name="status" defaultValue={row.tab}>
+              {sequence.map((i) => (
+                <option key={i} value={i}>
+                  {labels[i]}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="b-input select user_rate_score">
+            <label htmlFor="edit-score">Оценка</label>
+            <select id="edit-score" name="score" defaultValue={row.score}>
+              <option value={0}>Без оценки</option>
+              {Array.from({ length: 10 }, (_, i) => (
+                <option key={i} value={10 - i}>
+                  {10 - i}
+                </option>
+              ))}
+            </select>
+          </div>
+          {number(
+            manga ? 'chapters' : 'episodes',
+            manga ? 'Прочитано глав' : 'Просмотрено эпизодов',
+            row.current,
+            row.total,
+          )}
+          {manga && number('volumes', 'Прочитано томов', row.volumes)}
+          {number('rewatches', manga ? 'Повторные прочтения' : 'Повторные просмотры', row.repeat)}
+          <div className="b-input text user_rate_text">
+            <label htmlFor="edit-text">Комментарий</label>
+            <textarea
+              id="edit-text"
+              placeholder="Ваши впечатления, заметки или мысли…"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              aria-invalid={length > 8192}
+            />
+            <div
+              className={'user-rate-note-limit ' + (length >= 8192 ? 'error' : 'hint')}
+              role="status"
+            >
+              {length} / 8192
+            </div>
+          </div>
+          <div className="buttons">
+            <button type="button" className="b-js-link cancel" onClick={close}>
+              Отмена
+            </button>
+            <input type="submit" className="b-button" value="Сохранить" disabled={length > 8192} />
+          </div>
+          <button
+            type="button"
+            className="remove bottom"
+            aria-label="Удалить из списка"
+            title="Удалить из списка"
+            onClick={() => save(null)}
+          >
+            Удалить из списка
+          </button>
+        </form>
+      </td>
+    </tr>
+  )
+}
+
 export const List = memo(function List({ manga = false }: { manga?: boolean }) {
+  const [editing, setEditing] = useState<number | null>(null)
+  const [edits, setEdits] = useState<Record<number, EntryFields | null>>({})
   const [closed, setClosed] = useState<number[]>([])
   const [filter, setFilter] = useState('')
   const [sort, setSort] = useState('name')
@@ -188,8 +313,12 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
         current: tab === 2 ? total : tab === 0 ? 0 : Math.ceil(total / 2),
         score: tab === 0 ? 0 : score,
         note: i === 1 ? (manga ? 'Начать с первой главы' : 'Посмотреть зимой') : '',
+        repeat: tab === 5 ? 1 : 0,
+        volumes: 0,
+        ...edits[i + 1],
       }
     })
+    .filter((row) => edits[row.id] !== null)
   const results = rows
     .filter(
       (row) =>
@@ -280,7 +409,7 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                     }}
                   >
                     {labels[tab]}
-                    <span>{count[tab]}</span>
+                    <span>{rows.filter((row) => row.tab === tab).length}</span>
                   </a>
                 ))}
               </div>
@@ -396,40 +525,64 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                             )}
                             <tbody className="entries">
                               {entries.map((row) => (
-                                <tr
-                                  className="user_rate selectable"
-                                  data-target_id={row.id}
-                                  key={row.id}
-                                >
-                                  <td className="index">{row.id}</td>
-                                  <td className="name">
-                                    <a href="#title" data-jump={manga ? 'mangaTitle' : 'title'}>
-                                      <span className="name-ru">{row.name}</span>
-                                    </a>
-                                    {row.id === 3 && <span className="ongoing">онгоинг</span>}
-                                    {row.tab === 5 && (
-                                      <span className="rewatches">
-                                        {manga ? '1 повторное прочтение' : '1 повторный просмотр'}
+                                <Fragment key={row.id}>
+                                  <tr
+                                    className="user_rate selectable editable"
+                                    data-target_id={row.id}
+                                    onClick={(e) => {
+                                      if ((e.target as Element).closest('a')) return
+                                      e.stopPropagation()
+                                      setEditing(editing === row.id ? null : row.id)
+                                    }}
+                                  >
+                                    <td className="index">{row.id}</td>
+                                    <td className="name">
+                                      <a href="#title" data-jump={manga ? 'mangaTitle' : 'title'}>
+                                        <span className="name-ru">{row.name}</span>
+                                      </a>
+                                      {row.id === 3 && <span className="ongoing">онгоинг</span>}
+                                      {row.repeat > 0 && (
+                                        <span className="rewatches">
+                                          {manga ? 'Перечитано' : 'Пересмотрено'} × {row.repeat}
+                                        </span>
+                                      )}
+                                      <div className="rate-text">{row.note}</div>
+                                    </td>
+                                    <td className="num">
+                                      <button
+                                        type="button"
+                                        className="current-value"
+                                        data-field="score"
+                                        aria-expanded={editing === row.id}
+                                        aria-label={'Изменить оценку ' + row.name}
+                                      >
+                                        {row.score || '–'}
+                                      </button>
+                                    </td>
+                                    <td className="num">
+                                      <span className="current-value" data-field={progress}>
+                                        <span>{row.current}</span>
                                       </span>
-                                    )}
-                                    <div className="rate-text">{row.note}</div>
-                                  </td>
-                                  <td className="num">
-                                    <span className="current-value" data-field="score">
-                                      {row.score || '–'}
-                                    </span>
-                                  </td>
-                                  <td className="num">
-                                    <span className="current-value" data-field={progress}>
-                                      <span>{row.current}</span>
-                                    </span>
-                                    <span className="misc-value">
-                                      <span className="b-separator inline"> / </span>
-                                      {row.total}
-                                    </span>
-                                  </td>
-                                  <td className="num">{row.type}</td>
-                                </tr>
+                                      <span className="misc-value">
+                                        <span className="b-separator inline"> / </span>
+                                        {row.total}
+                                      </span>
+                                    </td>
+                                    <td className="num">{row.type}</td>
+                                  </tr>
+                                  {editing === row.id && (
+                                    <RateEditor
+                                      row={row}
+                                      manga={manga}
+                                      labels={labels}
+                                      close={() => setEditing(null)}
+                                      save={(change) => {
+                                        setEdits({ ...edits, [row.id]: change })
+                                        setEditing(null)
+                                      }}
+                                    />
+                                  )}
+                                </Fragment>
                               ))}
                             </tbody>
                           </table>

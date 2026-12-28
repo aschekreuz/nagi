@@ -11,7 +11,7 @@ import { surfaces } from './surfaces.ts'
 export const site = 'https://aschekreuz.github.io/nagi/'
 const baseRules = new Set(settingRules(defaults).filter(Boolean))
 const standardLayout = profileRows(defaults)
-export function assets(read: (name: string) => string) {
+export function assets(read: (name: string) => string, font: (file: string) => string) {
   const common = [
     surfaces(read('core')),
     horizon,
@@ -32,6 +32,7 @@ export function assets(read: (name: string) => string) {
       'totals',
       'library',
       'statistics',
+      'rateEditor',
       'site',
       'recommendations',
       'conversation',
@@ -45,7 +46,14 @@ export function assets(read: (name: string) => string) {
     ...baseRules,
   ]
   return {
-    'theme.css': common.join('\n'),
+    // Shikimori proxies remote font URLs as images. Its stylesheet compiler
+    // accepts base64 application/octet-stream for binary assets.
+    'theme.css': common
+      .join('\n')
+      .replace(
+        /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
+        (_, file) => 'data:application/octet-stream;base64,' + font(file),
+      ),
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),

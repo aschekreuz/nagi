@@ -302,13 +302,6 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         }
       }
       & #scores.horizontal:has(> .line) {
-        &:has(> .line:nth-child(7))
-          .line:nth-child(-n + 5 of .line)
-          .bar-container
-          > .bar[title]
-          > .value::before {
-          color: var(--m-card);
-        }
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
         gap: 0;
@@ -362,6 +355,57 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
           &:hover .value::before {
             box-shadow: inset 0 0 0 1px var(--m-text);
+          }
+        }
+        /* Dense distributions have their own colour key. Keep the ribbon
+           continuous so even a subpixel grade cannot leave a dark notch. */
+        &:has(> .line:nth-child(7)) {
+          --n-ribbon: 16px;
+          --cols: var(--rows);
+          --stride: 43px;
+          display: grid;
+          grid-auto-flow: row;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          grid-auto-rows: var(--stride);
+          padding: calc(var(--n-ribbon) + 10px) 0 0;
+          @container (max-width: 295px) {
+            --cols: round(up, var(--rows) / 2, 1);
+          }
+          & .line {
+            align-items: start;
+            --slot: mod(var(--row) - 1, var(--cols));
+            --level: round(down, (var(--row) - 1) / var(--cols), 1);
+            & .bar-container > .bar[title] > .value::before {
+              content: '';
+              inset: 0 0 auto;
+              border-radius: 0;
+            }
+            &:first-child .bar-container > .bar[title] > .value::before {
+              border-radius: min(6px, 100cqw) 0 0 min(6px, 100cqw);
+            }
+            &:last-child .bar-container > .bar[title] > .value::before {
+              border-radius: 0 min(6px, 100cqw) min(6px, 100cqw) 0;
+            }
+            & .x_label {
+              display: grid;
+              place-items: center;
+              background: var(--tone);
+              color: var(--m-card);
+              width: min(24px, 90%);
+              height: 19px;
+              padding: 0;
+              font: 750 11px/1 var(--font-main);
+              border-radius: 6px;
+            }
+            &:nth-child(n + 6) .x_label {
+              color: var(--m-text);
+            }
+            & .bar-container > .bar[title]::after {
+              inset: calc(var(--n-ribbon) + 33px + var(--level) * var(--stride)) auto auto
+                calc(100% * var(--slot) / var(--cols));
+              width: calc(100% / var(--cols));
+              font-size: clamp(9px, 3.25cqw, 11px);
+            }
           }
         }
         & .line:last-child .bar-container > .bar[title] > .value {
@@ -456,6 +500,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
         }
         & > .line:has([style*='100%']) ~ .line {
+          --after-main: 1;
           --skip: var(--largest);
         }
         & > .line:has([style*='100%']):not(.line:has([style*='100%']) ~ .line) {
@@ -493,7 +538,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
                 inset: calc(var(--n-map-height) / 2) auto auto 13px;
                 translate: 0 -50%;
                 color: var(--m-card);
-                font: 790 clamp(18px, 14cqw, 30px)/1.2 var(--font-main);
+                font: 790 clamp(18px, var(--n-type-scale, 14cqw), 30px)/1.2 var(--font-main);
                 letter-spacing: -0.045em;
               }
             }
@@ -522,53 +567,44 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         &:not(:has(> .line:nth-child(3))) > .line:not(:has([style*='100%'])) {
           --tile-h: var(--n-map-height);
         }
-        /* In a dense map use the tile itself when its caption will fit.
-           The other names occupy two columns under the chart. */
+        /* Preserve one full label and count for every secondary type.
+           The main tile can occur anywhere in the native order. */
         &:has(> .line:nth-child(4)) {
-          min-height: calc(var(--n-map-height) + round(up, (var(--rows) - 1) / 2, 1) * 20px + 4px);
+          --main-w: 46%;
+          --n-type-scale: 19cqw;
+          --n-map-height: max(112px, (var(--rows) - 1) * 28px);
           & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
-            --small: clamp(0, (0.225 - var(--part)) * 10000, 1);
-            --col: mod(var(--slot, 0), 2);
-            --caption: calc(var(--n-map-height) + 16px + round(down, var(--slot, 0) / 2, 1) * 20px);
-            --y: calc(
-              (var(--tile-y) + var(--tile-h) / 2) * (1 - var(--small)) + var(--caption) *
-                var(--small)
-            );
-            --left: calc(
-              (var(--main-w) + 7px) * (1 - var(--small)) + (52% * var(--col) + 11px) * var(--small)
-            );
-            --right: calc((1 - var(--small)) * 7px + var(--small) * (52% - 52% * var(--col)));
-            --tone: color-mix(in srgb, var(--m-alt) 52%, var(--m-card));
-            &:nth-child(odd) {
-              --tone: color-mix(in srgb, var(--m-alt) 39%, var(--m-card));
+            --slot: calc(var(--row) - 1 - var(--after-main, 0));
+            --stride: calc(var(--n-map-height) / (var(--rows) - 1));
+            --mid: calc((var(--slot) + 0.5) * var(--stride) - 3px);
+            --offset: calc(var(--main-w) + 14px);
+            &::before,
+            &::after {
+              content: '';
+              display: block;
+              position: absolute;
+              inset: calc(var(--mid) + 10px) 0 auto var(--offset);
+              border: 0;
+              height: 3px;
+              border-radius: 4px;
+              background: var(--m-line);
+              box-shadow: none;
+            }
+            &::after {
+              right: auto;
+              width: max(3px, (100% - var(--offset)) * var(--part));
+              background: var(--m-alt);
             }
             & .x_label {
-              left: var(--left);
-              top: var(--y);
-              right: calc(var(--right) + 23px);
-              font-size: 10px;
-              font-weight: 600;
-              text-overflow: ellipsis;
-              overflow: hidden;
-
-              color: var(--m-text);
+              inset: var(--mid) 37px auto var(--offset);
+              color: var(--m-muted);
+              font-size: 11px;
+              font-weight: 580;
             }
             & .bar-container > .bar[title]::after {
-              inset: var(--y) var(--right) auto auto;
-              font-size: 10px;
+              inset: var(--mid) 0 auto auto;
               color: var(--m-text);
-            }
-            & .bar-container > .bar[title]::before {
-              position: absolute;
-              display: block;
-              content: '';
-              border-radius: 100%;
-              left: calc(52% * var(--col));
-              top: var(--caption);
-              translate: 0 -50%;
-              height: 6px;
-              width: calc(6px * var(--small));
-              background: var(--tone);
+              font-weight: 680;
             }
           }
         }
@@ -584,12 +620,16 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         @container (min-width:340px) {
           --n-ring: 155px;
         }
+        @container (max-width: 232px) {
+          --n-ring: 94px;
+          --n-legend-gap: 10px;
+        }
         --tone1: color-mix(in srgb, var(--m-positive) 41%, var(--m-card));
         --tone2: color-mix(in srgb, var(--m-positive) 72%, var(--m-card));
         --tone3: color-mix(in srgb, var(--m-positive) 55%, var(--m-text));
         --tone4: color-mix(in srgb, var(--m-positive) 65%, var(--m-card));
         --tone5: color-mix(in srgb, var(--m-positive) 32%, var(--m-card));
-        padding-left: calc(var(--n-ring) + 18px) !important;
+        padding-left: calc(var(--n-ring) + var(--n-legend-gap, 18px)) !important;
         min-height: var(--n-ring);
         & > .line {
           height: 16px;
@@ -612,7 +652,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             &::before {
               --start: calc(1turn * (tan(atan2(100cqw, 100px))));
               --sweep: calc(1turn * (tan(atan2(100cqh, 100px))));
-              --seam: min(1deg, var(--sweep) / 7);
+              --seam: clamp(0deg, (var(--sweep) - 3deg) / 2, 0.9deg);
               display: block;
               content: '';
               position: absolute;
@@ -622,7 +662,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
               height: var(--n-ring);
               border-radius: 50%;
               background: conic-gradient(
-                from calc(var(--start) - 2deg),
+                from var(--start),
                 transparent var(--seam),
                 var(--tone) var(--seam) calc(var(--sweep) - var(--seam)),
                 transparent calc(var(--sweep) - var(--seam))
@@ -639,7 +679,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           & .x_label {
             color: var(--m-text);
             font-weight: 730;
-            text-shadow: calc(-0.5 * var(--n-ring) - 50px)
+            text-shadow: calc(-0.5 * var(--n-ring) - 32px - var(--n-legend-gap, 18px))
               calc((var(--rows) + 1 - 2 * var(--row)) * 11px + 14px) 0 var(--m-muted);
           }
           & .value::after {

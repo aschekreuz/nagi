@@ -1,13 +1,15 @@
 import { chromium, firefox, webkit } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { site } from '../src/theme/publish.ts'
 
-// Reproduce the rewriting observed in Shikimori's saved #custom_css, not
-// the offline editor (which embeds every font directly into its iframe).
+// Reproduce the binary MIME whitelist in Shikimori's stylesheet compiler.
+// No network font mocks: remote fonts are sent through an image proxy.
 const published = readFileSync('dist/theme.css', 'utf8')
   .replaceAll('<', '')
-  .replaceAll(/data:(?!image\/[^,]+;base64,)/g, '')
+  .replaceAll(
+    /data:(?!(?:image\/(?:svg\+xml|png|gif|jpe?g)|application\/octet-stream);base64,)/g,
+    '',
+  )
 
 const line = (label, title, dimension) =>
   `<div class="line"><div class="x_label">${label}</div><div class="bar-container">
@@ -63,12 +65,6 @@ async function check(engine, executablePath) {
         return route.fulfill({
           contentType: 'text/html',
           body: '<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>.stat-categories:before,.stat-categories:after{content:"";display:table}</style></head><body><main class="l-page"></main></body></html>',
-        })
-      if (['nagi-axis.woff', 'nagi-total.woff'].some((file) => url === site + file))
-        return route.fulfill({
-          body: readFileSync('dist/' + url.slice(site.length)),
-          contentType: 'font/woff',
-          headers: { 'Access-Control-Allow-Origin': '*' },
         })
       return route.abort()
     })
@@ -140,10 +136,50 @@ async function check(engine, executablePath) {
             (el) => parseFloat(getComputedStyle(el, '::after').width) / el.parentNode.clientWidth,
           ),
         )
+      const adjusted = counts.map((n) => Math.max(n, 0.008 * 908))
+      const total = adjusted.reduce((a, b) => a + b, 0)
       assert.ok(
-        shares.every((share, i) => Math.abs(share - counts[i] / 908) < 0.001),
+        shares.every((share, i) => Math.abs(share - adjusted[i] / total) < 0.001),
         JSON.stringify(shares),
       )
+      assert.ok(Math.abs(shares.reduce((a, b) => a + b, 0) - 1) < 0.001)
+      // A tiny status must paint, but an empty one must consume no space.
+      await page
+        .locator('.mylist a')
+        .nth(2)
+        .locator('span')
+        .evaluate((e) => {
+          e.textContent = '0'
+        })
+      assert.equal(
+        await page
+          .locator('.mylist a')
+          .nth(2)
+          .evaluate((e) => parseFloat(getComputedStyle(e, '::after').width)),
+        0,
+      )
+      // Each small type gets a complete line, even with a dominant category.
+      for (const width of [355, 270]) {
+        const rail = page.locator('.l-menu')
+        await rail.evaluate((e, w) => {
+          e.style.width = w + 'px'
+        }, width)
+        const labels = await page
+          .locator('#types .x_label')
+          .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()))
+        assert.ok(
+          labels
+            .slice(1)
+            .every(
+              (r, i) => r.width > 0 && r.x >= labels[0].right && (!i || r.top >= labels[i].bottom),
+            ),
+        )
+        const grades = await page
+          .locator('#scores .x_label')
+          .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()))
+        assert.equal(new Set(grades.map((r) => Math.round(r.top))).size, width === 355 ? 1 : 2)
+        assert.ok(grades.every((r) => r.width > 15 && r.height >= 18))
+      }
       const categories = await page
         .locator('.category')
         .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()))

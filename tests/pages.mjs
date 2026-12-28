@@ -333,6 +333,47 @@ try {
         assert.equal(await frame.locator('.list-groups header').count(), 0)
         await frame.getByLabel('Очистить поиск').click()
         assert.equal(await frame.locator('.list-groups header').count(), 6)
+        const edit = frame.getByRole('button', { name: 'Изменить оценку Тайтл 01' })
+        await edit.click()
+        const editor = frame.locator('.edit-form .rate-edit')
+        const stable = await editor.evaluate((form) => {
+          const row = form.closest('tr')
+          const size = () => [
+            form.offsetHeight,
+            form.clientWidth,
+            form.scrollWidth,
+            row.nextElementSibling?.getBoundingClientRect().y,
+          ]
+          const initial = size()
+          form.style.height = '0px'
+          form.style.paddingTop = '0px'
+          form.classList.add('animated-expand')
+          const expanded = size()
+          form.classList.replace('animated-expand', 'animated-collapse')
+          const hidden = row.offsetHeight
+          form.classList.remove('animated-collapse')
+          form.removeAttribute('style')
+          return { initial, expanded, hidden }
+        })
+        assert.deepEqual(stable.initial, stable.expanded)
+        assert.equal(stable.hidden, 0)
+        assert.ok(stable.initial[2] <= stable.initial[1] + 1)
+        await editor.locator('textarea').fill('Тест 🌸')
+        assert.equal(await editor.locator('.user-rate-note-limit').textContent(), '6 / 8192')
+        assert.ok((await editor.locator('textarea').boundingBox()).height >= 80)
+        await editor.locator('.cancel').click()
+        assert.equal(await editor.count(), 0)
+        await edit.click()
+        const editorWidth = await editor.evaluate((e) => e.clientWidth)
+        await editor.click({ position: { x: editorWidth - 23, y: 23 } })
+        assert.equal(await editor.count(), 0)
+        await edit.click()
+        await editor.locator('.user_rate_score select').selectOption('9')
+        await editor.locator('[type=submit]').click()
+        assert.equal(await edit.textContent(), '9')
+        await edit.click()
+        await editor.locator('.user_rate_score select').selectOption('0')
+        await editor.locator('[type=submit]').click()
         if (width === 320) {
           const rail = frame.locator('.menu-toggler .toggler')
           await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 600))

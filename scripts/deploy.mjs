@@ -6,7 +6,10 @@ import { revision } from '../src/theme/release.ts'
 import { refresh } from './refresh.mjs'
 
 const git = (args, input) => execFileSync('git', args, { input, encoding: 'utf8' }).trim()
-const styles = assets((name) => readFileSync('src/theme/' + name + '.css', 'utf8'))
+const styles = assets(
+  (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+  (file) => readFileSync('public/' + file).toString('base64'),
+)
 const files = [
   'index.html',
   '.nojekyll',
@@ -72,6 +75,7 @@ const links = await refresh(
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.13.1',
       file + '?v=2.13.0',
       file + '?v=2.12.0',
       file + '?v=2.11.0',

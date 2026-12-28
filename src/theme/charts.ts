@@ -30,14 +30,6 @@ const grades = bins.map((i) => {
   const tests = bins.map((g) => `clamp(0,var(--rank${g}) - ${i - 1},1)`)
   return `--n-grade${i}:calc(${sum(tests)});`
 })
-// On dense maps, only the small tiles need an external caption. Compute
-// their slots in source order so the full labels remain the site's own text.
-const captions = bins.slice(1).map((i) => {
-  const prior = bins
-    .slice(0, i - 1)
-    .map((j) => `clamp(0,(.225 - tan(atan2(${amount(j)}, var(--rest)))) * 10000,1)`)
-  return `&>.line:nth-child(${i}){--slot:calc(${sum(prior)})}`
-})
 const weighted = sum(bins.map((i) => `${amount(i)} * var(--n-grade${i})`))
 export const charts = `
 body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
@@ -45,7 +37,6 @@ body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   --largest:max(${bins.map(amount).join(',')});
   ${rows.join('')}
 }
-body#user_rates_index .mini-charts #types { ${captions.join('')} }
 body#user_rates_index .mini-charts #scores {
   ${present.join('')}
   ${grades.join('')}

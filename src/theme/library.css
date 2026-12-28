@@ -308,20 +308,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 35%, transparent);
         }
       }
-      /* Always keep the track, including on platforms without anchor sizing. */
-      &::after {
-        content: '';
-        position: absolute;
-        inset: auto 0 0;
-        height: 4px;
-        border-radius: 4px;
-        pointer-events: none;
-        background: var(--m-line);
-      }
       @supports not (width: anchor-size(--n-count1 width, 0px)) {
-        &::after {
-          content: none;
-        }
         & > a[data-id] {
           border-bottom: 3px solid var(--label);
         }
@@ -332,30 +319,42 @@ body#user_rates_index.p-user_rates-index .l-page {
            subset encodes each total in the span's trailing advance. */
         --base: calc(4 * var(--n-count-size));
         --step: calc(var(--n-count-size) / 250);
-        --s1: max(
+        --raw1: max(
           0px,
           round(nearest, anchor-size(--n-count1 width, var(--base)) - var(--base), var(--step))
         );
-        --s2: max(
+        --raw2: max(
           0px,
           round(nearest, anchor-size(--n-count2 width, var(--base)) - var(--base), var(--step))
         );
-        --s3: max(
+        --raw3: max(
           0px,
           round(nearest, anchor-size(--n-count3 width, var(--base)) - var(--base), var(--step))
         );
-        --s4: max(
+        --raw4: max(
           0px,
           round(nearest, anchor-size(--n-count4 width, var(--base)) - var(--base), var(--step))
         );
-        --s5: max(
+        --raw5: max(
           0px,
           round(nearest, anchor-size(--n-count5 width, var(--base)) - var(--base), var(--step))
         );
-        --s6: max(
+        --raw6: max(
           0px,
           round(nearest, anchor-size(--n-count6 width, var(--base)) - var(--base), var(--step))
         );
+        /* Keep one-title groups visible without allocating a segment to
+           empty categories. Above this minimum the ratios stay proportional. */
+        --floor: calc(
+          0.008 *
+            (var(--raw1) + var(--raw2) + var(--raw3) + var(--raw4) + var(--raw5) + var(--raw6))
+        );
+        --s1: max(var(--raw1), min(var(--floor), var(--raw1) * 10000));
+        --s2: max(var(--raw2), min(var(--floor), var(--raw2) * 10000));
+        --s3: max(var(--raw3), min(var(--floor), var(--raw3) * 10000));
+        --s4: max(var(--raw4), min(var(--floor), var(--raw4) * 10000));
+        --s5: max(var(--raw5), min(var(--floor), var(--raw5) * 10000));
+        --s6: max(var(--raw6), min(var(--floor), var(--raw6) * 10000));
         --all: max(0.01px, var(--s1) + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6));
         & > a[data-id] {
           &:nth-child(1) {
@@ -410,7 +409,7 @@ body#user_rates_index.p-user_rates-index .l-page {
             border: 0;
             background: var(--label);
             border-radius: 4px;
-            box-shadow: inset -1px 0 var(--m-page);
+            box-shadow: inset -1.5px 0 var(--m-page);
             pointer-events: none;
           }
         }

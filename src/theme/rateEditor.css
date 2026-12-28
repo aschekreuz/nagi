@@ -1,0 +1,411 @@
+/* Shikimori inserts an inline editor in the table, then writes a measured
+   height and padding twice. Keep it in its final geometry from frame one.
+   Remove the whole row from layout as soon as closing starts. */
+body#user_rates_index .list-lines tr.editable button.current-value {
+  cursor: pointer;
+}
+body#user_rates_index .list-lines tr.edit-form {
+  overflow-anchor: none;
+  &:has(> td > form:is(.animated-collapse, .hidden, [hidden])) {
+    display: none !important;
+  }
+  & > td {
+    text-align: left;
+    vertical-align: top;
+  }
+  & > td > form.rate-edit {
+    position: relative;
+    height: auto !important;
+    transform: none;
+    margin: 4px 0 10px !important;
+    padding: var(--edit-pad) !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+    overflow-anchor: none;
+  }
+}
+body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended) {
+  width: min(670px, 100%);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  background: var(--m-card);
+  border-radius: var(--pg-card-radius);
+  overscroll-behavior: contain;
+  & .b-user_rate-extended {
+    margin: 0;
+    & > .subheadline {
+      font: 650 14px/1.4 var(--font-main);
+      margin: 0;
+      padding: 13px 18px;
+      overflow-wrap: anywhere;
+      background: transparent;
+      border: 0;
+    }
+    & > .cc,
+    & > .cc > .c-column:first-child {
+      margin: 0 !important;
+    }
+    & form.rate-edit {
+      position: relative;
+      padding: var(--edit-pad);
+      margin: 0;
+    }
+  }
+}
+
+/* The same fields occur on an entry page and in both library views. Keep
+   the site's inputs, native validation, cancellation and delete handlers. */
+body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
+  :is(.list-lines tr.edit-form, .b-user_rate-extended, .b-db_entry .c-image .b-user_rate)
+  form.rate-edit:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
+  --edit-pad: clamp(13px, 1.5vw, 18px);
+  --edit-edge: color-mix(in srgb, var(--m-text) 21%, var(--m-card));
+  --edit-bg: color-mix(in srgb, var(--m-text) 3%, var(--m-card));
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    'head head head head head head'
+    'status status status status status status'
+    'score score score episodes episodes episodes'
+    'repeat repeat repeat repeat repeat repeat'
+    'note note note note note note'
+    'divider divider divider divider divider divider'
+    'remove remove actions actions actions actions';
+  &:has(> .user_rate_volumes) {
+    grid-template-areas:
+      'head head head head head head'
+      'status status status status status status'
+      'score score chapters chapters volumes volumes'
+      'repeat repeat repeat repeat repeat repeat'
+      'note note note note note note'
+      'divider divider divider divider divider divider'
+      'remove remove actions actions actions actions';
+  }
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 15px 12px;
+  align-items: end;
+  background: var(--edit-bg);
+  border: 1px solid var(--m-line);
+  border-radius: min(15px, var(--pg-card-radius));
+  color: var(--m-text);
+  text-align: start;
+  font: 550 14px/1.4 var(--font-main);
+  &::before {
+    content: 'Редактирование записи';
+    display: block;
+    grid-area: head;
+    padding: 0 28px 2px 0;
+    margin: 0;
+    border: 0;
+    color: var(--m-text);
+    font: 740 17px/1.4 var(--font-main);
+    letter-spacing: -0.025em;
+  }
+  &::after {
+    content: '';
+    display: block;
+    grid-area: divider;
+    position: static;
+    height: 1px;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    background: var(--m-line);
+  }
+  & > .user_rate_status {
+    grid-area: status;
+  }
+  & > .user_rate_score {
+    grid-area: score;
+  }
+  & > .user_rate_episodes {
+    grid-area: episodes;
+  }
+  & > .user_rate_chapters {
+    grid-area: chapters;
+  }
+  & > .user_rate_volumes {
+    grid-area: volumes;
+  }
+  & > .user_rate_rewatches {
+    grid-area: repeat;
+  }
+  & > .user_rate_text {
+    grid-area: note;
+  }
+  & > .b-input {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    gap: 6px;
+    & > label {
+      display: block;
+      margin: 0;
+      padding: 0;
+      color: var(--m-muted);
+      font: 580 13px/1.35 var(--font-main);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    & :where(select, input[type='number'], textarea) {
+      display: block;
+      box-sizing: border-box;
+      height: 40px;
+      min-height: 40px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      font: 560 14px/1.4 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      padding: 8px 12px;
+      color: var(--m-text);
+      border-radius: 8px;
+      border: 1px solid var(--edit-edge);
+      background: transparent;
+      box-shadow: none;
+      &:focus {
+        outline: 2px solid var(--m-accent);
+        outline-offset: -2px;
+      }
+    }
+    & input[type='number'] {
+      appearance: auto;
+      text-align: center;
+      background: color-mix(in srgb, var(--m-page) 70%, var(--m-card));
+      &::-webkit-inner-spin-button {
+        opacity: 1;
+        cursor: pointer;
+      }
+    }
+    &:has(> select) {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        background: var(--m-muted);
+        mask: var(--pg-i-chevron-down) center/contain no-repeat;
+      }
+      & > select {
+        appearance: none;
+        padding-right: 34px;
+      }
+    }
+    & select {
+      cursor: pointer;
+      text-overflow: ellipsis;
+      & option {
+        color: var(--m-text);
+        background: var(--m-card);
+      }
+    }
+    & textarea {
+      min-height: 84px;
+      height: 84px;
+      padding: 10px 12px;
+      resize: vertical;
+      &::placeholder {
+        color: var(--m-muted);
+      }
+    }
+    & .user-rate-note-limit {
+      margin: 0;
+      text-align: right;
+      font: 520 11px/1.4 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      color: var(--m-muted);
+      &.error {
+        color: var(--m-alert);
+      }
+    }
+  }
+  & > .b-input.user_rate_rewatches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, 16%);
+    align-items: center;
+    gap: 12px;
+    & input {
+      padding-inline: 7px;
+      height: 36px;
+      min-height: 36px;
+    }
+  }
+  & > .buttons {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    width: auto;
+    position: static;
+    &::after,
+    &::before {
+      content: none;
+    }
+    & > :where(input[type='submit'], button[type='submit'], .b-button, .cancel) {
+      position: static;
+      box-sizing: border-box;
+      height: 40px;
+      min-height: 40px;
+      min-width: 0;
+      max-width: 100%;
+      width: auto;
+      padding: 0 16px;
+      margin: 0 !important;
+      font: 730 14px/1.3 var(--font-main);
+      border: 0;
+      border-radius: 8px;
+      box-shadow: none;
+      cursor: pointer;
+      color: var(--m-on);
+      background: var(--m-accent);
+      text-decoration: none;
+      &:hover {
+        background: var(--m-hover);
+      }
+    }
+    & > .cancel {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 570;
+      background: none;
+      color: var(--m-muted);
+      padding: 0 8px;
+      overflow: visible;
+      &:hover {
+        background: transparent;
+        color: var(--m-text);
+      }
+      /* Both hit areas belong to the same native cancel control. */
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        top: calc(var(--edit-pad) - 5px);
+        right: calc(var(--edit-pad) - 7px);
+        width: 32px;
+        height: 32px;
+        background: currentColor;
+        mask: var(--pg-i-close) center/16px 16px no-repeat;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+    }
+  }
+  & > .remove.bottom,
+  & > .delete-button.top:not(.hidden, [hidden]) {
+    grid-area: remove;
+    align-self: center;
+    justify-self: start;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+  & > .remove.bottom,
+  & > .delete-button.top > a.remove {
+    display: inline-flex;
+    gap: 0;
+    align-items: center;
+    justify-content: start;
+    min-height: 36px;
+    padding: 0;
+    color: color-mix(in srgb, var(--m-alert) 75%, var(--m-text));
+    background: none;
+    border: none;
+    font-size: 0;
+    text-decoration: none;
+    cursor: pointer;
+    &::before {
+      content: '';
+      width: 15px;
+      height: 15px;
+      flex: none;
+      background: currentColor;
+      mask: var(--pg-i-trash) center/contain no-repeat;
+    }
+    &::after {
+      content: 'Удалить';
+      margin-inline-start: 5px;
+      font: 560 13px/1.4 var(--font-main);
+    }
+    &:hover {
+      color: var(--m-alert);
+    }
+  }
+  & > .delete-button.top:not(.hidden, [hidden]) ~ .remove.bottom {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    gap: 12px 9px;
+    & > .b-input :is(select, input[type='number'], textarea) {
+      font-size: 16px;
+    }
+    & > .buttons {
+      gap: 4px;
+    }
+    & > .buttons > :is(input[type='submit'], button[type='submit'], .b-button) {
+      padding-inline: 11px;
+      font-size: 13px;
+    }
+    & > .buttons > .cancel {
+      padding-inline: 5px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 480px) {
+    &::before {
+      font-size: 15px;
+    }
+    & > .b-input > label {
+      font-size: 12px;
+    }
+    &:has(> .user_rate_volumes) {
+      grid-template-areas:
+        'head head head head head head'
+        'status status status status status status'
+        'score score score score score score'
+        'chapters chapters chapters volumes volumes volumes'
+        'repeat repeat repeat repeat repeat repeat'
+        'note note note note note note'
+        'divider divider divider divider divider divider'
+        'remove remove actions actions actions actions';
+    }
+  }
+  @media (max-width: 370px) {
+    & > .buttons {
+      grid-column: 2 / -1;
+    }
+    & > .remove.bottom,
+    & > .delete-button.top:not(.hidden, [hidden]) {
+      grid-column: 1 / 2;
+    }
+    & > .remove.bottom::after,
+    & > .delete-button.top > a.remove::after {
+      content: none !important;
+    }
+    & > .remove.bottom,
+    & > .delete-button.top > a.remove {
+      width: 34px;
+      justify-content: center;
+    }
+  }
+}
