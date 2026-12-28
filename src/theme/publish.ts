@@ -1,7 +1,7 @@
 import { charts } from './charts.ts'
 import { release } from './release.ts'
-import { horizon } from './horizon.ts'
-import { inkLandscape } from './sumi.ts'
+import { landscapes } from './landscapes.ts'
+import { swipeMarks } from './swipeMarks.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -15,7 +15,8 @@ const standardLayout = profileRows(defaults)
 export function assets(read: (name: string) => string, font: (file: string) => string) {
   const common = [
     surfaces(read('core')),
-    horizon,
+    landscapes,
+    swipeMarks,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
       'design',
@@ -23,6 +24,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
       'home',
       'sections',
       'profile',
+      'history',
       'community',
       'clubs',
       'forum',
@@ -58,7 +60,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
-    'sumi.css': inkLandscape + read('sumi'),
+    'sumi.css': read('sumi'),
     // Old linked exports still import these URLs. The base now separates both pairs.
     'split.css': '/* Included in theme.css */',
     'swipe.css': '/* Included in theme.css */',

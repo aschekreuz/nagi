@@ -105,6 +105,56 @@ try {
     assert.equal(await f.locator(sel + ':visible').count(), count)
   await assertCap('.cc-friends>.b-user', 6)
   await assertCap('.b-clubs>.b-club', 4)
+  for (const [selector, limit] of [
+    ['.cc-friends', 6],
+    ['.b-clubs', 4],
+  ]) {
+    const rows = await contacts.locator(selector).evaluate((el, limit) => {
+      const result = []
+      const items = Array.from(el.children)
+      for (let count = limit; count > 0; count--) {
+        el.replaceChildren(...items.slice(0, count))
+        const lines = new Map()
+        for (const node of el.children) {
+          const r = node.getBoundingClientRect()
+          const line = lines.get(r.y) || []
+          line.push(r)
+          lines.set(r.y, line)
+        }
+        const { x, width } = el.getBoundingClientRect()
+        result.push(
+          [...lines.values()].map((line) => ({
+            centered: Math.abs(line[0].left + line.at(-1).right - 2 * x - width) < 2,
+            count: line.length,
+          })),
+        )
+      }
+      el.replaceChildren(...items)
+      return result.reverse()
+    }, limit)
+    assert.ok(rows.flat().every((r) => r.centered))
+    const expected =
+      limit === 6 ? [[1], [2], [3], [2, 2], [3, 2], [3, 3]] : [[1], [2], [2, 1], [2, 2]]
+    assert.deepEqual(
+      rows.map((line) => line.map((item) => item.count)),
+      expected,
+    )
+  }
+  const timeline = await f.locator('.c-history .entry').evaluateAll((items) =>
+    items.map((el) => {
+      const line = getComputedStyle(el, '::after')
+      return [
+        line.content !== 'none' && parseFloat(line.height) > 40,
+        el.querySelector('time').getBoundingClientRect().y <
+          el.querySelector('.title').getBoundingClientRect().y,
+      ]
+    }),
+  )
+  assert.deepEqual(timeline, [
+    [true, true],
+    [true, true],
+    [false, true],
+  ])
   const left = await contacts.locator('.c-column:has(.cc-friends)').boundingBox()
   const right = await contacts.locator('.c-column:has(.b-clubs)').boundingBox()
   assert.ok(left.x + left.width <= right.x && Math.abs(left.y - right.y) < 2)

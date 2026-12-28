@@ -480,6 +480,12 @@ export const List = memo(function List({ manga = false }: { manga?: boolean }) {
                           </button>
                         </div>
                         <div className="subheadline m5">{labels[tab]}</div>
+                        <div
+                          className="collapsed tiny"
+                          style={{ display: collapsed ? 'block' : 'none' }}
+                        >
+                          ...
+                        </div>
                       </header>
                       {!collapsed &&
                         (posters ? (

@@ -31,27 +31,65 @@
         scroll-snap-stop: always;
       }
     }
-    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
-    & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column {
-      --mark-left: var(--m-accent);
-      --mark-right: var(--m-line);
-      &:is(.manga, :has(> .b-clubs)) {
-        --mark-left: var(--m-line);
-        --mark-right: var(--m-accent);
+    & .profile-content .cc-2 > .c-left:has(> .lifetime):has(> .activity) {
+      &::after {
+        content: none !important;
+        display: none;
       }
-      padding-bottom: var(--n-foot, 23px) !important;
-      background-image: var(
-        --n-pager,
-        linear-gradient(
-          to right,
-          var(--mark-left) 0 16px,
-          transparent 16px 20px,
-          var(--mark-right) 20px
-        )
-      );
-      background-size: 36px 3px;
-      background-position: center bottom 10px;
-      background-repeat: no-repeat;
+      & > :is(.lifetime, .activity) .title {
+        padding-inline-end: 0;
+      }
+    }
+    /* A mirrored pair of shorelines frames the destination on each slide.
+       The next mark travels with the content, without a scroll listener. */
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
+    & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column,
+    &
+      .profile-content
+      .cc-2
+      > .c-left:has(> .lifetime):has(> .activity)
+      > :is(.lifetime, .activity) {
+      position: relative;
+      padding-bottom: var(--n-foot, 34px) !important;
+      &.anime {
+        --n-destination: 'Манга';
+      }
+      &.manga {
+        --n-destination: 'Аниме';
+      }
+      &:has(> .cc-friends) {
+        --n-destination: 'Клубы';
+      }
+      &:has(> .b-clubs) {
+        --n-destination: 'Друзья';
+      }
+      &.lifetime {
+        --n-destination: 'Активность';
+      }
+      &.activity {
+        --n-destination: 'Время';
+      }
+      &:is(.activity, .manga, :has(> .b-clubs)) {
+        --n-route: var(--pg-bg-route-back);
+      }
+      &::after {
+        content: var(--n-pager, var(--n-destination)) !important;
+        display: grid !important;
+        place-items: center;
+        position: absolute;
+        inset: auto 0 6px;
+        margin: auto;
+        padding: 0;
+        border: 0;
+        width: min(236px, 92%);
+        height: 22px;
+        font: 650 11px/1 var(--font-main);
+        color: var(--m-muted);
+        text-transform: none;
+        letter-spacing: 0.01em;
+        pointer-events: none;
+        background: var(--n-route, var(--pg-bg-route)) center / 100% 100% no-repeat;
+      }
     }
   }
 }

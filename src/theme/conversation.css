@@ -162,7 +162,7 @@ body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
     }
   }
 }
-body .l-page .b-comments > .b-comment:not(.tooltipped, .aside-expanded) {
+body .l-page .b-comments > .b-comment:not(.tooltipped) {
   box-sizing: border-box;
   position: relative;
   min-width: 0;
@@ -357,5 +357,136 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
     > .menu-icon.search.mobile {
     opacity: var(--n-writing-search, 0);
     pointer-events: var(--n-writing-target, none);
+  }
+}
+
+/* Shikimori owns aside-expanded, the action list and its permissions.
+   The expanded controls take space inside the comment's scroll area. */
+@media (max-width: 1023px) {
+  body .l-page .b-comment:not(.tooltipped) > .inner:not(.is-editing, .is-moderating) {
+    & > .item-mobile {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      inset: -3px 0 auto auto !important;
+      background: transparent;
+      color: var(--m-muted) !important;
+      cursor: pointer;
+      touch-action: manipulation;
+      &::before {
+        content: '';
+        display: block;
+        width: 21px;
+        height: 21px;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        background: currentColor;
+        mask: var(--pg-i-more) center / contain no-repeat;
+      }
+      &::after {
+        content: none;
+      }
+      &:is(:active, :focus-visible, .selected) {
+        color: var(--m-accent) !important;
+        background: var(--n-tint);
+      }
+    }
+    & > .item-quote-mobile {
+      right: 48px;
+    }
+    &:has(> .item-mobile) > header {
+      min-height: 40px;
+      padding-inline-end: 47px;
+    }
+    &:has(> .item-quote-mobile) > header {
+      padding-inline-end: 89px;
+    }
+  }
+  body
+    .l-page
+    .b-comment.aside-expanded:not(.tooltipped)
+    > .inner:not(.is-editing, .is-moderating) {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    transition: none;
+    & > header {
+      order: -2;
+    }
+    & > .item-mobile::before {
+      mask-image: var(--pg-i-close);
+    }
+    & > aside.buttons:not(.hidden, [hidden]) {
+      order: -1;
+      position: static !important;
+      width: 100% !important;
+      margin: 9px 0 2px !important;
+      max-height: none;
+      overflow: visible;
+      background: var(--m-raised);
+      border-radius: min(16px, var(--m-radius));
+      box-shadow: none;
+      border: 0;
+      padding: 5px;
+      & > :is(.main-controls, .moderation-controls, .delete-controls) {
+        column-count: auto;
+        overflow: hidden;
+        &.hidden,
+        &[hidden] {
+          display: none;
+        }
+      }
+      & :is(a, span)[data-text] {
+        width: calc(50% - 4px) !important;
+        max-width: none;
+        min-height: 44px;
+        height: auto;
+        margin: 2px !important;
+        padding: 8px 6px 8px 29px;
+        align-content: center;
+        border-radius: min(11px, var(--m-radius));
+        background: var(--m-card);
+        color: var(--m-text) !important;
+        &::before {
+          left: 8px;
+        }
+        &::after {
+          inset: auto;
+          transform: none;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          font: 650 12px/1.25 var(--font-main);
+        }
+        &.item-reply {
+          background: var(--n-tint);
+          color: var(--m-accent) !important;
+        }
+        &.item-delete {
+          color: var(--m-alert) !important;
+        }
+        &.item-cancel {
+          clear: both;
+          width: calc(100% - 4px) !important;
+          padding-inline: 6px;
+          background: transparent;
+          color: var(--m-muted) !important;
+          &::before {
+            content: none;
+          }
+          &::after {
+            text-align: center;
+          }
+        }
+        &:is(:active, :focus-visible) {
+          background: var(--m-text);
+          color: var(--m-card) !important;
+        }
+        @media (max-width: 375px) {
+          width: calc(100% - 4px) !important;
+        }
+      }
+    }
   }
 }

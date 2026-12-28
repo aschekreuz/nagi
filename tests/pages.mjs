@@ -333,6 +333,12 @@ try {
         assert.equal(await frame.locator('.list-groups header').count(), 0)
         await frame.getByLabel('Очистить поиск').click()
         assert.equal(await frame.locator('.list-groups header').count(), 6)
+        const section = frame.locator('.list-groups > header').first()
+        const collapse = section.locator('button.action')
+        await collapse.click()
+        assert.equal(await collapse.getAttribute('aria-expanded'), 'false')
+        assert.equal(await section.locator('.collapsed.tiny').isVisible(), false)
+        await collapse.click()
         const edit = frame.getByRole('button', { name: 'Изменить оценку Тайтл 01' })
         await edit.click()
         const editor = frame.locator('.edit-form .rate-edit')
@@ -381,6 +387,15 @@ try {
           assert.ok(
             await rail.evaluate((el) => el.getBoundingClientRect().top >= 0),
             'filters scrolled out',
+          )
+          assert.ok(
+            await frame
+              .locator('.l-content > .subheadline')
+              .evaluate(
+                (el) =>
+                  !['sticky', 'fixed'].includes(getComputedStyle(el).position) &&
+                  el.getBoundingClientRect().bottom < 0,
+              ),
           )
           await rail.evaluate((el) => el.ownerDocument.defaultView.scrollTo(0, 0))
           await page.waitForTimeout(300)

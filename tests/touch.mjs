@@ -33,7 +33,7 @@ try {
   const boxes = await f.locator('body').evaluate((el) =>
     ['.c-brief', '.cc-2>.c-left', '.c-info'].map((sel) => {
       const item = el.querySelector(sel)
-      const hint = getComputedStyle(item, '::after')
+      const hint = getComputedStyle(item.querySelector('.lifetime') || item, '::after')
       return [
         item.offsetHeight,
         item.getBoundingClientRect().top,
@@ -85,6 +85,25 @@ try {
       assert.ok(direction === 1 ? Math.abs(pos[0] - pos[1]) < 2 : pos[0] === 0)
     }
   }
+  const actions = f.locator('.b-comment .item-mobile').last()
+  await actions.tap()
+  const inline = f.locator('.b-comment.aside-expanded aside.buttons')
+  assert.ok(
+    await inline.evaluate((e) => {
+      const bounds = e.getBoundingClientRect()
+      const content = e.parentElement.querySelector('.body').getBoundingClientRect()
+      return (
+        getComputedStyle(e).position === 'static' &&
+        bounds.bottom <= content.top + 1 &&
+        bounds.width > 240
+      )
+    }),
+  )
+  await inline.locator('.item-cancel').tap()
+  assert.equal(await inline.count(), 0)
+  await actions.tap()
+  await actions.tap()
+  assert.equal(await inline.count(), 0)
   await f.locator('.c-brief').evaluate((e) => e.ownerDocument.defaultView.scrollTo(0, 0))
   await page.waitForTimeout(320)
   await page.locator('.arrange').tap()

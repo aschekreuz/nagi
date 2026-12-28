@@ -62,6 +62,7 @@ export const options = {
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
+  landscape: ['По основе', 'Тории', 'Фудзи', 'Маяк', 'Ночной город'],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
 } as const
 export type Settings = Record<Color, string> &
@@ -255,6 +256,7 @@ export function fromSeed(seed: string, light: boolean) {
 const author = {
   searchMode: 'Сбоку',
   base: 'Классика',
+  landscape: 'По основе',
   menuLabels: 'Подложка',
   feedHeight: 820,
   height: 208,
@@ -386,6 +388,7 @@ export function parseSettings(raw: string): Settings {
     'avatarFrame',
     'gradientEnabled',
     'horizon',
+    'landscape',
     'coverTone',
     'activityMode',
     'clubMode',

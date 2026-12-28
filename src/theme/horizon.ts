@@ -57,4 +57,4 @@ ${pines.map(([x, y, k]) => `<use href="#pine" transform="translate(${x} ${y}) sc
 <use href="#bird" transform="translate(446 41) scale(.55)"/>
 </svg>`
 // Kept in the shared stylesheet. No remote asset request or per-user SVG.
-export const horizon = ':root{--n-horizon:url("data:image/svg+xml;base64,' + btoa(stencil) + '")}'
+export const torii = stencil

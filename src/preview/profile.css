@@ -593,3 +593,9 @@ body[data-editing] [data-pointed='open'] {
     }
   }
 }
+
+@media (min-width: 1024px) {
+  .demo-root .b-comment > .inner > :is(.item-mobile, aside.buttons) {
+    display: none !important;
+  }
+}

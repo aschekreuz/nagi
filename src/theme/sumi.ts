@@ -40,5 +40,4 @@ const landscape = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240"
 </g>
 <path d="M407 194q29 3 48-1l-8 5h-33zm18-1 2-27 1 27zm4-25q16 15 14 22l-14 2zm-5 5-2 18h-12z"/>
 </svg>`
-export const inkLandscape =
-  ':root{--n-horizon:url("data:image/svg+xml;base64,' + btoa(landscape) + '")}'
+export const fuji = landscape

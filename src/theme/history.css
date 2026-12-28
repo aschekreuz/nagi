@@ -1,0 +1,134 @@
+/* The site nests the poster and title in .image-name. Flatten only that
+   wrapper so the title, action and date share a single, shrinkable column. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-history {
+  container: history / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  & > .subheadline {
+    flex: none;
+    /* Shikimori adds .m13 with an important bottom margin. */
+    margin: 0 !important;
+    padding: 0 0 8px;
+  }
+  & > div:has(> .entry) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(var(--n-event-size, 72px), 1fr);
+    flex: 1;
+    min-width: 0;
+    & > .entry {
+      position: relative;
+      display: grid;
+      align-items: center;
+      min-width: 0;
+      width: auto;
+      margin: 0;
+      padding: 0 0 0 var(--n-event-indent, 0px);
+      border: 0;
+      & + .entry {
+        box-shadow: inset 0 1px var(--n-event-divider, transparent);
+      }
+      &::before,
+      &::after {
+        content: var(--n-event-bullet, none);
+        display: block;
+        position: absolute;
+        pointer-events: none;
+        clear: none;
+        inset: calc(50% - 22px) auto auto 3px;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        background: var(--m-accent);
+        box-shadow: 0 0 0 4px var(--n-tint);
+      }
+      &::after {
+        top: calc(50% - 8px);
+        left: 6px;
+        width: 1px;
+        height: calc(100% - 21px);
+        border-radius: 1px;
+        background: color-mix(in srgb, var(--m-accent) 18%, var(--m-line));
+        box-shadow: none;
+      }
+      &:last-child::after {
+        content: none;
+      }
+      & > a {
+        display: grid;
+        grid-template-columns: var(--n-event-tracks, 43px minmax(0, 1fr));
+        grid-template-rows: var(--n-event-rows, auto auto auto);
+        align-content: center;
+        align-items: center;
+        gap: 3px 12px;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        text-decoration: none;
+        & .image-name {
+          display: contents;
+        }
+        & :is(picture, .image-name > img) {
+          display: var(--n-event-cover, block);
+          grid-area: 1 / 1 / -1 / 2;
+        }
+        & img {
+          float: none;
+          width: 43px;
+          height: 59px;
+          max-width: none;
+          max-height: none;
+          border-radius: min(7px, var(--m-radius));
+          object-fit: cover;
+          margin: 0;
+        }
+        & :is(.title, .misc, time) {
+          display: block;
+          grid-column: -2 / -1;
+          min-width: 0;
+          margin: 0;
+          padding: 0;
+          width: auto;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-decoration: none;
+          color: var(--m-muted) !important;
+          font: 530 12px/16px var(--font-main);
+        }
+        & .title {
+          font: 710 14px/19px var(--font-main);
+          color: var(--m-text) !important;
+        }
+        & time.misc,
+        & time {
+          display: var(--n-event-date, block);
+          grid-row: var(--n-event-time, auto);
+          color: var(--n-event-date-ink, var(--m-muted)) !important;
+          font: 580 11px/15px var(--font-main);
+        }
+        &:hover .title {
+          color: var(--m-accent) !important;
+        }
+      }
+    }
+  }
+  @container history (min-width: 685px) {
+    & > div:has(> .entry) {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-template-columns: none;
+      column-gap: var(--m-gap);
+      & > .entry::after,
+      & > .entry:last-child::after {
+        content: var(--n-event-bullet, none);
+        height: 34px;
+      }
+      & > .entry + .entry {
+        box-shadow: none;
+      }
+    }
+  }
+}

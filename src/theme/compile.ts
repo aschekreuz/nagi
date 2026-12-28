@@ -1,3 +1,4 @@
+import { sceneKey } from './landscapes.ts'
 import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, normalizeURL, type Settings } from './model.ts'
@@ -98,6 +99,12 @@ body{
     rule(
       'body .l-top_menu-v2',
       '--n-legend-bg:transparent;--n-legend-ink:var(--m-muted);--n-legend-line:var(--m-line);',
+    )
+  if (s.base === 'Суми' && s.radius === defaults.radius) rule('body', '--n-glass-radius:22px;')
+  if (!cover && s.horizon && sceneKey(s) !== 'torii')
+    rule(
+      profile + '.l-page .profile-head>.c-brief header.head',
+      '--n-horizon:var(--n-scene-' + sceneKey(s) + ');',
     )
   if (cover || !s.horizon) hide(profile + '.l-page .profile-head>.c-brief header.head::before')
   if (cover) {

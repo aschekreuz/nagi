@@ -52,11 +52,17 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     /* A bounded sample even when Shikimori supplies a plain heading.
        Only the two panels swipe, never the individual contacts. */
     & > :is(.cc-friends, .b-clubs) {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: start;
+      /* Every line is centred independently, including a short last line.
+         Three columns are useful for three, five and six friends only. */
+      --contact-width: calc((100% - var(--contact-gap)) / 2);
+      --contact-gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-content: center;
+      flex: 1 0 auto;
       align-items: center;
-      gap: 5px 8px;
+      gap: 5px var(--contact-gap);
       width: 100%;
       min-width: 0;
       box-sizing: border-box;
@@ -70,8 +76,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         display: none !important;
       }
       @container contacts (min-width: 410px) {
-        &.cc-friends {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+        &.cc-friends:has(> :nth-child(3 of .b-user)):not(:has(> :nth-child(4 of .b-user))),
+        &.cc-friends:has(> :nth-child(5 of .b-user)) {
+          --contact-width: calc((100% - 2 * var(--contact-gap)) / 3);
         }
       }
       @container contacts (max-width: 409.99px) {
@@ -80,7 +87,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         }
       }
       & > .b-nothing_here {
-        grid-column: 1/-1;
+        width: 100%;
+        text-align: center;
         white-space: normal;
         line-height: 1.35;
         overflow-wrap: anywhere;
@@ -91,8 +99,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       }
       & > :is(.b-user, .b-club) {
         display: block;
-        flex: none;
-        width: auto;
+        flex: 0 0 var(--contact-width);
+        width: var(--contact-width);
         height: auto;
         min-width: 0;
         margin: 0;
@@ -129,6 +137,12 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           color: inherit;
         }
         max-width: 100%;
+        &:only-child {
+          flex-basis: min(100%, 285px);
+          & > a {
+            justify-content: center;
+          }
+        }
         & > a:not([title])::after {
           content: none;
         }

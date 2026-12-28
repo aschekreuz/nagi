@@ -17,6 +17,7 @@ import {
   type Color,
   type Settings,
 } from '../theme/model'
+import { sceneImages, sceneKey } from '../theme/landscapes'
 import { contrast } from '../theme/compile'
 import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
@@ -227,6 +228,34 @@ export function Controls({
                     <>
                       <Cover {...editor} />
                       {!s.cover && !s.coverData && switches('horizon')}
+                      {!s.cover && !s.coverData && s.horizon && (
+                        <div
+                          className="scene-picker"
+                          role="group"
+                          aria-label="Пейзаж"
+                          data-option="landscape"
+                        >
+                          {options.landscape.map((landscape) => (
+                            <button
+                              key={landscape}
+                              aria-pressed={s.landscape === landscape}
+                              onClick={() => change({ landscape })}
+                            >
+                              {landscape !== 'По основе' && (
+                                <span style={{ background: s.header }}>
+                                  <i
+                                    style={{
+                                      maskImage: sceneImages[sceneKey({ ...s, landscape })],
+                                      background: s.accent,
+                                    }}
+                                  />
+                                </span>
+                              )}
+                              {landscape}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                       {(s.cover || s.coverData) && <FromCover {...editor} />}
                       {slider('height', 'Высота на компьютере')}
                       {(s.cover || s.coverData) && (

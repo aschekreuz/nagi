@@ -522,7 +522,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         --tile-min: 23px;
         --extra: max(0px, var(--n-map-height) - (var(--rows) - 1) * var(--tile-min));
         &:has(> .line:nth-child(4)) {
-          --n-map-height: max(126px, (var(--rows) - 1) * var(--tile-min) + 52px);
+          --n-map-height: 116px;
           --n-type-scale: 18cqw;
         }
         & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
@@ -558,6 +558,48 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           & .bar-container > .bar[title]::after {
             left: calc(var(--main-w) + 8px + (100% - var(--main-w) - 46px) * (1 - var(--room)));
             text-align: left;
+          }
+        }
+        /* Fold a long side column into two columns of tiles. An unpaired
+           first tile spans both columns. The largest type stays on the left
+           even when it is not first in the original data. */
+        &:has(> .line:nth-child(6)) {
+          --main-w: clamp(
+            38%,
+            100% * tan(atan2(var(--largest), var(--total))),
+            100% - min(62%, 162px)
+          );
+          --bands: round(up, (var(--rows) - 1) / 2, 1);
+          --n-map-height: max(108px, var(--bands) * 39px);
+          --n-type-scale: 21cqw;
+          & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
+            --odd: mod(var(--rows) - 1, 2);
+            --cell: calc(var(--slot) + var(--odd));
+            --span: max(0, var(--odd) - var(--slot));
+            --column: calc(mod(var(--cell), 2) - var(--span));
+            --tile-h: calc(var(--n-map-height) / var(--bands));
+            --tile-y: calc(round(down, var(--cell) / 2, 1) * var(--tile-h));
+            --cell-w: calc((100% - var(--main-w)) / 2);
+            --start: calc(var(--main-w) + var(--column) * var(--cell-w));
+            --end: calc((1 - var(--column) - var(--span)) * var(--cell-w));
+            &::before {
+              left: var(--start);
+              right: var(--end);
+            }
+            & .x_label,
+            & .bar-container > .bar[title]::after {
+              left: calc(var(--start) + 3px);
+              right: calc(var(--end) + 3px);
+              text-align: center;
+            }
+            & .x_label {
+              top: calc(var(--mid) - 7px);
+              font: 600 10px/1.15 var(--font-main);
+            }
+            & .bar-container > .bar[title]::after {
+              top: calc(var(--mid) + 7px);
+              font: 780 12px/1.15 var(--font-main);
+            }
           }
         }
       }
@@ -1105,27 +1147,15 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
 }
 @media (max-width: 1023px) {
   body#user_rates_index.p-user_rates-index .l-page {
-    & .menu-toggler {
-      display: block;
-      position: absolute;
-      inset: 0 0 auto auto;
-      width: 40px;
-      height: 40px;
-      & > .toggler {
-        border: 1px solid var(--n-stroke);
-        box-shadow: 0 3px 14px #0003;
-        color: var(--m-accent);
-        background: var(--n-overlay);
-        border-radius: var(--n-lib-radius);
-        &::before {
-          mask-image: var(--pg-i-sliders);
-          width: 21px;
-          height: 21px;
-        }
-        &::after {
-          content: none;
-        }
-      }
+    /* The same fixed rail as the title page, with the normal close
+       control inside the open filter drawer. */
+    & .menu-toggler > .toggler::before {
+      mask-image: var(--pg-i-sliders);
+      width: 19px;
+      height: 19px;
+    }
+    & .menu-toggler > .toggler::after {
+      content: none;
     }
     & .menu-slide-inner > .l-menu {
       display: flex !important;

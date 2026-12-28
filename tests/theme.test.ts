@@ -13,6 +13,7 @@ import {
   parseSettings,
   restoreSettings,
 } from '../src/theme/model.ts'
+import { sceneKey } from '../src/theme/landscapes.ts'
 import { contrast, mix, overrides } from '../src/theme/compile.ts'
 
 test('All palettes have complete, readable surfaces', () => {
@@ -508,4 +509,22 @@ test('Upgrade unmodified Sumi paper and ink without overwriting custom surfaces'
   assert.equal(next.accent, old.accent)
   const custom = { ...old, card: '#152830' }
   assert.deepEqual(parseSettings(JSON.stringify(custom)), custom)
+})
+
+test('Landscape follows the base until selected; local artwork still wins', () => {
+  const { landscape, ...old } = defaults
+  assert.equal(parseSettings(JSON.stringify(old)).landscape, landscape)
+  assert.deepEqual(
+    options.base.map((base) => sceneKey({ ...defaults, base })),
+    ['torii', 'fuji', 'skyline', 'coast'],
+  )
+  for (const base of options.base) {
+    const settings = parseSettings(JSON.stringify({ ...defaults, base, landscape: 'Маяк' }))
+    assert.match(overrides(settings), /--n-horizon:var\(--n-scene-coast\)/)
+    assert.doesNotMatch(
+      overrides({ ...settings, cover: 'https://img.test/example.jpg' }),
+      /--n-scene-coast/,
+    )
+    assert.doesNotMatch(overrides({ ...settings, horizon: false }), /--n-scene-coast/)
+  }
 })

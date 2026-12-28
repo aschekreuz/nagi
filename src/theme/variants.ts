@@ -10,7 +10,6 @@ export function variants(s: Settings) {
   }
   const brief = '.profile-head .c-brief'
 
-  const history = '.profile-head .c-history .entry'
   const social = '.profile-content .c-right > .cc-2a'
   if (s.height !== defaults.height)
     style(
@@ -41,28 +40,17 @@ export function variants(s: Settings) {
       'border-radius:var(--m-radius)!important',
     )
   }
-  if (s.historyMode === 'Только текст') {
+  const history = '.l-page .profile-head > .c-history'
+  if (s.historyMode === 'Только текст')
     style(
       history,
-      'padding:5px 0;min-height:0;& .title{font-size:13px;line-height:1.4}& .misc{font-size:11px}& time{display:none}',
+      '--n-event-cover:none;--n-event-date:none;--n-event-tracks:minmax(0,1fr);--n-event-rows:auto auto;--n-event-size:52px;--n-event-divider:var(--m-line);',
     )
-    style(history + ' img', 'display:none!important')
-  }
-  if (s.historyMode === 'Хронология') {
+  if (s.historyMode === 'Хронология')
     style(
-      '.l-page .profile-head > .c-history .entry',
-      `
-      position:relative;padding:7px 4px 9px 21px;
-      &::before{content:'';position:absolute;left:1px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--m-accent);box-shadow:0 0 0 4px var(--n-tint)}
-      &:not(:last-child)::after{content:'';position:absolute;left:4px;top:29px;bottom:0;width:1px;background:var(--m-line)}
-      & a{display:flex;flex-direction:column;align-items:start;gap:3px;min-width:0}
-      & a .image-name{max-width:100%}
-      & a :is(time,.misc){margin:0;padding:0;white-space:normal;overflow-wrap:anywhere}
-      & a time{order:-1;color:var(--m-accent);font:600 11px/1.5 var(--font-main)}
-      & a :is(picture,img){display:none!important}
-    `,
+      history,
+      '--n-event-cover:none;--n-event-tracks:minmax(0,1fr);--n-event-size:69px;--n-event-time:1;--n-event-date-ink:var(--m-accent);--n-event-bullet:"";--n-event-indent:23px;',
     )
-  }
   for (const [container, mode] of [
     ['.cc-friends', s.socialMode],
     ['.b-clubs', s.clubMode === 'Как друзья' ? s.socialMode : s.clubMode],
@@ -74,7 +62,7 @@ export function variants(s: Settings) {
       style(
         items,
         `
-      display:flex;flex-wrap:wrap;gap:5px;
+      gap:5px;--contact-width:auto;
       ${item}{width:auto;max-width:none;flex:none}
       ${item}>a{padding:1px;min-height:36px}
       ${item}>a img{width:34px;height:34px}
@@ -86,8 +74,7 @@ export function variants(s: Settings) {
       style(
         items,
         `
-        gap:6px;
-        ${item}{min-width:0;width:100%}
+        --contact-gap:6px;gap:var(--contact-gap);
         ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:6px 9px;flex-direction:row;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
         ${item}>a img{width:32px;height:32px}
         ${item}>a[title]::after{white-space:nowrap!important;display:block!important;font-size:12px}

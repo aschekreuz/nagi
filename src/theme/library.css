@@ -459,8 +459,9 @@ body#user_rates_index.p-user_rates-index .l-page {
       & .action:hover {
         color: var(--m-accent);
       }
-      & .collapsed {
-        color: var(--m-muted);
+      /* Keep the native expand trigger. Its sibling is a second, empty row. */
+      & > .collapsed.tiny {
+        display: none !important;
       }
       /* The site already provides a separate poster view. */
       & > a[name]:empty::scroll-button(*) {
@@ -640,12 +641,6 @@ body#user_rates_index.p-user_rates-index .l-page {
 }
 @media (max-width: 1023px) {
   body#user_rates_index.p-user_rates-index .l-page {
-    &:not(.menu-expanded) > div > .block {
-      position: relative;
-    }
-    & .l-content > .subheadline-buttons {
-      margin-right: 50px;
-    }
     & > div > header.head {
       min-height: 40px;
       & .b-breadcrumbs {
@@ -813,40 +808,6 @@ body#user_rates_index.p-user_rates-index .l-page {
     }
     & > .subheadline-buttons .b-list_switchers .switcher {
       width: 30px;
-    }
-  }
-}
-
-/* Keep the list controls together when scrolling through a long phone list. */
-@media (max-width: 700px) {
-  body#user_rates_index.p-user_rates-index .l-page:not(.menu-expanded) {
-    --n-toolbar-top: max(8px, env(safe-area-inset-top));
-    & .menu-toggler {
-      position: sticky;
-      inset: var(--n-toolbar-top) auto auto;
-      margin: 0 0 -40px auto;
-      z-index: 6;
-    }
-    & .l-content {
-      & > .subheadline,
-      & > .subheadline-buttons {
-        position: sticky;
-        top: var(--n-toolbar-top);
-        z-index: 4;
-        min-height: 40px;
-        align-self: start;
-      }
-      & > .subheadline {
-        background: var(--m-page);
-        box-shadow: 0 0 0 100vmax var(--m-page);
-        clip-path: inset(calc(0px - var(--n-toolbar-top)) -100vmax -7px);
-      }
-      & > .subheadline-buttons {
-        z-index: 5;
-      }
-      & :is(.b-collection_search, .list-groups > header) {
-        scroll-margin-top: calc(50px + var(--n-toolbar-top));
-      }
     }
   }
 }

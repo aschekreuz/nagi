@@ -156,6 +156,7 @@ try {
   assert.equal(await frame.locator('.list-groups header').count(), 6)
   await frame.locator('.collapse button').first().click()
   assert.equal(await frame.locator('.list-lines').count(), 5)
+  assert.equal(await frame.locator('.list-groups .collapsed.tiny:visible').count(), 0)
   await go(0)
   await page.locator('.pick').click()
   const about = frame.locator('.profile-content>.about')
@@ -270,6 +271,17 @@ try {
   assert.equal(await css('.c-brief .avatar img', 'width'), originalAvatar)
   await page.locator('.comparison').click()
   await tool('cover')
+  const picker = page.locator('.scene-picker')
+  const art = async () =>
+    frame.locator('.c-brief header.head').evaluate((e) => getComputedStyle(e, '::before').maskImage)
+  const scenes = new Set()
+  for (const button of await picker.locator('button:not(:first-child)').all()) {
+    await button.click()
+    assert.equal(await button.getAttribute('aria-pressed'), 'true')
+    scenes.add(await art())
+  }
+  assert.equal(scenes.size, 4)
+  await picker.locator('button').first().click()
   await page
     .getByLabel('Локальная обложка')
     .setInputFiles({ name: 'local.png', mimeType: 'image/png', buffer: await page.screenshot() })

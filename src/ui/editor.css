@@ -1555,6 +1555,39 @@ dialog:has(.directory) {
   grid-column: 1/-1;
 }
 
+.scene-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 2px 14px;
+  & button {
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  & button:first-child {
+    grid-column: 1/-1;
+    padding: 8px;
+  }
+  & button[aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--tint);
+    border-color: var(--accent);
+  }
+  & span {
+    width: 100%;
+    border-radius: 8px;
+  }
+  & i {
+    display: block;
+    height: 48px;
+    mask: center right / auto 100% no-repeat;
+  }
+}
 .base-hint {
   margin: 0 0 12px;
   line-height: 1.45;

@@ -6,13 +6,22 @@ import { avatar, pic } from './data'
 export function Composer({
   onAdd,
   message = false,
+  reply,
 }: {
   onAdd: (value: string) => void
   message?: boolean
+  reply?: { text: string }
 }) {
   const [draft, setDraft] = useState('')
   const [preview, setPreview] = useState(false)
   const field = useRef<HTMLTextAreaElement>(null)
+  useLayoutEffect(() => {
+    if (!reply) return
+    setPreview(false)
+    setDraft((previous) => reply.text + previous)
+    const frame = requestAnimationFrame(() => field.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [reply])
   function mark(tag: string) {
     const t = field.current
     if (!t) return
@@ -105,6 +114,8 @@ function format(value: string): ReactNode {
 export function ProfileFeed() {
   const [added, setAdded] = useState<string[]>([])
   const feed = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState<number>()
+  const [reply, setReply] = useState<{ text: string }>()
   useLayoutEffect(() => {
     if (added.length && feed.current) feed.current.scrollTop = feed.current.scrollHeight
   }, [added])
@@ -133,8 +144,57 @@ export function ProfileFeed() {
             'Нашёл, спасибо!',
             ...added,
           ].map((text, i) => (
-            <div key={i} className="b-comment">
+            <div
+              key={i}
+              className={open === i ? 'b-comment aside-expanded' : 'b-comment'}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setOpen(undefined)
+              }}
+            >
               <div className="inner">
+                <button
+                  type="button"
+                  aria-label="Действия"
+                  aria-expanded={open === i}
+                  className={open === i ? 'item-mobile selected' : 'item-mobile'}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setOpen(open === i ? undefined : i)
+                  }}
+                />
+                {open === i && (
+                  <aside className="buttons">
+                    <div className="main-controls">
+                      {(['reply', 'quote', 'cancel'] as const).map((action, n) => {
+                        const label = ['Ответить', 'Цитировать', 'Отмена'][n]
+                        return (
+                          <a
+                            href="#comments-head"
+                            role="button"
+                            key={action}
+                            data-text={label}
+                            aria-label={label}
+                            className={'item-' + action}
+                            onClick={(e) => {
+                              e.preventDefault()
+                              e.stopPropagation()
+                              setOpen(undefined)
+                              if (action !== 'cancel')
+                                setReply({
+                                  text:
+                                    action === 'reply'
+                                      ? i % 2 || i >= 9
+                                        ? 'Пользователь, '
+                                        : 'Гость, '
+                                      : '[quote]' + text + '[/quote]\n',
+                                })
+                            }}
+                          />
+                        )
+                      })}
+                    </div>
+                  </aside>
+                )}
                 <header>
                   <span className="linkeable">
                     <img src={i % 2 || i >= 9 ? avatar : pic(2)} alt="" />
@@ -151,7 +211,7 @@ export function ProfileFeed() {
             </div>
           ))}
         </div>
-        <Composer onAdd={(text) => setAdded([...added, text])} />
+        <Composer reply={reply} onAdd={(text) => setAdded([...added, text])} />
       </div>
     </div>
   )

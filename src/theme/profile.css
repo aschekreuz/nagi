@@ -509,29 +509,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content > .about {
   }
 }
 
-@media (max-width: 767px) {
-  body#profiles_show.p-profiles-show
-    .l-page
-    :is(
-      .profile-head > .c-info,
-      .profile-content .cc-2 > .c-left,
-      .profile-content .c-right > .cc-2a
-    )::after {
-    box-sizing: border-box;
-    pointer-events: none;
-    z-index: 2;
-    width: 24px;
-    height: 24px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--m-raised) var(--pg-bg-swipe) center/17px no-repeat;
-    right: 12px;
-  }
-  body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left::after {
-    margin-block-start: 12px;
-  }
-}
-
 /* The banner is the containing block for the stencil, even with a short name. */
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   border: none;
@@ -623,20 +600,6 @@ body#profiles_show.p-profiles-show .l-page {
         letter-spacing: -0.03em;
       }
     }
-    & .entry {
-      border: 0;
-      padding: 6px 0;
-      & a img {
-        border-radius: min(8px, var(--m-radius));
-      }
-      & time {
-        font: 500 11px/1.4 var(--font-main);
-        color: var(--m-muted);
-      }
-      & a:hover .title {
-        color: var(--m-accent);
-      }
-    }
   }
   & .profile-content > .achievements,
   & .profile-content .c-right > .block:has(.cc-favourites) {
@@ -662,22 +625,6 @@ body#profiles_show.p-profiles-show .l-page {
     min-width: 0;
     @media (max-width: 767px) {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  & .profile-head > .c-history {
-    align-self: stretch;
-    & .entry :is(.title, .misc, .image-name) {
-      min-width: 0;
-      max-width: 100%;
-    }
-    & .entry a {
-      display: flow-root;
-    }
-    & .entry a :is(.title, .misc) {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
   }
   & .profile-head > .c-info:not(:has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here)),

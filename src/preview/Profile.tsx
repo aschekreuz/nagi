@@ -85,11 +85,13 @@ function Recent() {
           <div className="entry" key={title}>
             <a>
               <div className="image-name">
-                <img src={poster(i + 1)} alt="" />
+                <picture>
+                  <img src={poster(i + 1)} alt="" />
+                </picture>
                 <span className="title">{title}</span>
               </div>
               <span className="misc">{desc}</span>
-              <time>{day}</time>
+              <time className="misc date">{day}</time>
             </a>
           </div>
         ))}

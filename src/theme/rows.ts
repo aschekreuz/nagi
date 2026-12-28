@@ -176,11 +176,6 @@ function full(id: Group) {
   const sel = groups[id][1]
   const area = 'grid-column:1 / -1;'
   const inner: Partial<Record<Group, string>> = {
-    history: `
-    &>div:has(>.entry){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:var(--m-gap);min-width:0}
-    &>div>.entry{width:auto;min-width:0;padding:6px 0;margin:0;border-top:0;overflow-wrap:anywhere}
-    & .entry :is(.title,.misc){white-space:normal;overflow-wrap:anywhere}
-   `,
     activity: `
     display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--m-gap);align-items:stretch;
     &>:is(.activity,.lifetime){border:0;border-radius:var(--pg-card-radius);width:auto;min-width:0;margin:0!important}

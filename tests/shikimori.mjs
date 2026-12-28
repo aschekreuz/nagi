@@ -193,17 +193,24 @@ async function check(engine, executablePath) {
           .evaluateAll((nodes) =>
             nodes.map((el) => parseFloat(getComputedStyle(el, '::before').height)),
           )
-        assert.ok(heights.every((h) => h >= 23) && heights[1] > heights[2], JSON.stringify(heights))
+        assert.ok(
+          heights.every((h) => h >= 35) && heights[0] <= 120 && heights[0] === heights[1] * 3,
+          JSON.stringify(heights),
+        )
         const labels = await page
           .locator('#types .x_label')
           .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()))
-        assert.ok(
-          labels
-            .slice(1)
-            .every(
-              (r, i) => r.width > 0 && r.x >= labels[0].right && (!i || r.top >= labels[i].bottom),
-            ),
-        )
+        for (const [i, r] of labels.entries()) {
+          assert.ok(r.width > 0)
+          for (const other of labels.slice(0, i))
+            assert.ok(
+              r.left >= other.right ||
+                r.right <= other.left ||
+                r.top >= other.bottom ||
+                r.bottom <= other.top,
+              JSON.stringify(labels),
+            )
+        }
         const grades = await page
           .locator('#scores .x_label')
           .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()))
@@ -244,7 +251,14 @@ async function check(engine, executablePath) {
         )
       }
       // Equal maxima must select one leading tile, independent of DOM order.
-      for (const values of [[1], [1, 1], [1, 8, 8], [1, 2, 7, 2, 1, 2, 3]]) {
+      for (const values of [
+        [1],
+        [1, 1],
+        [1, 8, 8],
+        [1, 2, 8, 8, 2, 1],
+        [1, 2, 7, 2, 1, 2, 3],
+        [1, 1, 2, 3, 4, 4, 2, 1],
+      ]) {
         await setCharts(
           chart(
             'types',
@@ -263,7 +277,7 @@ async function check(engine, executablePath) {
         assert.equal(main.length, 1, JSON.stringify(tiles))
         if (side.length)
           assert.ok(
-            Math.abs(main[0][2] - side.reduce((sum, t) => sum + t[2], 0)) < 1,
+            Math.abs(main[0][2] - Math.max(...side.map((t) => t[1] + t[2]))) < 1,
             JSON.stringify(tiles),
           )
       }
