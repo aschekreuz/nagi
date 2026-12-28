@@ -3,7 +3,6 @@ body {
   --n-key-fill: var(--m-text);
   --n-key-ink: var(--m-card);
   --n-paper-edge: color-mix(in srgb, var(--m-muted) 19%, transparent);
-  --n-wash: color-mix(in srgb, var(--m-muted) 10%, transparent);
   --n-tab:
     radial-gradient(
       ellipse at 88% 0%,
@@ -13,11 +12,11 @@ body {
     var(--m-text);
   --n-glass: linear-gradient(
     126deg,
-    color-mix(in srgb, var(--m-text) 30%, transparent),
-    color-mix(in srgb, var(--m-accent) 22%, transparent) 14%,
-    transparent 31% 71%,
-    color-mix(in srgb, var(--m-accent) 20%, transparent) 90%,
-    color-mix(in srgb, var(--m-text) 24%, transparent)
+    color-mix(in srgb, var(--m-text) 10%, transparent),
+    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
+    transparent 24% 78%,
+    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
+    color-mix(in srgb, var(--m-text) 9%, transparent)
   );
   --n-logo-bg: color-mix(in srgb, var(--m-accent) 20%, white);
   --pg-stat-fill1: var(--m-text);
@@ -43,7 +42,7 @@ body#profiles_show.p-profiles-show .l-page {
       }
     }
     &::after {
-      border-radius: 999px;
+      border-radius: 7px;
       color: var(--m-text);
     }
   }
@@ -59,7 +58,7 @@ body#profiles_show.p-profiles-show .l-page {
     }
   }
   & .profile-content .cc-2 > .c-left > .lifetime {
-    background-image: linear-gradient(118deg, transparent 48%, var(--n-wash));
+    background: transparent !important;
     & > .bar > .first {
       background: linear-gradient(
         to right,
