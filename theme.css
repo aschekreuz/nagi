@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-horizon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==")}
-:root{--n-signature:"Nagi  2.13.0"}
+:root{--n-signature:"Nagi  2.13.1"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -4203,11 +4203,6 @@ body .l-page .menu-slide-inner > .l-menu a.b-menu-line {
   }
 }
 
-@property --n-orbit-offset {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
 /* Native text and geometry survive Shikimori's external URL rewriting. */
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   position: relative;
@@ -4316,9 +4311,17 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
      The dotted guide is purely decorative, never a second data series. */
   & > .activity .graph {
     --n-baseline: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 8px);
+    --n-points: 26;
+    &.x34 {
+      --n-points: 34;
+    }
+    &.x34:has(.line:nth-child(32):last-child) {
+      --n-points: 32;
+    }
     display: flex !important;
-    align-items: center;
-    justify-content: space-between;
+    flex-flow: row nowrap;
+    align-items: flex-end;
+    justify-content: center;
     position: relative;
     height: var(--n-chart-height) !important;
     min-width: 0;
@@ -4328,93 +4331,166 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     border-radius: 0;
     overflow: visible;
     margin: 3px 0 0 !important;
-    padding: 0 4px 21px;
+    padding: 0 3px;
     border: 0;
     container-type: inline-size;
-    &:has(.line)::before,
-    &:has(.line)::after {
+    &:has(.line)::before {
       content: '';
       pointer-events: none;
       position: absolute;
       inset: 8px 4px 29px;
       background: var(--m-muted);
-      opacity: 0.28;
+      opacity: 0.31;
+      mask: var(
+        --n-guide,
+        url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTA0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBkPSJNMCA1NCBDOTUgLTE4IDE2NSAxMTggMjc4IDUyIFM0MzkgLTEwIDU0MSA1NSBTNjg5IDEwNiA3NjAgNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSIzIDciIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjwvc3ZnPg==')
+          center/100% 100% no-repeat
+      );
     }
-    &:has(.line)::before {
-      display: var(--n-orbit, block);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46C89 -6 143 104 235 44S365 5 432 48S540 102 600 46' stroke='black' stroke-dasharray='3 6' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-        center/100% 100% no-repeat;
-    }
-    &:has(.line)::after {
-      mask: var(--n-guide, linear-gradient(transparent, transparent)) center/100% 1px no-repeat;
+    &::after {
+      content: none !important;
     }
     & > .line {
-      --n-orbit-offset: 0px;
-      border: 0;
-      flex: 1 1 0;
-      display: grid;
-      place-items: center;
-      min-width: 0;
-      height: 100%;
-      padding: 0;
-      margin: 0;
-      float: none;
-      position: relative;
-      overflow: visible;
-      @supports (opacity: sibling-index()) {
-        --angle: calc((sibling-index() - 0.5) / sibling-count() * 1.5turn);
-        --n-orbit-offset: calc(-1 * sin(var(--angle)) * min(6.7cqw, 29px));
+      display: contents !important;
+      &::before,
+      &::after {
+        content: none !important;
       }
-      @supports not (opacity: sibling-index()) {
-        &:nth-child(16n + 2),
-        &:nth-child(16n + 7) {
-          --n-orbit-offset: -15px;
-        }
-        &:nth-child(16n + 3),
-        &:nth-child(16n + 6) {
-          --n-orbit-offset: -22px;
-        }
-        &:nth-child(16n + 4),
-        &:nth-child(16n + 5) {
-          --n-orbit-offset: -26px;
-        }
-        &:nth-child(16n + 10),
-        &:nth-child(16n + 15) {
-          --n-orbit-offset: 15px;
-        }
-        &:nth-child(16n + 11),
-        &:nth-child(16n + 14) {
-          --n-orbit-offset: 22px;
-        }
-        &:nth-child(16n + 12),
-        &:nth-child(16n + 13) {
-          --n-orbit-offset: 26px;
-        }
+      &:nth-child(1) {
+        --i: 0;
       }
-      &:only-child {
-        --n-orbit-offset: 0px;
+      &:nth-child(2) {
+        --i: 1;
+      }
+      &:nth-child(3) {
+        --i: 2;
+      }
+      &:nth-child(4) {
+        --i: 3;
+      }
+      &:nth-child(5) {
+        --i: 4;
+      }
+      &:nth-child(6) {
+        --i: 5;
+      }
+      &:nth-child(7) {
+        --i: 6;
+      }
+      &:nth-child(8) {
+        --i: 7;
+      }
+      &:nth-child(9) {
+        --i: 8;
+      }
+      &:nth-child(10) {
+        --i: 9;
+      }
+      &:nth-child(11) {
+        --i: 10;
+      }
+      &:nth-child(12) {
+        --i: 11;
+      }
+      &:nth-child(13) {
+        --i: 12;
+      }
+      &:nth-child(14) {
+        --i: 13;
+      }
+      &:nth-child(15) {
+        --i: 14;
+      }
+      &:nth-child(16) {
+        --i: 15;
+      }
+      &:nth-child(17) {
+        --i: 16;
+      }
+      &:nth-child(18) {
+        --i: 17;
+      }
+      &:nth-child(19) {
+        --i: 18;
+      }
+      &:nth-child(20) {
+        --i: 19;
+      }
+      &:nth-child(21) {
+        --i: 20;
+      }
+      &:nth-child(22) {
+        --i: 21;
+      }
+      &:nth-child(23) {
+        --i: 22;
+      }
+      &:nth-child(24) {
+        --i: 23;
+      }
+      &:nth-child(25) {
+        --i: 24;
+      }
+      &:nth-child(26) {
+        --i: 25;
+      }
+      &:nth-child(27) {
+        --i: 26;
+      }
+      &:nth-child(28) {
+        --i: 27;
+      }
+      &:nth-child(29) {
+        --i: 28;
+      }
+      &:nth-child(30) {
+        --i: 29;
+      }
+      &:nth-child(31) {
+        --i: 30;
+      }
+      &:nth-child(32) {
+        --i: 31;
+      }
+      &:nth-child(33) {
+        --i: 32;
+      }
+      &:nth-child(34) {
+        --i: 33;
       }
     }
     & .bar-container {
+      --t: calc(var(--i) / max(1, var(--n-points) - 1));
+      --n-orbit-offset: calc(-1 * sin(var(--t) * 1.5turn) * min(6.7cqw, 29px));
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: none;
-      height: clamp(9px, 3.65cqw, 18px) !important;
-      width: 100%;
+      position: absolute;
+      left: calc(10px + (100% - 20px) * var(--t));
+      top: calc(50% - 11px);
+      translate: -50% -50%;
+      height: clamp(10px, 3.8cqw, 19px) !important;
+      width: calc((100% - 14px) / var(--n-points));
       min-width: 0;
       overflow: visible;
-      position: static;
-      transform: var(--n-orbit, translateY(var(--n-orbit-offset)));
       margin: 0;
       padding: 0;
       border: 0;
       background: none;
+      transform: var(--n-orbit, translateY(var(--n-orbit-offset)));
+    }
+    & .line:only-child .bar-container {
+      --t: 0.5;
+      --n-orbit-offset: 0px;
+    }
+    & .bar-container:hover {
+      z-index: 5;
+      cursor: help;
     }
     & .bar-container > .bar {
       width: auto !important;
       flex: none;
-      min-height: 3px;
+      min-height: 5px;
       max-height: 100%;
       transform: translateY(var(--n-lift, 0));
       overflow: visible;
@@ -4462,42 +4538,69 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         opacity: 0;
       }
     }
-    & .line:hover .bar-container > .bar:not([style*='height: 0%']) {
+    & .line .bar-container:hover > .bar {
       opacity: 1;
       box-shadow: 0 0 0 4px var(--n-tint);
     }
     & .value {
       display: none !important;
     }
+    /* Let only the native year digits reserve space along the axis.
+       Oversized intrinsic widths shrink equally, then the text is painted at 11px. */
     & .line > .x_label {
-      position: absolute;
-      display: block;
-      inset: auto auto -20px 50%;
-      translate: -50% 0;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 auto;
+      min-width: 0;
       width: max-content;
+      max-width: none;
+      height: 15px;
+      position: static;
+      inset: auto;
+      white-space: nowrap;
       padding: 0;
       margin: 0;
+      float: none;
+      overflow: visible;
       font:
-        550 11px/15px 'Nagi Axis',
+        550 400px/1 'Nagi Axis',
         var(--font-main);
       font-variant-numeric: tabular-nums;
-      clip-path: inset(0 clamp(0%, (3.5ch - 100%) * 10, 50%));
       color: var(--m-muted);
-    }
-    & .line:first-child:not(:only-child) .x_label {
-      left: 0;
-      translate: none;
-    }
-    & .line:last-child:not(:only-child) .x_label {
-      left: auto;
-      right: 0;
-      translate: none;
-    }
-    @container (max-width: 365px) {
-      & .line > .x_label {
-        font-size: 9px;
+      transform: scale(0.0275);
+      transform-origin: center;
+      pointer-events: none;
+      &:empty {
+        display: none;
       }
+    }
+    & .line > .bar-container:hover > .bar[title]::after {
+      content: attr(title);
+      display: block;
+      position: absolute;
+      bottom: calc(100% + 9px);
+      top: auto;
+      left: 50%;
+      right: auto;
+      /* The tooltip stays inside the graph, including at the first and last point. */
+      --n-dot-x: calc(7px + (100cqw - 14px) * var(--t));
+      transform: translateX(clamp(-1 * var(--n-dot-x), -50%, 100cqw - var(--n-dot-x) - 100%));
+      height: auto;
+      width: max-content;
+      max-width: min(210px, 90cqw);
+      padding: 7px 10px;
+      box-sizing: border-box;
+      white-space: normal;
+      font: 600 12px/1.45 var(--font-main);
+      text-align: center;
+      background: var(--m-raised);
+      color: var(--m-text);
+      border: 1px solid var(--m-line);
+      border-radius: 8px;
+      opacity: 1;
+      pointer-events: none;
+      box-shadow: 0 3px 14px #0003;
     }
     &:empty::before {
       content: 'Нет данных об активности';
@@ -4795,16 +4898,6 @@ body#profiles_show.p-profiles-show .l-page {
     & .graph:not(:has(.line)):has(~ .graph .line) {
       display: none !important;
     }
-    & .graph:has(.line:only-child) {
-      align-items: end;
-      justify-content: center;
-    }
-    & .graph > .line {
-      max-width: 24px;
-    }
-    & .graph:has(.line:nth-last-child(-n + 8):first-child) {
-      justify-content: space-evenly;
-    }
     & .graph :is(.no-data, .b-nothing_here) {
       align-self: center;
       max-width: 100%;
@@ -4886,10 +4979,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       padding: 0;
     }
   }
-  & > .activity .graph > .line:only-child {
-    width: min(14px, 100%);
-    max-width: 14px;
-  }
 }
 @media (min-width: 768px) {
   body#profiles_show.p-profiles-show
@@ -4908,8 +4997,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
    It is limited to axis ticks. Tooltip dates and screen readers keep the source. */
 @font-face {
   font-family: 'Nagi Axis';
-  src: url('data:font/woff;base64,d09GRgABAAAAAAJEAAoAAAAABOAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABWAAAACUAAABgQyVEQ2NtYXAAAAGIAAAASAAAArQKjwTjZ2x5ZgAAAdgAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2LcUK1GhoZWEAAAEsAAAAFwAAACQDIf86aG10eAAAAYAAAAAGAAAABgAAAABsb2NhAAAB0AAAAAYAAAAGAAAAAG1heHAAAAFEAAAAEwAAACAAAwACbmFtZQAAAdwAAABYAAAAZqowYqlwb3N0AAACNAAAAA8AAAAmAAcAAAABAAAAAQAAU+0k1l8PPPUAAwPoAAAAAOdXZPoAAAAA51dk+gAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8GAAIwMqIARACjTAV4AeJxjYGRgYGBigAEECwoAAJcABgB4nGNgZmBgnMDAysDCQBAwMSLz7IEASOmx/MepQYGBAQB/+ALuAAAAAAAAAAAAAAB4nGNgYGBiYGBgBmIRIMkIplmYFgBpLgYOoBwTgx5DFEMVy////4FiegyODIksDEDOZQYIAOngYLBiyAGzR+EopDkEAE5LC3gAAAAAAAAAAAAAAAB4nC2JTQqAIBhEnyWEm4hOIB2ifRdw4Q1ciAiuFMHj9xnNYn7eAJobxZTCfD61sMlaUdoIOTn+vrBzuZCyfUZuPqZeQsURSGQsD0Oy4YlCOkWe+gKHFQzceJxjYGLAD0DyzAAAfQAIAA==')
-    format('woff');
+  src: url('//aschekreuz.github.io/nagi/nagi-axis.woff') format('woff');
   unicode-range: U+002E, U+0041-005A, U+0061-007A, U+0400-04FF;
 }
 
@@ -6837,9 +6925,9 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
 
 /* Generated by scripts/counter_font.py from Manrope (SIL OFL 1.1). */
 @font-face {
-  font-family: "Nagi Total";
+  font-family: 'Nagi Total';
   font-weight: 730;
-  src: url("data:font/woff;base64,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") format("woff");
+  src: url('//aschekreuz.github.io/nagi/nagi-total.woff') format('woff');
   unicode-range: U+0030-0039;
 }
 
@@ -7059,12 +7147,6 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
       }
     }
-    @media (min-width: 701px) {
-      & > .b-collection_search:focus-within {
-        grid-column: 1/3;
-        z-index: 1;
-      }
-    }
     & > .mylist {
       grid-area: tabs;
       --n-count-size: 24px;
@@ -7159,7 +7241,26 @@ body#user_rates_index.p-user_rates-index .l-page {
           box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 35%, transparent);
         }
       }
-      @supports (width: anchor-size(--n-count1 width, 0px)) and (width: calc(1px / 1px * 1px)) {
+      /* Always keep the track, including on platforms without anchor sizing. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 4px;
+        border-radius: 4px;
+        pointer-events: none;
+        background: var(--m-line);
+      }
+      @supports not (width: anchor-size(--n-count1 width, 0px)) {
+        &::after {
+          content: none;
+        }
+        & > a[data-id] {
+          border-bottom: 3px solid var(--label);
+        }
+      }
+      @supports (width: anchor-size(--n-count1 width, 0px)) and
+        (width: calc(100% * tan(atan2(1px, 1px)))) {
         /* The counters cover all pages, including unloaded rows. The display
            subset encodes each total in the span's trailing advance. */
         --base: calc(4 * var(--n-count-size));
@@ -7232,8 +7333,9 @@ body#user_rates_index.p-user_rates-index .l-page {
             position: absolute;
             display: block;
             bottom: 0;
-            left: calc(100% * (var(--prior) / var(--all)));
-            width: calc(100% * (var(--amount) / var(--all)));
+            z-index: 1;
+            left: calc(100% * tan(atan2(var(--prior), var(--all))));
+            width: calc(100% * tan(atan2(var(--amount), var(--all))));
             height: 4px;
             padding: 0;
             margin: 0;
@@ -7736,26 +7838,6 @@ body#user_rates_index.p-user_rates-index .l-page {
   }
 }
 
-@property --n-score-width {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 265px;
-}
-@property --n-ribbon {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 40px;
-}
-@property --n-map-height {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 112px;
-}
-@property --n-ring {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 132px;
-}
 /* One rail for both the desktop library and the mobile drawer. */
 body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
   display: flex;
@@ -7807,23 +7889,40 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
     }
   }
   & .stat-categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-height: 210px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    &::before,
+    &::after {
+      content: none !important;
+    }
+    max-height: 412px;
+    align-items: stretch;
+    scrollbar-gutter: stable;
     overflow: auto;
     scrollbar-width: thin;
     & a.category {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
+      min-height: 32px;
+      box-sizing: border-box;
+      min-width: 0;
+      white-space: normal;
+      line-height: 1.3;
+      &:last-child:nth-child(odd) {
+        grid-column: span 2;
+      }
+      &::after {
+        content: none;
+      }
       color: var(--m-text);
-      font: 560 12px/1.4 var(--font-main);
+      font: 570 12px/1.35 var(--font-main) !important;
       overflow-wrap: anywhere;
       max-width: 100%;
       background: var(--m-raised);
-      border-radius: var(--pg-chip-radius);
-      padding: 5px 8px;
+      border-radius: 7px;
+      padding: 7px 9px;
       margin: 0;
       text-decoration: none;
       &::before {
@@ -7832,6 +7931,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
       &:is(.active, .selected)::before {
         content: '';
         width: 5px;
+        flex: none;
         height: 5px;
         border-radius: 50%;
         background: var(--m-accent);
@@ -7869,10 +7969,10 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         --ink-chart: var(--m-positive);
       }
     }
-    /* Keep the native horizontal bars when the engine lacks measurement
-       support. Each chart owns a separate set of anchors. */
-    @supports (width: anchor-size(--n-bin1 width, 0px)) and (width: calc(1px / 1px * 1px)) and
-      (width: attr(title type(<integer>), 0px)) and (anchor-scope: all) {
+    /* Keep native bars without scoped anchors. tan(atan2(a,b)) gives a/b
+       for lengths even when the browser lacks typed division in calc(). */
+    @supports (width: anchor-size(--n-bin1 width, 0px)) and (anchor-scope: all) and
+      (width: calc(100% * tan(atan2(1px, 1px)))) {
       & :is(#scores, #types, #ratings).horizontal:has(> .line) {
         anchor-scope: all;
 
@@ -7971,12 +8071,29 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             &::before {
               content: none;
             }
+            /* Engines without numeric attr() can still measure Shikimori's
+               inline percentages against a common grid track. Keep that
+               track inside the zero-sized, clipped measurement box. */
+            @supports not (width: attr(title number, 0px)) {
+              display: grid;
+              grid-template-columns: 10000px;
+            }
             & > .bar[title] {
               anchor-name: var(--key);
               display: block;
               position: static;
               float: none;
-              width: calc(attr(title type(<integer>), 0) * 1px) !important;
+              @supports (width: attr(title number, 0px)) {
+                width: calc(attr(title number, 0) * 1px) !important;
+              }
+              /* Shikimori floors percentages to two decimals. Measure the
+                 midpoint of the resulting interval, except for exact endpoints. */
+              @supports not (width: attr(title number, 0px)) {
+                &:not([style*='100%'], [title='0']) {
+                  box-sizing: content-box;
+                  padding-right: 0.5px;
+                }
+              }
               height: 0;
               max-width: none;
               min-width: 0;
@@ -8035,8 +8152,8 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
         gap: 0;
-        --n-score-width: 100cqw;
-        --n-ribbon: clamp(36px, 13cqw, 48px);
+
+        --n-ribbon: 42px;
         padding: calc(var(--n-ribbon) + 8px) 0 17px;
         & .line {
           --position: calc((var(--row) - 1) / max(1, var(--rows) - 1));
@@ -8062,8 +8179,8 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
           & .bar-container > .bar[title] > .value {
             /* Width determines the ribbon, height encodes hundredths of the mean. */
-            left: calc(100% * (var(--before) / var(--total)));
-            width: calc(100% * (var(--amount) / var(--total)));
+            left: calc(100% * (tan(atan2(var(--before), var(--total)))));
+            width: calc(100% * (tan(atan2(var(--amount), var(--total)))));
             height: 0;
             &::before {
               counter-reset: grade var(--grade);
@@ -8087,17 +8204,17 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             box-shadow: inset 0 0 0 1px var(--m-text);
           }
         }
-        & .line:first-child .bar-container > .bar[title] > .value {
+        & .line:last-child .bar-container > .bar[title] > .value {
           height: calc(0.1px * round(nearest, 100 * var(--average), 1));
         }
-        &[data-stats*='"name"'] .line:first-child .value::after {
-          --mean: round(nearest, 100cqh / 0.1px, 1);
+        &[data-stats*='"name"'] .line:last-child .value::after {
+          --mean: round(nearest, tan(atan2(100cqh, 0.1px)), 1);
           counter-reset: score round(down, var(--mean) / 100, 1) decimals mod(var(--mean), 100);
           content: counter(score) ',' counter(decimals, decimal-leading-zero) ' / 10';
           display: block;
           position: absolute;
-          inset: -33px auto auto 0;
-          width: var(--n-score-width);
+          inset: -33px 0 auto auto;
+          width: 120px;
           text-align: right;
           color: var(--m-accent);
           font: 740 15px/20px var(--font-main);
@@ -8109,8 +8226,8 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         --tone1: var(--m-alt);
         --tone2: color-mix(in srgb, var(--m-alt) 83%, var(--m-card));
         --tone3: color-mix(in srgb, var(--m-alt) 59%, var(--m-card));
-        --n-map-height: clamp(105px, 36cqw, 130px);
-        --main-w: clamp(42%, 100% * (var(--largest) / var(--total)), 100% - 78px);
+        --n-map-height: 112px;
+        --main-w: clamp(42%, 100% * (tan(atan2(var(--largest), var(--total)))), 100% - 78px);
         --rest: max(1px, var(--total) - var(--largest));
         display: flex;
         flex-flow: row wrap;
@@ -8119,10 +8236,13 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         padding-top: var(--n-map-height) !important;
         counter-reset: items;
         & .bar[title] {
-          counter-increment: items attr(title type(<integer>), 0);
+          counter-increment: items attr(title number, 0);
         }
         &::after {
           content: counter(items);
+          @supports not (width: attr(title number, 0px)) {
+            content: none;
+          }
           position: absolute;
           inset: -33px 0 auto auto;
           font: 600 13px/20px var(--font-main);
@@ -8134,8 +8254,8 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         }
         & > .line {
           --skip: 0px;
-          --top: calc((var(--before) - var(--skip)) / var(--rest));
-          --part: calc(var(--amount) / var(--rest));
+          --top: calc(tan(atan2((var(--before) - var(--skip)), var(--rest))));
+          --part: calc(tan(atan2(var(--amount), var(--rest))));
           --tile-y: calc(var(--top) * var(--n-map-height));
           --tile-h: calc(var(--part) * var(--n-map-height));
           flex: 0 0 0;
@@ -8201,9 +8321,11 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             }
             & > .value {
               width: var(--main-w);
-              height: calc(0.1px * round(nearest, 1000 * var(--largest) / var(--total), 1));
+              height: calc(
+                0.1px * round(nearest, 1000 * tan(atan2(var(--largest), var(--total))), 1)
+              );
               &::after {
-                --tenth: round(nearest, 100cqh / 0.1px, 1);
+                --tenth: round(nearest, tan(atan2(100cqh, 0.1px)), 1);
                 counter-reset: whole round(down, var(--tenth) / 10, 1) fraction
                   mod(var(--tenth), 10);
                 content: counter(whole) ',' counter(fraction) '%';
@@ -8292,13 +8414,22 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         }
       }
       & #ratings.horizontal:has(> .line) {
-        --n-ring: 45cqw;
+        --n-ring: 142px;
+        @container (max-width:299px) {
+          --n-ring: 126px;
+        }
+        @container (max-width:254px) {
+          --n-ring: 109px;
+        }
+        @container (min-width:340px) {
+          --n-ring: 155px;
+        }
         --tone1: color-mix(in srgb, var(--m-positive) 41%, var(--m-card));
         --tone2: color-mix(in srgb, var(--m-positive) 72%, var(--m-card));
         --tone3: color-mix(in srgb, var(--m-positive) 55%, var(--m-text));
         --tone4: color-mix(in srgb, var(--m-positive) 65%, var(--m-card));
         --tone5: color-mix(in srgb, var(--m-positive) 32%, var(--m-card));
-        padding-left: 51cqw !important;
+        padding-left: calc(var(--n-ring) + 18px) !important;
         min-height: var(--n-ring);
         & > .line {
           height: 16px;
@@ -8316,11 +8447,11 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           & .bar-container > .bar[title] > .value {
             left: 0;
             top: 50%;
-            width: calc(100px * (var(--before) / var(--total)));
-            height: calc(100px * (var(--amount) / var(--total)));
+            width: calc(100px * (tan(atan2(var(--before), var(--total)))));
+            height: calc(100px * (tan(atan2(var(--amount), var(--total)))));
             &::before {
-              --start: calc(1turn * (100cqw / 100px));
-              --sweep: calc(1turn * (100cqh / 100px));
+              --start: calc(1turn * (tan(atan2(100cqw, 100px))));
+              --sweep: calc(1turn * (tan(atan2(100cqh, 100px))));
               --seam: min(1deg, var(--sweep) / 7);
               display: block;
               content: '';
@@ -8348,11 +8479,11 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           & .x_label {
             color: var(--m-text);
             font-weight: 730;
-            text-shadow: calc(-28.5cqw - 32px)
+            text-shadow: calc(-0.5 * var(--n-ring) - 50px)
               calc((var(--rows) + 1 - 2 * var(--row)) * 11px + 14px) 0 var(--m-muted);
           }
           & .value::after {
-            --tenth: round(nearest, 100cqh / 0.1px, 1);
+            --tenth: round(nearest, tan(atan2(100cqh, 0.1px)), 1);
             counter-reset: whole round(down, var(--tenth) / 10, 1) fraction mod(var(--tenth), 10);
             content: counter(whole) ',' counter(fraction) '%';
             position: absolute;
@@ -11398,7 +11529,6 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
 }
 
 
-@property --n-grade1{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade2{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade3{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade4{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade5{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade6{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade7{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade8{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade9{syntax:"<integer>";inherits:true;initial-value:0}@property --n-grade10{syntax:"<integer>";inherits:true;initial-value:0}
 body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   --total:max(1px,anchor-size(--n-bin1 width,0px) + anchor-size(--n-bin2 width,0px) + anchor-size(--n-bin3 width,0px) + anchor-size(--n-bin4 width,0px) + anchor-size(--n-bin5 width,0px) + anchor-size(--n-bin6 width,0px) + anchor-size(--n-bin7 width,0px) + anchor-size(--n-bin8 width,0px) + anchor-size(--n-bin9 width,0px) + anchor-size(--n-bin10 width,0px));
   --largest:max(anchor-size(--n-bin1 width,0px),anchor-size(--n-bin2 width,0px),anchor-size(--n-bin3 width,0px),anchor-size(--n-bin4 width,0px),anchor-size(--n-bin5 width,0px),anchor-size(--n-bin6 width,0px),anchor-size(--n-bin7 width,0px),anchor-size(--n-bin8 width,0px),anchor-size(--n-bin9 width,0px),anchor-size(--n-bin10 width,0px));
@@ -11464,7 +11594,7 @@ body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   }
   &:has(>.line:last-child:nth-child(10)){--rows:10}
 }
-body#user_rates_index .mini-charts #types { &>.line:nth-child(2){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(3){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(4){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(5){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(6){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin5 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(7){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin5 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin6 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(8){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin5 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin6 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin7 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(9){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin5 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin6 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin7 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin8 width,0px) / var(--rest)) * 10000,1))}&>.line:nth-child(10){--slot:calc(clamp(0,(.225 - anchor-size(--n-bin1 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin2 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin3 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin4 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin5 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin6 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin7 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin8 width,0px) / var(--rest)) * 10000,1) + clamp(0,(.225 - anchor-size(--n-bin9 width,0px) / var(--rest)) * 10000,1))} }
+body#user_rates_index .mini-charts #types { &>.line:nth-child(2){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(3){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(4){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(5){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(6){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(7){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(8){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(9){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin8 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(10){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin8 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin9 width,0px), var(--rest)))) * 10000,1))} }
 body#user_rates_index .mini-charts #scores {
   &[data-stats*='"name":"1"'],&[data-stats*='"name":1,'],&[data-stats*='"name":1}'],&[data-stats*='"name": "1"'],&[data-stats*='"name": 1,'],&[data-stats*='"name": 1}']{--has1:1}
   --rank1:calc(var(--has1,0) + var(--has2,0) + var(--has3,0) + var(--has4,0) + var(--has5,0) + var(--has6,0) + var(--has7,0) + var(--has8,0) + var(--has9,0) + var(--has10,0));&[data-stats*='"name":"2"'],&[data-stats*='"name":2,'],&[data-stats*='"name":2}'],&[data-stats*='"name": "2"'],&[data-stats*='"name": 2,'],&[data-stats*='"name": 2}']{--has2:1}
@@ -11478,7 +11608,7 @@ body#user_rates_index .mini-charts #scores {
   --rank9:calc(var(--has9,0) + var(--has10,0));&[data-stats*='"name":"10"'],&[data-stats*='"name":10,'],&[data-stats*='"name":10}'],&[data-stats*='"name": "10"'],&[data-stats*='"name": 10,'],&[data-stats*='"name": 10}']{--has10:1}
   --rank10:calc(var(--has10,0));
   --n-grade1:calc(clamp(0,var(--rank1) - 0,1) + clamp(0,var(--rank2) - 0,1) + clamp(0,var(--rank3) - 0,1) + clamp(0,var(--rank4) - 0,1) + clamp(0,var(--rank5) - 0,1) + clamp(0,var(--rank6) - 0,1) + clamp(0,var(--rank7) - 0,1) + clamp(0,var(--rank8) - 0,1) + clamp(0,var(--rank9) - 0,1) + clamp(0,var(--rank10) - 0,1));--n-grade2:calc(clamp(0,var(--rank1) - 1,1) + clamp(0,var(--rank2) - 1,1) + clamp(0,var(--rank3) - 1,1) + clamp(0,var(--rank4) - 1,1) + clamp(0,var(--rank5) - 1,1) + clamp(0,var(--rank6) - 1,1) + clamp(0,var(--rank7) - 1,1) + clamp(0,var(--rank8) - 1,1) + clamp(0,var(--rank9) - 1,1) + clamp(0,var(--rank10) - 1,1));--n-grade3:calc(clamp(0,var(--rank1) - 2,1) + clamp(0,var(--rank2) - 2,1) + clamp(0,var(--rank3) - 2,1) + clamp(0,var(--rank4) - 2,1) + clamp(0,var(--rank5) - 2,1) + clamp(0,var(--rank6) - 2,1) + clamp(0,var(--rank7) - 2,1) + clamp(0,var(--rank8) - 2,1) + clamp(0,var(--rank9) - 2,1) + clamp(0,var(--rank10) - 2,1));--n-grade4:calc(clamp(0,var(--rank1) - 3,1) + clamp(0,var(--rank2) - 3,1) + clamp(0,var(--rank3) - 3,1) + clamp(0,var(--rank4) - 3,1) + clamp(0,var(--rank5) - 3,1) + clamp(0,var(--rank6) - 3,1) + clamp(0,var(--rank7) - 3,1) + clamp(0,var(--rank8) - 3,1) + clamp(0,var(--rank9) - 3,1) + clamp(0,var(--rank10) - 3,1));--n-grade5:calc(clamp(0,var(--rank1) - 4,1) + clamp(0,var(--rank2) - 4,1) + clamp(0,var(--rank3) - 4,1) + clamp(0,var(--rank4) - 4,1) + clamp(0,var(--rank5) - 4,1) + clamp(0,var(--rank6) - 4,1) + clamp(0,var(--rank7) - 4,1) + clamp(0,var(--rank8) - 4,1) + clamp(0,var(--rank9) - 4,1) + clamp(0,var(--rank10) - 4,1));--n-grade6:calc(clamp(0,var(--rank1) - 5,1) + clamp(0,var(--rank2) - 5,1) + clamp(0,var(--rank3) - 5,1) + clamp(0,var(--rank4) - 5,1) + clamp(0,var(--rank5) - 5,1) + clamp(0,var(--rank6) - 5,1) + clamp(0,var(--rank7) - 5,1) + clamp(0,var(--rank8) - 5,1) + clamp(0,var(--rank9) - 5,1) + clamp(0,var(--rank10) - 5,1));--n-grade7:calc(clamp(0,var(--rank1) - 6,1) + clamp(0,var(--rank2) - 6,1) + clamp(0,var(--rank3) - 6,1) + clamp(0,var(--rank4) - 6,1) + clamp(0,var(--rank5) - 6,1) + clamp(0,var(--rank6) - 6,1) + clamp(0,var(--rank7) - 6,1) + clamp(0,var(--rank8) - 6,1) + clamp(0,var(--rank9) - 6,1) + clamp(0,var(--rank10) - 6,1));--n-grade8:calc(clamp(0,var(--rank1) - 7,1) + clamp(0,var(--rank2) - 7,1) + clamp(0,var(--rank3) - 7,1) + clamp(0,var(--rank4) - 7,1) + clamp(0,var(--rank5) - 7,1) + clamp(0,var(--rank6) - 7,1) + clamp(0,var(--rank7) - 7,1) + clamp(0,var(--rank8) - 7,1) + clamp(0,var(--rank9) - 7,1) + clamp(0,var(--rank10) - 7,1));--n-grade9:calc(clamp(0,var(--rank1) - 8,1) + clamp(0,var(--rank2) - 8,1) + clamp(0,var(--rank3) - 8,1) + clamp(0,var(--rank4) - 8,1) + clamp(0,var(--rank5) - 8,1) + clamp(0,var(--rank6) - 8,1) + clamp(0,var(--rank7) - 8,1) + clamp(0,var(--rank8) - 8,1) + clamp(0,var(--rank9) - 8,1) + clamp(0,var(--rank10) - 8,1));--n-grade10:calc(clamp(0,var(--rank1) - 9,1) + clamp(0,var(--rank2) - 9,1) + clamp(0,var(--rank3) - 9,1) + clamp(0,var(--rank4) - 9,1) + clamp(0,var(--rank5) - 9,1) + clamp(0,var(--rank6) - 9,1) + clamp(0,var(--rank7) - 9,1) + clamp(0,var(--rank8) - 9,1) + clamp(0,var(--rank9) - 9,1) + clamp(0,var(--rank10) - 9,1));
-  --average:calc((anchor-size(--n-bin1 width,0px) * var(--n-grade1) + anchor-size(--n-bin2 width,0px) * var(--n-grade2) + anchor-size(--n-bin3 width,0px) * var(--n-grade3) + anchor-size(--n-bin4 width,0px) * var(--n-grade4) + anchor-size(--n-bin5 width,0px) * var(--n-grade5) + anchor-size(--n-bin6 width,0px) * var(--n-grade6) + anchor-size(--n-bin7 width,0px) * var(--n-grade7) + anchor-size(--n-bin8 width,0px) * var(--n-grade8) + anchor-size(--n-bin9 width,0px) * var(--n-grade9) + anchor-size(--n-bin10 width,0px) * var(--n-grade10)) / var(--total));
+  --average:tan(atan2(calc(anchor-size(--n-bin1 width,0px) * var(--n-grade1) + anchor-size(--n-bin2 width,0px) * var(--n-grade2) + anchor-size(--n-bin3 width,0px) * var(--n-grade3) + anchor-size(--n-bin4 width,0px) * var(--n-grade4) + anchor-size(--n-bin5 width,0px) * var(--n-grade5) + anchor-size(--n-bin6 width,0px) * var(--n-grade6) + anchor-size(--n-bin7 width,0px) * var(--n-grade7) + anchor-size(--n-bin8 width,0px) * var(--n-grade8) + anchor-size(--n-bin9 width,0px) * var(--n-grade9) + anchor-size(--n-bin10 width,0px) * var(--n-grade10)),var(--total)));
 }
 :root{
  --m-page:#101013;
