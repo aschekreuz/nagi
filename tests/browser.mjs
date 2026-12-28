@@ -516,10 +516,10 @@ try {
             .evaluate(
               (el) =>
                 el.clientWidth &&
-                (el.matches('.cc-friends, .b-clubs')
-                  ? el.scrollHeight <= el.clientHeight + 1 &&
-                    getComputedStyle(el).overflowX === 'auto'
-                  : el.scrollWidth === el.clientWidth),
+                el.scrollHeight <= el.clientHeight + 1 &&
+                el.scrollWidth <= el.clientWidth + 1 &&
+                getComputedStyle(el).overflowX === 'clip' &&
+                el.closest('.cc-2a').scrollWidth === el.closest('.cc-2a').clientWidth,
             ),
           name,
         )

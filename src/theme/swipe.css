@@ -1,0 +1,57 @@
+/* Each mobile pair is one grid item. Keep the second page in the native
+   tab order, with no gesture handler competing with vertical scrolling. */
+@media (max-width: 767px) {
+  body#profiles_show.p-profiles-show .l-page {
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga),
+    & .profile-content .c-right > .cc-2a {
+      display: flex;
+      flex-flow: row nowrap;
+      align-items: stretch;
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      gap: 0 !important;
+      border: 0;
+      border-radius: var(--pg-card-radius);
+      background: var(--m-card) !important;
+      overflow: auto hidden !important;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      & > :is(.b-stats_bar, .c-column) {
+        flex: 0 0 100%;
+        min-width: 0;
+        width: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+    }
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
+    & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column {
+      --mark-left: var(--m-accent);
+      --mark-right: var(--m-line);
+      &:is(.manga, :has(> .b-clubs)) {
+        --mark-left: var(--m-line);
+        --mark-right: var(--m-accent);
+      }
+      padding-bottom: var(--n-foot, 23px) !important;
+      background-image: var(
+        --n-pager,
+        linear-gradient(
+          to right,
+          var(--mark-left) 0 16px,
+          transparent 16px 20px,
+          var(--mark-right) 20px
+        )
+      );
+      background-size: 36px 3px;
+      background-position: center bottom 10px;
+      background-repeat: no-repeat;
+    }
+  }
+}

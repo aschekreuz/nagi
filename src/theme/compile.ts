@@ -168,6 +168,8 @@ body{
         (s.friends ? '.b-clubs' : '.cc-friends') +
         ')',
     )
+  if (!s.friends || !s.clubs)
+    rule(profile + '.l-page .profile-content .c-right > .cc-2a', '--n-pager:none;--n-foot:15px;')
   if (!s.favorites)
     hide(
       profile +

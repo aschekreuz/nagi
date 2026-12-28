@@ -226,18 +226,18 @@ export function surfacesFor(p: Scheme, base: Settings['base']) {
   if (base === 'Суми')
     return light
       ? {
-          page: '#e9e9eb',
-          card: '#fdfdfd',
-          header: mix('#e3e3e5', accent, 0.04),
-          text: '#131316',
-          muted: '#4d4d56',
+          page: '#ede8dc',
+          card: '#fcf9f0',
+          header: mix('#f6efdf', accent, 0.055),
+          text: '#1a292a',
+          muted: '#555951',
         }
       : {
-          page: '#0c0c0e',
-          card: '#1b1b1f',
-          header: mix('#27272d', accent, 0.045),
-          text: '#fafafc',
-          muted: '#bebec6',
+          page: '#0c1316',
+          card: '#192327',
+          header: mix('#1c2a2e', accent, 0.045),
+          text: '#faf3e4',
+          muted: '#b9c4bf',
         }
   return { page, card, header, text, muted }
 }
@@ -443,6 +443,15 @@ export function parseSettings(raw: string): Settings {
   for (const k of Object.keys(options) as (keyof typeof options)[]) {
     if (!(options[k] as readonly string[]).includes(o[k])) throw Error()
     Object.assign(s, { [k]: o[k] })
+  }
+  // Only migrate the complete original Sumi surface set. Custom colours
+  // and the five accent roles belong to the saved project.
+  if (s.base === 'Суми') {
+    const old = isLight(s)
+      ? ['#e9e9eb', '#fdfdfd', mix('#e3e3e5', s.accent, 0.04), '#131316', '#4d4d56']
+      : ['#0c0c0e', '#1b1b1f', mix('#27272d', s.accent, 0.045), '#fafafc', '#bebec6']
+    if ([s.page, s.card, s.header, s.text, s.muted].every((c, i) => c === old[i]))
+      Object.assign(s, surfacesFor(s, s.base))
   }
   return s
 }

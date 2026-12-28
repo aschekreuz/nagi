@@ -1,6 +1,7 @@
 import { charts } from './charts.ts'
 import { release } from './release.ts'
 import { horizon } from './horizon.ts'
+import { inkLandscape } from './sumi.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -27,7 +28,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
       'forum',
       'cards',
       'social',
-      'splitContacts',
+      'swipe',
       'menu',
       'totals',
       'library',
@@ -57,7 +58,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
-    'sumi.css': read('sumi'),
+    'sumi.css': inkLandscape + read('sumi'),
     // Old linked exports still import these URLs. The base now separates both pairs.
     'split.css': '/* Included in theme.css */',
     'swipe.css': '/* Included in theme.css */',

@@ -9,7 +9,6 @@ const rows = bins.map(
   &>.line:nth-child(${i}) {
     --row:${i};--key:--n-bin${i};--amount:${amount(i)};
     --before:calc(${sum(bins.slice(0, i - 1).map(amount))});
-    --grade:var(--n-grade${i});
   }
   &:has(>.line:last-child:nth-child(${i})){--rows:${i}}`,
 )

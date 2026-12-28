@@ -277,6 +277,9 @@ export function Controls({
                     <>
                       <h3 className="legend-title">Списки и история</h3>
                       {switches('stats')}
+                      {s.stats && (
+                        <p>На телефоне смахните список аниме влево, чтобы увидеть мангу.</p>
+                      )}
                       {slider('gap', 'Между блоками')}
                       {s.history && choice('historyMode', 'История')}
                       {switches('history', 'activity')}
@@ -293,8 +296,11 @@ export function Controls({
                       {s.clubs && choice('clubMode', 'Вид клубов')}
                       {(s.friends || s.clubs) && (
                         <p>
-                          До 6 друзей и 4 клубов в ряд. Остальные доступны по ссылке в заголовке или
-                          прокруткой.
+                          До 6 друзей и 4 клубов без прокрутки. На узких карточках видны до 4
+                          друзей.
+                          {s.friends &&
+                            s.clubs &&
+                            ' На телефоне смахните друзей влево, чтобы увидеть клубы.'}
                         </p>
                       )}
                       {(s.favorites || s.achievements) &&

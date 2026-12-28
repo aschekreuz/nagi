@@ -13,7 +13,7 @@ import {
   parseSettings,
   restoreSettings,
 } from '../src/theme/model.ts'
-import { contrast, overrides } from '../src/theme/compile.ts'
+import { contrast, mix, overrides } from '../src/theme/compile.ts'
 
 test('All palettes have complete, readable surfaces', () => {
   for (const palette of schemes) {
@@ -118,7 +118,7 @@ test('The default public theme ships without a profile cover', () => {
 })
 
 import { extract } from '../src/theme/extract.ts'
-import { move, orderFor, visibleGroups } from '../src/theme/rows.ts'
+import { move, orderFor, visibleGroups, layoutGroups, groupInfo } from '../src/theme/rows.ts'
 
 test('Both generated schemes keep text and links readable on neutral and saturated covers', () => {
   for (const light of [true, false])
@@ -266,7 +266,7 @@ test('Legacy projects append comments and ignore the old signature switch', () =
   assert.equal('statsLabel' in saved, false)
 })
 
-test('Lists and contacts are always separate, including in imported projects', () => {
+test('Desktop lists and contacts remain separate, including in imported projects', () => {
   assert.equal(defaults.searchMode, 'Сбоку')
   assert.ok(!('grouping' in defaults))
   assert.deepEqual(desktopRows(defaults).slice(0, 4), [
@@ -293,7 +293,7 @@ test('Lists and contacts are always separate, including in imported projects', (
   }
 })
 
-test('Legacy social slots become independent items on desktop and touch', () => {
+test('Legacy social slots preserve separate keys on desktop and touch', () => {
   const legacy = {
     ...defaults,
     mobileHeight: undefined,
@@ -469,4 +469,43 @@ test('Published charts survive Shikimori CSS rewriting', () => {
     )
     assert.equal(readFileSync('public/' + file).toString('ascii', 0, 4), 'wOFF')
   }
+})
+
+test('Mobile contacts occupy one movable slot without losing either visibility toggle', () => {
+  const saved = {
+    ...defaults,
+    mobileOrder: 'banner,clubs,activity,friends,stats,history,badges,comments,favorites',
+  }
+  assert.deepEqual(layoutGroups(saved, true).slice(0, 4), ['banner', 'clubs', 'activity', 'stats'])
+  assert.equal(groupInfo(saved, true, 'clubs')[0], 'Друзья и клубы')
+  assert.equal(groupInfo({ ...saved, friends: false }, true, 'clubs')[0], 'Клубы')
+  assert.equal(layoutGroups({ ...saved, clubs: false }, true)[2], 'friends')
+  const moved = { ...saved, ...move(saved, true, 'clubs', 'history') }
+  assert.deepEqual(orderFor(moved, true).slice(0, 6), [
+    'banner',
+    'activity',
+    'stats',
+    'history',
+    'friends',
+    'clubs',
+  ])
+  assert.equal(orderFor(moved, false).join(), orderFor(defaults, false).join())
+  assert.deepEqual(parseSettings(JSON.stringify(moved)), moved)
+  assert.match(overrides(moved), /cc-2a \{order:/)
+})
+test('Upgrade unmodified Sumi paper and ink without overwriting custom surfaces', () => {
+  const old = {
+    ...defaults,
+    base: 'Суми',
+    page: '#0c0c0e',
+    card: '#1b1b1f',
+    header: mix('#27272d', defaults.accent, 0.045),
+    text: '#fafafc',
+    muted: '#bebec6',
+  }
+  const next = parseSettings(JSON.stringify(old))
+  assert.equal(next.card, withBase(schemes[0], 'Суми').card)
+  assert.equal(next.accent, old.accent)
+  const custom = { ...old, card: '#152830' }
+  assert.deepEqual(parseSettings(JSON.stringify(custom)), custom)
 })

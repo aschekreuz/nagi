@@ -6,7 +6,7 @@ import {
   desktopRows,
   layouts,
   selectedLayout,
-  visibleGroups,
+  layoutGroups,
 } from '../theme/rows'
 import type { Editor } from './useEditor'
 import './layouts.css'
@@ -40,9 +40,7 @@ export function Layouts({ s, change, mobile, select, arrange }: Props) {
         {layouts.map((layout) => {
           const patch = applyLayout(mobile, layout)
           const preview = { ...s, ...patch }
-          const rows = mobile
-            ? visibleGroups(preview, true).map((id) => [id])
-            : desktopRows(preview)
+          const rows = mobile ? layoutGroups(preview, true).map((id) => [id]) : desktopRows(preview)
           return (
             <button
               key={layout.id}

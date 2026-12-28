@@ -95,21 +95,44 @@ export function visibleGroups(s: Settings, mobile: boolean) {
   }
   return orderFor(s, mobile).filter((id) => visible[id])
 }
+// Preserve both keys in saved projects. Phone layouts place the shared
+// container at the first visible contact slot, even for older split layouts.
+const contact = (id: Group) => id === 'friends' || id === 'clubs'
+export function layoutGroups(s: Settings, mobile: boolean) {
+  const ids = visibleGroups(s, mobile)
+  const first = ids.find(contact)
+  return mobile ? ids.filter((id) => !contact(id) || id === first) : ids
+}
+export function groupInfo(s: Settings, mobile: boolean, id: Group) {
+  if (!mobile || !contact(id)) return groups[id]
+  return [
+    s.friends && s.clubs ? 'Друзья и клубы' : groups[id][0],
+    '.profile-content .c-right > .cc-2a',
+  ] as const
+}
 export function move(s: Settings, mobile: boolean, from: Group, to: Group) {
   const ordered = orderFor(s, mobile)
-  const target = ordered.indexOf(to)
-  ordered.splice(ordered.indexOf(from), 1)
-  ordered.splice(target, 0, from)
-  return forDevice(mobile, ordered.join())
+  const paired = mobile && s.friends && s.clubs
+  const first = ordered.find(contact)
+  const slots = paired ? ordered.filter((id) => !contact(id) || id === first) : ordered
+  if (paired && first) {
+    if (contact(from)) from = first
+    if (contact(to)) to = first
+  }
+  const target = slots.indexOf(to)
+  slots.splice(slots.indexOf(from), 1)
+  slots.splice(target, 0, from)
+  const next = paired ? slots.flatMap((id) => (contact(id) ? ['friends', 'clubs'] : id)) : slots
+  return forDevice(mobile, next.join())
 }
-function position(id: Group, index: number, column: string) {
+function position(id: Group, index: number, column: string, selector: string = groups[id][1]) {
   // Reserve the slot immediately before the feed for Shikimori's optional bio.
   const scope = 'body#profiles_show.p-profiles-show .l-page '
   const order = (index - 20) * 2
   return (
     (id === 'comments' ? scope + '.profile-content>.about{order:' + (order - 1) + '}' : '') +
     scope +
-    groups[id][1] +
+    selector +
     ' {order:' +
     order +
     ';grid-row:auto;grid-column:' +
@@ -190,7 +213,9 @@ export function profileRows(s: Settings) {
       return position(id, index * 2 + col, other ? String(col + 1) : '1 / -1')
     }),
   )
-  const phone = visibleGroups(s, true).map((id, i) => position(id, i, '1 / -1'))
+  const phone = layoutGroups(s, true).map((id, i) =>
+    position(id, i, '1 / -1', groupInfo(s, true, id)[1]),
+  )
   return (
     '@media (min-width:768px){\n' +
     desktop.join('\n') +

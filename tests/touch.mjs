@@ -48,14 +48,24 @@ try {
   assert.notEqual(boxes[1][4], 'none')
   const anime = await f.locator('.c-lists-info>.anime').boundingBox()
   const manga = await f.locator('.c-lists-info>.manga').boundingBox()
-  assert.ok(manga.y >= anime.y + anime.height)
+  assert.equal(manga.y, anime.y)
+  assert.ok(Math.abs(manga.x - anime.x - anime.width) < 2)
   const cards = await f
     .locator('.cc-2a>.c-column')
     .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().y))
-  assert.ok(cards[1] > cards[0])
+  assert.equal(cards[1], cards[0])
+  for (const selector of ['.cc-friends', '.b-clubs']) {
+    const contacts = f.locator(selector)
+    assert.ok(
+      await contacts.evaluate(
+        (e) => e.scrollWidth === e.clientWidth && e.scrollHeight === e.clientHeight,
+      ),
+    )
+    assert.equal(await contacts.locator('> div:visible').count(), 4)
+  }
   const cdp = await page.context().newCDPSession(page)
   const send = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
-  for (const selector of ['.cc-2>.c-left']) {
+  for (const selector of ['.cc-2>.c-left', '.c-lists-info', '.c-right>.cc-2a']) {
     const list = f.locator(selector)
     await list.evaluate((el) => el.scrollIntoView({ block: 'center' }))
     await page.waitForTimeout(280)
@@ -79,6 +89,8 @@ try {
   await page.waitForTimeout(320)
   await page.locator('.arrange').tap()
   await f.locator('#move-stats button').first().waitFor()
+  assert.equal(await f.locator('#move-clubs').count(), 0)
+  assert.match(await f.locator('#move-friends').innerText(), /Друзья и клубы/)
   const a = await f.locator('#move-stats button').first().boundingBox()
   const b = await f.locator('#move-banner').boundingBox()
   const client = await page.context().newCDPSession(page)

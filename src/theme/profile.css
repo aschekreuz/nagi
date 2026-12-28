@@ -278,11 +278,19 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       --t: 0.5;
       --n-orbit-offset: 0px;
     }
+    /* Hit the untitled parent, including the raised dots in the mirror view.
+       The dot still supplies attr(title) to the in-theme tooltip. */
+    & .bar-container::before {
+      content: var(--n-mirror, none);
+      position: absolute;
+      inset: -220% 0 0;
+    }
     & .bar-container:hover {
       z-index: 5;
       cursor: help;
     }
     & .bar-container > .bar {
+      pointer-events: none !important;
       width: auto !important;
       flex: none;
       min-height: 5px;

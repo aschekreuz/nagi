@@ -198,11 +198,6 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
     }
   }
 }
-@media (max-width: 767px) {
-  body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info {
-    gap: 12px !important;
-  }
-}
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-info > .b-stats_bar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

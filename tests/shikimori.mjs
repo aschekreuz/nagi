@@ -109,12 +109,36 @@ async function check(engine, executablePath) {
       for (const i of [0, 10, 25]) {
         const bar = graph.locator('.bar-container').nth(i)
         await bar.hover()
+        assert.ok(
+          await bar.evaluate((el) => {
+            const r = el.querySelector('.bar').getBoundingClientRect()
+            return el.ownerDocument.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el
+          }),
+          'A native title must never receive a pointer hit',
+        )
         const text = await bar
           .locator('.bar')
           .evaluate((el) => getComputedStyle(el, '::after').content)
         assert.ok(text.includes('Активность за период ' + i), text)
       }
     }
+    // The double contour lifts the painted dot above its normal box.
+    await page.locator('.graph').evaluate((el) => {
+      el.style.setProperty('--n-orbit', 'none')
+      el.style.setProperty('--n-lift', '-215%')
+      el.style.setProperty('--n-mirror', '""')
+    })
+    const raised = page.locator('.graph .bar[title]').last()
+    const rect = await raised.boundingBox()
+    await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2)
+    assert.ok(
+      await raised.evaluate(
+        (el) =>
+          el.parentNode.matches(':hover') &&
+          !el.matches(':hover') &&
+          getComputedStyle(el, '::after').content.includes(el.title),
+      ),
+    )
     await page.mouse.move(0, 0)
     for (const css of [
       published,
@@ -158,12 +182,18 @@ async function check(engine, executablePath) {
           .evaluate((e) => parseFloat(getComputedStyle(e, '::after').width)),
         0,
       )
-      // Each small type gets a complete line, even with a dominant category.
+      // Secondary types are filled tiles with a readable minimum height.
       for (const width of [355, 270]) {
         const rail = page.locator('.l-menu')
         await rail.evaluate((e, w) => {
           e.style.width = w + 'px'
         }, width)
+        const heights = await page
+          .locator('#types .line')
+          .evaluateAll((nodes) =>
+            nodes.map((el) => parseFloat(getComputedStyle(el, '::before').height)),
+          )
+        assert.ok(heights.every((h) => h >= 23) && heights[1] > heights[2], JSON.stringify(heights))
         const labels = await page
           .locator('#types .x_label')
           .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()))
@@ -186,6 +216,57 @@ async function check(engine, executablePath) {
       assert.equal(categories[0].y, categories[1].y)
       assert.equal(categories[0].x, categories[2].x)
       assert.ok(categories[2].width > categories[0].width * 2)
+      const setCharts = (html) =>
+        page.locator('.mini-charts').evaluate((e, h) => {
+          e.innerHTML = h
+        }, html)
+      for (const grades of [[8], [10, 8, 5], [10, 9, 8, 7, 6]]) {
+        await setCharts(
+          chart(
+            'scores',
+            grades,
+            grades.map(() => 1),
+          ),
+        )
+        const ribbons = await page
+          .locator('#scores .value')
+          .evaluateAll((nodes) => nodes.map((e) => getComputedStyle(e, '::before').height))
+        assert.deepEqual(
+          ribbons,
+          grades.map(() => '16px'),
+        )
+        assert.equal(
+          await page
+            .locator('#scores .x_label')
+            .first()
+            .evaluate((e) => e.clientHeight),
+          19,
+        )
+      }
+      // Equal maxima must select one leading tile, independent of DOM order.
+      for (const values of [[1], [1, 1], [1, 8, 8], [1, 2, 7, 2, 1, 2, 3]]) {
+        await setCharts(
+          chart(
+            'types',
+            values.map((_, i) => 'T' + i),
+            values,
+          ),
+        )
+        const tiles = await page.locator('#types .line').evaluateAll((nodes) =>
+          nodes.map((e) => {
+            const s = getComputedStyle(e, '::before')
+            return [parseFloat(s.left), parseFloat(s.top), parseFloat(s.height)]
+          }),
+        )
+        const main = tiles.filter(([x]) => !x)
+        const side = tiles.filter(([x]) => x > 0)
+        assert.equal(main.length, 1, JSON.stringify(tiles))
+        if (side.length)
+          assert.ok(
+            Math.abs(main[0][2] - side.reduce((sum, t) => sum + t[2], 0)) < 1,
+            JSON.stringify(tiles),
+          )
+      }
     }
     console.log(
       engine.name(),

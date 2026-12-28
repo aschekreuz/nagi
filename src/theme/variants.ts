@@ -74,7 +74,7 @@ export function variants(s: Settings) {
       style(
         items,
         `
-      gap:5px;
+      display:flex;flex-wrap:wrap;gap:5px;
       ${item}{width:auto;max-width:none;flex:none}
       ${item}>a{padding:1px;min-height:36px}
       ${item}>a img{width:34px;height:34px}
@@ -87,10 +87,10 @@ export function variants(s: Settings) {
         items,
         `
         gap:6px;
-        ${item}{min-width:0;width:min(100%,260px)}
+        ${item}{min-width:0;width:100%}
         ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:6px 9px;flex-direction:row;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
         ${item}>a img{width:32px;height:32px}
-        ${item}>a[title]::after{max-width:100%!important;white-space:nowrap!important;display:block!important;font-size:12px}
+        ${item}>a[title]::after{white-space:nowrap!important;display:block!important;font-size:12px}
         &>.b-nothing_here{grid-column:1/-1}
       `,
       )

@@ -1,18 +1,7 @@
 body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
-  container: contacts / inline-size;
-  min-width: 0;
-  display: grid;
-  align-self: stretch;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  grid-auto-rows: 1fr;
-  box-sizing: border-box;
-  align-items: stretch;
-  gap: 12px;
-  background: var(--m-card);
-  border: 0;
-  border-radius: var(--pg-card-radius);
-  padding: 0 14px;
-  overflow: hidden;
+  display: contents;
+  container-type: normal;
+  container-name: none;
   &::before,
   &::after {
     display: none;
@@ -21,24 +10,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    container: contacts / inline-size;
+    align-self: stretch;
+    justify-content: flex-start;
     gap: 10px;
     box-sizing: border-box;
     width: 100%;
     max-width: none;
     min-width: 0;
-    min-height: 62px;
     float: none;
     margin: 0;
-    padding: 14px 0;
-    border: none;
-    border-radius: 0;
-    background: none;
+    padding: 15px 16px;
+    background: var(--m-card);
+    border-radius: var(--pg-card-radius);
+    border: 0;
     & + .c-column {
-      border-top: 0;
-    }
-    & > .subheadline:has(a) + .cc-friends > :nth-child(n + 7 of .b-user),
-    & > .subheadline:has(a) + .b-clubs > :nth-child(n + 5 of .b-club) {
-      display: none !important;
+      border: 0;
     }
     & > .subheadline {
       border: 0;
@@ -50,7 +37,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       background: none;
       margin: 0;
       padding: 0;
-      font: 690 14px/1.35 var(--font-main);
+      font: 710 clamp(14px, 1.3vw, 16px)/1.35 var(--font-main);
       color: var(--m-text);
     }
     & > .subheadline a {
@@ -62,37 +49,38 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    & > .subheadline:not(:has(a)) + :is(.cc-friends, .b-clubs) {
-      --n-rail-cap: 1;
-    }
+    /* A bounded sample even when Shikimori supplies a plain heading.
+       Only the two panels swipe, never the individual contacts. */
     & > :is(.cc-friends, .b-clubs) {
-      display: flex;
-      flex-flow: row nowrap;
-      justify-content: flex-start;
-      align-self: stretch;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
       align-items: center;
-      gap: 7px;
+      gap: 5px 8px;
       width: 100%;
       min-width: 0;
-      max-width: none;
       box-sizing: border-box;
-      height: 56px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      height: auto;
+      max-height: none;
+      overflow: clip;
       margin: 0;
-      padding: 2px 0;
-      scrollbar-width: thin;
-      scrollbar-color: var(--m-line) transparent;
-      scroll-snap-type: x mandatory;
-      /* Without a link to the full list keep every entry reachable.
-         Size the viewport for six friends or four clubs at most. */
-      &:has(> :nth-child(7 of .b-user)) > .b-user {
-        min-width: calc((100% - 20px) / 6 * var(--n-rail-cap, 0));
+      padding: 0;
+      & > :nth-child(n + 7 of .b-user),
+      & > :nth-child(n + 5 of .b-club) {
+        display: none !important;
       }
-      &:has(> :nth-child(5 of .b-club)) > .b-club {
-        min-width: calc((100% - 12px) / 4 * var(--n-rail-cap, 0));
+      @container contacts (min-width: 410px) {
+        &.cc-friends {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @container contacts (max-width: 409.99px) {
+        & > :nth-child(n + 5 of .b-user) {
+          display: none !important;
+        }
       }
       & > .b-nothing_here {
+        grid-column: 1/-1;
         white-space: normal;
         line-height: 1.35;
         overflow-wrap: anywhere;
@@ -109,22 +97,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         min-width: 0;
         margin: 0;
         padding: 0;
-        scroll-snap-align: start;
+        scroll-snap-align: none;
         & > a {
           display: flex;
           align-items: center;
           gap: 7px;
           box-sizing: border-box;
-          max-width: min(100%, 255px);
+          max-width: 100%;
           min-width: 0;
           width: auto;
           height: auto;
-          min-height: 36px;
+          min-height: 42px;
           border: 1px solid transparent;
           border-radius: 9px;
           background: transparent;
           color: var(--m-text);
-          padding: 3px 9px 3px 4px;
+          padding: 3px;
           margin: 0;
           overflow: hidden;
         }
@@ -132,7 +120,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           content: attr(title);
           display: block;
           text-overflow: ellipsis;
-          max-width: min(27ch, 200px);
+          max-width: 15ch;
           min-width: 0;
           overflow: hidden;
           white-space: nowrap;
@@ -151,35 +139,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         }
         & > a img {
           display: block;
-          width: 30px;
-          height: 30px;
+          width: 33px;
+          height: 33px;
           flex: none;
           border-radius: 50%;
           object-fit: cover;
           float: none;
           margin: 0;
         }
-        &.b-club > a {
-          max-width: min(100%, 335px);
-        }
         &.b-club > a::after {
-          max-width: min(36ch, 275px);
+          max-width: 20ch;
         }
         &.b-club > a img {
           background: var(--n-logo-bg);
           filter: none;
           border-radius: 7px;
         }
-      }
-    }
-  }
-  @container contacts (min-width:305px) and (max-width:660px) {
-    & > .c-column:has(> .cc-friends, > .b-clubs) {
-      flex-direction: row;
-      align-items: center;
-      padding-block: 5px;
-      & > .subheadline {
-        flex: 0 0 clamp(86px, 20cqw, 110px);
       }
     }
   }

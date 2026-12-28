@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronUp, ChevronDown, GripVertical } from 'lucide-react'
-import { groups, move, visibleGroups, type Group } from '../theme/rows'
+import { groupInfo, move, layoutGroups, type Group } from '../theme/rows'
 import type { Settings } from '../theme/model'
 import styles from './arrange.css?inline'
 
@@ -30,8 +30,11 @@ export function Arrange({ doc, s, change, exit }: Props) {
   // remain identical with the editor on and off.
   useLayoutEffect(() => {
     const observer = new ResizeObserver(position)
-    const slots = visibleGroups(s, mobile)
-      .map((id) => ({ id, node: doc.querySelector<HTMLElement>('.l-page ' + groups[id][1])! }))
+    const slots = layoutGroups(s, mobile)
+      .map((id) => ({
+        id,
+        node: doc.querySelector<HTMLElement>('.l-page ' + groupInfo(s, mobile, id)[1])!,
+      }))
       .filter((item) => item.node)
     setSlots(slots)
     function position() {
@@ -71,7 +74,9 @@ export function Arrange({ doc, s, change, exit }: Props) {
         win.scrollBy({ top: bounds.top - 54, behavior: 'instant' })
     })
     setAnnouncement(
-      groups[id][0] + ', позиция ' + (slots.findIndex((slot) => slot.id === target) + 1),
+      groupInfo(s, mobile, id)[0] +
+        ', позиция ' +
+        (slots.findIndex((slot) => slot.id === target) + 1),
     )
   }
   function hit(x: number, y: number) {
@@ -117,7 +122,7 @@ export function Arrange({ doc, s, change, exit }: Props) {
       <div className="mori-move" data-drag={!!drag}>
         <span role="status">{announcement}</span>
         {slots.map(({ id }, i) => {
-          const title = groups[id][0]
+          const title = groupInfo(s, mobile, id)[0]
           const direction =
             drag && slots.findIndex((slot) => slot.id === drag.id) < i ? 'after' : 'before'
           return (
@@ -186,7 +191,7 @@ export function Arrange({ doc, s, change, exit }: Props) {
               top: drag.y + 15,
             }}
           >
-            {groups[drag.id][0]}
+            {groupInfo(s, mobile, drag.id)[0]}
           </b>
         )}
       </div>
