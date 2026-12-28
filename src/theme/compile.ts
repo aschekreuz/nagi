@@ -69,6 +69,7 @@ export function settingRules(s: Settings) {
 }
 body{
  --font-main:${font};
+ --editor-scheme:${luminance(s.card) > 0.35 ? 'light' : 'dark'};
  --pg-card-radius:var(--m-radius);--pg-control-radius:min(10px,var(--m-radius));--pg-chip-radius:min(7px,var(--m-radius));
  --pg-score-fg:var(--m-score);
  --pg-stat-track:var(--m-line);
@@ -100,7 +101,7 @@ body{
       'body .l-top_menu-v2',
       '--n-legend-bg:transparent;--n-legend-ink:var(--m-muted);--n-legend-line:var(--m-line);',
     )
-  if (s.base === 'Суми' && s.radius === defaults.radius) rule('body', '--n-glass-radius:22px;')
+  if (s.base === 'Суми' && s.radius === defaults.radius) rule('body', '--n-glass-radius:11px;')
   if (!cover && s.horizon && sceneKey(s) !== 'torii')
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',

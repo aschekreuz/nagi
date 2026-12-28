@@ -1,7 +1,6 @@
 import { charts } from './charts.ts'
 import { release } from './release.ts'
 import { landscapes } from './landscapes.ts'
-import { swipeMarks } from './swipeMarks.ts'
 import { defaults, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -16,7 +15,6 @@ export function assets(read: (name: string) => string, font: (file: string) => s
   const common = [
     surfaces(read('core')),
     landscapes,
-    swipeMarks,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
       'design',

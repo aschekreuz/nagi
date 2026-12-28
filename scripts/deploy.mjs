@@ -12,6 +12,7 @@ const styles = assets(
 )
 const files = [
   'index.html',
+  'nagi-frost.user.js',
   '.nojekyll',
   'nagi-axis.woff',
   'nagi-total.woff',
@@ -75,6 +76,7 @@ const links = await refresh(
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.15.0',
       file + '?v=2.14.0',
       file + '?v=2.13.2',
       file + '?v=2.13.1',

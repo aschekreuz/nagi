@@ -1,43 +1,43 @@
-// Ink wash stencil for the optional Sumi module. The profile's existing
-// mask handles cover visibility, cropping and custom user artwork.
-const landscape = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240">
+// Pigment density is encoded in alpha, so the same ink wash works on
+// pale paper and on dark themes without baking either colour into the art.
+export const fuji = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240">
 <defs>
-  <linearGradient id="mist" x2="0" y2="1">
-    <stop stop-opacity=".66"/><stop offset="1" stop-opacity=".02"/>
-  </linearGradient>
-  <path id="swallow" d="M0 0q11 0 19 6Q28-3 42-3 28 0 20 11 14 4 0 0Z"/>
-  <path id="fir" d="M-1 0v-19l-19 2 14-7-9-1 12-8-11 2 10-8-5 1 8-15-2 9 4-20 4 20-2-1 7 11-6-1 9 9-11-3 15 12-16-4 1 21Z"/>
-  <mask id="snow">
-    <path fill="white" d="M0 0h780v240H0z"/>
-    <path d="M363 144q62-21 107-65l22-2 7 4 5-1q27 25 88 54l-58-13-34-23 14 19-18-13-5 3-15-8-17 19 6-14-43 32 20-19-35 20-44 13z"/>
-    <path d="M265 156l138-3-22 3-43 1zm190-36 73-2 40 1-67 2zm36 22 224-2-52 3-57 1zm-145 40 97-1-14 2-69 1zm19 15h112l-60 2z"/>
-  </mask>
+ <linearGradient id="wash" x2="0" y2="1">
+  <stop stop-opacity=".97"/><stop offset=".44" stop-opacity=".64"/>
+  <stop offset=".86" stop-opacity=".14"/><stop offset="1" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="ridge" x2="0" y2="1">
+  <stop stop-opacity=".62"/><stop offset="1" stop-opacity=".02"/>
+ </linearGradient>
+ <path id="tuft" d="M0 0q-12 1-24 4l4-4-10 2 8-5-4 1 7-5v3q8-9 16-6l-2-4 9 2-2-3q7 0 12 6l-1-4 8 6-3-1 13 6-9-1 5 4-16-3 4 3Z"/>
+ <path id="crane" d="M0 0Q13-7 22-1q4 3 9 2l12-1-11 3q-4 0-8 6L8 20l11-15Q13-1 0 0Z"/>
+ <mask id="snow">
+  <path fill="white" d="M0 0h820v240H0z"/>
+  <path d="M467 33l10 1 4-3 8 2 10-3 8 3 6-2 8 2 17 21 23 18-22-11 31 30-34-24 10 14-21-20 9 25-16-32 1 11-9-16 9 44-17-45-3 27-2-21-12 40 2-36-6 17-1-16-21 28 8-21-36 33 23-29-41 25 33-29-15 6z"/>
+  <path d="M490 80q-17 29-62 52l46-35zm20-13 19 39 18 9-19-17zm-73 32-5 9-71 27zm120-9 17 11 14 8-20-7z"/>
+ </mask>
 </defs>
-<g mask="url(#snow)">
-  <path opacity=".96" d="M431 94c-2-42 31-76 72-76 52 0 83 39 77 82-4 30-27 57-65 65-46 6-85-29-84-71Z"/>
-  <path opacity=".6" d="M416 102Q402 26 482 9c-42 13-63 41-66 93m9-34q17-54 74-55 63 2 81 55-22-47-77-51-53-1-78 51m138-40c37 22 44 79 14 108 27-42 18-77-14-108"/>
-  <path opacity=".28" d="M210 170q81 1 150-39l23-12 16 3 47-23 101 30 86-38 42-24 18 6 32 21 55 17v74H209Z"/>
-  <path fill="url(#mist)" d="M130 183q171-7 277-65l88-48 64 45 84 37 66 16-26 28H130Z"/>
-  <path opacity=".52" d="M300 176q77-10 164-69l-28 24 16-6-42 26 30-7q-18 12-84 25zm183-82-30 47 18-15-10 15 31-43-3 17 16-7 8 13 14 6-28-32Zm37 16 83 35-35-8 46 16-47-8z"/>
-  <path fill="url(#mist)" d="M455 196l78-27 53-12 31-14 18 1q70-18 145-75v144H455Z"/>
-  <path opacity=".64" d="M780 129q-74 26-98 24l-44 14-17 3-3 4-81 15 72-4-20 5 83 6-43 2-30 4q65 0 91 7l90 11Z"/>
-  <path opacity=".45" d="M0 230l225-50 24-2 12 5 27-3 32 10 19 2 36 11 66 8-97 4 39 7-93 7 87 11H0Z"/>
-  <g opacity=".78">
-  ${Array.from({ length: 29 }, (_, i) => {
-    const x = 621 + i * 6
-    const y = 179 - 0.24 * (x - 621) + 3 * Math.sin(i * 2)
-    const scale = (0.13 + (i % 5) * 0.06 + i * 0.008).toFixed(2)
-    return `<use href="#fir" transform="translate(${x} ${Math.round(y)}) scale(${scale})"/>`
-  }).join('')}
-  </g>
+<path fill="url(#wash)" mask="url(#snow)" d="M117 189Q354 148 449 61l21-27 10-1 4-3 7 2 8-3 11 4 7-2 6 4q67 93 297 137v31H117Z"/>
+<path opacity=".55" d="M376 113q61-35 94-79l11-1 4-4 8 2 6-3 10 4 8-2 7 5q20 32 78 68-55-32-80-66l-5-4-8 2-11-3-5 2-8-2-4 3-10 2q-32 41-95 76Z"/>
+<path fill="url(#ridge)" opacity=".53" d="M83 182q87-64 152-40l58-15 50 11 43-8 50 20 63 8 73-18 51-24 33-9 40 16 71-49 53 22v97H83Z"/>
+<path fill="url(#ridge)" d="M51 209q102-68 164-43l53-18 66 10 65-11 88 31 38 4 79-15 46-18 37-7 92-41 41-4v134H51Z"/>
+<path opacity=".26" d="M215 108h183l-43 3h-88zm70 9 149-1-36 3h-81zm257 16 164-3-65 4zm-159 39 127 2-55 2zm108 18 164-4-76 5z"/>
+<use href="#crane" transform="translate(368 45) rotate(-8) scale(.72)" opacity=".85"/>
+<use href="#crane" transform="translate(339 32) rotate(11) scale(.45)" opacity=".48"/>
+<use href="#crane" transform="translate(409 26) rotate(-15) scale(.37)" opacity=".64"/>
+<g opacity=".83">
+ <path d="M820 202q-46-42-77-50l-33-6q-18-16-34-25l-64-11 58 6q-15-18-17-39 12 32 28 39l34 23 41 6q-17-31-22-54l-32-35 41 32q5 22 23 44l54 35z"/>
+ <path d="M748 109q6-27 34-72-16 40-23 83l-2 6zm-48 15q-12-47-47-74 40 25 56 79zm10 17q-47-6-83 27 45-28 95-20zm68 11q-13-54 42-80-42 28-33 86z"/>
+ <use href="#tuft" transform="translate(658 89) rotate(-15) scale(1.56 1.1)"/>
+ <use href="#tuft" transform="translate(614 115) rotate(-8) scale(1.48 .88)"/>
+ <use href="#tuft" transform="translate(687 67) rotate(9) scale(1.36 .93)"/>
+ <use href="#tuft" transform="translate(723 54) rotate(-7) scale(1.82 1.35)"/>
+ <use href="#tuft" transform="translate(756 83) rotate(5) scale(1.68 1.33)"/>
+ <use href="#tuft" transform="translate(783 40) rotate(6) scale(2.14 1.7)"/>
+ <use href="#tuft" transform="translate(801 103) rotate(3) scale(1.71 1.3)"/>
+ <use href="#tuft" transform="translate(618 166) rotate(-12) scale(1.23 .82)"/>
+ <use href="#tuft" transform="translate(682 152) rotate(-6) scale(1.64 1.05)"/>
 </g>
-<g opacity=".66">
-  <path d="M350 189h153l-46 1-41 1zm87 13 129-1-27 2h-83zm20 15 77-1-24 2zm61 6 85-1-42 2zm-127 11 116-1-69 3zm125-54 79-4-15 3z"/>
-  <use href="#swallow" transform="translate(309 86) rotate(-9) scale(1.2)"/>
-  <use href="#swallow" transform="translate(360 68) rotate(14) scale(.8)"/>
-  <use href="#swallow" transform="translate(394 48) rotate(-9) scale(.51)"/>
-  <use href="#swallow" transform="translate(623 69) rotate(9) scale(.56)"/>
-</g>
-<path d="M407 194q29 3 48-1l-8 5h-33zm18-1 2-27 1 27zm4-25q16 15 14 22l-14 2zm-5 5-2 18h-12z"/>
+<path opacity=".37" d="M318 240q87-19 129-17l40-11 46 2q53-19 122 1l39-3 126-26v54Z"/>
+<path d="M370 240q60-6 104-14l40 4 61-13 31 3q56-29 112-21l44-14 58-14v69Z" opacity=".74"/>
 </svg>`
-export const fuji = landscape

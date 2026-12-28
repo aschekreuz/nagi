@@ -58,188 +58,451 @@ body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended) {
    the site's inputs, native validation, cancellation and delete handlers. */
 body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   :is(.list-lines tr.edit-form, .b-user_rate-extended, .b-db_entry .c-image .b-user_rate)
+  form.rate-edit {
+  --n-frost: 1;
+}
+body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
+  :is(.list-lines tr.edit-form, .b-user_rate-extended, .b-db_entry .c-image .b-user_rate)
   form.rate-edit:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
-  --edit-pad: clamp(13px, 1.5vw, 18px);
-  --edit-edge: color-mix(in srgb, var(--m-text) 21%, var(--m-card));
-  --edit-bg: color-mix(in srgb, var(--m-text) 3%, var(--m-card));
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  grid-template-areas:
-    'head head head head head head'
-    'status status status status status status'
-    'score score score episodes episodes episodes'
-    'repeat repeat repeat repeat repeat repeat'
-    'note note note note note note'
-    'divider divider divider divider divider divider'
-    'remove remove actions actions actions actions';
-  &:has(> .user_rate_volumes) {
-    grid-template-areas:
-      'head head head head head head'
-      'status status status status status status'
-      'score score chapters chapters volumes volumes'
-      'repeat repeat repeat repeat repeat repeat'
-      'note note note note note note'
-      'divider divider divider divider divider divider'
-      'remove remove actions actions actions actions';
+  color-scheme: var(--editor-scheme, dark);
+  --edit-pad: clamp(12px, 1.45vw, 18px);
+  --edit-bg: color-mix(in srgb, var(--m-text) 4%, var(--m-card));
+  --edit-violet: color-mix(in srgb, #c4b8d6 88%, var(--m-text));
+  --edit-mint: color-mix(in srgb, #b4ccc1 88%, var(--m-text));
+  --edit-pink: color-mix(in srgb, #eaa6b8 88%, var(--m-text));
+  @supports (color: light-dark(white, black)) {
+    --edit-violet: light-dark(#695084, #c4b8d6);
+    --edit-mint: light-dark(#33745e, #b4ccc1);
+    --edit-pink: light-dark(#99465e, #eaa6b8);
   }
+  display: grid;
+  position: relative;
   box-sizing: border-box;
+  padding: var(--edit-pad);
+  container: frost / inline-size;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas:
+    'head head head'
+    'status status status'
+    'score episodes repeat'
+    'progress progress progress'
+    'note note note'
+    'remove actions actions';
+  &:has(> .user_rate_chapters) {
+    grid-template-areas:
+      'head head head'
+      'status status status'
+      'score chapters repeat'
+      'progress progress progress'
+      'note note note'
+      'remove actions actions';
+  }
+  &:has(> .user_rate_volumes) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      'head head head head'
+      'status status status status'
+      'score chapters volumes repeat'
+      'progress progress progress progress'
+      'note note note note'
+      'remove actions actions actions';
+  }
+  gap: 0;
+  align-items: center;
   min-width: 0;
-  gap: 15px 12px;
-  align-items: end;
-  background: var(--edit-bg);
-  border: 1px solid var(--m-line);
-  border-radius: min(15px, var(--pg-card-radius));
+  background: var(--m-card);
+  border: none;
+  border-radius: min(14px, var(--pg-card-radius));
   color: var(--m-text);
   text-align: start;
-  font: 550 14px/1.4 var(--font-main);
+  font: 560 14px/1.4 var(--font-main);
   &::before {
     content: 'Редактирование записи';
-    display: block;
     grid-area: head;
-    padding: 0 28px 2px 0;
-    margin: 0;
-    border: 0;
+    position: static;
+    display: block;
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    padding: 0 25px 0 27px;
+    margin: 0 0 18px;
+    border: none;
     color: var(--m-text);
-    font: 740 17px/1.4 var(--font-main);
-    letter-spacing: -0.025em;
+    font: 710 15px/22px var(--font-main);
   }
   &::after {
     content: '';
-    display: block;
-    grid-area: divider;
+    grid-area: head;
     position: static;
-    height: 1px;
-    width: 100%;
+    display: block;
+    align-self: start;
+    width: 18px;
+    height: 22px;
     margin: 0;
-    border: 0;
-    background: var(--m-line);
-  }
-  & > .user_rate_status {
-    grid-area: status;
-  }
-  & > .user_rate_score {
-    grid-area: score;
-  }
-  & > .user_rate_episodes {
-    grid-area: episodes;
-  }
-  & > .user_rate_chapters {
-    grid-area: chapters;
-  }
-  & > .user_rate_volumes {
-    grid-area: volumes;
-  }
-  & > .user_rate_rewatches {
-    grid-area: repeat;
-  }
-  & > .user_rate_text {
-    grid-area: note;
+    padding: 0;
+    border: none;
+    background: var(--m-accent);
+    mask: var(--pg-i-sliders) center/contain no-repeat;
   }
   & > .b-input {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    justify-content: flex-end;
+    position: relative;
     min-width: 0;
     width: auto;
-    padding: 0;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
     margin: 0;
-    gap: 6px;
+    padding: 0;
+    gap: 2px;
+    border: 0;
+    box-sizing: border-box;
     & > label {
-      display: block;
+      width: auto;
+      color: var(--m-muted);
+      font: 550 12px/16px var(--font-main);
       margin: 0;
       padding: 0;
-      color: var(--m-muted);
-      font: 580 13px/1.35 var(--font-main);
+      text-align: start;
       white-space: normal;
-      overflow-wrap: anywhere;
     }
     & :where(select, input[type='number'], textarea) {
-      display: block;
       box-sizing: border-box;
-      height: 40px;
-      min-height: 40px;
-      width: 100%;
-      max-width: 100%;
+      height: 38px;
+      min-height: 0;
       min-width: 0;
-      font: 560 14px/1.4 var(--font-main);
-      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      width: 100%;
+      padding: 0;
       margin: 0;
-      padding: 8px 12px;
-      color: var(--m-text);
-      border-radius: 8px;
-      border: 1px solid var(--edit-edge);
-      background: transparent;
+      border: 0;
+      border-radius: 7px;
       box-shadow: none;
-      &:focus {
+      background: transparent;
+      text-align: center;
+      color: inherit;
+      font: 730 23px/1.2 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      &:focus-visible {
         outline: 2px solid var(--m-accent);
         outline-offset: -2px;
       }
     }
-    & input[type='number'] {
-      appearance: auto;
-      text-align: center;
-      background: color-mix(in srgb, var(--m-page) 70%, var(--m-card));
-      &::-webkit-inner-spin-button {
-        opacity: 1;
-        cursor: pointer;
-      }
-    }
-    &:has(> select) {
-      position: relative;
-      &::after {
-        content: '';
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-        width: 16px;
-        height: 16px;
-        pointer-events: none;
-        background: var(--m-muted);
-        mask: var(--pg-i-chevron-down) center/contain no-repeat;
-      }
-      & > select {
-        appearance: none;
-        padding-right: 34px;
-      }
-    }
     & select {
+      appearance: none;
       cursor: pointer;
       text-overflow: ellipsis;
       & option {
-        color: var(--m-text);
         background: var(--m-card);
+        color: var(--m-text);
+        font-size: 14px;
       }
     }
+    &:has(> select)::after {
+      content: '';
+      width: 14px;
+      height: 14px;
+      flex: none;
+      margin-left: -18px;
+      pointer-events: none;
+      background: var(--m-muted);
+      mask: var(--pg-i-chevron-down) center/contain no-repeat;
+    }
+  }
+  & > .b-input.user_rate_status {
+    grid-area: status;
+    justify-content: space-between;
+    background: var(--edit-bg);
+    padding: 0 14px;
+    min-height: 46px;
+    border-radius: 9px;
+    & > label {
+      flex: 1;
+      white-space: nowrap;
+    }
+    & select {
+      color: var(--m-text);
+      font: 650 13px/1.4 var(--font-main);
+      max-width: 58%;
+      text-align: end;
+      text-align-last: end;
+      padding: 0 23px 0 0;
+      height: 44px;
+      width: auto;
+      flex: 1;
+    }
+    &::after {
+      position: absolute;
+      right: 11px;
+    }
+    &::before {
+      content: '';
+      order: 1;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--edit-violet);
+      margin-right: 4px;
+    }
+    & select {
+      order: 2;
+      flex: 0 1 auto;
+      field-sizing: content;
+    }
+    &:has(
+        option:is([value='1'], [value='watching'], [value='rewatching'], [value='5']):checked
+      )::before {
+      background: var(--edit-mint);
+    }
+    &:has(option:is([value='2'], [value='completed']):checked)::before {
+      background: var(--m-positive);
+    }
+    &:has(option:is([value='4'], [value='dropped']):checked)::before {
+      background: var(--m-alert);
+    }
+    &:has(option:is([value='3'], [value='on_hold']):checked)::before {
+      background: var(--edit-pink);
+    }
+  }
+  &
+    > :is(
+      .user_rate_score,
+      .user_rate_episodes,
+      .user_rate_chapters,
+      .user_rate_volumes,
+      .user_rate_rewatches
+    ) {
+    height: 58px;
+    margin: 17px 0;
+    padding: 0 4px 20px;
+    color: var(--edit-mint);
+    & > label {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      text-align: center;
+      font-size: 0;
+      line-height: 14px;
+      &::after {
+        content: var(--caption);
+        font: 560 11px/14px var(--font-main);
+      }
+    }
+    &:not(.user_rate_score) {
+      border-inline-start: 1px solid var(--m-line);
+    }
+  }
+  & > .user_rate_score {
+    --caption: 'Оценка';
+    grid-area: score;
+    color: var(--edit-violet);
+    & select {
+      width: min(130px, 100%);
+      padding-right: 18px;
+      font-size: 16px;
+    }
+    & .n-grade {
+      font: 760 23px/1 var(--font-main);
+      pointer-events: none;
+      margin-right: 22px;
+    }
+    &:has(.n-grade) select {
+      position: absolute;
+      inset: 0 0 20px;
+      margin: auto;
+      color: transparent;
+      width: 78px;
+    }
+    &:has(.n-grade)::after {
+      margin-left: -13px;
+    }
+  }
+  & > .user_rate_episodes {
+    grid-area: episodes;
+    --caption: 'Просмотрено';
+  }
+  & > .user_rate_chapters {
+    grid-area: chapters;
+    --caption: 'Главы';
+  }
+  & > .user_rate_volumes {
+    grid-area: volumes;
+    --caption: 'Тома';
+  }
+  & > .user_rate_rewatches {
+    grid-area: repeat;
+    --caption: 'Повторы';
+    color: var(--edit-pink);
+  }
+  & .b-input input[type='number'] {
+    width: min(88px, 95%);
+    font-size: 21px;
+    &::-webkit-inner-spin-button {
+      opacity: 1;
+      cursor: pointer;
+    }
+  }
+  & .b-input:has(.n-step) {
+    & input[type='number'] {
+      appearance: textfield;
+      font-size: 22px;
+      width: calc(1ch * var(--digits, 2) + 5px);
+      flex: 0 1 auto;
+      min-width: 1.25ch;
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+      }
+    }
+    & .n-total {
+      margin: 0 3px;
+      font: 540 11px/1.25 var(--font-main);
+      color: var(--m-muted);
+      white-space: nowrap;
+    }
+    & .n-step {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 38px;
+      flex: none;
+      padding: 0;
+      margin: 0;
+      position: relative;
+      cursor: pointer;
+      color: var(--m-text);
+      background: none;
+      border: 0;
+      border-radius: 50%;
+      touch-action: manipulation;
+      &::before,
+      &::after {
+        content: '';
+        grid-area: 1/1;
+        border-radius: 50%;
+      }
+      &::before {
+        width: 25px;
+        height: 25px;
+        background: color-mix(in srgb, var(--m-text) 7%, transparent);
+      }
+      &::after {
+        width: 13px;
+        height: 13px;
+        mask: var(--pg-i-plus) center/contain no-repeat;
+        background: currentColor;
+      }
+      &.n-less {
+        order: -1;
+      }
+      &.n-less::after {
+        mask-image: var(--pg-i-minus);
+      }
+      &:is(:focus-visible, :hover):not(:disabled)::before {
+        background: var(--n-tint);
+      }
+      &:disabled {
+        opacity: 0.46;
+        cursor: default;
+      }
+    }
+  }
+  & > .n-frost {
+    grid-area: progress;
+    height: 17px;
+    position: relative;
+    margin-bottom: 13px;
+    --segments: min(var(--parts), max(1, round(down, tan(atan2(100cqw, 12px)), 1)));
+    --gap: clamp(2px, 0.6cqw, 4px);
+    --radius: min(4px, 0.15 * 100cqw / var(--segments));
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(var(--gap) / -2);
+      background:
+        linear-gradient(to right, var(--start), var(--end)) left/ calc(var(--complete) * 100%) 100%
+          no-repeat,
+        color-mix(in srgb, var(--m-text) 11%, var(--m-card));
+      --r: var(--radius);
+      --x: calc(var(--gap) / 2 + var(--r));
+      --corner: black calc(var(--r) - 0.5px), transparent var(--r);
+      mask-image:
+        linear-gradient(
+          to right,
+          transparent var(--x),
+          black var(--x) calc(100% - var(--x)),
+          transparent 0
+        ),
+        linear-gradient(
+          to right,
+          transparent calc(var(--gap) / 2),
+          black 0 calc(100% - var(--gap) / 2),
+          transparent 0
+        ),
+        radial-gradient(circle at var(--x) var(--r), var(--corner)),
+        radial-gradient(circle at var(--x) calc(100% - var(--r)), var(--corner)),
+        radial-gradient(circle at calc(100% - var(--x)) var(--r), var(--corner)),
+        radial-gradient(circle at calc(100% - var(--x)) calc(100% - var(--r)), var(--corner));
+      --cell: calc(100% / var(--segments)) 100%;
+      mask-size:
+        var(--cell),
+        calc(100% / var(--segments)) calc(100% - 2 * var(--r)),
+        var(--cell),
+        var(--cell),
+        var(--cell),
+        var(--cell);
+      mask-position: center left;
+      mask-repeat: repeat-x;
+    }
+  }
+  & > .user_rate_text {
+    grid-area: note;
+    background: var(--edit-bg);
+    border-radius: 9px;
+    position: relative;
+    margin: 0 0 13px;
+    align-items: flex-start;
+    & > label {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      width: 15px;
+      height: 15px;
+      overflow: hidden;
+      font-size: 0;
+      background: var(--m-muted);
+      mask: var(--pg-i-pencil) center/contain no-repeat;
+    }
     & textarea {
-      min-height: 84px;
-      height: 84px;
-      padding: 10px 12px;
+      padding: 11px 72px 10px 36px;
+      height: 42px;
+      min-height: 42px;
+      color: var(--m-text);
       resize: vertical;
+      font: 540 13px/20px var(--font-main);
+      text-align: start;
       &::placeholder {
         color: var(--m-muted);
       }
+      &:focus,
+      &:not(:placeholder-shown) {
+        min-height: 84px;
+      }
     }
     & .user-rate-note-limit {
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      pointer-events: none;
+      padding: 0;
       margin: 0;
-      text-align: right;
-      font: 520 11px/1.4 var(--font-main);
-      font-variant-numeric: tabular-nums;
+      font: 540 11px/16px var(--font-main);
       color: var(--m-muted);
       &.error {
         color: var(--m-alert);
       }
-    }
-  }
-  & > .b-input.user_rate_rewatches {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(76px, 16%);
-    align-items: center;
-    gap: 12px;
-    & input {
-      padding-inline: 7px;
-      height: 36px;
-      min-height: 36px;
     }
   }
   & > .buttons {
@@ -354,58 +617,153 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   & > .delete-button.top:not(.hidden, [hidden]) ~ .remove.bottom {
     display: none;
   }
-  @media (max-width: 767px) {
-    gap: 12px 9px;
-    & > .b-input :is(select, input[type='number'], textarea) {
+  & > .buttons > :is(input[type='submit'], button[type='submit'], .b-button, .cancel) {
+    height: 36px;
+    min-height: 36px;
+    font-size: 13px;
+  }
+  & > .remove.bottom,
+  & > .delete-button.top > a.remove {
+    background: var(--edit-bg);
+    padding: 0 12px;
+    border-radius: 9px;
+    color: var(--m-muted);
+    &:hover {
+      color: var(--m-alert);
+    }
+    &::after {
+      font-size: 12px;
+    }
+  }
+  @container frost (max-width: 510px) {
+    & > .b-input.user_rate_status {
+      padding: 0 10px;
+    }
+    & .b-input:has(.n-step) {
+      gap: 0;
+      padding-inline: 1px;
+      & .n-step {
+        width: 26px;
+      }
+      & .n-step::before {
+        width: 22px;
+        height: 22px;
+      }
+      & input[type='number'] {
+        font-size: 18px;
+      }
+    }
+    & .b-input .n-grade {
+      font-size: 20px;
+    }
+    & > .user_rate_text textarea {
+      font-size: 16px;
+    }
+    & .b-input.user_rate_score select {
       font-size: 16px;
     }
     & > .buttons {
-      gap: 4px;
+      gap: 3px;
     }
     & > .buttons > :is(input[type='submit'], button[type='submit'], .b-button) {
-      padding-inline: 11px;
-      font-size: 13px;
+      padding: 0 10px;
     }
     & > .buttons > .cancel {
       padding-inline: 5px;
+    }
+  }
+  @container frost (max-width:375px) {
+    & > .b-input.user_rate_status > label {
+      font-size: 0;
+    }
+    & > .b-input.user_rate_status > label::after {
+      content: 'Статус';
       font-size: 13px;
     }
-  }
-  @media (max-width: 480px) {
-    &::before {
-      font-size: 15px;
-    }
-    & > .b-input > label {
-      font-size: 12px;
-    }
-    &:has(> .user_rate_volumes) {
-      grid-template-areas:
-        'head head head head head head'
-        'status status status status status status'
-        'score score score score score score'
-        'chapters chapters chapters volumes volumes volumes'
-        'repeat repeat repeat repeat repeat repeat'
-        'note note note note note note'
-        'divider divider divider divider divider divider'
-        'remove remove actions actions actions actions';
-    }
-  }
-  @media (max-width: 370px) {
     & > .buttons {
-      grid-column: 2 / -1;
+      grid-column: 2/-1;
     }
     & > .remove.bottom,
-    & > .delete-button.top:not(.hidden, [hidden]) {
-      grid-column: 1 / 2;
+    & > .delete-button.top > a.remove {
+      padding: 0;
+      min-width: 36px;
+      justify-content: center;
     }
     & > .remove.bottom::after,
     & > .delete-button.top > a.remove::after {
       content: none !important;
     }
-    & > .remove.bottom,
-    & > .delete-button.top > a.remove {
-      width: 34px;
-      justify-content: center;
+    & > .user_rate_text textarea:placeholder-shown:not(:focus)::placeholder {
+      color: transparent;
+    }
+    & > .user_rate_text:has(textarea:placeholder-shown:not(:focus))::after {
+      content: 'Ваши впечатления…';
+      position: absolute;
+      inset: 0 68px 0 34px;
+      line-height: 42px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      font-size: 12px;
+      color: var(--m-muted);
+    }
+    & .b-input:has(.n-step) .n-total {
+      font-size: 10px;
+      margin: 0 2px;
+    }
+    & .b-input:has(.n-step) .n-step {
+      width: 23px;
+    }
+    & .b-input > label::after {
+      font-size: 10px;
+    }
+  }
+  @container frost (max-width:510px) {
+    & .b-input:has(input[data-wide]) .n-total {
+      display: none;
+    }
+    & .b-input:has(input[data-wide]:focus) .n-step {
+      display: none;
+    }
+    & .b-input:has(input[data-wide]:focus) input[type='number'] {
+      width: 100%;
+    }
+  }
+  @media (max-width: 640px) {
+    &:has(> .user_rate_volumes) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: 'head head' 'status status' 'score repeat' 'chapters volumes' 'progress progress' 'note note' 'remove actions';
+      & > .user_rate_chapters {
+        border: 0;
+      }
+      & > :is(.user_rate_score, .user_rate_rewatches) {
+        margin-bottom: 0;
+      }
+      & > .buttons {
+        grid-column: 1/-1;
+        justify-self: end;
+      }
+      & > .remove.bottom,
+      & > .delete-button.top {
+        grid-column: 1/2;
+        z-index: 1;
+      }
+    }
+    &::before {
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+  }
+}
+
+/* Leave both edges of the editor clear of floating search and filter tabs. */
+@media (max-width: 1023px) {
+  body#user_rates_index:has(.edit-form form.rate-edit:not(.hidden, [hidden], .animated-collapse)) {
+    & .l-page:not(.menu-expanded) .menu-toggler,
+    & .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
+      visibility: hidden !important;
+      pointer-events: none !important;
     }
   }
 }

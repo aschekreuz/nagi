@@ -342,6 +342,13 @@ try {
         const edit = frame.getByRole('button', { name: 'Изменить оценку Тайтл 01' })
         await edit.click()
         const editor = frame.locator('.edit-form .rate-edit')
+        const bar = editor.getByRole('progressbar')
+        const unit = editor.locator('.user_rate_episodes, .user_rate_chapters')
+        const initial = Number(await bar.getAttribute('aria-valuenow'))
+        await unit.locator('.n-more').click()
+        assert.equal(await bar.getAttribute('aria-valuenow'), String(initial + 1))
+        await unit.locator('.n-less').click()
+        assert.equal(await bar.getAttribute('aria-valuenow'), String(initial))
         const stable = await editor.evaluate((form) => {
           const row = form.closest('tr')
           const size = () => [
@@ -534,6 +541,20 @@ try {
         )
         await rail.click()
         assert.ok(await unobscured(), name)
+        assert.ok(
+          await frame.locator('.menu-slide-inner > .l-menu').evaluate((menu) => {
+            const { width, height } = menu.getBoundingClientRect()
+            const win = menu.ownerDocument.defaultView
+            const charts = menu.querySelector('.mini-charts').getBoundingClientRect()
+            const filters = menu.querySelector('.c-filters').getBoundingClientRect()
+            return (
+              Math.abs(width - win.innerWidth) < 2 &&
+              Math.abs(height - win.innerHeight) < 2 &&
+              charts.bottom <= filters.top + 1
+            )
+          }),
+          'Full-screen menu with charts first',
+        )
         await frame.getByLabel('Статус в списке').selectOption({ index: 2 })
         await rail.click()
         assert.equal(await frame.locator('.l-page.menu-expanded').count(), 0)

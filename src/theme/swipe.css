@@ -40,8 +40,7 @@
         padding-inline-end: 0;
       }
     }
-    /* A mirrored pair of shorelines frames the destination on each slide.
-       The next mark travels with the content, without a scroll listener. */
+    /* Two page markers follow native scroll snap. */
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
     & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column,
     &
@@ -50,45 +49,31 @@
       > .c-left:has(> .lifetime):has(> .activity)
       > :is(.lifetime, .activity) {
       position: relative;
-      padding-bottom: var(--n-foot, 34px) !important;
-      &.anime {
-        --n-destination: 'Манга';
-      }
-      &.manga {
-        --n-destination: 'Аниме';
-      }
-      &:has(> .cc-friends) {
-        --n-destination: 'Клубы';
-      }
-      &:has(> .b-clubs) {
-        --n-destination: 'Друзья';
-      }
-      &.lifetime {
-        --n-destination: 'Активность';
-      }
-      &.activity {
-        --n-destination: 'Время';
-      }
-      &:is(.activity, .manga, :has(> .b-clubs)) {
-        --n-route: var(--pg-bg-route-back);
-      }
+      padding-bottom: var(--n-foot, 25px) !important;
       &::after {
-        content: var(--n-pager, var(--n-destination)) !important;
-        display: grid !important;
-        place-items: center;
+        content: var(--n-pager, '') !important;
+        display: block !important;
         position: absolute;
-        inset: auto 0 6px;
+        inset: auto 0 10px;
+        width: 28px;
+        height: 5px;
         margin: auto;
         padding: 0;
         border: 0;
-        width: min(236px, 92%);
-        height: 22px;
-        font: 650 11px/1 var(--font-main);
-        color: var(--m-muted);
-        text-transform: none;
-        letter-spacing: 0.01em;
+        border-radius: 0;
         pointer-events: none;
-        background: var(--n-route, var(--pg-bg-route)) center / 100% 100% no-repeat;
+        background:
+          radial-gradient(circle at 2.5px 50%, var(--m-accent) 2.1px, transparent 2.6px),
+          linear-gradient(var(--m-accent) 0 0) 2.5px center / 13px 100% no-repeat,
+          radial-gradient(circle at 15.5px 50%, var(--m-accent) 2.1px, transparent 2.6px),
+          radial-gradient(
+            circle at 25.5px 50%,
+            color-mix(in srgb, var(--m-muted) 48%, transparent) 2.1px,
+            transparent 2.6px
+          );
+      }
+      &:is(.activity, .manga, :has(> .b-clubs))::after {
+        transform: scaleX(-1);
       }
     }
   }

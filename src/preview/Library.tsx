@@ -1,4 +1,5 @@
-import { Fragment, useState, useRef, useEffect, memo } from 'react'
+import { mountFrost } from '../theme/frost'
+import { Fragment, useLayoutEffect, useState, useRef, useEffect, memo } from 'react'
 import { RailButton } from './Community'
 import { statuses } from '../theme/model'
 import { avatar, titles } from './data'
@@ -161,6 +162,8 @@ function RateEditor({
   close: () => void
   save: (edit: EntryFields | null) => void
 }) {
+  const form = useRef<HTMLFormElement>(null)
+  useLayoutEffect(() => mountFrost(form.current!), [])
   const [note, setNote] = useState(row.note)
   const length = Array.from(note).length
   const number = (key: string, label: string, value: number, max?: number) => (
@@ -173,6 +176,7 @@ function RateEditor({
     <tr className="edit-form">
       <td colSpan={5}>
         <form
+          ref={form}
           className="b-form rate-edit"
           aria-label={'Редактирование записи ' + row.name}
           onClick={(e) => e.stopPropagation()}
@@ -197,11 +201,11 @@ function RateEditor({
           }}
         >
           <div className="b-input select user_rate_status">
-            <label htmlFor="edit-status">Статус</label>
+            <label htmlFor="edit-status">{manga ? 'Статус чтения' : 'Статус просмотра'}</label>
             <select id="edit-status" name="status" defaultValue={row.tab}>
               {sequence.map((i) => (
                 <option key={i} value={i}>
-                  {labels[i]}
+                  {i === 2 ? (manga ? 'Прочитано' : 'Просмотрено') : labels[i]}
                 </option>
               ))}
             </select>

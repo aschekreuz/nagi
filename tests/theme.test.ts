@@ -13,6 +13,7 @@ import {
   parseSettings,
   restoreSettings,
 } from '../src/theme/model.ts'
+import { frostScale } from '../src/theme/frost.ts'
 import { sceneKey } from '../src/theme/landscapes.ts'
 import { contrast, mix, overrides } from '../src/theme/compile.ts'
 
@@ -520,11 +521,32 @@ test('Landscape follows the base until selected; local artwork still wins', () =
   )
   for (const base of options.base) {
     const settings = parseSettings(JSON.stringify({ ...defaults, base, landscape: 'Маяк' }))
+    assert.equal(settings.landscape, 'Волна')
+    assert.equal(
+      parseSettings(JSON.stringify({ ...settings, landscape: 'Ночной город' })).landscape,
+      'Пагода',
+    )
     assert.match(overrides(settings), /--n-horizon:var\(--n-scene-coast\)/)
     assert.doesNotMatch(
       overrides({ ...settings, cover: 'https://img.test/example.jpg' }),
       /--n-scene-coast/,
     )
     assert.doesNotMatch(overrides({ ...settings, horizon: false }), /--n-scene-coast/)
+  }
+})
+
+test('Frost clamps progress and responds independently to score, completion and rewatches', () => {
+  const regular = frostScale(7, 8, 12, 0)
+  assert.equal(regular.completion, 8 / 12)
+  assert.equal(frostScale(7, 8, 0, 0).completion, 0)
+  assert.deepEqual(frostScale(-1, -2, 12, -4), frostScale(0, 0, 12, 0))
+  assert.deepEqual(frostScale(12, 18, 12, 1), frostScale(10, 12, 12, 1))
+  for (const other of [
+    frostScale(3, 8, 12, 0),
+    frostScale(7, 12, 12, 0),
+    frostScale(7, 8, 12, 3),
+  ]) {
+    assert.notEqual(regular.start, other.start)
+    assert.notEqual(regular.end, other.end)
   }
 })

@@ -62,7 +62,7 @@ export const options = {
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
-  landscape: ['По основе', 'Тории', 'Фудзи', 'Маяк', 'Ночной город'],
+  landscape: ['По основе', 'Тории', 'Фудзи', 'Волна', 'Пагода'],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
 } as const
 export type Settings = Record<Color, string> &
@@ -332,6 +332,8 @@ export function parseSettings(raw: string): Settings {
   }
   if (!o) throw Error()
   if (typeof o !== 'object') throw Error()
+  if (o.landscape === 'Маяк') o.landscape = 'Волна'
+  if (o.landscape === 'Ночной город') o.landscape = 'Пагода'
   if (o.historyMode === 'Компактно') o.historyMode = defaults.historyMode
   if (o.socialMode === 'Компактно') o.socialMode = defaults.socialMode
   // Keep old saves usable without restoring retired presentation options.

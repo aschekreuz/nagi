@@ -18,6 +18,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { SampleProvider } from './preview/Sample'
+import { site } from './theme/publish'
 import { release } from './theme/release'
 import { useEditor } from './ui/useEditor'
 import { Controls } from './ui/Controls'
@@ -415,6 +416,15 @@ function App() {
               стояли в самом начале. Сохраните изменения.
             </li>
           </ol>
+          <p className="update-note">
+            <strong>Живая шкала Frost</strong>
+            Для кнопок «−» и «+» и обновления шкалы во время ввода установите{' '}
+            <a href={site + 'nagi-frost.user.js'} target="_blank" rel="noreferrer">
+              Nagi Frost <ExternalLink size={13} />
+            </a>{' '}
+            через менеджер пользовательских скриптов. Скрипт работает локально на Shikimori. Без
+            него доступны обычные числовые поля.
+          </p>
           <p>
             После изменения настроек в сборщике скопируйте код заново. Чтобы зафиксировать текущую
             версию, скачайте «Полный CSS» в меню загрузки.
