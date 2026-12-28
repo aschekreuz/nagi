@@ -47,9 +47,9 @@ try {
     .evaluate(async (tick) => {
       const year = tick.textContent
       await tick.ownerDocument.fonts.load('550 11px "Nagi Axis"', 'Авг.')
-      const w = tick.getBoundingClientRect().width
+      const w = tick.clientWidth
       tick.textContent = 'Авг.'
-      const month = tick.getBoundingClientRect().width
+      const month = tick.clientWidth
       tick.textContent = year
       return [w, month]
     })
@@ -101,7 +101,7 @@ try {
   await checkPair('.cc-2a>.c-column:has(.cc-friends)', '.cc-2a>.c-column:has(.b-clubs)')
   await checkPair('.c-history', '.cc-2>.c-left')
   assert.equal(await frame.locator('.manga .stat_name').count(), 1)
-  assert.ok((await box('.activity .graph .line')).width <= 24)
+  assert.ok((await box('.activity .graph .bar-container')).width <= 24)
   await sample.selectOption({ label: 'Без записей' })
   await checkPair('.cc-2a>.c-column:has(.cc-friends)', '.cc-2a>.c-column:has(.b-clubs)')
   assert.equal(await frame.locator('.c-history').count(), 0)
@@ -239,7 +239,7 @@ try {
               const pieces = [...panel.querySelectorAll('#scores .value')]
               const width = panel.querySelector('#scores').getBoundingClientRect().width
               const result = {
-                average: numbers('#scores'),
+                average: numbers('#scores .line:last-child'),
                 type: numbers('#types'),
                 rating: numbers('#ratings .line:nth-child(3)'),
                 ribbon: pieces.map((p) => p.getBoundingClientRect().width / width),
@@ -249,11 +249,11 @@ try {
                 ).backgroundImage.startsWith('conic-gradient'),
               }
               stats('scores', [2, 1, 1], [10, 7, 2])
-              const sparse = numbers('#scores')
+              const sparse = numbers('#scores .line:last-child')
               stats('scores', [2000, 1000], [9, 6])
               panel.querySelector('#scores').dataset.stats =
                 '[{"name": "9", "value": 2000}, {"name": "6", "value": 1000}]'
-              return { ...result, sparse, large: numbers('#scores') }
+              return { ...result, sparse, large: numbers('#scores .line:last-child') }
             } finally {
               panel.remove()
             }
@@ -313,10 +313,12 @@ try {
         assert.equal(await frame.locator('.list-groups header').count(), 1)
         await tabs.nth(1).click()
         const search = frame.getByLabel('Поиск по списку')
+        const idle = await search.boundingBox()
         await search.fill('Тайтл 11')
         const input = await search.boundingBox()
         const heading = await frame.locator('.l-content > .subheadline').boundingBox()
-        assert.ok(Math.abs(input.x - heading.x) < 1)
+        assert.deepEqual(input, idle)
+        assert.ok(input.x >= heading.x - 1)
         assert.equal(await frame.locator('tr.user_rate').count(), 1)
         await frame.getByTitle('Показать постеры').click()
         const card = frame.locator('.list-posters .user_rate')

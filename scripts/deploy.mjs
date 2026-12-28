@@ -7,7 +7,13 @@ import { refresh } from './refresh.mjs'
 
 const git = (args, input) => execFileSync('git', args, { input, encoding: 'utf8' }).trim()
 const styles = assets((name) => readFileSync('src/theme/' + name + '.css', 'utf8'))
-const files = ['index.html', '.nojekyll', ...Object.keys(styles)]
+const files = [
+  'index.html',
+  '.nojekyll',
+  'nagi-axis.woff',
+  'nagi-total.woff',
+  ...Object.keys(styles),
+]
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
 const bytes = (file) => readFileSync('dist/' + file)
 git(['fetch', 'origin', 'gh-pages'])
@@ -66,6 +72,7 @@ const links = await refresh(
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.13.0',
       file + '?v=2.12.0',
       file + '?v=2.11.0',
       file + '?v=2.10.1',

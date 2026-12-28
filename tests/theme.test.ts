@@ -453,3 +453,14 @@ test('Chart rules scale with the ten grades and never enumerate title counts', (
   assert.ok(charts.length < 24000)
   assert.doesNotMatch(charts, /\[title=/)
 })
+
+test('Published charts survive Shikimori CSS rewriting', () => {
+  const read = (name: string) => readFileSync('src/theme/' + name + '.css', 'utf8')
+  const css = [charts, ...['library', 'profile', 'statistics', 'totals'].map(read)].join('\n')
+  assert.doesNotMatch(css, /<|data:font\/|data:image\/svg\+xml,%/)
+  for (const name of ['axis', 'total']) {
+    const file = 'nagi-' + name + '.woff'
+    assert.ok(css.includes('//aschekreuz.github.io/nagi/' + file))
+    assert.equal(readFileSync('public/' + file).toString('ascii', 0, 4), 'wOFF')
+  }
+})

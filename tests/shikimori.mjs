@@ -1,0 +1,165 @@
+import { chromium, firefox, webkit } from 'playwright-core'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { site } from '../src/theme/publish.ts'
+
+// Reproduce the rewriting observed in Shikimori's saved #custom_css, not
+// the offline editor (which embeds every font directly into its iframe).
+const published = readFileSync('dist/theme.css', 'utf8')
+  .replaceAll('<', '')
+  .replaceAll(/data:(?!image\/[^,]+;base64,)/g, '')
+
+const line = (label, title, dimension) =>
+  `<div class="line"><div class="x_label">${label}</div><div class="bar-container">
+    <div class="bar min" title="${title}" style="${dimension}"><div class="value"></div></div>
+  </div></div>`
+
+function chart(id, names, values) {
+  const stats = names.map((name, i) => ({ name, value: values[i] }))
+  const rows = stats.map(({ name, value }) =>
+    line(name, value, 'width: ' + Math.floor((10000 * value) / Math.max(...values)) / 100 + '%'),
+  )
+  return `<div class="block ${id}"><div class="subheadline">${id}</div>
+    <div id="${id}" data-stats='${JSON.stringify(stats)}' class="bar simple horizontal">${rows.join('')}</div></div>`
+}
+const counts = [154, 6, 1, 689, 12, 46]
+const list = `<div class="l-content"><div class="mylist">${counts.map((n, i) => '<a data-id="' + i + '">item<span>' + n + '</span></a>').join('')}</div></div>
+  <div class="menu-slide-inner"><div class="l-menu" style="width:340px">
+    <div class="block mini-charts">
+      ${chart('scores', [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], [5, 37, 154, 208, 107, 98, 50, 20, 7, 4])}
+      ${chart('types', ['Сериал', 'Фильм', 'OVA', 'ONA', 'Спешл', 'TV Спешл', 'Клип'], [554, 60, 48, 15, 24, 6, 1])}
+      ${chart('ratings', ['G', 'PG', 'PG-13', 'R-17', 'R+', 'Rx'], [6, 1, 424, 177, 99, 1])}
+    </div>
+    <div class="block"><div class="stat-categories">
+      <a class="category">Экшен</a><a class="category">Взрослые персонажи</a><a class="category">Триллер</a>
+    </div></div>
+  </div></div>`
+const labels = {
+  0: 2022,
+  3: 2023,
+  6: 'Авг.',
+  9: 2024,
+  12: 'Авг.',
+  15: 2025,
+  18: 'Авг.',
+  21: 2026,
+  24: 'Авг.',
+}
+const profile = `<div class="profile-content"><div class="cc-2"><div class="c-left">
+  <div class="activity"><div class="graph x26 bar simple vertical">
+  ${Array.from({ length: 26 }, (_, i) => line(labels[i] || '', 'Активность за период ' + i, 'height: ' + (i + 1) * 3 + '%')).join('')}
+  </div></div></div></div></div>`
+async function check(engine, executablePath) {
+  const browser = await engine.launch({ executablePath })
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1370, height: 940 },
+      reducedMotion: 'reduce',
+    })
+    page.setDefaultTimeout(10000)
+    await page.route('**/*', (route) => {
+      const url = route.request().url()
+      if (url === 'https://shikimori.io/test')
+        return route.fulfill({
+          contentType: 'text/html',
+          body: '<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>.stat-categories:before,.stat-categories:after{content:"";display:table}</style></head><body><main class="l-page"></main></body></html>',
+        })
+      if (['nagi-axis.woff', 'nagi-total.woff'].some((file) => url === site + file))
+        return route.fulfill({
+          body: readFileSync('dist/' + url.slice(site.length)),
+          contentType: 'font/woff',
+          headers: { 'Access-Control-Allow-Origin': '*' },
+        })
+      return route.abort()
+    })
+    await page.goto('https://shikimori.io/test')
+    const render = async (id, cls, html, css = published) => {
+      await page.evaluate(
+        async ({ id, cls, html, css }) => {
+          const node =
+            document.getElementById('custom_css') ||
+            document.head.appendChild(document.createElement('style'))
+          node.id = 'custom_css'
+          node.textContent = css
+          document.body.id = id
+          document.body.className = cls
+          document.querySelector('.l-page').innerHTML = html
+          document.body.getBoundingClientRect()
+          await document.fonts.ready
+        },
+        { id, cls, html, css },
+      )
+    }
+    await render('profiles_show', 'p-profiles-show', profile)
+    for (const width of [530, 270]) {
+      const graph = page.locator('.graph')
+      const ticks = await graph.evaluate((el, w) => {
+        el.style.width = w + 'px'
+        const bars = [...el.querySelectorAll('.bar-container')].map(
+          (e) => e.getBoundingClientRect().y,
+        )
+        const valid = [...el.querySelectorAll('.x_label')].filter((e) => e.clientWidth > 0)
+        return {
+          labels: valid.map((e) => e.textContent),
+          x: valid.map((e) => e.getBoundingClientRect().x),
+          range: Math.max(...bars) - Math.min(...bars),
+          mask: getComputedStyle(el, '::before').maskImage,
+        }
+      }, width)
+      assert.deepEqual(ticks.labels, ['2022', '2023', '2024', '2025', '2026'])
+      assert.ok(ticks.x.every((x, i) => Math.abs(x - ticks.x[0] - (i * (width - 6)) / 5) < 2))
+      assert.ok(ticks.range > 25)
+      assert.match(ticks.mask, /image\/svg\+xml;base64/)
+      for (const i of [0, 10, 25]) {
+        const bar = graph.locator('.bar-container').nth(i)
+        await bar.hover()
+        const text = await bar
+          .locator('.bar')
+          .evaluate((el) => getComputedStyle(el, '::after').content)
+        assert.ok(text.includes('Активность за период ' + i), text)
+      }
+    }
+    await page.mouse.move(0, 0)
+    for (const css of [
+      published,
+      published.replaceAll('width: attr(title number, 0px)', 'width: unsupported'),
+    ]) {
+      await render('user_rates_index', 'p-user_rates-index', list, css)
+      const numbers = (selector) =>
+        page
+          .locator(selector + ' .value')
+          .first()
+          .evaluate((el) => getComputedStyle(el, '::after').counterReset)
+      assert.match(await numbers('#scores .line:last-child'), /score 6 decimals 49/)
+      assert.match(await numbers('#types'), /whole 78 fraction 2/)
+      assert.match(await numbers('#ratings .line:nth-child(3)'), /whole 59 fraction 9/)
+      const shares = await page
+        .locator('.mylist a')
+        .evaluateAll((nodes) =>
+          nodes.map(
+            (el) => parseFloat(getComputedStyle(el, '::after').width) / el.parentNode.clientWidth,
+          ),
+        )
+      assert.ok(
+        shares.every((share, i) => Math.abs(share - counts[i] / 908) < 0.001),
+        JSON.stringify(shares),
+      )
+      const categories = await page
+        .locator('.category')
+        .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()))
+      assert.equal(categories[0].y, categories[1].y)
+      assert.equal(categories[0].x, categories[2].x)
+      assert.ok(categories[2].width > categories[0].width * 2)
+    }
+    console.log(
+      engine.name(),
+      browser.version(),
+      'saved CSS, chart values, activity, tooltip and status proportions passed',
+    )
+  } finally {
+    await browser.close()
+  }
+}
+await check(chromium, process.env.CHROMIUM || '/usr/bin/chromium')
+await check(firefox, process.env.FIREFOX)
+if (process.env.WEBKIT) await check(webkit, process.env.WEBKIT)

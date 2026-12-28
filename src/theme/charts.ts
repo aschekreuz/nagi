@@ -35,16 +35,11 @@ const grades = bins.map((i) => {
 const captions = bins.slice(1).map((i) => {
   const prior = bins
     .slice(0, i - 1)
-    .map((j) => `clamp(0,(.225 - ${amount(j)} / var(--rest)) * 10000,1)`)
+    .map((j) => `clamp(0,(.225 - tan(atan2(${amount(j)}, var(--rest)))) * 10000,1)`)
   return `&>.line:nth-child(${i}){--slot:calc(${sum(prior)})}`
 })
 const weighted = sum(bins.map((i) => `${amount(i)} * var(--n-grade${i})`))
-// Resolve the grades once on the chart before the weighted sum is used.
-const gradeProperties = bins.map(
-  (i) => `@property --n-grade${i}{syntax:"<integer>";inherits:true;initial-value:0}`,
-)
 export const charts = `
-${gradeProperties.join('')}
 body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   --total:max(1px,${sum(bins.map(amount))});
   --largest:max(${bins.map(amount).join(',')});
@@ -54,5 +49,5 @@ body#user_rates_index .mini-charts #types { ${captions.join('')} }
 body#user_rates_index .mini-charts #scores {
   ${present.join('')}
   ${grades.join('')}
-  --average:calc((${weighted}) / var(--total));
+  --average:tan(atan2(calc(${weighted}),var(--total)));
 }`

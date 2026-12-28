@@ -1,8 +1,3 @@
-@property --n-orbit-offset {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
 /* Native text and geometry survive Shikimori's external URL rewriting. */
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   position: relative;
@@ -111,9 +106,17 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
      The dotted guide is purely decorative, never a second data series. */
   & > .activity .graph {
     --n-baseline: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 8px);
+    --n-points: 26;
+    &.x34 {
+      --n-points: 34;
+    }
+    &.x34:has(.line:nth-child(32):last-child) {
+      --n-points: 32;
+    }
     display: flex !important;
-    align-items: center;
-    justify-content: space-between;
+    flex-flow: row nowrap;
+    align-items: flex-end;
+    justify-content: center;
     position: relative;
     height: var(--n-chart-height) !important;
     min-width: 0;
@@ -123,93 +126,166 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     border-radius: 0;
     overflow: visible;
     margin: 3px 0 0 !important;
-    padding: 0 4px 21px;
+    padding: 0 3px;
     border: 0;
     container-type: inline-size;
-    &:has(.line)::before,
-    &:has(.line)::after {
+    &:has(.line)::before {
       content: '';
       pointer-events: none;
       position: absolute;
       inset: 8px 4px 29px;
       background: var(--m-muted);
-      opacity: 0.28;
+      opacity: 0.31;
+      mask: var(
+        --n-guide,
+        url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTA0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48cGF0aCBkPSJNMCA1NCBDOTUgLTE4IDE2NSAxMTggMjc4IDUyIFM0MzkgLTEwIDU0MSA1NSBTNjg5IDEwNiA3NjAgNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSIzIDciIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIvPjwvc3ZnPg==')
+          center/100% 100% no-repeat
+      );
     }
-    &:has(.line)::before {
-      display: var(--n-orbit, block);
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46C89 -6 143 104 235 44S365 5 432 48S540 102 600 46' stroke='black' stroke-dasharray='3 6' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-        center/100% 100% no-repeat;
-    }
-    &:has(.line)::after {
-      mask: var(--n-guide, linear-gradient(transparent, transparent)) center/100% 1px no-repeat;
+    &::after {
+      content: none !important;
     }
     & > .line {
-      --n-orbit-offset: 0px;
-      border: 0;
-      flex: 1 1 0;
-      display: grid;
-      place-items: center;
-      min-width: 0;
-      height: 100%;
-      padding: 0;
-      margin: 0;
-      float: none;
-      position: relative;
-      overflow: visible;
-      @supports (opacity: sibling-index()) {
-        --angle: calc((sibling-index() - 0.5) / sibling-count() * 1.5turn);
-        --n-orbit-offset: calc(-1 * sin(var(--angle)) * min(6.7cqw, 29px));
+      display: contents !important;
+      &::before,
+      &::after {
+        content: none !important;
       }
-      @supports not (opacity: sibling-index()) {
-        &:nth-child(16n + 2),
-        &:nth-child(16n + 7) {
-          --n-orbit-offset: -15px;
-        }
-        &:nth-child(16n + 3),
-        &:nth-child(16n + 6) {
-          --n-orbit-offset: -22px;
-        }
-        &:nth-child(16n + 4),
-        &:nth-child(16n + 5) {
-          --n-orbit-offset: -26px;
-        }
-        &:nth-child(16n + 10),
-        &:nth-child(16n + 15) {
-          --n-orbit-offset: 15px;
-        }
-        &:nth-child(16n + 11),
-        &:nth-child(16n + 14) {
-          --n-orbit-offset: 22px;
-        }
-        &:nth-child(16n + 12),
-        &:nth-child(16n + 13) {
-          --n-orbit-offset: 26px;
-        }
+      &:nth-child(1) {
+        --i: 0;
       }
-      &:only-child {
-        --n-orbit-offset: 0px;
+      &:nth-child(2) {
+        --i: 1;
+      }
+      &:nth-child(3) {
+        --i: 2;
+      }
+      &:nth-child(4) {
+        --i: 3;
+      }
+      &:nth-child(5) {
+        --i: 4;
+      }
+      &:nth-child(6) {
+        --i: 5;
+      }
+      &:nth-child(7) {
+        --i: 6;
+      }
+      &:nth-child(8) {
+        --i: 7;
+      }
+      &:nth-child(9) {
+        --i: 8;
+      }
+      &:nth-child(10) {
+        --i: 9;
+      }
+      &:nth-child(11) {
+        --i: 10;
+      }
+      &:nth-child(12) {
+        --i: 11;
+      }
+      &:nth-child(13) {
+        --i: 12;
+      }
+      &:nth-child(14) {
+        --i: 13;
+      }
+      &:nth-child(15) {
+        --i: 14;
+      }
+      &:nth-child(16) {
+        --i: 15;
+      }
+      &:nth-child(17) {
+        --i: 16;
+      }
+      &:nth-child(18) {
+        --i: 17;
+      }
+      &:nth-child(19) {
+        --i: 18;
+      }
+      &:nth-child(20) {
+        --i: 19;
+      }
+      &:nth-child(21) {
+        --i: 20;
+      }
+      &:nth-child(22) {
+        --i: 21;
+      }
+      &:nth-child(23) {
+        --i: 22;
+      }
+      &:nth-child(24) {
+        --i: 23;
+      }
+      &:nth-child(25) {
+        --i: 24;
+      }
+      &:nth-child(26) {
+        --i: 25;
+      }
+      &:nth-child(27) {
+        --i: 26;
+      }
+      &:nth-child(28) {
+        --i: 27;
+      }
+      &:nth-child(29) {
+        --i: 28;
+      }
+      &:nth-child(30) {
+        --i: 29;
+      }
+      &:nth-child(31) {
+        --i: 30;
+      }
+      &:nth-child(32) {
+        --i: 31;
+      }
+      &:nth-child(33) {
+        --i: 32;
+      }
+      &:nth-child(34) {
+        --i: 33;
       }
     }
     & .bar-container {
+      --t: calc(var(--i) / max(1, var(--n-points) - 1));
+      --n-orbit-offset: calc(-1 * sin(var(--t) * 1.5turn) * min(6.7cqw, 29px));
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: none;
-      height: clamp(9px, 3.65cqw, 18px) !important;
-      width: 100%;
+      position: absolute;
+      left: calc(10px + (100% - 20px) * var(--t));
+      top: calc(50% - 11px);
+      translate: -50% -50%;
+      height: clamp(10px, 3.8cqw, 19px) !important;
+      width: calc((100% - 14px) / var(--n-points));
       min-width: 0;
       overflow: visible;
-      position: static;
-      transform: var(--n-orbit, translateY(var(--n-orbit-offset)));
       margin: 0;
       padding: 0;
       border: 0;
       background: none;
+      transform: var(--n-orbit, translateY(var(--n-orbit-offset)));
+    }
+    & .line:only-child .bar-container {
+      --t: 0.5;
+      --n-orbit-offset: 0px;
+    }
+    & .bar-container:hover {
+      z-index: 5;
+      cursor: help;
     }
     & .bar-container > .bar {
       width: auto !important;
       flex: none;
-      min-height: 3px;
+      min-height: 5px;
       max-height: 100%;
       transform: translateY(var(--n-lift, 0));
       overflow: visible;
@@ -257,42 +333,69 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         opacity: 0;
       }
     }
-    & .line:hover .bar-container > .bar:not([style*='height: 0%']) {
+    & .line .bar-container:hover > .bar {
       opacity: 1;
       box-shadow: 0 0 0 4px var(--n-tint);
     }
     & .value {
       display: none !important;
     }
+    /* Let only the native year digits reserve space along the axis.
+       Oversized intrinsic widths shrink equally, then the text is painted at 11px. */
     & .line > .x_label {
-      position: absolute;
-      display: block;
-      inset: auto auto -20px 50%;
-      translate: -50% 0;
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 1 auto;
+      min-width: 0;
       width: max-content;
+      max-width: none;
+      height: 15px;
+      position: static;
+      inset: auto;
+      white-space: nowrap;
       padding: 0;
       margin: 0;
+      float: none;
+      overflow: visible;
       font:
-        550 11px/15px 'Nagi Axis',
+        550 400px/1 'Nagi Axis',
         var(--font-main);
       font-variant-numeric: tabular-nums;
-      clip-path: inset(0 clamp(0%, (3.5ch - 100%) * 10, 50%));
       color: var(--m-muted);
-    }
-    & .line:first-child:not(:only-child) .x_label {
-      left: 0;
-      translate: none;
-    }
-    & .line:last-child:not(:only-child) .x_label {
-      left: auto;
-      right: 0;
-      translate: none;
-    }
-    @container (max-width: 365px) {
-      & .line > .x_label {
-        font-size: 9px;
+      transform: scale(0.0275);
+      transform-origin: center;
+      pointer-events: none;
+      &:empty {
+        display: none;
       }
+    }
+    & .line > .bar-container:hover > .bar[title]::after {
+      content: attr(title);
+      display: block;
+      position: absolute;
+      bottom: calc(100% + 9px);
+      top: auto;
+      left: 50%;
+      right: auto;
+      /* The tooltip stays inside the graph, including at the first and last point. */
+      --n-dot-x: calc(7px + (100cqw - 14px) * var(--t));
+      transform: translateX(clamp(-1 * var(--n-dot-x), -50%, 100cqw - var(--n-dot-x) - 100%));
+      height: auto;
+      width: max-content;
+      max-width: min(210px, 90cqw);
+      padding: 7px 10px;
+      box-sizing: border-box;
+      white-space: normal;
+      font: 600 12px/1.45 var(--font-main);
+      text-align: center;
+      background: var(--m-raised);
+      color: var(--m-text);
+      border: 1px solid var(--m-line);
+      border-radius: 8px;
+      opacity: 1;
+      pointer-events: none;
+      box-shadow: 0 3px 14px #0003;
     }
     &:empty::before {
       content: 'Нет данных об активности';
@@ -590,16 +693,6 @@ body#profiles_show.p-profiles-show .l-page {
     & .graph:not(:has(.line)):has(~ .graph .line) {
       display: none !important;
     }
-    & .graph:has(.line:only-child) {
-      align-items: end;
-      justify-content: center;
-    }
-    & .graph > .line {
-      max-width: 24px;
-    }
-    & .graph:has(.line:nth-last-child(-n + 8):first-child) {
-      justify-content: space-evenly;
-    }
     & .graph :is(.no-data, .b-nothing_here) {
       align-self: center;
       max-width: 100%;
@@ -681,10 +774,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       padding: 0;
     }
   }
-  & > .activity .graph > .line:only-child {
-    width: min(14px, 100%);
-    max-width: 14px;
-  }
 }
 @media (min-width: 768px) {
   body#profiles_show.p-profiles-show
@@ -703,7 +792,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
    It is limited to axis ticks. Tooltip dates and screen readers keep the source. */
 @font-face {
   font-family: 'Nagi Axis';
-  src: url('data:font/woff;base64,d09GRgABAAAAAAJEAAoAAAAABOAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABWAAAACUAAABgQyVEQ2NtYXAAAAGIAAAASAAAArQKjwTjZ2x5ZgAAAdgAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2LcUK1GhoZWEAAAEsAAAAFwAAACQDIf86aG10eAAAAYAAAAAGAAAABgAAAABsb2NhAAAB0AAAAAYAAAAGAAAAAG1heHAAAAFEAAAAEwAAACAAAwACbmFtZQAAAdwAAABYAAAAZqowYqlwb3N0AAACNAAAAA8AAAAmAAcAAAABAAAAAQAAU+0k1l8PPPUAAwPoAAAAAOdXZPoAAAAA51dk+gAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8GAAIwMqIARACjTAV4AeJxjYGRgYGBigAEECwoAAJcABgB4nGNgZmBgnMDAysDCQBAwMSLz7IEASOmx/MepQYGBAQB/+ALuAAAAAAAAAAAAAAB4nGNgYGBiYGBgBmIRIMkIplmYFgBpLgYOoBwTgx5DFEMVy////4FiegyODIksDEDOZQYIAOngYLBiyAGzR+EopDkEAE5LC3gAAAAAAAAAAAAAAAB4nC2JTQqAIBhEnyWEm4hOIB2ifRdw4Q1ciAiuFMHj9xnNYn7eAJobxZTCfD61sMlaUdoIOTn+vrBzuZCyfUZuPqZeQsURSGQsD0Oy4YlCOkWe+gKHFQzceJxjYGLAD0DyzAAAfQAIAA==')
-    format('woff');
+  src: url('//aschekreuz.github.io/nagi/nagi-axis.woff') format('woff');
   unicode-range: U+002E, U+0041-005A, U+0061-007A, U+0400-04FF;
 }

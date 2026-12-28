@@ -30,11 +30,20 @@ function iconRules(accent: string) {
     '}\n'
   )
 }
-// Replace remote fonts only. Keep the two small local chart faces.
-export const previewBase = core.replace(
-  /^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm,
-  '',
-)
+// The installed CSS uses hosted fonts because Shikimori removes font data URLs.
+// Embed the same bytes in the offline editor.
+const chartFonts = import.meta.glob<string>('../../public/nagi-*.woff', {
+  eager: true,
+  query: '?inline',
+  import: 'default',
+})
+
+export const previewBase = core
+  .replace(/^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm, '')
+  .replace(
+    /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
+    (_, file) => chartFonts['../../public/' + file],
+  )
 
 function resolve(s: Settings) {
   const { files, custom } = plan(s)

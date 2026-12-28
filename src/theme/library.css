@@ -214,12 +214,6 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
       }
     }
-    @media (min-width: 701px) {
-      & > .b-collection_search:focus-within {
-        grid-column: 1/3;
-        z-index: 1;
-      }
-    }
     & > .mylist {
       grid-area: tabs;
       --n-count-size: 24px;
@@ -314,7 +308,26 @@ body#user_rates_index.p-user_rates-index .l-page {
           box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 35%, transparent);
         }
       }
-      @supports (width: anchor-size(--n-count1 width, 0px)) and (width: calc(1px / 1px * 1px)) {
+      /* Always keep the track, including on platforms without anchor sizing. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 4px;
+        border-radius: 4px;
+        pointer-events: none;
+        background: var(--m-line);
+      }
+      @supports not (width: anchor-size(--n-count1 width, 0px)) {
+        &::after {
+          content: none;
+        }
+        & > a[data-id] {
+          border-bottom: 3px solid var(--label);
+        }
+      }
+      @supports (width: anchor-size(--n-count1 width, 0px)) and
+        (width: calc(100% * tan(atan2(1px, 1px)))) {
         /* The counters cover all pages, including unloaded rows. The display
            subset encodes each total in the span's trailing advance. */
         --base: calc(4 * var(--n-count-size));
@@ -387,8 +400,9 @@ body#user_rates_index.p-user_rates-index .l-page {
             position: absolute;
             display: block;
             bottom: 0;
-            left: calc(100% * (var(--prior) / var(--all)));
-            width: calc(100% * (var(--amount) / var(--all)));
+            z-index: 1;
+            left: calc(100% * tan(atan2(var(--prior), var(--all))));
+            width: calc(100% * tan(atan2(var(--amount), var(--all))));
             height: 4px;
             padding: 0;
             margin: 0;
