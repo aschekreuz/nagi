@@ -1628,3 +1628,14 @@ dialog:has(.directory) {
       color-mix(in srgb, currentColor 55%, var(--panel));
   }
 }
+
+.row[data-option='activityMode'] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  padding: 6px 0;
+  & select {
+    width: 100%;
+    max-width: none;
+  }
+}

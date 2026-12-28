@@ -437,3 +437,19 @@ test('Achievement styles keep only palette rules and category counters', () => {
     /header\.head|data-progress|data-title|line-clamp|\.b-badge|\.subheadline-buttons|\.cc-achievements/,
   )
 })
+
+import { charts } from '../src/theme/charts.ts'
+test('Existing profiles use orbit, and the second timeline survives export and restore', () => {
+  const { activityMode, ...old } = defaults
+  assert.equal(parseSettings(JSON.stringify(old)).activityMode, 'Орбитальная траектория')
+  const saved = { ...defaults, activityMode: options.activityMode[1] }
+  const restored = restoreSettings('/* Mori:1 ' + JSON.stringify(saved) + ' */')
+  assert.equal(restored.activityMode, 'Двойной контур')
+  assert.match(overrides(restored), /--n-mirror:""/)
+  assert.doesNotMatch(overrides(defaults), /--n-mirror:/)
+})
+test('Chart rules scale with the ten grades and never enumerate title counts', () => {
+  assert.ok((charts.match(/:has\(/g) || []).length <= 10)
+  assert.ok(charts.length < 24000)
+  assert.doesNotMatch(charts, /\[title=/)
+})

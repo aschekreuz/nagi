@@ -60,11 +60,13 @@ const links = await refresh(
     .flatMap((file) => [
       file,
       file + '?v=2.8',
+      file + '?v=2.8.0',
       file + '?v=2.9',
       file + '?v=2.9.1',
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.12.0',
       file + '?v=2.11.0',
       file + '?v=2.10.1',
       file + '?v=2.10.0',

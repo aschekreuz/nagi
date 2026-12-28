@@ -280,6 +280,7 @@ export function Controls({
                       {slider('gap', 'Между блоками')}
                       {s.history && choice('historyMode', 'История')}
                       {switches('history', 'activity')}
+                      {s.activity && choice('activityMode', 'График активности')}
                       {s.activity && (
                         <p>
                           На телефоне смахните время просмотра влево, чтобы увидеть график

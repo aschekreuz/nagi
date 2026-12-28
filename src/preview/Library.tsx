@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, useRef, useEffect, memo } from 'react'
 import { RailButton } from './Community'
 import { statuses } from '../theme/model'
 import { avatar, titles } from './data'
@@ -52,11 +52,114 @@ function Chart({
   )
 }
 
-export function List({ manga = false }: { manga?: boolean }) {
+function TypeFilter({
+  items,
+  selected,
+  change,
+}: {
+  items: string[]
+  selected: string[]
+  change: (values: string[]) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const field = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open || !field.current) return
+    const doc = field.current.ownerDocument
+    function outside(e: PointerEvent) {
+      if (!field.current?.contains(e.target as Node)) setOpen(false)
+    }
+    doc.addEventListener('pointerdown', outside)
+    return () => doc.removeEventListener('pointerdown', outside)
+  }, [open])
+  return (
+    <div className="c-ms-field" onClick={(e) => e.stopPropagation()}>
+      <div className="c-ms-title">Тип</div>
+      <div
+        ref={field}
+        className="c-ms"
+        data-field="kind"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && open) {
+            e.stopPropagation()
+            setOpen(false)
+            toggle.current?.focus()
+          }
+        }}
+      >
+        <button
+          ref={toggle}
+          type="button"
+          className="c-ms-control"
+          aria-label="Тип"
+          aria-expanded={open}
+          aria-controls="preview-kinds"
+          onClick={() => setOpen(!open)}
+        >
+          <span className="c-ms-chips">
+            {selected.length ? (
+              selected.map((k) => (
+                <span className="c-ms-chip" key={k}>
+                  {k}
+                </span>
+              ))
+            ) : (
+              <span className="c-ms-placeholder">Любой</span>
+            )}
+          </span>
+          <span className="c-ms-caret" />
+        </button>
+        <div className="c-ms-dropdown" id="preview-kinds" hidden={!open}>
+          <div className="c-ms-options" role="group" aria-label="Типы">
+            {items.map((item) => {
+              const active = selected.includes(item)
+              return (
+                <button
+                  type="button"
+                  key={item}
+                  aria-pressed={active}
+                  className={'c-ms-option' + (active ? ' is-on' : '')}
+                  onClick={() =>
+                    change(active ? selected.filter((v) => v !== item) : [...selected, item])
+                  }
+                >
+                  <span className="c-ms-option-mark" />
+                  {item}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export const List = memo(function List({ manga = false }: { manga?: boolean }) {
   const [closed, setClosed] = useState<number[]>([])
   const [filter, setFilter] = useState('')
   const [sort, setSort] = useState('name')
-  const [kind, setKind] = useState('')
+  const [limits, setLimits] = useState(['', ''])
+  const [studio, setStudio] = useState('')
+  const companies = manga
+    ? ['集英社', 'Kodansha', 'KADOKAWA', 'Square Enix']
+    : [
+        'A-1 Pictures',
+        'CloverWorks',
+        'Gonzo',
+        'J.C.Staff',
+        'Kinema Citrus',
+        'Kyoto Animation',
+        'LIDENFILMS',
+        'MAPPA',
+        'Madhouse',
+      ]
+  const range = limits.join('-')
+  const [kind, setKind] = useState<string[]>([])
   const [genre, setGenre] = useState('')
   const [query, setQuery] = useState('')
   const [posters, setPosters] = useState(false)
@@ -79,6 +182,7 @@ export function List({ manga = false }: { manga?: boolean }) {
         id: i + 1,
         name: 'Тайтл ' + String(i + 1).padStart(2, '0'),
         category,
+        studio: companies[i % companies.length],
         type: kinds[episodes === 1 ? 1 : i % 5 === 0 ? 2 : 0],
         total,
         current: tab === 2 ? total : tab === 0 ? 0 : Math.ceil(total / 2),
@@ -90,8 +194,11 @@ export function List({ manga = false }: { manga?: boolean }) {
     .filter(
       (row) =>
         (!filter || labels[row.tab] === filter) &&
-        (!kind || row.type === kind) &&
+        (!kind.length || kind.includes(row.type)) &&
         (!genre || row.category === genre) &&
+        (!studio || row.studio === studio) &&
+        (!limits[0] || row.score >= Number(limits[0])) &&
+        (!limits[1] || (row.score > 0 && row.score <= Number(limits[1]))) &&
         (row.name + ' ' + row.note).toLowerCase().includes(query.trim().toLowerCase()),
     )
     .sort((a, b) =>
@@ -99,9 +206,11 @@ export function List({ manga = false }: { manga?: boolean }) {
         ? b.score - a.score
         : sort === progress
           ? b.total - a.total
-          : sort === 'kind'
-            ? a.type.localeCompare(b.type, 'ru')
-            : a.id - b.id,
+          : sort === 'rate_id'
+            ? b.id - a.id
+            : sort === 'kind'
+              ? a.type.localeCompare(b.type, 'ru')
+              : a.id - b.id,
     )
   const firstGroup = sequence.find((index) => results.some((r) => r.tab === index))
   function field(
@@ -372,6 +481,26 @@ export function List({ manga = false }: { manga?: boolean }) {
                   ))}
                 </div>
               </div>
+              <div className="block">
+                <div className="subheadline">{manga ? 'Издательства' : 'Студии'}</div>
+                <div className="stat-categories">
+                  {companies.map((c) => (
+                    <a
+                      key={c}
+                      href="#company"
+                      className={'category' + (c === studio ? ' selected' : '')}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        setStudio(studio === c ? '' : c)
+                        setClosed([])
+                      }}
+                    >
+                      {c}
+                    </a>
+                  ))}
+                </div>
+              </div>
               <div className="c-filters b-collection-filters">
                 <div className="block">
                   <div className="subheadline">Рекомендации</div>
@@ -379,6 +508,11 @@ export function List({ manga = false }: { manga?: boolean }) {
                     <li>
                       <a data-jump="favourites">Избранное</a>
                     </li>
+                    {!manga && (
+                      <li>
+                        <a data-jump="forum">От сообщества</a>
+                      </li>
+                    )}
                     <li>
                       <a data-jump="reco">Персонализированные</a>
                     </li>
@@ -391,21 +525,83 @@ export function List({ manga = false }: { manga?: boolean }) {
                   <div className="c-ms-title">Сортировка</div>
                   <select
                     aria-label="Сортировка"
+                    data-field="order"
                     className="c-filter-select"
                     value={sort}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => setSort(e.target.value)}
                   >
-                    {Object.entries(columns).map(([key, title]) => (
-                      <option key={key} value={key}>
-                        {title}
-                      </option>
-                    ))}
+                    <option value="rate_score">По моей оценке</option>
+                    <option value="rate_id">По дате добавления</option>
+                    <option value="name">По алфавиту</option>
+                    <option value={progress}>По числу {manga ? 'глав' : 'серий'}</option>
+                    <option value="kind">По типу</option>
                   </select>
                 </div>
                 {field('Статус', filter, setFilter, labels, 'mylist')}
-                {field('Тип', kind, setKind, kinds, 'kind')}
+                <TypeFilter
+                  items={kinds}
+                  selected={kind}
+                  change={(values) => {
+                    setKind(values)
+                    setClosed([])
+                  }}
+                />
                 {field('Жанры', genre, setGenre, genres, 'genre')}
+                <div className="c-ms-field" onClick={(e) => e.stopPropagation()}>
+                  <div className="c-ms-title">
+                    Рейтинг
+                    {range !== '-' && (
+                      <button
+                        className="c-score-reset"
+                        title="Сбросить рейтинг"
+                        onClick={() => setLimits(['', ''])}
+                      />
+                    )}
+                  </div>
+                  <div className="c-score">
+                    <div className="c-score-inputs">
+                      {['От 1', 'До 10'].map((ph, i) => (
+                        <input
+                          key={ph}
+                          type="number"
+                          min={1}
+                          max={10}
+                          aria-label={i ? 'Рейтинг до' : 'Рейтинг от'}
+                          className="c-score-input"
+                          placeholder={ph}
+                          value={limits[i]}
+                          onChange={(e) => {
+                            const next = [...limits]
+                            next[i] = e.target.value
+                            setLimits(next)
+                            setClosed([])
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className="c-score-presets">
+                      {Object.entries({
+                        '8-': 'Лучшее',
+                        '7-': 'Хорошее',
+                        '5-7': 'Средние',
+                        '-4': 'Слабые',
+                      }).map(([interval, name]) => (
+                        <button
+                          key={interval}
+                          aria-pressed={interval === range}
+                          className={'c-score-preset' + (interval === range ? ' is-on' : '')}
+                          onClick={() => {
+                            setLimits(interval === range ? ['', ''] : interval.split('-'))
+                            setClosed([])
+                          }}
+                        >
+                          {name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </aside>
           </div>
@@ -413,4 +609,4 @@ export function List({ manga = false }: { manga?: boolean }) {
       </div>
     </div>
   )
-}
+})

@@ -55,6 +55,7 @@ export const avatarShapes = {
 export const options = {
   shape: Object.keys(avatarShapes) as (keyof typeof avatarShapes)[],
   coverTone: ['Затемнение', 'Осветление'],
+  activityMode: ['Орбитальная траектория', 'Двойной контур'],
   historyMode: ['С обложками', 'Только текст', 'Хронология'],
   socialMode: ['С именами', 'Аватары', 'Список'],
   clubMode: ['Как друзья', 'С именами', 'Аватары', 'Список'],
@@ -258,6 +259,7 @@ const author = {
   feedHeight: 820,
   height: 208,
   gap: 20,
+  activityMode: 'Орбитальная траектория',
   historyMode: 'С обложками',
   socialMode: 'С именами',
   clubMode: 'Как друзья',
@@ -385,6 +387,7 @@ export function parseSettings(raw: string): Settings {
     'gradientEnabled',
     'horizon',
     'coverTone',
+    'activityMode',
     'clubMode',
     'coverGradient',
     'coverDim',

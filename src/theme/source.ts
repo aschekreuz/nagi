@@ -30,7 +30,11 @@ function iconRules(accent: string) {
     '}\n'
   )
 }
-export const previewBase = core.replace(/^@font-face.*$/gm, '')
+// Replace remote fonts only. Keep the two small local chart faces.
+export const previewBase = core.replace(
+  /^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm,
+  '',
+)
 
 function resolve(s: Settings) {
   const { files, custom } = plan(s)

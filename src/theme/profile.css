@@ -1,3 +1,8 @@
+@property --n-orbit-offset {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
 /* Native text and geometry survive Shikimori's external URL rewriting. */
 body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
   position: relative;
@@ -102,9 +107,10 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       background: transparent !important;
     }
   }
-  /* A point keeps the site's inline percentage height. The narrow, centered
-     track scales that height to a diameter. Vertical offsets carry no data. */
+  /* One source of truth for both views: Shikimori's inline interval height.
+     The dotted guide is purely decorative, never a second data series. */
   & > .activity .graph {
+    --n-baseline: repeating-linear-gradient(to right, #000 0 3px, transparent 3px 8px);
     display: flex !important;
     align-items: center;
     justify-content: space-between;
@@ -120,15 +126,25 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     padding: 0 4px 21px;
     border: 0;
     container-type: inline-size;
+    &:has(.line)::before,
     &:has(.line)::after {
       content: '';
+      pointer-events: none;
       position: absolute;
-      inset: auto 3px 20px;
-      height: 1px;
-      background: var(--m-line);
+      inset: 8px 4px 29px;
+      background: var(--m-muted);
+      opacity: 0.28;
+    }
+    &:has(.line)::before {
+      display: var(--n-orbit, block);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 46C89 -6 143 104 235 44S365 5 432 48S540 102 600 46' stroke='black' stroke-dasharray='3 6' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+        center/100% 100% no-repeat;
+    }
+    &:has(.line)::after {
+      mask: var(--n-guide, linear-gradient(transparent, transparent)) center/100% 1px no-repeat;
     }
     & > .line {
-      --drift: 0px;
+      --n-orbit-offset: 0px;
       border: 0;
       flex: 1 1 0;
       display: grid;
@@ -140,26 +156,38 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       float: none;
       position: relative;
       overflow: visible;
-      &:nth-child(6n + 1) {
-        --drift: -12px;
+      @supports (opacity: sibling-index()) {
+        --angle: calc((sibling-index() - 0.5) / sibling-count() * 1.5turn);
+        --n-orbit-offset: calc(-1 * sin(var(--angle)) * min(6.7cqw, 29px));
       }
-      &:nth-child(6n + 2) {
-        --drift: 15px;
+      @supports not (opacity: sibling-index()) {
+        &:nth-child(16n + 2),
+        &:nth-child(16n + 7) {
+          --n-orbit-offset: -15px;
+        }
+        &:nth-child(16n + 3),
+        &:nth-child(16n + 6) {
+          --n-orbit-offset: -22px;
+        }
+        &:nth-child(16n + 4),
+        &:nth-child(16n + 5) {
+          --n-orbit-offset: -26px;
+        }
+        &:nth-child(16n + 10),
+        &:nth-child(16n + 15) {
+          --n-orbit-offset: 15px;
+        }
+        &:nth-child(16n + 11),
+        &:nth-child(16n + 14) {
+          --n-orbit-offset: 22px;
+        }
+        &:nth-child(16n + 12),
+        &:nth-child(16n + 13) {
+          --n-orbit-offset: 26px;
+        }
       }
-      &:nth-child(6n + 3) {
-        --drift: -1px;
-      }
-      &:nth-child(6n + 4) {
-        --drift: -18px;
-      }
-      &:nth-child(6n + 5) {
-        --drift: 15px;
-      }
-      &:nth-child(6n) {
-        --drift: -2px;
-      }
-      &:nth-child(11n) {
-        --drift: -16px;
+      &:only-child {
+        --n-orbit-offset: 0px;
       }
     }
     & .bar-container {
@@ -167,12 +195,12 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       align-items: center;
       justify-content: center;
       flex: none;
-      height: clamp(13px, 4.4cqw, 26px) !important;
+      height: clamp(9px, 3.65cqw, 18px) !important;
       width: 100%;
       min-width: 0;
       overflow: visible;
       position: static;
-      transform: translateY(var(--drift));
+      transform: var(--n-orbit, translateY(var(--n-orbit-offset)));
       margin: 0;
       padding: 0;
       border: 0;
@@ -181,8 +209,30 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     & .bar-container > .bar {
       width: auto !important;
       flex: none;
-      min-height: 4px;
+      min-height: 3px;
       max-height: 100%;
+      transform: translateY(var(--n-lift, 0));
+      overflow: visible;
+      &::before,
+      &::after {
+        content: var(--n-mirror, none);
+        position: absolute;
+        pointer-events: none;
+        background: inherit;
+      }
+      &::before {
+        inset: 0;
+        border-radius: inherit;
+        transform: translateY(430%) scale(0.66);
+        opacity: 0.14;
+      }
+      &::after {
+        top: 100%;
+        left: 50%;
+        width: 1px;
+        height: 165%;
+        opacity: 0.25;
+      }
       min-width: 0;
       aspect-ratio: 1;
       display: block;
@@ -193,7 +243,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       background: var(--m-accent) !important;
       border: 0;
       border-radius: 50%;
-      opacity: 0.84;
+      opacity: 0.95;
       &.s1 {
         opacity: 0.72;
       }
@@ -223,7 +273,11 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       width: max-content;
       padding: 0;
       margin: 0;
-      font: 550 10px/15px var(--font-main);
+      font:
+        550 11px/15px 'Nagi Axis',
+        var(--font-main);
+      font-variant-numeric: tabular-nums;
+      clip-path: inset(0 clamp(0%, (3.5ch - 100%) * 10, 50%));
       color: var(--m-muted);
     }
     & .line:first-child:not(:only-child) .x_label {
@@ -235,16 +289,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       right: 0;
       translate: none;
     }
-    @container (max-width: 410px) {
-      &:has(.line:nth-child(6 of .line:has(> .x_label:not(:empty))))
-        .line:nth-child(even of .line:has(> .x_label:not(:empty))):not(:last-child)
-        > .x_label {
-        display: none;
-      }
-      &
-        .line:nth-last-child(-n + 4):not(:last-child):has(~ .line:last-child .x_label:not(:empty))
-        > .x_label {
-        display: none;
+    @container (max-width: 365px) {
+      & .line > .x_label {
+        font-size: 9px;
       }
     }
     &:empty::before {
@@ -646,7 +693,17 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     .profile-content
     .cc-2
     > .c-left {
-    --n-chart-height: 83px;
+    --n-chart-height: 111px;
     --n-chart-pad: 10px;
   }
+}
+
+/* Shikimori interleaves month names with years as untagged text.
+   This zero-advance alphabet leaves the actual digits in the theme font.
+   It is limited to axis ticks. Tooltip dates and screen readers keep the source. */
+@font-face {
+  font-family: 'Nagi Axis';
+  src: url('data:font/woff;base64,d09GRgABAAAAAAJEAAoAAAAABOAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABWAAAACUAAABgQyVEQ2NtYXAAAAGIAAAASAAAArQKjwTjZ2x5ZgAAAdgAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2LcUK1GhoZWEAAAEsAAAAFwAAACQDIf86aG10eAAAAYAAAAAGAAAABgAAAABsb2NhAAAB0AAAAAYAAAAGAAAAAG1heHAAAAFEAAAAEwAAACAAAwACbmFtZQAAAdwAAABYAAAAZqowYqlwb3N0AAACNAAAAA8AAAAmAAcAAAABAAAAAQAAU+0k1l8PPPUAAwPoAAAAAOdXZPoAAAAA51dk+gAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8GAAIwMqIARACjTAV4AeJxjYGRgYGBigAEECwoAAJcABgB4nGNgZmBgnMDAysDCQBAwMSLz7IEASOmx/MepQYGBAQB/+ALuAAAAAAAAAAAAAAB4nGNgYGBiYGBgBmIRIMkIplmYFgBpLgYOoBwTgx5DFEMVy////4FiegyODIksDEDOZQYIAOngYLBiyAGzR+EopDkEAE5LC3gAAAAAAAAAAAAAAAB4nC2JTQqAIBhEnyWEm4hOIB2ifRdw4Q1ciAiuFMHj9xnNYn7eAJobxZTCfD61sMlaUdoIOTn+vrBzuZCyfUZuPqZeQsURSGQsD0Oy4YlCOkWe+gKHFQzceJxjYGLAD0DyzAAAfQAIAA==')
+    format('woff');
+  unicode-range: U+002E, U+0041-005A, U+0061-007A, U+0400-04FF;
 }

@@ -29,6 +29,7 @@ export function assets(read: (name: string) => string) {
       'social',
       'splitContacts',
       'menu',
+      'totals',
       'library',
       'statistics',
       'site',

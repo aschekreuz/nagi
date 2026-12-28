@@ -41,6 +41,19 @@ try {
           getComputedStyle(el, '::after').content.includes('Nagi'),
       ),
   )
+  const tickWidths = await frame
+    .locator('.activity .x_label')
+    .first()
+    .evaluate(async (tick) => {
+      const year = tick.textContent
+      await tick.ownerDocument.fonts.load('550 11px "Nagi Axis"', 'Авг.')
+      const w = tick.getBoundingClientRect().width
+      tick.textContent = 'Авг.'
+      const month = tick.getBoundingClientRect().width
+      tick.textContent = year
+      return [w, month]
+    })
+  assert.ok(tickWidths[0] > 15 && tickWidths[1] < 1)
   const dots = await frame.locator('.activity .graph .bar').evaluateAll((bars) =>
     bars.map((bar) => {
       const { width, height, y } = bar.getBoundingClientRect()
@@ -60,6 +73,18 @@ try {
   assert.ok(new Set(dots.map((d) => Math.round(d.y))).size > 3)
   dots.sort((a, b) => a.percent - b.percent)
   assert.ok(dots.at(-1).width > dots[0].width)
+  await page.locator('[data-tool=blocks] .section').click()
+  const activityMode = page.locator('[data-option=activityMode] select')
+  assert.equal(await activityMode.inputValue(), 'Орбитальная траектория')
+  const mirror = () =>
+    frame
+      .locator('.activity .bar-container > .bar')
+      .first()
+      .evaluate((bar) => getComputedStyle(bar, '::before').content)
+  assert.equal(await mirror(), 'none')
+  await activityMode.selectOption('Двойной контур')
+  assert.equal(await mirror(), '""')
+  await activityMode.selectOption('Орбитальная траектория')
   await click('Шаблоны профиля')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')
@@ -209,42 +234,54 @@ try {
             )
             stats('ratings', [6, 1, 424, 177, 99, 1], ['G', 'PG', 'PG-13', 'R-17', 'R+', 'Rx'])
             const numbers = (selector) =>
-              getComputedStyle(panel.querySelector(selector), '::after').counterReset
+              getComputedStyle(panel.querySelector(selector + ' .value'), '::after').counterReset
             try {
-              const mosaic = getComputedStyle(panel.querySelector('#scores'), '::before')
+              const pieces = [...panel.querySelectorAll('#scores .value')]
+              const width = panel.querySelector('#scores').getBoundingClientRect().width
               const result = {
                 average: numbers('#scores'),
-                type: numbers('#types .line'),
-                rating: numbers('#ratings'),
-                grid:
-                  parseFloat(mosaic.width) > 200 &&
-                  mosaic.maskImage !== 'none' &&
-                  mosaic.backgroundImage.startsWith('linear-gradient'),
+                type: numbers('#types'),
+                rating: numbers('#ratings .line:nth-child(3)'),
+                ribbon: pieces.map((p) => p.getBoundingClientRect().width / width),
                 ring: getComputedStyle(
-                  panel.querySelector('#ratings'),
+                  panel.querySelector('#ratings .value'),
                   '::before',
                 ).backgroundImage.startsWith('conic-gradient'),
               }
               stats('scores', [2, 1, 1], [10, 7, 2])
               const sparse = numbers('#scores')
               stats('scores', [2000, 1000], [9, 6])
-              return {
-                ...result,
-                sparse,
-                large: getComputedStyle(panel.querySelector('#scores')).getPropertyValue(
-                  '--approx',
-                ),
-              }
+              panel.querySelector('#scores').dataset.stats =
+                '[{"name": "9", "value": 2000}, {"name": "6", "value": 1000}]'
+              return { ...result, sparse, large: numbers('#scores') }
             } finally {
               panel.remove()
             }
           })
-          assert.ok(charts.grid && charts.ring)
+          assert.ok(charts.ring)
+          assert.ok(Math.abs(charts.ribbon.reduce((a, b) => a + b, 0) - 1) < 0.001)
+          assert.ok(Math.abs(charts.ribbon[3] / charts.ribbon[0] - 208 / 5) < 0.5)
           assert.match(charts.average, /score 6 decimals 49/)
           assert.match(charts.type, /whole 78 fraction 2/)
           assert.match(charts.rating, /whole 59 fraction 9/)
           assert.match(charts.sparse, /score 7 decimals 25/)
-          assert.match(charts.large, /≈/)
+          assert.match(charts.large, /score 8 decimals 0/)
+          const typeMenu = frame.getByRole('button', { name: 'Тип', exact: true })
+          await typeMenu.click()
+          const choices = frame.locator('.c-ms-option')
+          await choices.nth(1).click()
+          await choices.nth(2).click()
+          assert.equal(await frame.locator('.c-ms-option.is-on').count(), 2)
+          assert.equal(await frame.locator('tr.user_rate').count(), 9)
+          await choices.nth(1).click()
+          await choices.nth(2).click()
+          await choices.nth(2).press('Escape')
+          assert.equal(await typeMenu.getAttribute('aria-expanded'), 'false')
+          const presets = frame.locator('.c-score-preset')
+          await presets.first().click()
+          assert.equal(await frame.getByLabel('Рейтинг от').inputValue(), '8')
+          await frame.getByTitle('Сбросить рейтинг').click()
+          assert.equal(await frame.locator('tr.user_rate').count(), 24)
         }
         const tabs = frame.locator('.mylist > a')
         assert.equal(await tabs.count(), 6)
@@ -257,11 +294,29 @@ try {
             ),
           ),
         )
+        const strips = await tabs.evaluateAll(async (links) => {
+          await links[0].ownerDocument.fonts.ready
+          const counts = links.map((a) => Number(a.querySelector('span').textContent))
+          const total = counts.reduce((sum, n) => sum + n, 0)
+          const width = links[0].parentElement.clientWidth
+          return links.map((a, i) =>
+            Math.abs(
+              parseFloat(getComputedStyle(a, '::after').width) - (width * counts[i]) / total,
+            ),
+          )
+        })
+        assert.ok(
+          strips.every((error) => error < 1),
+          JSON.stringify(strips),
+        )
         await tabs.nth(1).click()
         assert.equal(await frame.locator('.list-groups header').count(), 1)
         await tabs.nth(1).click()
         const search = frame.getByLabel('Поиск по списку')
         await search.fill('Тайтл 11')
+        const input = await search.boundingBox()
+        const heading = await frame.locator('.l-content > .subheadline').boundingBox()
+        assert.ok(Math.abs(input.x - heading.x) < 1)
         assert.equal(await frame.locator('tr.user_rate').count(), 1)
         await frame.getByTitle('Показать постеры').click()
         const card = frame.locator('.list-posters .user_rate')

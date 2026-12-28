@@ -1,7 +1,7 @@
 import { actionFor, installInspector } from './inspect'
 import site from './site.json'
 import { Arrange } from './Arrange'
-import { useLayoutEffect, useState, useRef, type MouseEvent } from 'react'
+import { useLayoutEffect, useState, useRef, useMemo, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Profile } from './Profile'
 import { List } from './Library'
@@ -285,6 +285,7 @@ function Menu({
 }
 export function Canvas({ s, page, inspect, navigate, editing, arranging, change, escape }: Props) {
   const [signed, setSigned] = useState(true)
+  const overrides = useMemo(() => changes(s), [s])
   const [doc, setDoc] = useState<Document>()
   useLayoutEffect(() => {
     if (doc && editing && !arranging) return installInspector(doc)
@@ -332,7 +333,7 @@ export function Canvas({ s, page, inspect, navigate, editing, arranging, change,
           <>
             <style>{foundation}</style>
             <style>{previewBase}</style>
-            <style>{changes(s)}</style>
+            <style>{overrides}</style>
           </>,
           doc.head,
         )}

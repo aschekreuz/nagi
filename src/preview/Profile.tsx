@@ -97,6 +97,10 @@ function Recent() {
     </div>
   )
 }
+const period = new Intl.DateTimeFormat('ru', { month: 'long', year: 'numeric' })
+const exampleDates = Array.from({ length: 32 }, (_, i) =>
+  period.format(new Date(2022, Math.round((i * 48) / 31), 1)),
+)
 function Activity() {
   const sample = useSample()
   return (
@@ -145,12 +149,12 @@ function Activity() {
             ).map((v, i) => (
               <div className="line" key={i}>
                 <div className="x_label">
-                  {i % 8 === 0 || i === 31 ? 2018 + 2 * Math.round(i / 8) : ''}
+                  {i % 8 === 0 || i === 31 ? 2022 + Math.round(i / 8) : ''}
                 </div>
                 <div className="bar-container">
                   <div
                     className={'bar min s' + (v > 80 ? 0 : v > 60 ? 1 : v > 30 ? 2 : 3)}
-                    title={v + ' ч'}
+                    title={exampleDates[i] + ' · ' + v + ' ч'}
                     style={{ height: v + '%' }}
                   />
                 </div>
