@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-horizon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==")}
-:root{--n-signature:"Nagi  2.13.1"}
+:root{--n-signature:"Nagi  2.13.2"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -4997,7 +4997,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
    It is limited to axis ticks. Tooltip dates and screen readers keep the source. */
 @font-face {
   font-family: 'Nagi Axis';
-  src: url('//aschekreuz.github.io/nagi/nagi-axis.woff') format('woff');
+  src: url('data:application/octet-stream;base64,d09GRgABAAAAAAJEAAoAAAAABOAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABWAAAACUAAABgQyVEQ2NtYXAAAAGIAAAASAAAArQKjwTjZ2x5ZgAAAdgAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2LcUK1GhoZWEAAAEsAAAAFwAAACQDIf86aG10eAAAAYAAAAAGAAAABgAAAABsb2NhAAAB0AAAAAYAAAAGAAAAAG1heHAAAAFEAAAAEwAAACAAAwACbmFtZQAAAdwAAABYAAAAZqowYqlwb3N0AAACNAAAAA8AAAAmAAcAAAABAAAAAQAAU+0k1l8PPPUAAwPoAAAAAOdXZPoAAAAA51dk+gAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8GAAIwMqIARACjTAV4AeJxjYGRgYGBigAEECwoAAJcABgB4nGNgZmBgnMDAysDCQBAwMSLz7IEASOmx/MepQYGBAQB/+ALuAAAAAAAAAAAAAAB4nGNgYGBiYGBgBmIRIMkIplmYFgBpLgYOoBwTgx5DFEMVy////4FiegyODIksDEDOZQYIAOngYLBiyAGzR+EopDkEAE5LC3gAAAAAAAAAAAAAAAB4nC2JTQqAIBhEnyWEm4hOIB2ifRdw4Q1ciAiuFMHj9xnNYn7eAJobxZTCfD61sMlaUdoIOTn+vrBzuZCyfUZuPqZeQsURSGQsD0Oy4YlCOkWe+gKHFQzceJxjYGLAD0DyzAAAfQAIAA==') format('woff');
   unicode-range: U+002E, U+0041-005A, U+0061-007A, U+0400-04FF;
 }
 
@@ -6927,7 +6927,7 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
 @font-face {
   font-family: 'Nagi Total';
   font-weight: 730;
-  src: url('//aschekreuz.github.io/nagi/nagi-total.woff') format('woff');
+  src: url('data:application/octet-stream;base64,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') format('woff');
   unicode-range: U+0030-0039;
 }
 
@@ -7241,20 +7241,7 @@ body#user_rates_index.p-user_rates-index .l-page {
           box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--label) 35%, transparent);
         }
       }
-      /* Always keep the track, including on platforms without anchor sizing. */
-      &::after {
-        content: '';
-        position: absolute;
-        inset: auto 0 0;
-        height: 4px;
-        border-radius: 4px;
-        pointer-events: none;
-        background: var(--m-line);
-      }
       @supports not (width: anchor-size(--n-count1 width, 0px)) {
-        &::after {
-          content: none;
-        }
         & > a[data-id] {
           border-bottom: 3px solid var(--label);
         }
@@ -7265,30 +7252,42 @@ body#user_rates_index.p-user_rates-index .l-page {
            subset encodes each total in the span's trailing advance. */
         --base: calc(4 * var(--n-count-size));
         --step: calc(var(--n-count-size) / 250);
-        --s1: max(
+        --raw1: max(
           0px,
           round(nearest, anchor-size(--n-count1 width, var(--base)) - var(--base), var(--step))
         );
-        --s2: max(
+        --raw2: max(
           0px,
           round(nearest, anchor-size(--n-count2 width, var(--base)) - var(--base), var(--step))
         );
-        --s3: max(
+        --raw3: max(
           0px,
           round(nearest, anchor-size(--n-count3 width, var(--base)) - var(--base), var(--step))
         );
-        --s4: max(
+        --raw4: max(
           0px,
           round(nearest, anchor-size(--n-count4 width, var(--base)) - var(--base), var(--step))
         );
-        --s5: max(
+        --raw5: max(
           0px,
           round(nearest, anchor-size(--n-count5 width, var(--base)) - var(--base), var(--step))
         );
-        --s6: max(
+        --raw6: max(
           0px,
           round(nearest, anchor-size(--n-count6 width, var(--base)) - var(--base), var(--step))
         );
+        /* Keep one-title groups visible without allocating a segment to
+           empty categories. Above this minimum the ratios stay proportional. */
+        --floor: calc(
+          0.008 *
+            (var(--raw1) + var(--raw2) + var(--raw3) + var(--raw4) + var(--raw5) + var(--raw6))
+        );
+        --s1: max(var(--raw1), min(var(--floor), var(--raw1) * 10000));
+        --s2: max(var(--raw2), min(var(--floor), var(--raw2) * 10000));
+        --s3: max(var(--raw3), min(var(--floor), var(--raw3) * 10000));
+        --s4: max(var(--raw4), min(var(--floor), var(--raw4) * 10000));
+        --s5: max(var(--raw5), min(var(--floor), var(--raw5) * 10000));
+        --s6: max(var(--raw6), min(var(--floor), var(--raw6) * 10000));
         --all: max(0.01px, var(--s1) + var(--s2) + var(--s3) + var(--s4) + var(--s5) + var(--s6));
         & > a[data-id] {
           &:nth-child(1) {
@@ -7343,7 +7342,7 @@ body#user_rates_index.p-user_rates-index .l-page {
             border: 0;
             background: var(--label);
             border-radius: 4px;
-            box-shadow: inset -1px 0 var(--m-page);
+            box-shadow: inset -1.5px 0 var(--m-page);
             pointer-events: none;
           }
         }
@@ -8142,13 +8141,6 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         }
       }
       & #scores.horizontal:has(> .line) {
-        &:has(> .line:nth-child(7))
-          .line:nth-child(-n + 5 of .line)
-          .bar-container
-          > .bar[title]
-          > .value::before {
-          color: var(--m-card);
-        }
         grid-auto-flow: column;
         grid-auto-columns: minmax(0, 1fr);
         gap: 0;
@@ -8202,6 +8194,57 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
           &:hover .value::before {
             box-shadow: inset 0 0 0 1px var(--m-text);
+          }
+        }
+        /* Dense distributions have their own colour key. Keep the ribbon
+           continuous so even a subpixel grade cannot leave a dark notch. */
+        &:has(> .line:nth-child(7)) {
+          --n-ribbon: 16px;
+          --cols: var(--rows);
+          --stride: 43px;
+          display: grid;
+          grid-auto-flow: row;
+          grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+          grid-auto-rows: var(--stride);
+          padding: calc(var(--n-ribbon) + 10px) 0 0;
+          @container (max-width: 295px) {
+            --cols: round(up, var(--rows) / 2, 1);
+          }
+          & .line {
+            align-items: start;
+            --slot: mod(var(--row) - 1, var(--cols));
+            --level: round(down, (var(--row) - 1) / var(--cols), 1);
+            & .bar-container > .bar[title] > .value::before {
+              content: '';
+              inset: 0 0 auto;
+              border-radius: 0;
+            }
+            &:first-child .bar-container > .bar[title] > .value::before {
+              border-radius: min(6px, 100cqw) 0 0 min(6px, 100cqw);
+            }
+            &:last-child .bar-container > .bar[title] > .value::before {
+              border-radius: 0 min(6px, 100cqw) min(6px, 100cqw) 0;
+            }
+            & .x_label {
+              display: grid;
+              place-items: center;
+              background: var(--tone);
+              color: var(--m-card);
+              width: min(24px, 90%);
+              height: 19px;
+              padding: 0;
+              font: 750 11px/1 var(--font-main);
+              border-radius: 6px;
+            }
+            &:nth-child(n + 6) .x_label {
+              color: var(--m-text);
+            }
+            & .bar-container > .bar[title]::after {
+              inset: calc(var(--n-ribbon) + 33px + var(--level) * var(--stride)) auto auto
+                calc(100% * var(--slot) / var(--cols));
+              width: calc(100% / var(--cols));
+              font-size: clamp(9px, 3.25cqw, 11px);
+            }
           }
         }
         & .line:last-child .bar-container > .bar[title] > .value {
@@ -8296,6 +8339,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           }
         }
         & > .line:has([style*='100%']) ~ .line {
+          --after-main: 1;
           --skip: var(--largest);
         }
         & > .line:has([style*='100%']):not(.line:has([style*='100%']) ~ .line) {
@@ -8333,7 +8377,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
                 inset: calc(var(--n-map-height) / 2) auto auto 13px;
                 translate: 0 -50%;
                 color: var(--m-card);
-                font: 790 clamp(18px, 14cqw, 30px)/1.2 var(--font-main);
+                font: 790 clamp(18px, var(--n-type-scale, 14cqw), 30px)/1.2 var(--font-main);
                 letter-spacing: -0.045em;
               }
             }
@@ -8362,53 +8406,44 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         &:not(:has(> .line:nth-child(3))) > .line:not(:has([style*='100%'])) {
           --tile-h: var(--n-map-height);
         }
-        /* In a dense map use the tile itself when its caption will fit.
-           The other names occupy two columns under the chart. */
+        /* Preserve one full label and count for every secondary type.
+           The main tile can occur anywhere in the native order. */
         &:has(> .line:nth-child(4)) {
-          min-height: calc(var(--n-map-height) + round(up, (var(--rows) - 1) / 2, 1) * 20px + 4px);
+          --main-w: 46%;
+          --n-type-scale: 19cqw;
+          --n-map-height: max(112px, (var(--rows) - 1) * 28px);
           & > .line:is(:not(:has([style*='100%'])), .line:has([style*='100%']) ~ .line) {
-            --small: clamp(0, (0.225 - var(--part)) * 10000, 1);
-            --col: mod(var(--slot, 0), 2);
-            --caption: calc(var(--n-map-height) + 16px + round(down, var(--slot, 0) / 2, 1) * 20px);
-            --y: calc(
-              (var(--tile-y) + var(--tile-h) / 2) * (1 - var(--small)) + var(--caption) *
-                var(--small)
-            );
-            --left: calc(
-              (var(--main-w) + 7px) * (1 - var(--small)) + (52% * var(--col) + 11px) * var(--small)
-            );
-            --right: calc((1 - var(--small)) * 7px + var(--small) * (52% - 52% * var(--col)));
-            --tone: color-mix(in srgb, var(--m-alt) 52%, var(--m-card));
-            &:nth-child(odd) {
-              --tone: color-mix(in srgb, var(--m-alt) 39%, var(--m-card));
+            --slot: calc(var(--row) - 1 - var(--after-main, 0));
+            --stride: calc(var(--n-map-height) / (var(--rows) - 1));
+            --mid: calc((var(--slot) + 0.5) * var(--stride) - 3px);
+            --offset: calc(var(--main-w) + 14px);
+            &::before,
+            &::after {
+              content: '';
+              display: block;
+              position: absolute;
+              inset: calc(var(--mid) + 10px) 0 auto var(--offset);
+              border: 0;
+              height: 3px;
+              border-radius: 4px;
+              background: var(--m-line);
+              box-shadow: none;
+            }
+            &::after {
+              right: auto;
+              width: max(3px, (100% - var(--offset)) * var(--part));
+              background: var(--m-alt);
             }
             & .x_label {
-              left: var(--left);
-              top: var(--y);
-              right: calc(var(--right) + 23px);
-              font-size: 10px;
-              font-weight: 600;
-              text-overflow: ellipsis;
-              overflow: hidden;
-
-              color: var(--m-text);
+              inset: var(--mid) 37px auto var(--offset);
+              color: var(--m-muted);
+              font-size: 11px;
+              font-weight: 580;
             }
             & .bar-container > .bar[title]::after {
-              inset: var(--y) var(--right) auto auto;
-              font-size: 10px;
+              inset: var(--mid) 0 auto auto;
               color: var(--m-text);
-            }
-            & .bar-container > .bar[title]::before {
-              position: absolute;
-              display: block;
-              content: '';
-              border-radius: 100%;
-              left: calc(52% * var(--col));
-              top: var(--caption);
-              translate: 0 -50%;
-              height: 6px;
-              width: calc(6px * var(--small));
-              background: var(--tone);
+              font-weight: 680;
             }
           }
         }
@@ -8424,12 +8459,16 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
         @container (min-width:340px) {
           --n-ring: 155px;
         }
+        @container (max-width: 232px) {
+          --n-ring: 94px;
+          --n-legend-gap: 10px;
+        }
         --tone1: color-mix(in srgb, var(--m-positive) 41%, var(--m-card));
         --tone2: color-mix(in srgb, var(--m-positive) 72%, var(--m-card));
         --tone3: color-mix(in srgb, var(--m-positive) 55%, var(--m-text));
         --tone4: color-mix(in srgb, var(--m-positive) 65%, var(--m-card));
         --tone5: color-mix(in srgb, var(--m-positive) 32%, var(--m-card));
-        padding-left: calc(var(--n-ring) + 18px) !important;
+        padding-left: calc(var(--n-ring) + var(--n-legend-gap, 18px)) !important;
         min-height: var(--n-ring);
         & > .line {
           height: 16px;
@@ -8452,7 +8491,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             &::before {
               --start: calc(1turn * (tan(atan2(100cqw, 100px))));
               --sweep: calc(1turn * (tan(atan2(100cqh, 100px))));
-              --seam: min(1deg, var(--sweep) / 7);
+              --seam: clamp(0deg, (var(--sweep) - 3deg) / 2, 0.9deg);
               display: block;
               content: '';
               position: absolute;
@@ -8462,7 +8501,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
               height: var(--n-ring);
               border-radius: 50%;
               background: conic-gradient(
-                from calc(var(--start) - 2deg),
+                from var(--start),
                 transparent var(--seam),
                 var(--tone) var(--seam) calc(var(--sweep) - var(--seam)),
                 transparent calc(var(--sweep) - var(--seam))
@@ -8479,7 +8518,7 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
           & .x_label {
             color: var(--m-text);
             font-weight: 730;
-            text-shadow: calc(-0.5 * var(--n-ring) - 50px)
+            text-shadow: calc(-0.5 * var(--n-ring) - 32px - var(--n-legend-gap, 18px))
               calc((var(--rows) + 1 - 2 * var(--row)) * 11px + 14px) 0 var(--m-muted);
           }
           & .value::after {
@@ -9035,6 +9074,418 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
       & .menu-toggler > .toggler::before {
         mask-image: var(--pg-i-close);
       }
+    }
+  }
+}
+
+/* Shikimori inserts an inline editor in the table, then writes a measured
+   height and padding twice. Keep it in its final geometry from frame one.
+   Remove the whole row from layout as soon as closing starts. */
+body#user_rates_index .list-lines tr.editable button.current-value {
+  cursor: pointer;
+}
+body#user_rates_index .list-lines tr.edit-form {
+  overflow-anchor: none;
+  &:has(> td > form:is(.animated-collapse, .hidden, [hidden])) {
+    display: none !important;
+  }
+  & > td {
+    text-align: left;
+    vertical-align: top;
+  }
+  & > td > form.rate-edit {
+    position: relative;
+    height: auto !important;
+    transform: none;
+    margin: 4px 0 10px !important;
+    padding: var(--edit-pad) !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+    overflow-anchor: none;
+  }
+}
+body#user_rates_index .b-modal > .inner:has(.b-user_rate-extended) {
+  width: min(670px, 100%);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  background: var(--m-card);
+  border-radius: var(--pg-card-radius);
+  overscroll-behavior: contain;
+  & .b-user_rate-extended {
+    margin: 0;
+    & > .subheadline {
+      font: 650 14px/1.4 var(--font-main);
+      margin: 0;
+      padding: 13px 18px;
+      overflow-wrap: anywhere;
+      background: transparent;
+      border: 0;
+    }
+    & > .cc,
+    & > .cc > .c-column:first-child {
+      margin: 0 !important;
+    }
+    & form.rate-edit {
+      position: relative;
+      padding: var(--edit-pad);
+      margin: 0;
+    }
+  }
+}
+
+/* The same fields occur on an entry page and in both library views. Keep
+   the site's inputs, native validation, cancellation and delete handlers. */
+body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
+  :is(.list-lines tr.edit-form, .b-user_rate-extended, .b-db_entry .c-image .b-user_rate)
+  form.rate-edit:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
+  --edit-pad: clamp(13px, 1.5vw, 18px);
+  --edit-edge: color-mix(in srgb, var(--m-text) 21%, var(--m-card));
+  --edit-bg: color-mix(in srgb, var(--m-text) 3%, var(--m-card));
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-areas:
+    'head head head head head head'
+    'status status status status status status'
+    'score score score episodes episodes episodes'
+    'repeat repeat repeat repeat repeat repeat'
+    'note note note note note note'
+    'divider divider divider divider divider divider'
+    'remove remove actions actions actions actions';
+  &:has(> .user_rate_volumes) {
+    grid-template-areas:
+      'head head head head head head'
+      'status status status status status status'
+      'score score chapters chapters volumes volumes'
+      'repeat repeat repeat repeat repeat repeat'
+      'note note note note note note'
+      'divider divider divider divider divider divider'
+      'remove remove actions actions actions actions';
+  }
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 15px 12px;
+  align-items: end;
+  background: var(--edit-bg);
+  border: 1px solid var(--m-line);
+  border-radius: min(15px, var(--pg-card-radius));
+  color: var(--m-text);
+  text-align: start;
+  font: 550 14px/1.4 var(--font-main);
+  &::before {
+    content: 'Редактирование записи';
+    display: block;
+    grid-area: head;
+    padding: 0 28px 2px 0;
+    margin: 0;
+    border: 0;
+    color: var(--m-text);
+    font: 740 17px/1.4 var(--font-main);
+    letter-spacing: -0.025em;
+  }
+  &::after {
+    content: '';
+    display: block;
+    grid-area: divider;
+    position: static;
+    height: 1px;
+    width: 100%;
+    margin: 0;
+    border: 0;
+    background: var(--m-line);
+  }
+  & > .user_rate_status {
+    grid-area: status;
+  }
+  & > .user_rate_score {
+    grid-area: score;
+  }
+  & > .user_rate_episodes {
+    grid-area: episodes;
+  }
+  & > .user_rate_chapters {
+    grid-area: chapters;
+  }
+  & > .user_rate_volumes {
+    grid-area: volumes;
+  }
+  & > .user_rate_rewatches {
+    grid-area: repeat;
+  }
+  & > .user_rate_text {
+    grid-area: note;
+  }
+  & > .b-input {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    gap: 6px;
+    & > label {
+      display: block;
+      margin: 0;
+      padding: 0;
+      color: var(--m-muted);
+      font: 580 13px/1.35 var(--font-main);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    & :where(select, input[type='number'], textarea) {
+      display: block;
+      box-sizing: border-box;
+      height: 40px;
+      min-height: 40px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      font: 560 14px/1.4 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      padding: 8px 12px;
+      color: var(--m-text);
+      border-radius: 8px;
+      border: 1px solid var(--edit-edge);
+      background: transparent;
+      box-shadow: none;
+      &:focus {
+        outline: 2px solid var(--m-accent);
+        outline-offset: -2px;
+      }
+    }
+    & input[type='number'] {
+      appearance: auto;
+      text-align: center;
+      background: color-mix(in srgb, var(--m-page) 70%, var(--m-card));
+      &::-webkit-inner-spin-button {
+        opacity: 1;
+        cursor: pointer;
+      }
+    }
+    &:has(> select) {
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        background: var(--m-muted);
+        mask: var(--pg-i-chevron-down) center/contain no-repeat;
+      }
+      & > select {
+        appearance: none;
+        padding-right: 34px;
+      }
+    }
+    & select {
+      cursor: pointer;
+      text-overflow: ellipsis;
+      & option {
+        color: var(--m-text);
+        background: var(--m-card);
+      }
+    }
+    & textarea {
+      min-height: 84px;
+      height: 84px;
+      padding: 10px 12px;
+      resize: vertical;
+      &::placeholder {
+        color: var(--m-muted);
+      }
+    }
+    & .user-rate-note-limit {
+      margin: 0;
+      text-align: right;
+      font: 520 11px/1.4 var(--font-main);
+      font-variant-numeric: tabular-nums;
+      color: var(--m-muted);
+      &.error {
+        color: var(--m-alert);
+      }
+    }
+  }
+  & > .b-input.user_rate_rewatches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(76px, 16%);
+    align-items: center;
+    gap: 12px;
+    & input {
+      padding-inline: 7px;
+      height: 36px;
+      min-height: 36px;
+    }
+  }
+  & > .buttons {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    width: auto;
+    position: static;
+    &::after,
+    &::before {
+      content: none;
+    }
+    & > :where(input[type='submit'], button[type='submit'], .b-button, .cancel) {
+      position: static;
+      box-sizing: border-box;
+      height: 40px;
+      min-height: 40px;
+      min-width: 0;
+      max-width: 100%;
+      width: auto;
+      padding: 0 16px;
+      margin: 0 !important;
+      font: 730 14px/1.3 var(--font-main);
+      border: 0;
+      border-radius: 8px;
+      box-shadow: none;
+      cursor: pointer;
+      color: var(--m-on);
+      background: var(--m-accent);
+      text-decoration: none;
+      &:hover {
+        background: var(--m-hover);
+      }
+    }
+    & > .cancel {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 570;
+      background: none;
+      color: var(--m-muted);
+      padding: 0 8px;
+      overflow: visible;
+      &:hover {
+        background: transparent;
+        color: var(--m-text);
+      }
+      /* Both hit areas belong to the same native cancel control. */
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        top: calc(var(--edit-pad) - 5px);
+        right: calc(var(--edit-pad) - 7px);
+        width: 32px;
+        height: 32px;
+        background: currentColor;
+        mask: var(--pg-i-close) center/16px 16px no-repeat;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+    }
+  }
+  & > .remove.bottom,
+  & > .delete-button.top:not(.hidden, [hidden]) {
+    grid-area: remove;
+    align-self: center;
+    justify-self: start;
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+  & > .remove.bottom,
+  & > .delete-button.top > a.remove {
+    display: inline-flex;
+    gap: 0;
+    align-items: center;
+    justify-content: start;
+    min-height: 36px;
+    padding: 0;
+    color: color-mix(in srgb, var(--m-alert) 75%, var(--m-text));
+    background: none;
+    border: none;
+    font-size: 0;
+    text-decoration: none;
+    cursor: pointer;
+    &::before {
+      content: '';
+      width: 15px;
+      height: 15px;
+      flex: none;
+      background: currentColor;
+      mask: var(--pg-i-trash) center/contain no-repeat;
+    }
+    &::after {
+      content: 'Удалить';
+      margin-inline-start: 5px;
+      font: 560 13px/1.4 var(--font-main);
+    }
+    &:hover {
+      color: var(--m-alert);
+    }
+  }
+  & > .delete-button.top:not(.hidden, [hidden]) ~ .remove.bottom {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    gap: 12px 9px;
+    & > .b-input :is(select, input[type='number'], textarea) {
+      font-size: 16px;
+    }
+    & > .buttons {
+      gap: 4px;
+    }
+    & > .buttons > :is(input[type='submit'], button[type='submit'], .b-button) {
+      padding-inline: 11px;
+      font-size: 13px;
+    }
+    & > .buttons > .cancel {
+      padding-inline: 5px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 480px) {
+    &::before {
+      font-size: 15px;
+    }
+    & > .b-input > label {
+      font-size: 12px;
+    }
+    &:has(> .user_rate_volumes) {
+      grid-template-areas:
+        'head head head head head head'
+        'status status status status status status'
+        'score score score score score score'
+        'chapters chapters chapters volumes volumes volumes'
+        'repeat repeat repeat repeat repeat repeat'
+        'note note note note note note'
+        'divider divider divider divider divider divider'
+        'remove remove actions actions actions actions';
+    }
+  }
+  @media (max-width: 370px) {
+    & > .buttons {
+      grid-column: 2 / -1;
+    }
+    & > .remove.bottom,
+    & > .delete-button.top:not(.hidden, [hidden]) {
+      grid-column: 1 / 2;
+    }
+    & > .remove.bottom::after,
+    & > .delete-button.top > a.remove::after {
+      content: none !important;
+    }
+    & > .remove.bottom,
+    & > .delete-button.top > a.remove {
+      width: 34px;
+      justify-content: center;
     }
   }
 }
@@ -11594,7 +12045,6 @@ body#user_rates_index .mini-charts :is(#scores,#types,#ratings) {
   }
   &:has(>.line:last-child:nth-child(10)){--rows:10}
 }
-body#user_rates_index .mini-charts #types { &>.line:nth-child(2){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(3){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(4){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(5){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(6){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(7){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(8){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(9){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin8 width,0px), var(--rest)))) * 10000,1))}&>.line:nth-child(10){--slot:calc(clamp(0,(.225 - tan(atan2(anchor-size(--n-bin1 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin2 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin3 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin4 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin5 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin6 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin7 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin8 width,0px), var(--rest)))) * 10000,1) + clamp(0,(.225 - tan(atan2(anchor-size(--n-bin9 width,0px), var(--rest)))) * 10000,1))} }
 body#user_rates_index .mini-charts #scores {
   &[data-stats*='"name":"1"'],&[data-stats*='"name":1,'],&[data-stats*='"name":1}'],&[data-stats*='"name": "1"'],&[data-stats*='"name": 1,'],&[data-stats*='"name": 1}']{--has1:1}
   --rank1:calc(var(--has1,0) + var(--has2,0) + var(--has3,0) + var(--has4,0) + var(--has5,0) + var(--has6,0) + var(--has7,0) + var(--has8,0) + var(--has9,0) + var(--has10,0));&[data-stats*='"name":"2"'],&[data-stats*='"name":2,'],&[data-stats*='"name":2}'],&[data-stats*='"name": "2"'],&[data-stats*='"name": 2,'],&[data-stats*='"name": 2}']{--has2:1}
