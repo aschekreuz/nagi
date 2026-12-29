@@ -589,3 +589,13 @@ test('Glass is shared by all bases and every optional print is exported independ
   }
   assert.ok(!plan({ ...settings, sumiDecor: 'Выключить' }).custom.includes('--n-foam:'))
 })
+
+test('Banner actions migrate to Tanzaku and only import the Hanko stamps when selected', () => {
+  const { profileActions, ...old } = defaults
+  assert.equal(parseSettings(JSON.stringify(old)).profileActions, 'Тандзаку')
+  assert.equal(plan(defaults).files.includes('hanko.css'), false)
+  const stamped = parseSettings(JSON.stringify({ ...old, profileActions: 'Ханко', motion: false }))
+  assert.ok(plan(stamped).files.includes('hanko.css'))
+  assert.ok(!plan(stamped).files.includes('motion.css'))
+  assert.throws(() => parseSettings(JSON.stringify({ ...old, profileActions: 'Unknown' })))
+})

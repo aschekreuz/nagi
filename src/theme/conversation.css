@@ -129,15 +129,6 @@ body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
     & > :is(.item-mobile, .item-quote-mobile) {
       top: 0;
     }
-    & > .item-quote-mobile {
-      right: 38px;
-    }
-    &:has(> .item-mobile) > header {
-      padding-right: 40px;
-    }
-    &:has(> .item-quote-mobile) > header {
-      padding-right: 78px;
-    }
     &:not(.is-editing, .is-moderating) > aside.markers {
       float: none;
       margin: 0;
@@ -145,19 +136,18 @@ body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
     }
   }
   @media (max-width: 600px) {
-    --n-face: 34px;
-    --n-indent: 44px;
-    & > header {
-      min-height: 36px;
-      & > .name-date {
-        display: block;
+    --n-face: 32px;
+    --n-indent: 42px;
+    & > header > .name-date {
+      gap: 0 7px;
+      & a.name {
+        font-size: 13px;
       }
-      & > .name-date > .time {
-        display: block;
+      & :is(.time, time) {
+        font-size: 10.5px;
       }
     }
-    &:has(> header img):not(.is-editing) > .body {
-      margin: 9px 0 0 !important;
+    & > .body {
       line-height: 1.55;
     }
   }
@@ -170,7 +160,6 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   box-shadow: none;
   background: none;
   border-radius: 0;
-  padding: 15px 3px;
   margin: 0;
   & > .inner {
     min-height: 42px;
@@ -190,11 +179,43 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   & > .inner > header .name-date > a.name {
     color: var(--m-accent);
   }
+  --n-rail: 38px;
+  --n-space: 12px;
+  padding: var(--n-space) 0;
+  border-top: 0 !important;
+  & > .inner > .body {
+    & a {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    & pre {
+      max-width: 100%;
+      white-space: pre;
+      overflow-x: auto;
+    }
+  }
+  /* Fixed gaps at both avatars. Long posts fade to a quieter center. */
+  &:has(> .inner > header img):has(~ .b-comment > .inner > header img)::before {
+    content: '' !important;
+    display: block;
+    position: absolute;
+    inset: calc(var(--n-space) + var(--n-rail) + 8px) auto calc(7px - var(--n-space))
+      calc(var(--n-rail) / 2 - 1px);
+    width: 2px;
+    background:
+      linear-gradient(to bottom, var(--n-thread), transparent 88px),
+      linear-gradient(to top, var(--n-thread), transparent 88px),
+      color-mix(in srgb, var(--m-text) 6%, transparent);
+    --n-thread: color-mix(in srgb, var(--m-text) 9%, transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
   @media (max-width: 600px) {
-    & > .inner > .body:not(:empty) {
-      padding: 10px 12px;
-      background: color-mix(in srgb, var(--m-text) 5%, transparent);
-      border-radius: 4px 14px 14px 14px;
+    --n-rail: 32px;
+    --n-space: 10px;
+    & > .inner > .body {
+      margin-block-start: 4px !important;
+      font-size: 13.5px;
     }
   }
 }
@@ -213,23 +234,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     & .b-comments {
       scrollbar-gutter: auto;
       padding: 0 6px 0 0;
-      & > .b-comment:not(.tooltipped) {
-        padding: 14px 0;
-        & > .inner > .body {
-          font-size: 14px;
-        }
-        @media (min-width: 601px) {
-          &:has(+ .b-comment):has(> .inner > header img)::before {
-            content: '';
-            position: absolute;
-            inset: 62px auto -5px 18px;
-            width: 2px;
-            background: var(--m-line);
-            border-radius: 1px;
-            pointer-events: none;
-          }
-        }
-      }
       & > .b-nothing_here {
         padding: 12px 0;
         margin: 0;
@@ -243,9 +247,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
       }
       & .b-comments {
         padding-right: 0;
-      }
-      & .b-comments > .b-comment:not(.tooltipped) {
-        padding: 13px 0 11px;
       }
     }
   }
@@ -360,150 +361,185 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
   }
 }
 
-/* Preserve the site's permission checks and confirmation states. Actions
-   are a normal row under the message instead of a floating mobile drawer. */
-@media (max-width: 1023px) {
-  body
-    .l-page
-    :is(.b-comment, .b-message, .b-dialog):not(.tooltipped)
-    > .inner:has(> aside.buttons):not(.is-editing, .is-moderating) {
-    display: flex;
-    flex-direction: column;
-    margin: 0 !important;
+/* Only reveal the toolbar. Its children keep Shikimori's display state:
+   permissions, deletion and moderation are controlled by the site. */
+body
+  .l-page
+  :is(.b-comment, .b-message, .b-dialog):not(.tooltipped)
+  > .inner:has(> aside.buttons > .main-controls):not(.is-editing, .is-moderating) {
+  --n-hit: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 5px;
+  min-width: 0;
+  margin: 0 !important;
+  & > * {
+    grid-column: 1/-1;
     min-width: 0;
-    & > .item-mobile,
-    &:has(.buttons .item-quote) > .item-quote-mobile {
-      display: none !important;
+  }
+  & > :is(.item-mobile, .item-quote-mobile) {
+    display: none !important;
+  }
+  & > header {
+    grid-area: 1/1;
+    min-height: 0;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    &:has(> :is(a, .linkeable) > img) {
+      padding-left: var(--n-indent) !important;
     }
-    & > header {
+    & .name-date {
       padding-right: 0 !important;
+      max-width: 100%;
+      width: auto;
     }
-    &:has(> .item-quote-mobile):not(:has(.buttons .item-quote)) {
-      & > .item-quote-mobile {
-        right: 0 !important;
-      }
-      & > header {
-        padding-right: 40px !important;
-      }
-    }
-    & > aside.buttons:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
-      order: 5;
-      display: block !important;
-      position: static !important;
-      width: 100% !important;
-      margin: 3px 0 0 !important;
+  }
+  & > aside.markers {
+    grid-row: 2;
+    position: static !important;
+    margin: 0 0 0 var(--n-indent) !important;
+    float: none;
+    max-width: 100%;
+    min-height: 0 !important;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  & > aside.buttons:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
+    grid-area: 1/2;
+    display: block !important;
+    position: static !important;
+    float: none;
+    padding: 0;
+    margin: -5px 0 -3px !important;
+    width: auto !important;
+    max-width: calc(var(--n-hit) * 6);
+    min-height: 0;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    opacity: 1;
+    pointer-events: auto;
+    & > :is(.main-controls, .delete-controls, .moderation-controls) {
+      min-height: 0;
+      margin: 0;
       padding: 0;
-      border: 0;
-      box-shadow: none;
-      background: transparent;
-      max-height: none;
-      overflow: visible;
+      column-count: auto;
+      font-size: 0;
+      line-height: 0 !important;
+      text-align: right;
+      & > .item-cancel {
+        display: none !important;
+      }
       &
-        > :is(.main-controls, .moderation-controls, .delete-controls):not(
+        > :is(a, span)[data-text]:not(
           .hidden,
           [hidden],
+          .item-cancel,
           [style*='display: none'],
           [style*='display:none']
         ) {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        column-count: auto;
-        gap: 0 12px;
-        &.main-controls .item-cancel {
+        --n-action: var(--pg-i-chat);
+        box-sizing: border-box;
+        display: inline-grid;
+        place-items: center;
+        position: relative;
+        float: none;
+        padding: 0;
+        margin: 0 !important;
+        border: 0;
+        border-radius: 7px;
+        vertical-align: top;
+        font-size: 0;
+        width: var(--n-hit) !important;
+        height: var(--n-hit);
+        min-height: 0;
+        background: none;
+        text-decoration: none;
+        color: var(--m-muted) !important;
+        cursor: pointer;
+        &::after {
           display: none !important;
+          content: none !important;
         }
-        &
-          :is(a, span)[data-text]:not(
-            .hidden,
-            [hidden],
-            [style*='display: none'],
-            [style*='display:none']
-          ) {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          width: auto !important;
-          height: auto;
-          min-height: 38px;
-          padding: 0 3px;
-          margin: 0 !important;
-          background: transparent;
-          border: 0;
-          color: var(--m-muted) !important;
-          text-decoration: none;
-          float: none;
-          font-size: 0;
-          &::before,
-          &::after {
-            position: static !important;
-            display: block;
-            inset: auto;
-            margin: 0;
-            padding: 0;
-            color: inherit;
-            transform: none;
-            opacity: 1;
-            visibility: visible;
-            background: none;
-          }
-          &::before {
-            font-size: 15px;
-          }
-          &::after {
-            content: attr(data-text);
-            width: auto;
-            height: auto;
-            white-space: normal;
-            font: 610 12px/1.3 var(--font-main);
-            box-shadow: none;
-          }
-          &.item-reply {
-            color: var(--m-accent) !important;
-            --n-action: var(--pg-i-reply);
-          }
-          &.item-quote {
-            --n-action: var(--pg-i-quote);
-          }
-          &.item-moderation {
-            --n-action: var(--pg-i-shield);
-          }
-          &.item-delete {
-            --n-action: var(--pg-i-trash);
-          }
-          &.item-edit {
-            --n-action: var(--pg-i-pencil);
-          }
-          &:is(.item-reply, .item-quote, .item-moderation, .item-delete, .item-edit)::before {
-            content: '' !important;
-            background: currentColor;
-            width: 15px;
-            height: 15px;
-            mask: var(--n-action) center/contain no-repeat;
-          }
-          &:is(:active, :focus-visible) {
-            color: var(--m-text) !important;
-          }
+        &::before {
+          content: '' !important;
+          display: block !important;
+          position: static !important;
+          width: 15px;
+          height: 15px;
+          padding: 0;
+          margin: 0;
+          opacity: 1;
+          transform: none;
+          color: inherit;
+          background: currentColor !important;
+          mask: var(--n-action) center/contain no-repeat !important;
+        }
+        &.item-quote {
+          --n-action: var(--pg-i-quote);
+        }
+        &.item-reply {
+          --n-action: var(--pg-i-reply);
+          color: var(--m-accent) !important;
+        }
+        &.item-edit {
+          --n-action: var(--pg-i-pencil);
+        }
+        &.item-delete {
+          --n-action: var(--pg-i-trash);
+        }
+        &.item-moderation {
+          --n-action: var(--pg-i-shield);
+        }
+        &.item-ban {
+          --n-action: var(--pg-i-ban);
+        }
+        &.item-abuse {
+          --n-action: var(--pg-i-flag);
+        }
+        &.item-spoiler {
+          --n-action: var(--pg-i-eye-off);
+        }
+        &.item-summary {
+          --n-action: var(--pg-i-file);
+        }
+        &.item-offtopic {
+          --n-action: var(--pg-i-info);
+        }
+        &:is(.item-request-confirm, .item-delete-confirm) {
+          --n-action: var(--pg-i-check);
+        }
+        &:is(.item-delete-cancel, .item-moderation-cancel, .item-request-reject) {
+          --n-action: var(--pg-i-close);
+        }
+        &:is(:hover, :active, :focus-visible, .selected) {
+          color: var(--m-accent) !important;
+          background: var(--n-tint);
         }
       }
     }
-  }
-}
-/* The sandbox has no site stylesheet to handle desktop hover. */
-@media (min-width: 1024px) {
-  .demo-root .b-comment > .inner > aside.buttons {
-    display: flex;
-    opacity: 0;
-    &:focus-within {
-      opacity: 1;
-    }
-    & .main-controls a::after {
-      content: attr(data-text);
-      margin-left: 10px;
-      font: 600 12px var(--font-main);
+    & > :is(.moderation-controls, .delete-controls) {
+      display: none;
     }
   }
-  .demo-root .b-comment > .inner:hover > aside.buttons {
-    opacity: 1;
+  @media (hover: hover) and (min-width: 1024px) {
+    &:not(:hover, :focus-within) > aside.buttons {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    --n-hit: 30px;
+    & > header .name-date {
+      gap: 0 7px;
+    }
+  }
+  @media (max-width: 374px) {
+    --n-hit: 26px;
+    & > aside.buttons {
+      max-width: calc(var(--n-hit) * 5);
+    }
   }
 }

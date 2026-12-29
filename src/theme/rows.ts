@@ -131,6 +131,7 @@ function position(id: Group, index: number, column: string, selector: string = g
   const order = (index - 20) * 2
   return (
     (id === 'comments' ? scope + '.profile-content>.about{order:' + (order - 1) + '}' : '') +
+    (id === 'banner' ? scope + '.profile-head>.c-info>.c-additionals,' : '') +
     scope +
     selector +
     ' {order:' +

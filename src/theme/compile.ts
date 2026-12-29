@@ -144,6 +144,10 @@ body{
       header + ' header.head',
       'background:none!important;padding:0!important;box-shadow:none!important;text-shadow:0 1px 5px #0009;',
     )
+    rule(
+      profile + '.l-page .profile-head > .c-info > .c-additionals',
+      '--n-activity-ink:#fff;text-shadow:0 1px 3px #0008;',
+    )
     rule(header + ' header.head :is(h1,h1 a,.nickname,.name)', 'color:#fff!important;')
     rule(
       header + ' header.head :is(.notice,.notice span,.misc,time,.last-online)',
@@ -178,8 +182,8 @@ body{
   const info = profile + '.l-page .profile-head > .c-info'
   if (!s.stats) {
     hide(info + ' > .c-lists-info')
-    hide(info + ':not(:has(.c-additionals a))')
-    rule(info + ':has(.c-additionals a)', 'grid-column:1/-1;order:-2;')
+    hide(info + ':not(:has(.c-additionals [data-type]))')
+    rule(info + ':has(.c-additionals [data-type])', 'display:contents!important;')
   }
   if (!s.history) hide(profile + '.profile-head > .c-history')
   if (!s.friends && !s.clubs) hide(profile + '.profile-content .c-right > .cc-2a')

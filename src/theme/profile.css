@@ -690,7 +690,9 @@ body#profiles_show.p-profiles-show .l-page {
   }
   &
     .profile-head
-    > .c-info:not(:has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here, .c-additionals a)),
+    > .c-info:not(
+      :has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here, .c-additionals [data-type])
+    ),
   & .profile-head > .c-history:not(:has(.entry, .b-nothing_here)) {
     display: none !important;
   }

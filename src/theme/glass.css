@@ -174,8 +174,3 @@ body :is(.l-top_menu-v2 .submenu, .c-ms-dropdown, .b-menu-line .select-options, 
 body form.rate-edit .b-input .n-step::before {
   box-shadow: var(--n-reflection);
 }
-@media (max-width: 600px) {
-  body .l-page .b-comment > .inner > .body:not(:empty) {
-    box-shadow: var(--n-reflection);
-  }
-}

@@ -1,6 +1,6 @@
 {
   "name": "nagi-theme",
-  "version": "2.19.0",
+  "version": "2.19.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs && node tests/pages.mjs && node tests/touch.mjs && node tests/updates.mjs && node tests/profile.mjs",
-    "test:engines": "node tests/engines.mjs && node tests/shikimori.mjs && node tests/frost.mjs",
+    "test:engines": "node tests/engines.mjs && node tests/shikimori.mjs && node tests/frost.mjs && node tests/interactions.mjs",
     "deploy": "npm test && npm run build && node --use-env-proxy scripts/deploy.mjs"
   },
   "dependencies": {

@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
 const css = readFileSync('dist/theme.css', 'utf8').replaceAll('<', '')
-const steps = readFileSync('dist/userscripts/nagi-steps.user.js', 'utf8')
 const addon = readFileSync('dist/userscripts/nagi-frost.user.js', 'utf8')
 const input = (key, value) => `<div class="b-input integer user_rate_${key}">
 <label for="${key}">${key}</label><input type="number" id="${key}" name="${key}" min="0" value="${value}"></div>`
@@ -122,18 +121,17 @@ async function check(engine, executablePath) {
     await noteField.blur()
     assert.ok(await noteField.evaluate((el) => parseInt(getComputedStyle(el).paddingRight) < 24))
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await page.addScriptTag({ content: steps })
+    await page.addScriptTag({ content: addon })
     const episodes = popup.locator('.user_rate_episodes')
     const fieldValue = episodes.locator('input[type=number]')
     const before = Number(await fieldValue.inputValue())
     assert.equal(await popup.locator('.n-step').count(), 4)
-    assert.equal(await popup.locator('.n-frost').count(), 0)
+    assert.equal(await popup.locator('.n-frost').count(), 1)
     await episodes.locator('.n-more').click({ timeout: 20000 })
     assert.equal(Number(await fieldValue.inputValue()), before + 1)
     await episodes.locator('.n-less').click({ timeout: 20000 })
     assert.equal(Number(await fieldValue.inputValue()), before)
     await page.addScriptTag({ content: addon })
-    await page.addScriptTag({ content: steps })
     assert.equal(await popup.locator('.n-step').count(), 4)
     assert.equal(await popup.getByRole('progressbar').getAttribute('aria-valuemax'), '12')
     await checkPalette('.n-frost')
@@ -151,7 +149,10 @@ async function check(engine, executablePath) {
         el.remove()
         await Promise.resolve()
         const ghost = document.querySelector('.b-modal[inert]')
-        return !!ghost && ghost.getAnimations().length > 0
+        return (
+          document.querySelectorAll('.b-modal[inert]').length === 1 &&
+          ghost.getAnimations().length > 0
+        )
       }),
     )
     await popup.waitFor({ state: 'detached' })

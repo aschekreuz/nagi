@@ -1,4 +1,3 @@
-import type { EditorAddon } from '../../userscripts/frost/editor'
 import { actionFor, installInspector } from './inspect'
 import site from './site.json'
 import { Arrange } from './Arrange'
@@ -36,7 +35,7 @@ ${policy.outerHTML}
 </head><body></body></html>`
 export type Inspect = (tool: Tool, field?: string) => void
 type Props = {
-  frost: EditorAddon
+  frost: boolean
   s: Settings
   page: Page
   inspect: Inspect
@@ -354,12 +353,7 @@ export function Canvas({
           page === 'franchise' ? (
             <Franchise open={(id) => navigate(id)} />
           ) : (
-            <div
-              className="demo-root"
-              key={page}
-
-              onClick={choose}
-            >
+            <div className="demo-root" key={page} onClick={choose}>
               <Menu name="Профиль" signed={signed} setSigned={setSigned} />
               <section className="l-page">
                 {page === 'profile' ? (

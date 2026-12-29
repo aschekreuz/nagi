@@ -77,3 +77,45 @@
     }
   }
 }
+@keyframes nagi-string {
+  0% {
+    transform: rotate(11deg) translateY(-9px);
+  }
+  45% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes nagi-imprint {
+  0% {
+    opacity: 0;
+    transform: scale(1.28) rotate(-6deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-head
+    .avatar
+    > .profile-actions
+    > :is(a, button) {
+    animation: var(--n-intro) 0.55s ease-out var(--delay) backwards;
+    transition:
+      translate 0.24s ease,
+      rotate 0.38s cubic-bezier(0.3, 1.8, 0.6, 1),
+      color 0.2s,
+      scale 0.15s;
+  }
+}

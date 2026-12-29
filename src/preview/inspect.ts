@@ -4,6 +4,7 @@ const hints: Record<string, string> = {
   menuLabels: 'Заголовки меню',
   historyMode: 'История',
   activity: 'Время и график активности',
+  profileActions: 'Действия на обложке',
   socialMode: 'Друзья',
   clubMode: 'Клубы',
   about: 'Обо мне',

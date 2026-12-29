@@ -70,7 +70,10 @@ try {
   const originalAvatar = await css('.c-brief .avatar img', 'width')
   assert.equal(await css('body', '--rose'), '#eea5b1')
   assert.equal(await css('.cc-favourites', 'display'), 'none')
-  assert.equal(await frame.locator('.c-brief .profile-actions').count(), 0)
+  const actions = frame.locator('.c-brief .profile-actions')
+  assert.equal(await actions.locator('> :visible').count(), 4)
+  assert.equal(await actions.locator('.history-action').count(), 0)
+  assert.equal(await actions.locator('.ban').getAttribute('title'), 'История банов')
   const selections = new Set(),
     bars = new Set()
   const snapshots = new Set()

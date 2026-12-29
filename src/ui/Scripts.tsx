@@ -1,11 +1,10 @@
-import type { EditorAddon } from '../../userscripts/frost/editor'
 import { useState, type CSSProperties } from 'react'
-import { ExternalLink, Snowflake, Plus } from 'lucide-react'
+import { ExternalLink, Snowflake } from 'lucide-react'
 import { frostScale } from '../../userscripts/frost/editor'
 import type { Settings } from '../theme/model'
 import { site } from '../theme/publish'
 
-type Props = { settings: Settings; enabled: EditorAddon; preview: (next: EditorAddon) => void }
+type Props = { settings: Settings; enabled: boolean; preview: () => void }
 
 export function Scripts({ settings: s, enabled, preview }: Props) {
   const [score, setScore] = useState(7)
@@ -24,46 +23,8 @@ export function Scripts({ settings: s, enabled, preview }: Props) {
   return (
     <section className="addon-library">
       <p>
-        Это расширения темы на JavaScript. Выберите одно из двух. Предпросмотр меняет только макет в
-        сборщике.
+        Frost — дополнительный скрипт на JavaScript. Его можно попробовать в макете без установки.
       </p>
-      <details>
-        <summary>Установка и доступ к данным</summary>
-        <p>
-          Установите менеджер пользовательских скриптов, например Tampermonkey или Violentmonkey.
-          Нажмите «Установить» под выбранным вариантом и подтвердите установку файла .user.js в
-          менеджере. Обновите страницу списка с темой Nagi.
-        </p>
-        <p>
-          Оба скрипта читают поля открытой записи на shikimori.io и shikimori.one. Изменения
-          остаются в форме, пока вы сами не нажмёте «Сохранить». Скрипты можно отключить в
-          менеджере.
-        </p>
-      </details>
-      <article>
-        <h3>
-          <Plus size={20} /> Nagi Steps <small>Только кнопки</small>
-        </h3>
-        <p>
-          Добавляет «−» и «+» к сериям, главам, томам и повторам. Число можно ввести вручную. На
-          шкале остаётся ваша оценка из десяти.
-        </p>
-        <button
-          className="steps-toggle"
-          aria-pressed={enabled === 'Steps'}
-          onClick={() => preview(enabled === 'Steps' ? false : 'Steps')}
-        >
-          {enabled === 'Steps' ? 'Выключить в предпросмотре' : 'Попробовать в списке'}
-        </button>
-        <a
-          className="addon-install"
-          href={site + 'userscripts/nagi-steps.user.js'}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Установить Nagi Steps <ExternalLink size={15} />
-        </a>
-      </article>
       <article>
         <h3>
           <Snowflake size={20} /> Nagi Frost <small>Аниме и манга</small>
@@ -131,13 +92,20 @@ export function Scripts({ settings: s, enabled, preview }: Props) {
           Оттенки зависят от палитры, оценки, прогресса и повторов. Длинные серии объединяются в
           сегменты. Если общее количество неизвестно, остаётся шкала оценки.
         </p>
-        <button
-          className="frost-toggle"
-          aria-pressed={enabled === 'Frost'}
-          onClick={() => preview(enabled === 'Frost' ? false : 'Frost')}
-        >
-          {enabled === 'Frost' ? 'Выключить в предпросмотре' : 'Попробовать в списке'}
+        <button className="frost-toggle" aria-pressed={enabled} onClick={preview}>
+          {enabled ? 'Выключить в предпросмотре' : 'Попробовать в списке'}
         </button>
+        <details>
+          <summary>Установка и доступ к данным</summary>
+          <p>
+            В браузере с Tampermonkey или Violentmonkey нажмите «Установить Nagi Frost». Подтвердите
+            установку файла .user.js в менеджере и обновите страницу списка с темой Nagi.
+          </p>
+          <p>
+            Frost читает данные открытой записи на shikimori.io и shikimori.one. Обработка идёт
+            локально. Скрипт не отправляет данные и не нажимает «Сохранить».
+          </p>
+        </details>
         <a
           className="addon-install"
           href={site + 'userscripts/nagi-frost.user.js'}

@@ -18,7 +18,7 @@ export const tools = {
   decor: ['Узоры Суми', Sparkles],
   layouts: ['Макет и отступы', LayoutTemplate],
   cover: ['Обложка', Image],
-  avatar: ['Аватар', UserRound],
+  avatar: ['Аватар и действия', UserRound],
   blocks: ['Блоки профиля', PanelsTopLeft],
   interface: ['Меню и поиск', Menu],
   home: ['Главная страница', House],

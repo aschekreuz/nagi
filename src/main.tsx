@@ -1,4 +1,3 @@
-import type { EditorAddon } from '../userscripts/frost/editor'
 import graphic from './nagi.svg?raw'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -96,13 +95,15 @@ function App() {
   const [menu, setMenu] = useState(false)
   const [dialog, setDialog] = useState<'help' | 'scripts' | 'reset' | 'directory' | null>(null)
   const [message, setMessage] = useState('')
-  const [frost, setFrost] = useState<EditorAddon>(false)
+  const [frost, setFrost] = useState(false)
   const [copied, setCopied] = useState(false)
   const [full, setFull] = useState(false)
   const [code, showCode] = useState(false)
-  const [format, setFormat] = useState<Format>('linked')
+  // An offline review build may be ahead of the hosted styles.
+  const defaultFormat = location.protocol === 'file:' ? 'snapshot' : 'linked'
+  const [format, setFormat] = useState<Format>(defaultFormat)
   function setCode(open: boolean) {
-    if (!open) setFormat('linked')
+    if (!open) setFormat(defaultFormat)
     showCode(open)
   }
   const [selected, setDevice] = useState<number>()
@@ -414,14 +415,14 @@ function App() {
           <Scripts
             settings={s}
             enabled={frost}
-            preview={(next) => {
+            preview={() => {
               setDialog(null)
-              setFrost(next)
-              if (next) {
+              setFrost(!frost)
+              if (!frost) {
                 setMoving(false)
                 compareTo(false)
                 navigate(page === 'mangaList' ? 'mangaList' : 'list')
-                notify(next + ' включён в макете. Нажмите на строку тайтла.')
+                notify('Frost включён в макете. Нажмите на строку тайтла.')
               }
             }}
           />
@@ -430,9 +431,20 @@ function App() {
       {dialog === 'help' && (
         <Modal title="Как установить Nagi" close={() => setDialog(null)}>
           <p className="update-note">
-            <strong>Обновления с GitHub</strong>
-            Установите тему один раз. Shikimori загружает стили Nagi по ссылкам, а ваши настройки
-            остаются в вашем CSS. Shikimori может временно использовать сохранённую копию стилей.
+            {defaultFormat === 'snapshot' ? (
+              <>
+                <strong>Локальная версия {release}</strong>
+                Здесь копируется полный CSS без автообновлений. Вариант с автообновлением берёт
+                стили из опубликованной версии, которая может отличаться от этого макета.
+              </>
+            ) : (
+              <>
+                <strong>Обновления с GitHub</strong>
+                Установите тему один раз. Shikimori загружает стили Nagi по ссылкам, а ваши
+                настройки остаются в вашем CSS. Shikimori может временно использовать сохранённую
+                копию стилей.
+              </>
+            )}
           </p>
           <ol>
             <li>Настройте тему и нажмите «Скопировать CSS» внизу этого окна.</li>
@@ -449,8 +461,8 @@ function App() {
             </li>
           </ol>
           <p>
-            После изменения настроек в сборщике скопируйте код заново. Чтобы зафиксировать текущую
-            версию, скачайте «Полный CSS» в меню загрузки.
+            После изменения настроек в сборщике скопируйте код заново. Чтобы сохранить стили этой
+            версии в файле, скачайте «Полный CSS» в меню загрузки.
           </p>
           <details>
             <summary>Всё ещё видна старая версия</summary>
@@ -470,7 +482,7 @@ function App() {
             </p>
           </details>
           <div className="dialog-actions">
-            <button className="primary" onClick={() => copy('linked')}>
+            <button className="primary" onClick={() => copy(defaultFormat)}>
               <Copy size={16} />
               Скопировать CSS
             </button>

@@ -499,17 +499,16 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
       box-sizing: border-box;
       display: block;
-      margin: 4px 0 16px;
-      padding: 7px 18px;
+      margin: 4px 0 12px;
+      padding: 4px 12px;
       border: 0;
-      border-inline-start: 2px solid color-mix(in srgb, var(--n-summary) 48%, transparent);
       border-radius: min(var(--m-radius), 10px);
       background: linear-gradient(
         105deg,
         color-mix(in srgb, var(--n-summary) 5%, var(--m-card)),
         var(--m-card) 75%
       );
-      font: 550 12px/2.45 var(--font-main);
+      font: 540 11.5px/2 var(--font-main);
       text-wrap: balance;
       text-align: start;
       white-space: normal;
@@ -517,10 +516,10 @@ body#user_rates_index.p-user_rates-index .l-page {
         /* An atomic inline-block allows a break after NBSP on WebKit/Blink. */
         display: inline;
         white-space: nowrap;
-        font: 750 13px/1.4 var(--font-main);
+        font: 730 12px/1.35 var(--font-main);
         font-variant-numeric: tabular-nums;
-        margin: 0 14px 0 2px;
-        padding: 2px 7px;
+        margin: 0 10px 0 1px;
+        padding: 1px 5px;
         border-radius: 6px;
         background: color-mix(in srgb, var(--n-summary) 10%, transparent);
         color: color-mix(in srgb, var(--n-summary) 80%, var(--m-text));
@@ -533,7 +532,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
       }
       @media (max-width: 500px) {
-        padding: 6px 10px;
+        padding: 4px 9px;
         & .stat-value {
           margin-inline-end: 7px;
         }

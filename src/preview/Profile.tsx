@@ -237,44 +237,31 @@ function ProfileActions() {
   const [friend, setFriend] = useState(false)
   const [ignored, setIgnored] = useState(false)
   return (
-    <div className="c-mobile-actions">
-      <a href="#dialogs" data-jump="mail">
-        Написать
-      </a>
-      <span
-        role="button"
-        tabIndex={0}
-        className="friend-action"
-        data-method={friend ? 'delete' : 'post'}
+    <div className="profile-actions" data-edit="avatar" data-field="profileActions">
+      <a className="talk" title="Написать" aria-label="Написать" href="#dialogs" data-jump="mail" />
+      <button
+        type="button"
+        className={'friend-action ' + (friend ? 'fav-remove' : 'fav-add')}
+        title={friend ? 'Удалить из друзей' : 'Добавить в друзья'}
+        aria-label={friend ? 'Удалить из друзей' : 'Добавить в друзья'}
+        aria-pressed={friend}
         onClick={() => setFriend(!friend)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            setFriend(!friend)
-          }
-        }}
-      >
-        {friend ? 'Удалить из друзей' : 'Добавить в друзья'}
-      </span>
-      <span
-        role="button"
-        tabIndex={0}
-        className="ignore-action"
-        data-method={ignored ? 'delete' : 'post'}
+      />
+      <button
+        type="button"
+        className={'ignore-action ' + (ignored ? 'ignore-remove' : 'ignore-add')}
+        title={ignored ? 'Убрать из игнора' : 'Добавить в игнор'}
+        aria-label={ignored ? 'Убрать из игнора' : 'Добавить в игнор'}
+        aria-pressed={ignored}
         onClick={() => setIgnored(!ignored)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault()
-            setIgnored(!ignored)
-          }
-        }}
-      >
-        {ignored ? 'Убрать из игнора' : 'Добавить в игнор'}
-      </span>
-      <a className="history-action" data-jump="history">
-        История
-      </a>
-      <a data-jump="moderation">История банов</a>
+      />
+      <a
+        className="ban"
+        href="#moderation"
+        data-jump="moderation"
+        title="История банов"
+        aria-label="История банов"
+      />
     </div>
   )
 }
@@ -288,6 +275,7 @@ export function Profile({ accent, signed }: { accent: string; signed: boolean })
         <div className="c-brief" data-edit="cover">
           <div className="avatar">
             <img alt={name} src={lake(mix(accent, '#ffffff', 0.4))} data-edit="avatar" />
+            {signed && <ProfileActions />}
           </div>
           <header className="head misc" data-edit="avatar">
             <h1 className="aliases">{name}</h1>
@@ -296,7 +284,6 @@ export function Profile({ accent, signed }: { accent: string; signed: boolean })
             </div>
           </header>
         </div>
-        {signed && <ProfileActions />}
         <div className="c-info" data-edit="blocks" data-field="stats">
           <div className="c-lists-info">
             <Stats anime />
@@ -305,7 +292,7 @@ export function Profile({ accent, signed }: { accent: string; signed: boolean })
           {sample !== 2 && (
             <div className="c-additionals">
               <b>Активность</b>
-              <div data-type="comments">
+              <div data-type="comments" title="Комментарии">
                 <a
                   href="#comments-head"
                   onClick={(e) =>
@@ -315,7 +302,13 @@ export function Profile({ accent, signed }: { accent: string; signed: boolean })
                   9 комментариев
                 </a>
               </div>
-              <div data-type="collections">
+              <div data-type="video_uploads" title="Загруженные видео">
+                <span>3 видео</span>
+              </div>
+              <div data-type="versions" title="Правки">
+                <span>12 правок</span>
+              </div>
+              <div data-type="collections" title="Коллекции">
                 <a data-jump="collections">2 коллекции</a>
               </div>
             </div>

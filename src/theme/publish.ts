@@ -63,6 +63,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     // Keep the single import used by earlier Sumi installations complete.
     'sumi.css': ['sumi', 'ink', 'inkcover'].map(read).join('\n'),
     'sumibase.css': read('sumi'),
+    'hanko.css': read('hanko'),
     'ink.css': read('ink'),
     'inkcover.css': read('inkcover'),
     // Old linked exports still import these URLs. The base now separates both pairs.
@@ -78,6 +79,7 @@ export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['theme.css']
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
+  if (s.profileActions === 'Ханко') files.push('hanko.css')
   if (s.motion) files.push('motion.css')
   const decor = sumiEnabled(s, 'sumiDecor')
   const cover = sumiEnabled(s, 'sumiCover')

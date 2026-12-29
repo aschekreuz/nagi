@@ -154,6 +154,7 @@ export function ProfileFeed() {
                           href="#comments-head"
                           role="button"
                           key={action}
+                          title={label}
                           data-text={label}
                           aria-label={label}
                           className={'item-' + action}

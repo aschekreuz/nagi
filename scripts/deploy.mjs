@@ -16,6 +16,7 @@ const files = [
   ...addons.map((file) => 'userscripts/' + file),
   '.nojekyll',
   'nagi-axis.woff',
+  'nagi-activity.woff',
   'nagi-total.woff',
   ...Object.keys(styles),
 ]

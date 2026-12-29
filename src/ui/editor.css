@@ -1751,7 +1751,6 @@ dialog:has(.directory) {
     margin-top: 8px;
     accent-color: var(--m-accent);
   }
-  & .steps-toggle,
   & .frost-toggle,
   & a.addon-install {
     display: flex;
@@ -1771,7 +1770,6 @@ dialog:has(.directory) {
     color: #19181d;
     background: var(--accent);
   }
-  & .steps-toggle:hover,
   & .frost-toggle:hover,
   & a.addon-install:hover {
     filter: brightness(1.1);
@@ -1846,4 +1844,71 @@ dialog:has(.directory) {
   color: #efadbe;
   border-color: #efadbe70;
   background: #efadbe12;
+}
+.action-styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  & button {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--back);
+    padding: 0 5px 10px;
+    font-size: 13px;
+    color: var(--muted);
+    &:is(:hover, [aria-pressed='true']) {
+      background: var(--tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    & > span {
+      height: 37px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    & i {
+      width: 12px;
+      height: 24px;
+      rotate: -5deg;
+      background:
+        radial-gradient(circle at 50% 4px, var(--panel) 1px, transparent 1.4px), currentColor;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+      &:nth-child(even) {
+        margin-top: 5px;
+        rotate: 6deg;
+      }
+      &:not(:first-child) {
+        opacity: 0.62;
+      }
+    }
+    &:last-child {
+      & span {
+        align-items: center;
+      }
+      & i {
+        width: 14px;
+        height: 14px;
+        clip-path: none;
+        outline: 1px solid;
+        outline-offset: -3px;
+        border: 1px solid;
+        background: none;
+        opacity: 1;
+        &:nth-child(n + 3) {
+          border-radius: 50%;
+        }
+        &:nth-child(odd) {
+          color: var(--accent);
+          rotate: -10deg;
+        }
+        &:nth-child(even) {
+          margin-top: 11px;
+        }
+      }
+    }
+  }
 }

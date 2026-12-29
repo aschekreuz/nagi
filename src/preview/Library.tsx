@@ -1,4 +1,3 @@
-import type { EditorAddon } from '../../userscripts/frost/editor'
 import { mountFrost } from '../../userscripts/frost/editor'
 import { Fragment, useLayoutEffect, useState, useRef, useEffect, memo } from 'react'
 import { RailButton } from './Community'
@@ -184,7 +183,7 @@ function RateEditor({
   save,
 }: {
   row: LibraryRow
-  frost: EditorAddon
+  frost: boolean
   modal: boolean
   manga: boolean
   labels: string[]
@@ -194,7 +193,7 @@ function RateEditor({
   const form = useRef<HTMLFormElement>(null)
   const popup = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
-    if (frost) return mountFrost(form.current!, frost === 'Steps')
+    if (frost) return mountFrost(form.current!)
   }, [frost])
   useLayoutEffect(() => {
     const dialog = popup.current
@@ -424,7 +423,7 @@ export const List = memo(function List({
   frost,
 }: {
   manga?: boolean
-  frost: EditorAddon
+  frost: boolean
 }) {
   const [editing, setEditing] = useState<number | null>(null)
   const [edits, setEdits] = useState<Record<number, EntryFields | null>>({})

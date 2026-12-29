@@ -311,6 +311,28 @@ export function Controls({
                         ))}
                       </div>
                       {switches('avatarFrame')}
+                      <h3 className="legend-title">Действия на обложке</h3>
+                      <div
+                        className="action-styles"
+                        role="group"
+                        aria-label="Кнопки на обложке"
+                        data-option="profileActions"
+                      >
+                        {options.profileActions.map((style) => (
+                          <button
+                            key={style}
+                            aria-pressed={style === s.profileActions}
+                            onClick={() => change({ profileActions: style })}
+                          >
+                            <span aria-hidden>
+                              {[0, 1, 2, 3].map((i) => (
+                                <i key={i} />
+                              ))}
+                            </span>
+                            {style}
+                          </button>
+                        ))}
+                      </div>
                     </>
                   )}
                   {id === 'blocks' && (

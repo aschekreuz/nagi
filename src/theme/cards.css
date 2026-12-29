@@ -15,6 +15,9 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
   & > .c-lists-info {
     display: flex !important;
     flex-wrap: wrap;
+    @media (min-width: 768px) {
+      flex-wrap: nowrap;
+    }
     gap: var(--m-gap) !important;
     background: none !important;
     overflow: visible !important;
@@ -32,7 +35,10 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
       content: none !important;
     }
     & > .b-stats_bar {
-      flex: 1 1 min(100%, 405px);
+      flex: 1 1 100%;
+      @media (min-width: 768px) {
+        flex: 1 1 0%;
+      }
       position: static;
       pointer-events: auto !important;
       visibility: visible;

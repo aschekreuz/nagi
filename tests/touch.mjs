@@ -126,8 +126,10 @@ try {
     await inline.evaluate(
       (e) =>
         getComputedStyle(e).position === 'static' &&
-        e.getBoundingClientRect().top >=
-          e.parentElement.querySelector('.body').getBoundingClientRect().bottom - 1,
+        e.getBoundingClientRect().bottom <=
+          e.parentElement.querySelector('.body').getBoundingClientRect().top + 1 &&
+        e.offsetWidth <= 68 &&
+        getComputedStyle(e.querySelector('.item-reply'), '::after').content === 'none',
     ),
   )
   await inline.locator('.item-reply').tap()

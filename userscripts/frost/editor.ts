@@ -21,8 +21,7 @@ export function frostScale(score: number, current: number, total: number, repeat
   }
 }
 
-export type EditorAddon = false | 'Steps' | 'Frost'
-export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
+export function mountFrost(form: HTMLFormElement) {
   if (form.hasAttribute('data-nagi-frost')) return
   const doc = form.ownerDocument
   const input = (name: string) =>
@@ -33,11 +32,9 @@ export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
   const volumes = input('volumes')
   const repeats = input('rewatches')
   if (!score || !(episodes || chapters || volumes)) return
-  // If both versions are installed, Frost takes priority in either load order.
-  if (form.hasAttribute('data-nagi-steps')) {
-    if (stepsOnly) return
+  // Retire controls left in an open form by the discontinued 2.19.0 add-on.
+  if (form.hasAttribute('data-nagi-steps'))
     form.dispatchEvent(new doc.defaultView!.Event('nagi:upgrade'))
-  }
   const controls = [
     [episodes, 'Эпизоды', 'episodes'],
     [chapters, 'Главы', 'chapters'],
@@ -114,7 +111,7 @@ export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
         ? volumes
         : chapters || volumes)!
   const total = limits.get(unit)
-  const bar = !stepsOnly && total ? add(form, 'div', 'n-frost') : null
+  const bar = total ? add(form, 'div', 'n-frost') : null
   if (bar) {
     bar.setAttribute('role', 'progressbar')
     bar.setAttribute(
@@ -156,15 +153,11 @@ export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
   const onInput = (e: Event) => {
     if (e.target === score || controls.some(([field]) => field === e.target)) update()
   }
-  const flag = stepsOnly ? 'data-nagi-steps' : 'data-nagi-frost'
-  form.setAttribute(flag, '')
-  if (stepsOnly) form.addEventListener('nagi:upgrade', cleanup)
+  form.dataset.nagiFrost = ''
   form.addEventListener('input', onInput)
   form.addEventListener('change', onInput)
   update()
-  return cleanup
-  function cleanup() {
-    form.removeEventListener('nagi:upgrade', cleanup)
+  return () => {
     form.removeEventListener('input', onInput)
     form.removeEventListener('change', onInput)
     for (const [field] of controls) {
@@ -172,7 +165,7 @@ export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
       field?.removeAttribute('data-wide')
     }
     for (const el of created) el.remove()
-    form.removeAttribute(flag)
+    delete form.dataset.nagiFrost
   }
 }
 

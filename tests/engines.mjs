@@ -78,9 +78,10 @@ async function check(engine, executablePath) {
         const ctx = canvas.getContext('2d')
         ctx.drawImage(image, 0, 0)
         const pixels = ctx.getImageData(
-          image.width / 2,
+          // Sample the sun, excluding the separately coloured profile actions.
+          image.width * 0.7,
           0,
-          image.width / 2,
+          image.width * 0.3,
           image.height * 0.75,
         ).data
         let count = 0
