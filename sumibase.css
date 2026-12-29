@@ -1,0 +1,119 @@
+/* Dark ink on warm paper by day, a reversed print by night. */
+body {
+  --n-key-fill: var(--m-text);
+  --n-key-ink: var(--m-card);
+  --n-paper-edge: color-mix(in srgb, var(--m-muted) 19%, transparent);
+  --n-tab:
+    radial-gradient(
+      ellipse at 88% 0%,
+      color-mix(in srgb, var(--m-accent) 54%, var(--m-text)),
+      transparent 56%
+    ),
+    var(--m-text);
+  --n-logo-bg: color-mix(in srgb, var(--m-accent) 20%, white);
+  --pg-stat-fill1: var(--m-text);
+  --pg-stat-fill2: var(--m-muted);
+  --pg-stat-fill3: var(--m-accent);
+  --n-ink-rule: linear-gradient(
+    to right,
+    var(--m-accent) 26px,
+    transparent 26px 30px,
+    var(--n-paper-edge) 30px
+  );
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-head > .c-brief {
+    &::after {
+      border-radius: 7px;
+      color: var(--m-text);
+    }
+  }
+  & .profile-head > .c-info > .c-lists-info > .b-stats_bar {
+    & > .stat_names {
+      background: var(--n-ink-rule) top left/100% 1px no-repeat;
+      & .stat_name[data-type] a .size {
+        color: var(--m-text);
+      }
+      & .stat_name[data-type]:is(:has(:hover, :focus-visible), [data-type*='watching']) .size {
+        color: var(--m-accent);
+      }
+    }
+  }
+  & .profile-content .cc-2 > .c-left > .lifetime {
+    background: transparent !important;
+    & > .bar > .first {
+      background: linear-gradient(
+        to right,
+        var(--m-text) calc(100% - 6px),
+        var(--m-accent) calc(100% - 5px)
+      ) !important;
+    }
+  }
+  & .profile-content .c-right > .cc-2a > .c-column > .subheadline {
+    background: var(--n-ink-rule) left bottom/100% 1px no-repeat;
+    padding-bottom: 8px;
+  }
+  &
+    :is(
+      .c-brief,
+      .c-history,
+      .b-stats_bar:is(.anime, .manga),
+      .cc-2a > .c-column,
+      .achievements,
+      .cc-2 > .c-left,
+      .cc-2 > .c-left > :is(.lifetime, .activity),
+      .profile-head > .c-info > .c-lists-info,
+      .profile-content .c-right > .cc-2a
+    ) {
+    border-radius: var(--n-glass-radius, var(--m-radius));
+  }
+}
+body#user_rates_index.p-user_rates-index .l-page {
+  & .mini-charts > .block + .block {
+    border-top-color: transparent;
+    background: var(--n-ink-rule) left top / 100% 1px no-repeat;
+  }
+}
+body
+  .l-page
+  :is(
+    .b-button:not(.is-error, .red, .cancel, .disabled),
+    .b-shiki_editor input[type='submit'],
+    .b-shiki_editor-v2 button[type='submit'],
+    .editor-container button[type='submit']
+  ):not(:hover, :focus-visible) {
+  color: var(--m-card);
+  background: var(--n-tab);
+}
+
+/* Carry the brush line through the catalogue, list and editor. */
+body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed {
+  border-radius: var(--n-glass-radius, var(--m-radius));
+  & .name-logo img.logo {
+    border-radius: min(8px, var(--m-radius));
+  }
+  & .info:not(.author) {
+    border-top-color: transparent;
+    background: var(--n-ink-rule) top left/100% 1px no-repeat;
+    & .grouped {
+      background: transparent;
+      padding-inline: 0;
+    }
+  }
+}
+body#user_rates_index.p-user_rates-index {
+  & .l-page .list-groups header .action:hover {
+    color: var(--m-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .l-page .list-groups .summary .stat-value {
+    border-radius: min(4px, var(--m-radius));
+  }
+}
+body {
+  --n-edit-radius: min(7px, var(--m-radius));
+  --n-edit-field: color-mix(in srgb, var(--m-text) 5%, var(--m-card));
+  --n-edit-action: var(--n-tab);
+  --n-edit-ink: var(--m-card);
+}

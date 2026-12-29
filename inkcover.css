@@ -1,0 +1,19 @@
+/* Stencil on generated scenes, a tonal wash under uploaded photos. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
+  --n-ink-wash: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--m-header) 75%, var(--m-text)),
+    color-mix(in srgb, var(--m-header) 50%, var(--m-alt)) 60%,
+    color-mix(in srgb, var(--m-accent) 65%, var(--m-text))
+  );
+  & header.head::before {
+    border-radius: var(--n-glass-radius, var(--m-radius));
+    background: linear-gradient(175deg, var(--m-accent) 30%, var(--m-text) 72%);
+    --n-light: linear-gradient(to right, transparent 40%, black 69%);
+    @media (max-width: 767px) {
+      --n-scene-x: calc(100% + 121px);
+      --n-light: linear-gradient(to right, transparent 54%, black 94%);
+      opacity: 0.7;
+    }
+  }
+}

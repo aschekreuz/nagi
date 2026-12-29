@@ -4,7 +4,7 @@
 // @namespace    https://aschekreuz.github.io/nagi/
 // @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
 // @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
-// @version      2.17.0
+// @version      2.18.0
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
 // @grant        none
@@ -20,22 +20,19 @@ function frostScale(score        , current        , total        , repeats      
   const grade = clamp(score / 10)
   const completion = total > 0 ? clamp(current / total) : 0
   const replay = 1 - Math.exp(-Math.max(0, repeats || 0) / 3)
-  // At a fixed score, completion lightens the far edge. Each rewatch
-  // deepens the origin and shifts it towards orchid, with diminishing returns.
-  const color = (r        , g        , b        ) =>
-    'rgb(' + [r, g, b].map(Math.round).join(' ') + ')'
+  // Keep the color expressions live when the builder changes palette.
+  const blend = (from        , to        , ratio        ) =>
+    'color-mix(in srgb, ' + from + ', ' + to + ' ' + Math.round(clamp(ratio) * 100) + '%)'
+  const hue = blend('var(--m-alt)', 'var(--m-accent)', 0.14 + grade * 0.76)
+  const highlight = blend('var(--m-accent)', 'var(--m-score)', 0.18 + 0.62 * grade)
   return {
     completion,
-    start: color(
-      119 + 77 * grade + 20 * completion + 11 * replay,
-      119 + 26 * grade + 12 * completion - 28 * replay,
-      159 + 19 * grade + 24 * completion - 3 * replay,
+    start: blend(
+      blend(hue, 'var(--m-card)', 0.22 - 0.18 * completion),
+      'var(--m-alt)',
+      replay * 0.38,
     ),
-    end: color(
-      162 + 59 * grade + 20 * completion + 7 * replay,
-      144 + 10 * grade + 36 * completion + 17 * replay,
-      186 - 16 * grade + 41 * completion + 13 * replay,
-    ),
+    end: blend(highlight, 'var(--m-text)', 0.07 + completion * 0.22 + replay * 0.23),
   }
 }
 
