@@ -4,7 +4,7 @@
 // @namespace    https://aschekreuz.github.io/nagi/
 // @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
 // @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
-// @version      2.18.1
+// @version      2.19.1
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
 // @grant        none
@@ -13,6 +13,9 @@
 // ==/UserScript==
 (() => {
 'use strict'
+// Only one observer should animate a removed poster, even after reinjection.
+if (document.documentElement.hasAttribute('data-nagi-frost-installed')) return
+document.documentElement.setAttribute('data-nagi-frost-installed','')
 // This module is shared by the preview and the optional Shikimori userscript.
 // The build strips types for the latter. It has no imports or network access.
 function frostScale(score        , current        , total        , repeats        ) {
@@ -47,6 +50,9 @@ function mountFrost(form                 ) {
   const volumes = input('volumes')
   const repeats = input('rewatches')
   if (!score || !(episodes || chapters || volumes)) return
+  // Retire controls left in an open form by the discontinued 2.19.0 add-on.
+  if (form.hasAttribute('data-nagi-steps'))
+    form.dispatchEvent(new doc.defaultView .Event('nagi:upgrade'))
   const controls = [
     [episodes, 'Эпизоды', 'episodes'],
     [chapters, 'Главы', 'chapters'],

@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-scene-torii:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==");--n-scene-fuji:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIwIiB5Mj0iMSI+CiAgPHN0b3Agc3RvcC1vcGFjaXR5PSIuOTciLz48c3RvcCBvZmZzZXQ9Ii40NCIgc3RvcC1vcGFjaXR5PSIuNjQiLz4KICA8c3RvcCBvZmZzZXQ9Ii44NiIgc3RvcC1vcGFjaXR5PSIuMTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iMCIvPgogPC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0icmlkZ2UiIHgyPSIwIiB5Mj0iMSI+CiAgPHN0b3Agc3RvcC1vcGFjaXR5PSIuNjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iLjAyIi8+CiA8L2xpbmVhckdyYWRpZW50PgogPHBhdGggaWQ9InR1ZnQiIGQ9Ik0wIDBxLTEyIDEtMjQgNGw0LTQtMTAgMiA4LTUtNCAxIDctNXYzcTgtOSAxNi02bC0yLTQgOSAyLTItM3E3IDAgMTIgNmwtMS00IDggNi0zLTEgMTMgNi05LTEgNSA0LTE2LTMgNCAzWiIvPgogPHBhdGggaWQ9ImNyYW5lIiBkPSJNMCAwUTEzLTcgMjItMXE0IDMgOSAybDEyLTEtMTEgM3EtNCAwLTggNkw4IDIwbDExLTE1UTEzLTEgMCAwWiIvPgogPG1hc2sgaWQ9InNub3ciPgogIDxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMCAwaDgyMHYyNDBIMHoiLz4KICA8cGF0aCBkPSJNNDY3IDMzbDEwIDEgNC0zIDggMiAxMC0zIDggMyA2LTIgOCAyIDE3IDIxIDIzIDE4LTIyLTExIDMxIDMwLTM0LTI0IDEwIDE0LTIxLTIwIDkgMjUtMTYtMzIgMSAxMS05LTE2IDkgNDQtMTctNDUtMyAyNy0yLTIxLTEyIDQwIDItMzYtNiAxNy0xLTE2LTIxIDI4IDgtMjEtMzYgMzMgMjMtMjktNDEgMjUgMzMtMjktMTUgNnoiLz4KICA8cGF0aCBkPSJNNDkwIDgwcS0xNyAyOS02MiA1Mmw0Ni0zNXptMjAtMTMgMTkgMzkgMTggOS0xOS0xN3ptLTczIDMyLTUgOS03MSAyN3ptMTIwLTkgMTcgMTEgMTQgOC0yMC03eiIvPgogPC9tYXNrPgo8L2RlZnM+CjxwYXRoIGZpbGw9InVybCgjd2FzaCkiIG1hc2s9InVybCgjc25vdykiIGQ9Ik0xMTcgMTg5UTM1NCAxNDggNDQ5IDYxbDIxLTI3IDEwLTEgNC0zIDcgMiA4LTMgMTEgNCA3LTIgNiA0cTY3IDkzIDI5NyAxMzd2MzFIMTE3WiIvPgo8cGF0aCBvcGFjaXR5PSIuNTUiIGQ9Ik0zNzYgMTEzcTYxLTM1IDk0LTc5bDExLTEgNC00IDggMiA2LTMgMTAgNCA4LTIgNyA1cTIwIDMyIDc4IDY4LTU1LTMyLTgwLTY2bC01LTQtOCAyLTExLTMtNSAyLTgtMi00IDMtMTAgMnEtMzIgNDEtOTUgNzZaIi8+CjxwYXRoIGZpbGw9InVybCgjcmlkZ2UpIiBvcGFjaXR5PSIuNTMiIGQ9Ik04MyAxODJxODctNjQgMTUyLTQwbDU4LTE1IDUwIDExIDQzLTggNTAgMjAgNjMgOCA3My0xOCA1MS0yNCAzMy05IDQwIDE2IDcxLTQ5IDUzIDIydjk3SDgzWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3JpZGdlKSIgZD0iTTUxIDIwOXExMDItNjggMTY0LTQzbDUzLTE4IDY2IDEwIDY1LTExIDg4IDMxIDM4IDQgNzktMTUgNDYtMTggMzctNyA5Mi00MSA0MS00djEzNEg1MVoiLz4KPHBhdGggb3BhY2l0eT0iLjI2IiBkPSJNMjE1IDEwOGgxODNsLTQzIDNoLTg4em03MCA5IDE0OS0xLTM2IDNoLTgxem0yNTcgMTYgMTY0LTMtNjUgNHptLTE1OSAzOSAxMjcgMi01NSAyem0xMDggMTggMTY0LTQtNzYgNXoiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2OCA0NSkgcm90YXRlKC04KSBzY2FsZSguNzIpIiBvcGFjaXR5PSIuODUiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzOSAzMikgcm90YXRlKDExKSBzY2FsZSguNDUpIiBvcGFjaXR5PSIuNDgiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwOSAyNikgcm90YXRlKC0xNSkgc2NhbGUoLjM3KSIgb3BhY2l0eT0iLjY0Ii8+CjxnIG9wYWNpdHk9Ii44MyI+CiA8cGF0aCBkPSJNODIwIDIwMnEtNDYtNDItNzctNTBsLTMzLTZxLTE4LTE2LTM0LTI1bC02NC0xMSA1OCA2cS0xNS0xOC0xNy0zOSAxMiAzMiAyOCAzOWwzNCAyMyA0MSA2cS0xNy0zMS0yMi01NGwtMzItMzUgNDEgMzJxNSAyMiAyMyA0NGw1NCAzNXoiLz4KIDxwYXRoIGQ9Ik03NDggMTA5cTYtMjcgMzQtNzItMTYgNDAtMjMgODNsLTIgNnptLTQ4IDE1cS0xMi00Ny00Ny03NCA0MCAyNSA1NiA3OXptMTAgMTdxLTQ3LTYtODMgMjcgNDUtMjggOTUtMjB6bTY4IDExcS0xMy01NCA0Mi04MC00MiAyOC0zMyA4NnoiLz4KIDx1c2UgaHJlZj0iI3R1ZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1OCA4OSkgcm90YXRlKC0xNSkgc2NhbGUoMS41NiAxLjEpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTQgMTE1KSByb3RhdGUoLTgpIHNjYWxlKDEuNDggLjg4KSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjg3IDY3KSByb3RhdGUoOSkgc2NhbGUoMS4zNiAuOTMpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MjMgNTQpIHJvdGF0ZSgtNykgc2NhbGUoMS44MiAxLjM1KSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU2IDgzKSByb3RhdGUoNSkgc2NhbGUoMS42OCAxLjMzKSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzgzIDQwKSByb3RhdGUoNikgc2NhbGUoMi4xNCAxLjcpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDEgMTAzKSByb3RhdGUoMykgc2NhbGUoMS43MSAxLjMpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTggMTY2KSByb3RhdGUoLTEyKSBzY2FsZSgxLjIzIC44MikiLz4KIDx1c2UgaHJlZj0iI3R1ZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4MiAxNTIpIHJvdGF0ZSgtNikgc2NhbGUoMS42NCAxLjA1KSIvPgo8L2c+CjxwYXRoIG9wYWNpdHk9Ii4zNyIgZD0iTTMxOCAyNDBxODctMTkgMTI5LTE3bDQwLTExIDQ2IDJxNTMtMTkgMTIyIDFsMzktMyAxMjYtMjZ2NTRaIi8+CjxwYXRoIGQ9Ik0zNzAgMjQwcTYwLTYgMTA0LTE0bDQwIDQgNjEtMTMgMzEgM3E1Ni0yOSAxMTItMjFsNDQtMTQgNTgtMTR2NjlaIiBvcGFjaXR5PSIuNzQiLz4KPC9zdmc+");--n-scene-coast:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1vcGFjaXR5PSIuOTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iLjQiLz48L2xpbmVhckdyYWRpZW50PgogIDxtYXNrIGlkPSJzcHJheSI+CiAgICA8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4MjB2MjQwSDB6Ii8+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yMTUgMjI1UTM2NSAyMzcgNDE4IDEyMEM0NTIgNDggNTEzIDE1IDU2OCA3N00zMTAgMjIyUTM5NSAyMTIgNDMzIDExOVE0NTIgNzUgNDg3IDYxTTM2MiAyMjZDNDU4IDIwNSA0MjcgODUgNTE5IDc5Ii8+CiAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMzAzIDE5NVEzNjMgMTg4IDQwNCAxMThRNDQ5IDQyIDQ5MCA0M000MjQgMTgzUTQ0MCAxNTYgNDQ5IDEyNVQ0ODggNzlNNDI2IDIxNlE0NTggMTk1IDQ2MSAxNjBUNDkzIDk1TTQ0NyAyMjdRNDg4IDE4OSA0NzggMTQ2TTQ4NyAxMjJDNDgzIDE5MiA1MzYgMTg5IDU2NyAxNjdNMjM5IDIwNFEzMzggMjE2IDM4NSAxNDYiLz4KICAgICAgPHBhdGggc3Ryb2tlLXdpZHRoPSI2IiBkPSJNNDc4IDIxMFE1MTQgMjE5IDU2MSAxOTdDNjM5IDE2MiA2NDYgMTIzIDcxNSAxMzZNNTIwIDIyNEM2MDUgMjE3IDYzOSAxNDkgNzIyIDE1M002MzUgMjA3UTY4NCAxODIgNzMwIDE5OFQ4MjAgMTUxIi8+CiAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMiIgZD0iTTU0NiAyMzFDNjQwIDIxMiA2NjAgMTQ4IDc1MiAxNjlNNDk3IDE5N1E1NDggMjA3IDYxOCAxNDdNNTc4IDIzMVE2MzYgMTk4IDY4NSAxODVNNDEzIDIwNVEzODAgMjI4IDMzNiAyMzMiLz4KICAgIDwvZz4KICA8L21hc2s+CiAgPHBhdGggaWQ9ImRyb3AiIGQ9Ik0wIDBRMS03IDExLTkgNy02IDYtMVQwIDBaIi8+CjwvZGVmcz4KPGcgb3BhY2l0eT0iLjMiPgogPHBhdGggZD0iTTQ5IDE1N3E3My0zOSAxMjEtMjZsNTYtMjUgNTYgMTggMjktMTEgNDUgMjMgNTAtOC0yMSAzNUg0OVpNNTk3IDEzMGw1Ni0zNiAyNyA0IDIwLTE3IDIxIDYgNDgtMjIgNTEgMTJ2NjJINTg3WiIvPgogPHBhdGggZD0iTTEyMCA3OHEzMiAwIDU5LTE0dDU4IDFxMjAtMTYgMzktM3Q2NCAxMkwyMzcgNzhabTEwNCA3IDE3My0zLTMzIDR6bTMyNC02M3ExOSAzIDMzLTZ0NDMgMmw2OSA2LTExMCAyeiIvPgo8L2c+CjxwYXRoIGZpbGw9InVybCgjc2VhKSIgbWFzaz0idXJsKCNzcHJheSkiIGQ9Ik0wIDIwNXExMzQgOSAyMDUtMTBDMzM3IDE4NyAzNTAgMTU0IDQwMSA4NFE0NTcgNyA1MjQgMzdDNTU1IDQ0IDU4MSA3NCA1NjggMTA3UTUzNiA2OSA1MTIgOThDNDc5IDE0MSA1MDkgMTk4IDU2NyAxNjVRNjMzIDEyNiA2NjQgMTE2UTczMSAxMDAgNzcwIDEzN2w1MC0zMnYxMzVIMFoiLz4KPHBhdGggZD0iTTM5OSA4N3ExNi00OCA0Ny00OWwtOS00cTE3LTExIDM2LTRsLTYtN3ExNy03IDM5IDZsLTQtOHExNSAwIDMxIDE3IDE0LTEgMjYgMTRsLTEyLTVxMjMgMTMgMjYgMzNsLTEyLTEwcTE4IDE3IDExIDM4bC00LTEwLTQgMTZxLTQtMjEtMjUtMTdsOS03cS0xOS02LTI3IDYgNi0xOCAyMC0xNi0xNC0xMi0zNC02bDgtN3EtMjUtMy00MiAxMWw0LTlxLTI2IDktNDAgMzVsMy0xNi0yMSAyMCAxMC0yNC00MSAyMnoiLz4KPHBhdGggb3BhY2l0eT0iLjk0IiBkPSJNNTU2IDE3MHExNy0xNSAzMi0xNWwtOC0zIDMzLTE1LTUtMnEzMS0yNCA1OS0yMWwtMy00cTE1LTUgMzQgM2wtNC01cTI3IDEgMzQgMTNsMjggNC0xMyA1cTI3IDExIDIzIDMxbC0xMi0xNS03IDUtNi0xNS0xMSA4cS0xOC0yMS00NC0xNWw5LTdxLTQxIDctNjkgMjVsNS0xMHoiLz4KPGcgb3BhY2l0eT0iLjYzIj4KIDx1c2UgaHJlZj0iI2Ryb3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwOSA1MykiLz48dXNlIGhyZWY9IiNkcm9wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzODUgNzEpIHNjYWxlKC42KSIvPgogPHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI0IDEzKSByb3RhdGUoNzUpIi8+PHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTY5IDQ2KSByb3RhdGUoOTUpIHNjYWxlKC44KSIvPgogPHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc3IDExNSkgcm90YXRlKDExOCkiLz48dXNlIGhyZWY9IiNkcm9wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDYgMTAxKSByb3RhdGUoMTY2KSBzY2FsZSguNTUpIi8+CiA8Y2lyY2xlIGN4PSI0MzgiIGN5PSIyNyIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ0OCIgY3k9IjE5IiByPSIxLjYiLz48Y2lyY2xlIGN4PSI1MzYiIGN5PSIyNiIgcj0iMi40Ii8+PGNpcmNsZSBjeD0iNTY1IiBjeT0iMzUiIHI9IjIiLz48Y2lyY2xlIGN4PSI1ODkiIGN5PSI4MCIgcj0iMy4yIi8+PGNpcmNsZSBjeD0iNTg4IiBjeT0iOTIiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjU1MyIgY3k9IjExMiIgcj0iMyIvPjxjaXJjbGUgY3g9IjU0NyIgY3k9IjEyMCIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iNTIyIiBjeT0iMTA0IiByPSIyLjciLz48Y2lyY2xlIGN4PSI2NjQiIGN5PSI5OSIgcj0iMi4zIi8+CjwvZz4KPHBhdGggZD0iTTU5NSA5MnEyNCAzIDQ4LTVsLTcgNy0zMiA0em0xOS0zIDQtMzggMSAzN3ptNy0xLTEtMzMgMTggMzBaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii42IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEwMyAxNzFoMTg1bTQ3LTcwaDUzbTE4MyAzM2gyOW00MC01OHExMy01IDE5IDIgNy0xMCAxNi05bS01NC03cTgtMyAxMSAwIDctNiAxMi02Ii8+Cjwvc3ZnPg==");--n-scene-skyline:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJtaXN0IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHBhdGggaWQ9ImNlZGFyIiBkPSJNMCAwdi0xOGwtMTQgMyA4LTgtNSAyIDctMTAtNSAzIDctMTQtNCAzIDctMjMgNSAyNC0zLTMgNyAxNC01LTMgOSAxMC03LTIgOSA4LTEzLTRWMFoiLz4KICA8ZyBpZD0icm9vZiI+CiAgICA8cGF0aCBkPSJNLTYyLTlRLTQ1IDEtMTctMTNMMC0yNCAxNy0xM1E0NSAxIDYyLTlsLTcgOS0xOCA0LTUgNGgtNjRsLTUtNC0xOC00WiIvPgogICAgPHBhdGggZD0iTS0zMCA3aDV2MTloLTV6bTU1IDBoNXYxOWgtNXptLTQ2IDBoM3YxNmgtM3ptMzkgMGgzdjE2aC0zem0tMzIgMGgyMnYxNWgtMjJ6TS00MSAyMWg4MnYzaC04MnptMS02aDgwdjJoLTgweiIvPgogICAgPHBhdGggc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIyIDUiIGQ9Ik0tMzkgMThoNzhNLTM5IDIwaDc4Ii8+CiAgPC9nPgogIDxwYXRoIGlkPSJzdGFyIiBkPSJtMC02IDEgNSA1IDEtNSAxLTEgNS0xLTUtNS0xIDUtMVoiLz4KPC9kZWZzPgo8cGF0aCBvcGFjaXR5PSIuNSIgZD0iTTM1NSA2OVE0ODItMzAgNzQ4IDYwIDUzNy0xMSAzNTUgNjlaIi8+CjxnIG9wYWNpdHk9Ii42NSI+CiA8dXNlIGhyZWY9IiNzdGFyIiB4PSI0MjAiIHk9IjUwIi8+PHVzZSBocmVmPSIjc3RhciIgeD0iNTczIiB5PSIzMSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9IjY1OCIgeT0iODQiLz4KIDxwYXRoIGQ9Ik0zNzIgNTNsLTQ5IDQxIDQxLTM3em0yNTAgOSA2Ny00NC01NyA0MnoiLz4KIDxjaXJjbGUgY3g9IjU4MyIgY3k9IjY1IiByPSIxLjciLz48Y2lyY2xlIGN4PSI0MDgiIGN5PSIyNiIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iNjAyIiBjeT0iOTEiIHI9IjEuNSIvPjxjaXJjbGUgY3g9IjU1MyIgY3k9IjE3IiByPSIxLjEiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIxMDQiIHI9IjIiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNMzAgMTc1cTcxLTg5IDE0MC01NWw2OS0yMyAzOSAxMCA0Mi0xMSA2MSAyMyAxMTYgNCA3Ny0yNCA0OCAxNCA1Mi0zMCAyMCA0IDcxLTU1IDU1IDQwdjEyNkgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNMCAyMDZxMTUzLTk2IDMwOC03NWw2OS0xNCA5NiAzMCA2Ni0xMCAzNyA3IDU1LTIyIDIyIDIgOTAtNDcgNzcgMjB2MTEzSDBaIi8+CjxwYXRoIGQ9Ik01MDAgNjJsMi01MyAyIDUzaC00ek00OTcgMjNoMTB2MmgtMTB6bS0xIDVoMTJ2MmgtMTJ6bS0xIDVoMTR2MmgtMTR6bS0xIDVoMTZ2MmgtMTZ6Ii8+Cjx1c2UgaHJlZj0iI3Jvb2YiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwMiA2Mikgc2NhbGUoLjcyKSIvPgo8dXNlIGhyZWY9IiNyb29mIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDIgODkpIHNjYWxlKC44MykiLz4KPHVzZSBocmVmPSIjcm9vZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAyIDExOSkgc2NhbGUoLjk0KSIvPgo8dXNlIGhyZWY9IiNyb29mIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDIgMTUzKSBzY2FsZSgxLjA2KSIvPgo8cGF0aCBkPSJNMzA5IDIzOXEzNC0xMSA2Ny0zOWw0Mi05IDI5LTE4IDg5LTQgMzkgMjMgODEgNyA2NiA0MVoiLz4KPGcgb3BhY2l0eT0iLjY1Ij4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3OSAyMTEpIHNjYWxlKC45NSkiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NSAyMTIpIHNjYWxlKDEuNDYpIi8+Cjx1c2UgaHJlZj0iI2NlZGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTggMjAwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4MCAyMDIpIHNjYWxlKDEuMykiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5NSAyMTIpIHNjYWxlKDEuNykiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxNiAyMjApIHNjYWxlKDEuMykiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNNDUgMjM2UTE2OCAxNzQgMzI1IDE2MGwxMjggNjcgMTExLTYgMTQ3LTk5IDEwOS0yMHYxMzhINDVaIi8+CjxwYXRoIG9wYWNpdHk9Ii44IiBkPSJNMTAyIDI0MHExMDMtNTIgMTcxLTMzbDIzLTggNDggMjEgMTE4IDIwem00NTkgMCA3Mi00MyA2Ni05IDEyMS03MnYxMjR6Ii8+CjxwYXRoIG9wYWNpdHk9Ii4yNiIgZD0iTTIyMyAxNTVoMTU5bC04OSAzem0tNjQgMTYgMTQ5LTUtMjYgNXptNDAxLTYzIDE3OC00LTE1MSA3em03OCAyNiAxMjMtMy02NiA1eiIvPgo8L3N2Zz4=");--n-horizon:var(--n-scene-torii)}
-:root{--n-signature:"Nagi  2.18.1"}
+:root{--n-signature:"Nagi  2.19.1"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -4286,6 +4286,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       white-space: normal;
       font-size: clamp(20px, 4.9vw, 25px);
       font-variant-numeric: tabular-nums;
+      /* The desktop tooltip moves title into original-title. */
+      &[original-title]:not([original-title=''])::after,
       &[title]:not([title=''])::after {
         display: block;
         content: attr(title);
@@ -4293,6 +4295,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         font: 510 12px/1.45 var(--font-main);
         letter-spacing: 0;
         margin-top: 4px;
+      }
+      &[original-title]:not([original-title=''])::after {
+        content: attr(original-title);
       }
     }
     &::before {
@@ -4888,7 +4893,11 @@ body#profiles_show.p-profiles-show .l-page {
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  & .profile-head > .c-info:not(:has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here)),
+  &
+    .profile-head
+    > .c-info:not(
+      :has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here, .c-additionals [data-type])
+    ),
   & .profile-head > .c-history:not(:has(.entry, .b-nothing_here)) {
     display: none !important;
   }
@@ -6270,6 +6279,9 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
   & > .c-lists-info {
     display: flex !important;
     flex-wrap: wrap;
+    @media (min-width: 768px) {
+      flex-wrap: nowrap;
+    }
     gap: var(--m-gap) !important;
     background: none !important;
     overflow: visible !important;
@@ -6287,7 +6299,10 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info {
       content: none !important;
     }
     & > .b-stats_bar {
-      flex: 1 1 min(100%, 405px);
+      flex: 1 1 100%;
+      @media (min-width: 768px) {
+        flex: 1 1 0%;
+      }
       position: static;
       pointer-events: auto !important;
       visibility: visible;
@@ -7665,40 +7680,9 @@ body#user_rates_index.p-user_rates-index .l-page {
         content: none !important;
       }
     }
+    /* Labels are text nodes. NBSP keeps each label with its value. */
     & .summary {
-      font-family: var(--font-main);
       color: var(--m-muted);
-      font-size: 12px;
-      line-height: 1.75;
-    }
-    & .summary .stat-value {
-      color: var(--m-text);
-    }
-    /* The site emits the labels as text nodes. Keep the nonbreaking
-       spaces with their values and let complete groups wrap naturally. */
-    & header:has(.action[aria-expanded='false']) + .summary,
-    &
-      header:has(> .collapsed[style*='display: block'], > .collapse.triggered)
-      + :is(.list-lines, .list-posters)
-      + .nothing-found
-      + .summary,
-    &
-      :is(.list-lines, .list-posters):is(
-        [hidden],
-        .hidden,
-        [style*='display: none'],
-        [style*='display:none']
-      )
-      + .summary,
-    &
-      :is(.list-lines, .list-posters):is(
-        [hidden],
-        .hidden,
-        [style*='display: none'],
-        [style*='display:none']
-      )
-      + .nothing-found
-      + .summary {
       --n-summary: var(--m-accent);
       &:is(
         header.status-0 + .summary,
@@ -7726,8 +7710,8 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
       box-sizing: border-box;
       display: block;
-      margin: 4px 0 16px;
-      padding: 7px 14px;
+      margin: 4px 0 12px;
+      padding: 4px 12px;
       border: 0;
       border-radius: min(var(--m-radius), 10px);
       background: linear-gradient(
@@ -7735,17 +7719,18 @@ body#user_rates_index.p-user_rates-index .l-page {
         color-mix(in srgb, var(--n-summary) 5%, var(--m-card)),
         var(--m-card) 75%
       );
-      font: 550 12px/2.55 var(--font-main);
+      font: 540 11.5px/2 var(--font-main);
+      text-wrap: balance;
       text-align: start;
       white-space: normal;
       & .stat-value {
-        display: inline-block;
-        min-width: 2ch;
-        text-align: center;
-        font: 750 13px/1.65 var(--font-main);
+        /* An atomic inline-block allows a break after NBSP on WebKit/Blink. */
+        display: inline;
+        white-space: nowrap;
+        font: 730 12px/1.35 var(--font-main);
         font-variant-numeric: tabular-nums;
-        margin: 0 14px 0 2px;
-        padding: 0 7px;
+        margin: 0 10px 0 1px;
+        padding: 1px 5px;
         border-radius: 6px;
         background: color-mix(in srgb, var(--n-summary) 10%, transparent);
         color: color-mix(in srgb, var(--n-summary) 80%, var(--m-text));
@@ -7758,7 +7743,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
       }
       @media (max-width: 500px) {
-        padding: 6px 10px;
+        padding: 4px 9px;
         & .stat-value {
           margin-inline-end: 7px;
         }
@@ -9401,6 +9386,21 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
   }
 }
 
+/* Prevent iOS focus zoom without restricting the user's viewport scale. */
+@media (max-width: 1023px), (pointer: coarse) {
+  body
+    .l-page
+    :is(
+      .c-ms-dropdown .c-ms-search,
+      .b-collection_search input,
+      .l-menu input[type='search'],
+      .select2-search__field
+    ),
+  body .l-top_menu-v2 .global-search input {
+    font-size: 16px !important;
+  }
+}
+
 /* Keep the selected title above its inline form. Shikimori also uses that
    sibling relationship for saving and closing the editor. */
 body#user_rates_index .list-lines tr.editable button.current-value {
@@ -10170,6 +10170,9 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       min-width: 1.25ch;
       &::-webkit-inner-spin-button,
       &::-webkit-outer-spin-button {
+        display: none;
+        width: 0;
+        background: none;
         appearance: none;
         margin: 0;
       }
@@ -10289,8 +10292,15 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   & > .n-frost,
   &:not(:has(> .n-frost)) > .user_rate_text {
     --segments: min(var(--parts), max(1, round(down, tan(atan2(100cqw, 12px)), 1)));
-    --gap: clamp(2px, 0.6cqw, 4px);
-    --radius: min(4px, 0.15 * 100cqw / var(--segments));
+    /* Intersect two full-width rounded rectangles shifted ±2px (±1px
+       on narrow forms). No viewBox scaling: gutters and corner radii
+       stay in pixels and the entire tile is rasterized together. */
+    --gap: 4px;
+    --segment-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iLTIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSI0Ii8+PC9jbGlwUGF0aD48cmVjdCB4PSIyIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNCIgY2xpcC1wYXRoPSJ1cmwoI2MpIi8+PC9zdmc+');
+    @container (max-width: 510px) {
+      --gap: 2px;
+      --segment-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iLTEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIzIi8+PC9jbGlwUGF0aD48cmVjdCB4PSIxIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iMyIgY2xpcC1wYXRoPSJ1cmwoI2MpIi8+PC9zdmc+');
+    }
     &::before {
       content: '';
       position: absolute;
@@ -10303,34 +10313,8 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         linear-gradient(to right, var(--start), var(--end)) left/ calc(var(--complete) * 100%) 100%
           no-repeat,
         color-mix(in srgb, var(--m-text) 11%, var(--m-card));
-      --r: var(--radius);
-      --x: calc(var(--gap) / 2 + var(--r));
-      --corner: black calc(var(--r) - 0.5px), transparent var(--r);
-      mask-image:
-        linear-gradient(
-          to right,
-          transparent var(--x),
-          black var(--x) calc(100% - var(--x)),
-          transparent 0
-        ),
-        linear-gradient(
-          to right,
-          transparent calc(var(--gap) / 2),
-          black 0 calc(100% - var(--gap) / 2),
-          transparent 0
-        ),
-        radial-gradient(circle at var(--x) var(--r), var(--corner)),
-        radial-gradient(circle at var(--x) calc(100% - var(--r)), var(--corner)),
-        radial-gradient(circle at calc(100% - var(--x)) var(--r), var(--corner)),
-        radial-gradient(circle at calc(100% - var(--x)) calc(100% - var(--r)), var(--corner));
-      --cell: calc(100% / var(--segments)) 100%;
-      mask-size:
-        var(--cell),
-        calc(100% / var(--segments)) calc(100% - 2 * var(--r)),
-        var(--cell),
-        var(--cell),
-        var(--cell),
-        var(--cell);
+      mask-image: var(--segment-mask);
+      mask-size: calc(100% / var(--segments)) 100%;
       mask-position: center left;
       mask-repeat: repeat-x;
     }
@@ -11799,15 +11783,6 @@ body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
     & > :is(.item-mobile, .item-quote-mobile) {
       top: 0;
     }
-    & > .item-quote-mobile {
-      right: 38px;
-    }
-    &:has(> .item-mobile) > header {
-      padding-right: 40px;
-    }
-    &:has(> .item-quote-mobile) > header {
-      padding-right: 78px;
-    }
     &:not(.is-editing, .is-moderating) > aside.markers {
       float: none;
       margin: 0;
@@ -11815,19 +11790,18 @@ body .l-page :is(.b-comment, .b-message, .b-dialog):not(.tooltipped) > .inner {
     }
   }
   @media (max-width: 600px) {
-    --n-face: 34px;
-    --n-indent: 44px;
-    & > header {
-      min-height: 36px;
-      & > .name-date {
-        display: block;
+    --n-face: 32px;
+    --n-indent: 42px;
+    & > header > .name-date {
+      gap: 0 7px;
+      & a.name {
+        font-size: 13px;
       }
-      & > .name-date > .time {
-        display: block;
+      & :is(.time, time) {
+        font-size: 10.5px;
       }
     }
-    &:has(> header img):not(.is-editing) > .body {
-      margin: 9px 0 0 !important;
+    & > .body {
       line-height: 1.55;
     }
   }
@@ -11840,7 +11814,6 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   box-shadow: none;
   background: none;
   border-radius: 0;
-  padding: 15px 3px;
   margin: 0;
   & > .inner {
     min-height: 42px;
@@ -11860,11 +11833,43 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   & > .inner > header .name-date > a.name {
     color: var(--m-accent);
   }
+  --n-rail: 38px;
+  --n-space: 12px;
+  padding: var(--n-space) 0;
+  border-top: 0 !important;
+  & > .inner > .body {
+    & a {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    & pre {
+      max-width: 100%;
+      white-space: pre;
+      overflow-x: auto;
+    }
+  }
+  /* Fixed gaps at both avatars. Long posts fade to a quieter center. */
+  &:has(> .inner > header img):has(~ .b-comment > .inner > header img)::before {
+    content: '' !important;
+    display: block;
+    position: absolute;
+    inset: calc(var(--n-space) + var(--n-rail) + 8px) auto calc(7px - var(--n-space))
+      calc(var(--n-rail) / 2 - 1px);
+    width: 2px;
+    background:
+      linear-gradient(to bottom, var(--n-thread), transparent 88px),
+      linear-gradient(to top, var(--n-thread), transparent 88px),
+      color-mix(in srgb, var(--m-text) 6%, transparent);
+    --n-thread: color-mix(in srgb, var(--m-text) 9%, transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
   @media (max-width: 600px) {
-    & > .inner > .body:not(:empty) {
-      padding: 10px 12px;
-      background: color-mix(in srgb, var(--m-text) 5%, transparent);
-      border-radius: 4px 14px 14px 14px;
+    --n-rail: 32px;
+    --n-space: 10px;
+    & > .inner > .body {
+      margin-block-start: 4px !important;
+      font-size: 13.5px;
     }
   }
 }
@@ -11883,23 +11888,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
     & .b-comments {
       scrollbar-gutter: auto;
       padding: 0 6px 0 0;
-      & > .b-comment:not(.tooltipped) {
-        padding: 14px 0;
-        & > .inner > .body {
-          font-size: 14px;
-        }
-        @media (min-width: 601px) {
-          &:has(+ .b-comment):has(> .inner > header img)::before {
-            content: '';
-            position: absolute;
-            inset: 62px auto -5px 18px;
-            width: 2px;
-            background: var(--m-line);
-            border-radius: 1px;
-            pointer-events: none;
-          }
-        }
-      }
       & > .b-nothing_here {
         padding: 12px 0;
         margin: 0;
@@ -11913,9 +11901,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
       }
       & .b-comments {
         padding-right: 0;
-      }
-      & .b-comments > .b-comment:not(.tooltipped) {
-        padding: 13px 0 11px;
       }
     }
   }
@@ -12030,133 +12015,185 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
   }
 }
 
-/* Shikimori owns aside-expanded, the action list and its permissions.
-   The expanded controls take space inside the comment's scroll area. */
-@media (max-width: 1023px) {
-  body .l-page .b-comment:not(.tooltipped) > .inner:not(.is-editing, .is-moderating) {
-    & > .item-mobile {
-      width: 44px;
-      height: 44px;
-      border: none;
-      border-radius: 50%;
-      inset: -3px 0 auto auto !important;
-      background: transparent;
-      color: var(--m-muted) !important;
-      cursor: pointer;
-      touch-action: manipulation;
-      &::before {
-        content: '';
-        display: block;
-        width: 21px;
-        height: 21px;
-        position: absolute;
-        inset: 0;
-        margin: auto;
-        background: currentColor;
-        mask: var(--pg-i-more) center / contain no-repeat;
-      }
-      &::after {
-        content: none;
-      }
-      &:is(:active, :focus-visible, .selected) {
-        color: var(--m-accent) !important;
-        background: var(--n-tint);
-      }
+/* Only reveal the toolbar. Its children keep Shikimori's display state:
+   permissions, deletion and moderation are controlled by the site. */
+body
+  .l-page
+  :is(.b-comment, .b-message, .b-dialog):not(.tooltipped)
+  > .inner:has(> aside.buttons > .main-controls):not(.is-editing, .is-moderating) {
+  --n-hit: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 5px;
+  min-width: 0;
+  margin: 0 !important;
+  & > * {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  & > :is(.item-mobile, .item-quote-mobile) {
+    display: none !important;
+  }
+  & > header {
+    grid-area: 1/1;
+    min-height: 0;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    &:has(> :is(a, .linkeable) > img) {
+      padding-left: var(--n-indent) !important;
     }
-    & > .item-quote-mobile {
-      right: 48px;
-    }
-    &:has(> .item-mobile) > header {
-      min-height: 40px;
-      padding-inline-end: 47px;
-    }
-    &:has(> .item-quote-mobile) > header {
-      padding-inline-end: 89px;
+    & .name-date {
+      padding-right: 0 !important;
+      max-width: 100%;
+      width: auto;
     }
   }
-  body
-    .l-page
-    .b-comment.aside-expanded:not(.tooltipped)
-    > .inner:not(.is-editing, .is-moderating) {
+  & > aside.markers {
+    grid-row: 2;
+    position: static !important;
+    margin: 0 0 0 var(--n-indent) !important;
+    float: none;
+    max-width: 100%;
+    min-height: 0 !important;
     display: flex;
-    flex-direction: column;
-    margin: 0 !important;
-    transition: none;
-    & > header {
-      order: -2;
-    }
-    & > .item-mobile::before {
-      mask-image: var(--pg-i-close);
-    }
-    & > aside.buttons:not(.hidden, [hidden]) {
-      order: -1;
-      position: static !important;
-      width: 100% !important;
-      margin: 9px 0 2px !important;
-      max-height: none;
-      overflow: visible;
-      background: var(--m-raised);
-      border-radius: min(16px, var(--m-radius));
-      box-shadow: none;
-      border: 0;
-      padding: 5px;
-      & > :is(.main-controls, .moderation-controls, .delete-controls) {
-        column-count: auto;
-        overflow: hidden;
-        &.hidden,
-        &[hidden] {
-          display: none;
-        }
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  & > aside.buttons:not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
+    grid-area: 1/2;
+    display: block !important;
+    position: static !important;
+    float: none;
+    padding: 0;
+    margin: -5px 0 -3px !important;
+    width: auto !important;
+    max-width: calc(var(--n-hit) * 6);
+    min-height: 0;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    border: 0;
+    opacity: 1;
+    pointer-events: auto;
+    & > :is(.main-controls, .delete-controls, .moderation-controls) {
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      column-count: auto;
+      font-size: 0;
+      line-height: 0 !important;
+      text-align: right;
+      & > .item-cancel {
+        display: none !important;
       }
-      & :is(a, span)[data-text] {
-        width: calc(50% - 4px) !important;
-        max-width: none;
-        min-height: 44px;
-        height: auto;
-        margin: 2px !important;
-        padding: 8px 6px 8px 29px;
-        align-content: center;
-        border-radius: min(11px, var(--m-radius));
-        background: var(--m-card);
-        color: var(--m-text) !important;
-        &::before {
-          left: 8px;
-        }
+      &
+        > :is(a, span)[data-text]:not(
+          .hidden,
+          [hidden],
+          .item-cancel,
+          [style*='display: none'],
+          [style*='display:none']
+        ) {
+        --n-action: var(--pg-i-chat);
+        box-sizing: border-box;
+        display: inline-grid;
+        place-items: center;
+        position: relative;
+        float: none;
+        padding: 0;
+        margin: 0 !important;
+        border: 0;
+        border-radius: 7px;
+        vertical-align: top;
+        font-size: 0;
+        width: var(--n-hit) !important;
+        height: var(--n-hit);
+        min-height: 0;
+        background: none;
+        text-decoration: none;
+        color: var(--m-muted) !important;
+        cursor: pointer;
         &::after {
-          inset: auto;
+          display: none !important;
+          content: none !important;
+        }
+        &::before {
+          content: '' !important;
+          display: block !important;
+          position: static !important;
+          width: 15px;
+          height: 15px;
+          padding: 0;
+          margin: 0;
+          opacity: 1;
           transform: none;
-          white-space: normal;
-          overflow-wrap: anywhere;
-          font: 650 12px/1.25 var(--font-main);
+          color: inherit;
+          background: currentColor !important;
+          mask: var(--n-action) center/contain no-repeat !important;
+        }
+        &.item-quote {
+          --n-action: var(--pg-i-quote);
         }
         &.item-reply {
-          background: var(--n-tint);
+          --n-action: var(--pg-i-reply);
           color: var(--m-accent) !important;
         }
+        &.item-edit {
+          --n-action: var(--pg-i-pencil);
+        }
         &.item-delete {
-          color: var(--m-alert) !important;
+          --n-action: var(--pg-i-trash);
         }
-        &.item-cancel {
-          clear: both;
-          width: calc(100% - 4px) !important;
-          padding-inline: 6px;
-          background: transparent;
-          color: var(--m-muted) !important;
-          &::before {
-            content: none;
-          }
-          &::after {
-            text-align: center;
-          }
+        &.item-moderation {
+          --n-action: var(--pg-i-shield);
         }
-        &:is(:active, :focus-visible) {
-          background: var(--m-text);
-          color: var(--m-card) !important;
+        &.item-ban {
+          --n-action: var(--pg-i-ban);
         }
-        @media (max-width: 375px) {
-          width: calc(100% - 4px) !important;
+        &.item-abuse {
+          --n-action: var(--pg-i-flag);
+        }
+        &.item-spoiler {
+          --n-action: var(--pg-i-eye-off);
+        }
+        &.item-summary {
+          --n-action: var(--pg-i-file);
+        }
+        &.item-offtopic {
+          --n-action: var(--pg-i-info);
+        }
+        &:is(.item-request-confirm, .item-delete-confirm) {
+          --n-action: var(--pg-i-check);
+        }
+        &:is(.item-delete-cancel, .item-moderation-cancel, .item-request-reject) {
+          --n-action: var(--pg-i-close);
+        }
+        &:is(:hover, :active, :focus-visible, .selected) {
+          color: var(--m-accent) !important;
+          background: var(--n-tint);
         }
       }
+    }
+    & > :is(.moderation-controls, .delete-controls) {
+      display: none;
+    }
+  }
+  @media (hover: hover) and (min-width: 1024px) {
+    &:not(:hover, :focus-within) > aside.buttons {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 1023px) {
+    --n-hit: 30px;
+    & > header .name-date {
+      gap: 0 7px;
+    }
+  }
+  @media (max-width: 374px) {
+    --n-hit: 26px;
+    & > aside.buttons {
+      max-width: calc(var(--n-hit) * 5);
     }
   }
 }
@@ -13289,6 +13326,647 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
       }
     }
   }
+}
+
+body {
+  --n-glass: linear-gradient(
+    126deg,
+    color-mix(in srgb, var(--m-text) 10%, transparent),
+    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
+    transparent 24% 78%,
+    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
+    color-mix(in srgb, var(--m-text) 9%, transparent)
+  );
+}
+/* Only the two glancing highlights are painted. No solid rim and no
+   backdrop filter or new scroll container above the content. */
+body#profiles_show.p-profiles-show
+  .l-page
+  :is(
+    .profile-head > .c-history,
+    .profile-content > .about,
+    .profile-content > .achievements,
+    .profile-content .c-right > .block:has(.cc-favourites),
+    .profile-head > .c-info > .c-lists-info > .b-stats_bar,
+    .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
+    .profile-content .cc-2 > .c-left,
+    .profile-content .cc-2 > .c-left > :is(.lifetime, .activity)
+  ),
+body#user_rates_index.p-user_rates-index .l-page .list-groups .summary,
+body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed,
+body#user_rates_index.p-user_rates-index
+  .l-page
+  .menu-slide-inner
+  > .l-menu
+  > :is(.block:not(.avatar), .c-filters) {
+  position: relative;
+  border-radius: var(--m-radius);
+  &::before {
+    content: var(--n-edge, '') !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    margin: 0;
+    width: auto;
+    height: auto;
+    background: var(--n-glass);
+    mask:
+      linear-gradient(black, black) content-box,
+      linear-gradient(black, black);
+    mask-composite: exclude;
+  }
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-head > .c-brief {
+    border-radius: var(--m-radius);
+    & header.head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 1px;
+      background: var(--n-glass);
+      border-radius: var(--m-radius);
+      mask:
+        linear-gradient(black, black) content-box,
+        linear-gradient(black, black);
+      mask-composite: exclude;
+    }
+  }
+  & .profile-content .cc-2 > .c-left {
+    & > :is(.lifetime, .activity) {
+      --n-edge: none;
+    }
+    @media (max-width: 767px) {
+      &:has(> .lifetime):has(> .activity) {
+        --n-edge: none;
+        & > :is(.lifetime, .activity) {
+          --n-edge: '';
+        }
+      }
+    }
+  }
+}
+
+/* Inset light on controls, table rows and components whose pseudo-elements
+   already contain icons or status markers. Preserve focus rings and elevation. */
+body {
+  --n-reflection:
+    inset 1px 1px 1px -0.6px color-mix(in srgb, var(--m-text) 10%, transparent),
+    inset -1px -1px 1px -0.6px color-mix(in srgb, var(--m-accent) 9%, transparent);
+}
+body
+  .l-page
+  :is(
+    .profile-content > .block:has(.b-comments, #comments-head, [data-dynamic='topic']),
+    .b-club.detailed,
+    .b-user.detailed,
+    .b-collection_item,
+    .b-collection-topic,
+    .b-review-topic,
+    .b-topic > .inner,
+    .b-dialog,
+    .b-message > .inner > .body,
+    .b-comment > .inner > .body > .b-quote,
+    .b-shiki_editor,
+    .b-shiki_editor-v2,
+    .block2,
+    .b-options-floated,
+    .b-anime_status_tag,
+    .b-entry-info,
+    .b-achievement,
+    .b-collection_search .field,
+    .mini-charts,
+    .b-catalog_entry .image-cutter,
+    .b-catalog_entry .image-decor > img,
+    .cc-friends .b-user > a,
+    .b-clubs .b-club > a,
+    .c-history .entry img,
+    .compatibility a,
+    .cc-favourites .cover,
+    .b-poster,
+    .list-posters .user_rate,
+    .b-button,
+    .b-link_button,
+    .b-input input:not([type='hidden'], [type='checkbox'], [type='radio']),
+    .b-input select,
+    .b-input textarea,
+    .b-input .c-ms-value,
+    .c-ms-control,
+    .b-form button:not(.n-step),
+    .b-tabs a,
+    .b-tabs .tab,
+    .b-subposter-action,
+    .b-user_rate,
+    .b-user_rate-extended .text,
+    .b-blockquote,
+    .b-spoiler > label,
+    .b-status-line,
+    .b-db_entry,
+    .b-news_wall-topic,
+    .b-forum-topic,
+    .b-tag
+  ):not(:focus-visible),
+body
+  :is(
+    .l-top_menu-v2 .menu-dropdown > :is(span, summary),
+    .l-top_menu-v2 .global-search,
+    .l-top_menu-v2 .logo-container,
+    .l-top_menu-v2 .menu-icon,
+    .b-modal > .inner,
+    .b-user_rate-extended .b-catalog_entry-tooltip,
+    form.rate-edit,
+    form.rate-edit :is(.user_rate_status, .b-button, .cancel, .delete),
+    form.rate-edit .user_rate_text textarea
+  ):not(:focus-visible) {
+  box-shadow: var(--n-reflection);
+}
+body .l-page .list-groups table.b-table.list-lines tr.user_rate > td {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--m-text) 4%, transparent);
+  &:first-child {
+    box-shadow: inset 1px 1px color-mix(in srgb, var(--m-text) 6%, transparent);
+  }
+  &:last-child {
+    box-shadow: inset -1px -1px color-mix(in srgb, var(--m-accent) 6%, transparent);
+  }
+}
+body :is(.l-top_menu-v2 .submenu, .c-ms-dropdown, .b-menu-line .select-options, .b-modal > .inner) {
+  box-shadow:
+    var(--n-reflection),
+    0 10px 28px #0003;
+}
+
+body form.rate-edit .b-input .n-step::before {
+  box-shadow: var(--n-reflection);
+}
+
+/* Leave Shikimori in charge of permissions, the active half of each pair
+   and the native tooltip. The avatar is no longer the containing block. */
+body#profiles_show.p-profiles-show .l-page .profile-head {
+  & > .c-mobile-actions {
+    display: none !important;
+  }
+  & > .c-brief:has(.profile-actions) {
+    --n-tags-x: max(45%, min(380px, 52%));
+    & > .avatar {
+      position: static !important;
+      transform: none !important;
+      overflow: visible;
+    }
+    @media (min-width: 768px) {
+      & > header.head {
+        max-width: calc(var(--n-tags-x) - var(--profile-avatar-size) - 46px);
+        padding-inline: 0;
+        & h1 {
+          font-size: clamp(25px, 3.25vw, 42px);
+        }
+      }
+    }
+    @media (max-width: 767px) {
+      padding-block: 44px 34px;
+      & > header.head {
+        padding-block: 0;
+      }
+      & > header.head h1 {
+        font-size: clamp(19px, 5.6vw, 29px);
+      }
+    }
+  }
+  & > .c-brief > .avatar > .profile-actions {
+    --n-tag: clamp(32px, 3vw, 37px);
+    --n-intro: nagi-string;
+    --n-paper: color-mix(in srgb, var(--m-card) 90%, var(--m-accent));
+    --n-ink: color-mix(in srgb, var(--m-accent) 72%, var(--m-text));
+    display: flex !important;
+    position: absolute;
+    z-index: 4;
+    inset: 0 auto auto var(--n-tags-x);
+    align-items: start;
+    justify-content: start;
+    flex-wrap: nowrap;
+    gap: clamp(4px, 0.82vw, 12px);
+    width: max-content;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    & > :is(a, button) {
+      --drop: 6px;
+      --tilt: -4deg;
+      --delay: 0s;
+      --icon: var(--pg-i-mail);
+      --ink: var(--n-ink);
+      --paper: var(--n-paper);
+      --length: 54px;
+      --seal: 5px;
+      --lift: 0px;
+      --stamp: color-mix(in srgb, #cf5142 45%, var(--m-alert));
+      --pin: color-mix(in srgb, var(--ink) 58%, transparent);
+      position: relative;
+      box-sizing: border-box;
+      justify-items: center;
+      align-items: end;
+      flex: none;
+      width: var(--n-tag);
+      min-width: 0;
+      height: calc(var(--length) + var(--drop));
+      margin: 0;
+      padding: 0 0 12px;
+      border: 0;
+      box-shadow: none;
+      appearance: none;
+      border-radius: 0;
+      background: linear-gradient(var(--n-ink) 0 0) center top/1px calc(var(--drop) + 6px) no-repeat;
+      color: var(--ink);
+      font-size: 0;
+      text-decoration: none;
+      text-shadow: none;
+      cursor: pointer;
+      rotate: var(--tilt);
+      transform-origin: 50% 0;
+      filter: drop-shadow(0 2px 2px #0002);
+      &:not([hidden], .hidden, [style*='display: none'], [style*='display:none']) {
+        display: grid !important;
+      }
+      &:is(.talk, .mail) {
+        --paper: var(--m-accent);
+        --ink: var(--m-on);
+      }
+      &.friend-action {
+        --icon: var(--pg-i-add-user);
+        --tilt: 4deg;
+        --drop: 14px;
+        --delay: 55ms;
+        --lift: 15px;
+        --stamp: var(--m-accent);
+      }
+      &.fav-remove {
+        --icon: var(--pg-i-remove-user);
+      }
+      &.ignore-action {
+        --icon: var(--pg-i-eye-off);
+        --tilt: -3deg;
+        --drop: 2px;
+        --delay: 105ms;
+        --ink: var(--m-alert);
+        --seal: 50%;
+      }
+      &.ignore-remove {
+        --icon: var(--pg-i-eye);
+      }
+      &.settings {
+        --icon: var(--pg-i-settings);
+        --tilt: 2deg;
+        --drop: 10px;
+        --lift: 9px;
+      }
+      &.ban {
+        --icon: var(--pg-i-shield);
+        --tilt: 6deg;
+        --drop: 18px;
+        --delay: 155ms;
+        --lift: 14px;
+        --seal: 50%;
+        --stamp: var(--m-accent);
+      }
+      &::before {
+        display: block !important;
+        content: '' !important;
+        position: static;
+        margin: 0;
+        width: 16px;
+        height: 16px;
+        background: currentColor !important;
+        mask: var(--icon) center/contain no-repeat !important;
+      }
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        inset: var(--drop) 2px 0;
+        z-index: -1;
+        background:
+          radial-gradient(circle at 50% 6px, var(--pin) 1.35px, transparent 1.9px),
+          linear-gradient(105deg, #ffffff09, transparent 50%, #00000009), var(--paper);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
+        clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+      }
+      &:is(:hover, :focus-visible) {
+        --paper: var(--n-ink);
+        --ink: var(--m-on);
+        rotate: 0deg;
+        translate: 0 3px;
+        z-index: 2;
+      }
+      &:active {
+        scale: 0.92;
+      }
+    }
+    @media (max-width: 767px) {
+      inset: 0 14px auto auto;
+      gap: 2px;
+      --n-tag: 34px;
+      & > :is(a, button) {
+        --length: 34px;
+        height: calc(var(--length) + var(--drop) * 0.42);
+        padding-bottom: 6px;
+        &::after {
+          inset: calc(var(--drop) * 0.42) 3px 0;
+        }
+      }
+    }
+  }
+}
+
+/* Counts and their labels are a single text node on Shikimori. Retain the
+   complete link name, typesetting just the digits in the profile typeface. */
+@font-face {
+  font-family: 'Nagi Activity';
+  src: url('data:application/octet-stream;base64,d09GRgABAAAAAAJUAAoAAAAADIQAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABWAAAACUAAABgRBVEc2NtYXAAAAGIAAAAQgAACkgIIA0/Z2x5ZgAAAdQAAAABAAAAAQAAAABoZWFkAAAA9AAAADYAAAA2JBUM4GhoZWEAAAEsAAAAFwAAACQDIf86aG10eAAAAYAAAAAGAAAABgAAAABsb2NhAAABzAAAAAYAAAAGAAAAAG1heHAAAAFEAAAAEwAAACAAAwACbmFtZQAAAdgAAABhAAAAcv+40u5wb3N0AAACPAAAABYAAAAsYmhq2AABAAAAAQAA+nczal8PPPUAAwPoAAAAAOJ/ZgAAAAAA4n9mAAAAAAAAAAAAAAAAAwACAAAAAAAAeJxjYGRgYFb4b8GAAIwMqIARACjTAV4AeJxjYGRgYGBigAEECwoAAJcABgB4nGNgZmBgnMDAysDCQBAw/Ufm2QMBkFJg1cepQYGBAQCZbgMPAAAAAAAAAAAAAAB4nO3Iuw0AIQwE0Tl+ATEFEFxOchH99wUrt3GrJ3tkAwnImqH9REv/1EbRnVh1naN7sqPo23ijZmZmZvZTF9zaCmsAAAAAAAAAAAAAAAAAAHicLYo/CoAgGMV/mhANNTU1dYLGdi/g0A0kRASnsMDb9xk9eI/3DzDsKBoU46cNml5ShzKDNAvz7zUTm/MxrfYs6UmlHiHe2V84PJHEiuWkiHuEhcpBkOUmy+N6AWOvEGwAAAB4nGNgYsAPgPKMTKw5iUmpOQAGyAINAAA=') format('woff');
+  unicode-range: U+0020-002F, U+003A-024F, U+0400-052F;
+}
+body#profiles_show.p-profiles-show .l-page .profile-head {
+  & > .c-info {
+    position: static !important;
+    transform: none;
+    & > .c-additionals {
+      display: none !important;
+      &:has(> [data-type]) {
+        display: flex !important;
+      }
+      box-sizing: border-box;
+      flex-flow: row nowrap;
+      align-items: center;
+      justify-content: start;
+      width: max-content;
+      max-width: 100%;
+      overflow: auto hidden;
+      scrollbar-width: none;
+      margin: 6px 0 0;
+      padding: 0;
+      height: 29px;
+      gap: 8px;
+      color: var(--n-activity-ink, var(--m-muted));
+      border: 0;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 21%, transparent);
+      & > b,
+      &::before,
+      &::after {
+        display: none;
+      }
+      & > [data-type] {
+        --icon: var(--pg-i-book);
+        display: flex;
+        align-items: center;
+        flex: none;
+        position: relative;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        /* The first dot is clipped at the edge regardless of the site's
+           DOM order or which activity types apply to this profile. */
+        &::after {
+          content: '';
+          display: block;
+          position: absolute;
+          inset: calc(50% - 1px) auto auto -5px;
+          width: 2px;
+          height: 2px;
+          margin: 0;
+          padding: 0;
+          border-radius: 50%;
+          opacity: 0.56;
+          background: currentColor;
+        }
+        &[data-type='comments'] {
+          --icon: var(--pg-i-chat);
+          order: -3;
+        }
+        &[data-type='video_uploads'] {
+          --icon: var(--pg-i-screen);
+          order: -2;
+        }
+        &[data-type='video_changes'] {
+          --icon: var(--pg-i-upload);
+        }
+        &[data-type='versions'] {
+          --icon: var(--pg-i-pencil);
+          order: -1;
+        }
+        &[data-type='critiques'] {
+          --icon: var(--pg-i-star);
+        }
+        &[data-type='articles'] {
+          --icon: var(--pg-i-file);
+        }
+        &[data-type='reviews'] {
+          --icon: var(--pg-i-quote);
+        }
+        & > :is(a, span) {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          padding: 0 6px;
+          margin: 0;
+          height: 28px;
+          float: none;
+          border: 0;
+          background: none;
+          color: inherit;
+          font:
+            650 11.5px/1 'Nagi Activity',
+            var(--font-main);
+          white-space: nowrap;
+          text-decoration: none;
+          &::before {
+            content: '';
+            display: block;
+            width: 14px;
+            height: 14px;
+            background: currentColor;
+            mask: var(--icon) center/contain no-repeat;
+          }
+        }
+        & > a:is(:hover, :focus-visible) {
+          color: var(--m-accent);
+          background: var(--n-tint);
+          border-radius: 7px;
+        }
+      }
+    }
+  }
+  /* Before anchor positioning, place the counters in the last 36px of
+     the banner. The list cards keep the user's independent grid order. */
+  @supports not (anchor-name: --n-profile) {
+    &:has(> .c-info > .c-additionals > [data-type]) {
+      & > .c-brief {
+        padding-bottom: 43px;
+        margin-bottom: calc(-36px - var(--m-gap)) !important;
+        @media (max-width: 767px) {
+          margin-bottom: -48px !important;
+        }
+      }
+      & > .c-info {
+        display: contents !important;
+        & > .c-lists-info {
+          order: inherit;
+          grid-column: 1/-1;
+        }
+        & > .c-additionals {
+          z-index: 3;
+          margin: 0 0 7px 15px;
+          max-width: calc(100% - 132px);
+          @media (min-width: 768px) {
+            margin-left: calc(18px + clamp(92px, 9.5vw, 112px) + clamp(16px, 3vw, 32px));
+            max-width: calc(100% - 300px);
+          }
+        }
+      }
+    }
+  }
+  /* Anchor to the actual name block even when the lists are moved or hidden. */
+  @supports (anchor-name: --n-profile) {
+    & > .c-brief {
+      anchor-name: --n-profile;
+    }
+    &:has(> .c-info > .c-additionals > [data-type]) > .c-brief > header.head {
+      anchor-name: --n-name;
+      margin-bottom: 32px;
+    }
+    & > .c-info > .c-additionals {
+      position: absolute;
+      z-index: 3;
+      left: anchor(--n-name left);
+      top: calc(anchor(--n-name bottom) + 3px);
+      max-width: calc(anchor-size(--n-profile width) - 300px);
+      margin: 0;
+      @media (max-width: 767px) {
+        left: calc(anchor(--n-profile left) + 10px);
+        top: calc(anchor(--n-profile bottom) - 35px);
+        max-width: calc(anchor-size(--n-profile width) - 130px);
+        gap: 4px;
+        & > [data-type] > :is(a, span) {
+          padding-inline: 4px;
+          gap: 4px;
+        }
+        & > [data-type]::after {
+          left: -3px;
+        }
+      }
+    }
+    @media (max-width: 767px) {
+      &:has(> .c-info > .c-additionals > [data-type]) > .c-brief > header.head {
+        margin-bottom: 0;
+      }
+      &:has(> .c-info > .c-additionals > [data-type]) > .c-brief {
+        padding-bottom: 36px;
+      }
+    }
+  }
+}
+
+/* The site's original modal trigger remains the only click target. */
+body#profiles_show.p-profiles-show .b-feedback {
+  --flag-width: 34px;
+  display: block !important;
+  position: fixed;
+  inset: 50% 0 auto auto;
+  transform: translateY(-50%);
+  z-index: 18;
+  height: 48px;
+  width: var(--flag-width);
+  padding: 0;
+  margin: 0;
+  @media (max-width: 767px) {
+    --flag-width: 26px;
+  }
+  & > .hover-activator {
+    display: none;
+  }
+  & > .marker-positioner {
+    display: block !important;
+    position: static;
+    inset: auto;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    text-decoration: none;
+    cursor: pointer;
+    filter: drop-shadow(0 2px 4px #0002);
+    & > .marker-text {
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 1px 1px 0 0;
+      color: var(--m-accent);
+      transform: none;
+      text-shadow: none;
+      font-size: 0;
+      border: 0;
+      border-radius: 5px 0 0;
+      clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+      background:
+        radial-gradient(circle at 50% 6px, currentColor 1.2px, transparent 1.8px),
+        linear-gradient(90deg, currentColor 0 1px, transparent 1px) 4px 5px/1px 31px no-repeat,
+        var(--m-card);
+      box-shadow: var(--n-reflection);
+      &::before {
+        content: '';
+        display: block;
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: var(--pg-i-flag) center/contain no-repeat;
+      }
+      &::after {
+        content: none;
+      }
+    }
+    &:is(:hover, :focus-visible) > .marker-text {
+      color: var(--m-on);
+      background-color: var(--m-accent);
+    }
+    &:focus-visible,
+    &:hover {
+      clip-path: none;
+      @media (hover: hover) {
+        &::after {
+          content: 'Сообщить об ошибке';
+          position: absolute;
+          top: 50%;
+          right: calc(100% + 8px);
+          transform: translateY(-55%);
+          border-radius: 7px;
+          padding: 7px 10px;
+          font: 600 12px/1.4 var(--font-main);
+          white-space: nowrap;
+          background: var(--m-text);
+          color: var(--m-page);
+          pointer-events: none;
+        }
+      }
+    }
+  }
+}
+body#profiles_show.p-profiles-show:has(
+    .b-modal > .inner,
+    .l-top_menu-v2.is-fullscreen-mode,
+    .editor-container:focus-within
+  )
+  .b-feedback {
+  visibility: hidden;
 }
 
 

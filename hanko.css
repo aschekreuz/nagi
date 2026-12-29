@@ -1,0 +1,45 @@
+/* Two square seals and two round ones, stamped along a shallow zigzag. */
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief > .avatar > .profile-actions {
+  --n-intro: nagi-imprint;
+  top: calc(50% - 24px);
+  & > :is(a, button) {
+    --n-imprint: color-mix(in srgb, var(--stamp) 78%, var(--m-text));
+    color: var(--n-imprint);
+    background: none;
+    height: var(--n-tag);
+    align-items: center;
+    margin-block-start: var(--lift);
+    padding: 0;
+    rotate: calc(var(--tilt) * 1.55);
+    transform-origin: center;
+    filter: none;
+    &::after {
+      clip-path: none;
+      inset: 1px;
+      border-radius: var(--seal);
+      border: 1.5px solid;
+      background: color-mix(in srgb, var(--m-card) 48%, transparent);
+      outline: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+      outline-offset: -4px;
+      box-shadow: 0 1px 2px #0001;
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--m-card);
+      rotate: 0deg;
+      translate: 0 -2px;
+      &::after {
+        background: var(--n-imprint);
+        border-color: var(--n-imprint);
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    top: 6px;
+    & > :is(a, button) {
+      margin-block-start: calc(var(--lift) * 0.28);
+      &::after {
+        inset: 2px;
+      }
+    }
+  }
+}

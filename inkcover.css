@@ -7,7 +7,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     color-mix(in srgb, var(--m-accent) 65%, var(--m-text))
   );
   & header.head::before {
-    border-radius: var(--n-glass-radius, var(--m-radius));
+    border-radius: var(--m-radius);
     background: linear-gradient(175deg, var(--m-accent) 30%, var(--m-text) 72%);
     --n-light: linear-gradient(to right, transparent 40%, black 69%);
     @media (max-width: 767px) {
