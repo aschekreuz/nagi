@@ -46,6 +46,41 @@ try {
   assert.equal(boxes[0][0], 160)
   assert.ok(boxes[1][1] > boxes[0][1] && boxes[1][1] < boxes[2][1])
   assert.notEqual(boxes[1][4], 'none')
+  assert.ok(boxes[1][0] <= 150, 'The activity graph must not stretch the time summary')
+  const pairedLists = f.locator('.c-lists-info > .b-stats_bar')
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.waitForTimeout(200)
+    const measurements = await pairedLists.evaluateAll((nodes) =>
+      nodes.map((el) => {
+        const bookmarks = getComputedStyle(el, '::after')
+        const left =
+          el.getBoundingClientRect().right -
+          parseFloat(bookmarks.right) -
+          parseFloat(bookmarks.width)
+        const name = el.querySelector('.title').getBoundingClientRect()
+        const rate = el.querySelector('.compatibility a')
+        const label = rate.querySelector('.rate')
+        const original = label.textContent
+        label.textContent = '100'
+        const chip = rate.getBoundingClientRect()
+        label.textContent = original
+        return {
+          gap: chip.x - name.right,
+          space: left - chip.right,
+          height: name.height,
+          overlap: chip.top >= name.bottom,
+        }
+      }),
+    )
+    assert.ok(
+      measurements.length === 2 &&
+        measurements.every(
+          (m) => m.gap >= 4 && m.gap < 20 && m.space >= 8 && !m.overlap && m.height <= 24,
+        ),
+      JSON.stringify(measurements),
+    )
+  }
   const anime = await f.locator('.c-lists-info>.anime').boundingBox()
   const manga = await f.locator('.c-lists-info>.manga').boundingBox()
   assert.equal(manga.y, anime.y)

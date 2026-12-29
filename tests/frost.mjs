@@ -38,10 +38,11 @@ async function check(engine, executablePath) {
       <div class="c-column"><article class="c-column b-catalog_entry cc"><a class="cover"><span class="image-decor"><span class="image-cutter"><img alt="Обложка"></span></span><span class="title">Тайтл</span></a>
       <div class="content"><div class="b-catalog_entry-tooltip"><div class="entry-tooltip_container"><div class="inner">
       <div class="line name">Название</div><div class="text">Краткое описание</div>
-      <div class="line"><span class="key">Тип:</span> <span class="value"><span class="b-tag">Сериал</span> 1998 год</span></div>
-      <div class="line"><span class="key">Студия:</span> <span class="value">Madhouse</span></div>
-      <div class="line"><span class="key">Эпизоды:</span> <span class="value">12</span></div>
-      <div class="line">Жанры: Драма, Триллер, Ужасы</div>
+      <div class="line-container"><div class="line"><div class="key">Тип:</div><div class="value"><span class="b-tag">Сериал</span><span class="b-tag">1998 год</span><span class="b-tag">R+</span><span class="b-anime_status_tag released" data-text="завершено"></span></div></div></div>
+      <div class="line-container"><div class="line"><div class="key">Студия:</div><div class="value">Madhouse</div></div></div>
+      <div class="line-container"><div class="line"><div class="key">Эпизоды:</div><div class="value">12</div></div></div>
+      <div class="line-container"><div class="line"><div class="key">Жанры:</div><div class="value"><a class="b-tag" href="?genre=1">Триллер</a><a class="b-tag" href="?genre=2">Драма</a><a class="b-tag" href="?genre=3">Авангард</a><a class="b-tag" href="?genre=4">Ужасы</a></div></div></div>
+      <div class="line-container"><div class="line"><div class="key">Темы:</div><div class="value"><a class="b-tag" href="?genre=5">Психологическое</a></div></div></div>
       <div class="rating"><span>8.14</span><span class="text">рейтинг</span></div></div></div>
       <div class="flexible-button">Мой список</div></div></div>
       </article></div></div></div></div>`
@@ -82,6 +83,32 @@ async function check(engine, executablePath) {
     assert.ok(description.x >= rect.x + rect.width && Math.abs(description.y - rect.y) < 2)
     assert.equal(await popup.locator('.flexible-button').isVisible(), false)
     assert.ok((await popup.locator('.b-user_rate-extended').boundingBox()).height < 440)
+    async function checkFacts() {
+      const rows = await popup.locator('.line-container > .line:visible').evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const r = el.getBoundingClientRect()
+          return {
+            x: r.x,
+            y: r.y,
+            end: r.bottom,
+            width: r.width,
+            fits: el.scrollWidth <= el.clientWidth + 1,
+          }
+        }),
+      )
+      assert.equal(rows.length, 4)
+      assert.ok(
+        rows.every(
+          (r, i) =>
+            r.width > 200 &&
+            r.fits &&
+            Math.abs(r.x - rows[0].x) < 1 &&
+            (!i || rows[i - 1].end <= r.y + 1),
+        ),
+        JSON.stringify(rows),
+      )
+    }
+    await checkFacts()
     const noteField = fields.locator('textarea')
     await noteField.fill('Длинная заметка '.repeat(8))
     assert.ok(
@@ -99,6 +126,7 @@ async function check(engine, executablePath) {
     await checkPalette('.n-frost')
     await page.setViewportSize({ width: 320, height: 700 })
     assert.ok((await artwork.boundingBox()).y < (await fields.boundingBox()).y)
+    await checkFacts()
     const note = await fields.locator('textarea').boundingBox()
     const limit = await counter.boundingBox()
     assert.ok(limit.height < 20 && limit.x + limit.width <= note.x + note.width)

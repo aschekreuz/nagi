@@ -36,8 +36,51 @@
         content: none !important;
         display: none;
       }
-      & > :is(.lifetime, .activity) .title {
-        padding-inline-end: 58px;
+      /* Reserve space only on the heading line. The duration and
+         breakdown below it can use the full width of the slide. */
+      --n-chart-height: 92px;
+      --n-chart-pad: 12px;
+      & > .activity > .title {
+        padding-inline-end: 54px;
+        margin: 0;
+        font-size: 13px;
+      }
+      & > .lifetime > .title:has(.value) {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 2px 8px;
+        margin: 0;
+        &::before {
+          width: 18px;
+          height: 18px;
+          mask-size: 18px 18px;
+          grid-row: 1;
+        }
+        & .value {
+          grid-column: 1/-1;
+          font-size: 20px;
+          line-height: 1.24;
+          &[title]:not([title=''])::after {
+            font-size: clamp(11px, 3vw, 12px);
+            margin-top: 2px;
+            line-height: 1.35;
+            text-wrap: balance;
+          }
+        }
+      }
+      & > .lifetime > .bar {
+        margin: 9px 0 5px;
+      }
+      & > .activity .graph {
+        & .bar-container {
+          --n-orbit-offset: calc(-1 * sin(var(--t) * 1.5turn) * min(5.4cqw, 19px));
+          height: clamp(10px, 3.8cqw, 13px) !important;
+        }
+        & .line > .bar-container:hover > .bar[title]::after {
+          bottom: calc(100% + 4px);
+          padding: 4px 8px;
+          font-size: 11px;
+          line-height: 1.3;
+        }
       }
     }
     /* Each mask contains two translucent flags and opaque line icons.
@@ -56,8 +99,32 @@
       --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjcuNCIvPjxwYXRoIGQ9Ik0xMiA4djRsMyAyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgpIj48cGF0aCBkPSJNNSAxOHYtNWgzdjV6TTExIDE4VjloM3Y5ek0xNyAxOFY1aDN2MTN6Ii8+PC9nPjwvZz48L3N2Zz4=');
     }
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar {
-      & .compatibility {
-        margin-inline-end: 58px;
+      /* Keep the rate with the title and give the bookmarks their
+         own track. The status counters span all three tracks. */
+      grid-template-columns: fit-content(57%) minmax(0, 1fr) 52px;
+      column-gap: 8px;
+      & > .compatibility {
+        min-width: 0;
+        justify-content: start;
+        & > :is(a, .link-replacement) {
+          padding: 4px 2px;
+          background: none;
+          gap: 4px;
+          line-height: 16px;
+          &::before {
+            width: 13px;
+            height: 13px;
+          }
+        }
+      }
+      &:has(> .compatibility .text:not(.zero)):not(:has(.rate)) {
+        grid-template-rows: auto auto 1fr;
+        row-gap: 3px;
+        & > .compatibility {
+          grid-area: 2/1/3/3;
+          max-width: none;
+          text-align: left;
+        }
       }
     }
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,

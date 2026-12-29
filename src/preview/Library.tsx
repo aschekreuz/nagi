@@ -357,27 +357,35 @@ function RateEditor({
                     <div className="entry-tooltip_container">
                       <div className="inner">
                         <div className="text">{synopsis}</div>
-                        <div className="line">
-                          <span className="value">
-                            {row.type} · {2016 + id} · {row.category}
-                          </span>
+                        <div className="line-container">
+                          <div className="line">
+                            <span className="key">Тип:</span>
+                            <div className="value">
+                              <span className="b-tag">{row.type}</span>
+                              <span className="b-tag">{2016 + id}</span>
+                              <span className="b-anime_status_tag" data-text="завершено" />
+                            </div>
+                          </div>
                         </div>
-                        <div className="line">
-                          <span className="key">{manga ? 'Издатель' : 'Студия'} </span>
-                          <span className="value">{row.studio}</span>
-                        </div>
-                        <div className="line">
-                          <span className="key">{manga ? 'Главы' : 'Эпизоды'} </span>
-                          <span className="value">{row.total}</span>
-                        </div>
-                        <div className="line">
-                          <span className="key">Жанры </span>
-                          {genres.map((g) => (
-                            <span className="b-tag" key={g}>
-                              {g}
-                            </span>
-                          ))}
-                        </div>
+                        {[
+                          [manga ? 'Издатель' : 'Студия', row.studio],
+                          [manga ? 'Главы' : 'Эпизоды', row.total],
+                          [
+                            'Жанры',
+                            genres.map((g) => (
+                              <span className="b-tag" key={g}>
+                                {g}
+                              </span>
+                            )),
+                          ],
+                        ].map(([label, value]) => (
+                          <div className="line-container" key={String(label)}>
+                            <div className="line">
+                              <span className="key">{label}:</span>
+                              <div className="value">{value}</div>
+                            </div>
+                          </div>
+                        ))}
                         <div className="rating">
                           <span>{score.toFixed(2).replace('.', ',')}</span>
                           <span className="text">Рейтинг</span>

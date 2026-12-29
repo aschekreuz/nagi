@@ -90,6 +90,7 @@ const links = await refresh(
       file + '?v=2.9.2',
       file + '?v=2.9.3',
       file + '?v=2.9.5',
+      file + '?v=2.18.0',
       file + '?v=2.17.0',
       file + '?v=2.16.0',
       file + '?v=2.15.0',
