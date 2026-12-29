@@ -1,83 +1,3 @@
-body {
-  --n-glass: linear-gradient(
-    126deg,
-    color-mix(in srgb, var(--m-text) 10%, transparent),
-    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
-    transparent 24% 78%,
-    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
-    color-mix(in srgb, var(--m-text) 9%, transparent)
-  );
-}
-/* Only the two glancing highlights are painted. No solid rim and no
-   backdrop filter or new scroll container above the content. */
-body#profiles_show.p-profiles-show
-  .l-page
-  :is(
-    .profile-head > .c-history,
-    .profile-head > .c-info > .c-lists-info > .b-stats_bar,
-    .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
-    .profile-content .cc-2 > .c-left,
-    .profile-content .cc-2 > .c-left > :is(.lifetime, .activity)
-  ),
-body#user_rates_index.p-user_rates-index
-  .l-page
-  .menu-slide-inner
-  > .l-menu
-  > :is(.block:not(.avatar), .c-filters) {
-  position: relative;
-  border-radius: var(--n-glass-radius, var(--m-radius));
-  &::before {
-    content: var(--n-edge, '') !important;
-    display: block !important;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    box-sizing: border-box;
-    pointer-events: none;
-    border-radius: inherit;
-    padding: 1px;
-    margin: 0;
-    width: auto;
-    height: auto;
-    background: var(--n-glass);
-    mask:
-      linear-gradient(black, black) content-box,
-      linear-gradient(black, black);
-    mask-composite: exclude;
-  }
-}
-body#profiles_show.p-profiles-show .l-page {
-  & .profile-head > .c-brief {
-    border-radius: var(--n-glass-radius, var(--m-radius));
-    & header.head::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      padding: 1px;
-      background: var(--n-glass);
-      border-radius: var(--n-glass-radius, var(--m-radius));
-      mask:
-        linear-gradient(black, black) content-box,
-        linear-gradient(black, black);
-      mask-composite: exclude;
-    }
-  }
-  & .profile-content .cc-2 > .c-left {
-    & > :is(.lifetime, .activity) {
-      --n-edge: none;
-    }
-    @media (max-width: 767px) {
-      &:has(> .lifetime):has(> .activity) {
-        --n-edge: none;
-        & > :is(.lifetime, .activity) {
-          --n-edge: '';
-        }
-      }
-    }
-  }
-}
-
 /* Three overlapping fans of fine wave crests fade into the paper.
    The transparent centres keep the card colour visible. */
 body {
@@ -92,7 +12,7 @@ body {
     var(--n-wave) 11.4px 12.1px,
     transparent 12.5px
   );
-  --n-foam:
+  --n-waves:
     var(--n-crest) right 14px bottom/56px 13px no-repeat,
     var(--n-crest) right bottom 8px/56px 13px no-repeat,
     var(--n-crest) right 28px bottom 8px/56px 13px no-repeat;
@@ -105,14 +25,15 @@ body#profiles_show.p-profiles-show
   ),
 body#user_rates_index.p-user_rates-index .l-page .mini-charts > .block:last-child,
 body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed {
-  background: var(--n-foam), var(--m-card);
+  background: var(--n-foam, var(--n-waves)), var(--m-card);
 }
 body#user_rates_index.p-user_rates-index .l-page .list-groups .summary.list {
+  padding-inline-end: calc(clamp(54px, 16vw, 84px) + 12px);
   background:
-    var(--n-foam),
+    var(--n-foam, var(--n-waves)),
     linear-gradient(
       108deg,
-      color-mix(in srgb, var(--m-accent) 6%, var(--m-card)),
+      color-mix(in srgb, var(--n-summary, var(--m-accent)) 6%, var(--m-card)),
       var(--m-card) 70%
     );
 }

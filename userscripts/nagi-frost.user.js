@@ -4,7 +4,7 @@
 // @namespace    https://aschekreuz.github.io/nagi/
 // @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
 // @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
-// @version      2.18.1
+// @version      2.19.0
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
 // @grant        none
@@ -36,7 +36,8 @@ function frostScale(score        , current        , total        , repeats      
   }
 }
 
-function mountFrost(form                 ) {
+                                                   
+function mountFrost(form                 , stepsOnly = false) {
   if (form.hasAttribute('data-nagi-frost')) return
   const doc = form.ownerDocument
   const input = (name        ) =>
@@ -47,6 +48,11 @@ function mountFrost(form                 ) {
   const volumes = input('volumes')
   const repeats = input('rewatches')
   if (!score || !(episodes || chapters || volumes)) return
+  // If both versions are installed, Frost takes priority in either load order.
+  if (form.hasAttribute('data-nagi-steps')) {
+    if (stepsOnly) return
+    form.dispatchEvent(new doc.defaultView .Event('nagi:upgrade'))
+  }
   const controls = [
     [episodes, 'Эпизоды', 'episodes'],
     [chapters, 'Главы', 'chapters'],
@@ -123,7 +129,7 @@ function mountFrost(form                 ) {
         ? volumes
         : chapters || volumes) 
   const total = limits.get(unit)
-  const bar = total ? add(form, 'div', 'n-frost') : null
+  const bar = !stepsOnly && total ? add(form, 'div', 'n-frost') : null
   if (bar) {
     bar.setAttribute('role', 'progressbar')
     bar.setAttribute(
@@ -165,11 +171,15 @@ function mountFrost(form                 ) {
   const onInput = (e       ) => {
     if (e.target === score || controls.some(([field]) => field === e.target)) update()
   }
-  form.dataset.nagiFrost = ''
+  const flag = stepsOnly ? 'data-nagi-steps' : 'data-nagi-frost'
+  form.setAttribute(flag, '')
+  if (stepsOnly) form.addEventListener('nagi:upgrade', cleanup)
   form.addEventListener('input', onInput)
   form.addEventListener('change', onInput)
   update()
-  return () => {
+  return cleanup
+  function cleanup() {
+    form.removeEventListener('nagi:upgrade', cleanup)
     form.removeEventListener('input', onInput)
     form.removeEventListener('change', onInput)
     for (const [field] of controls) {
@@ -177,7 +187,7 @@ function mountFrost(form                 ) {
       field?.removeAttribute('data-wide')
     }
     for (const el of created) el.remove()
-    delete form.dataset.nagiFrost
+    form.removeAttribute(flag)
   }
 }
 
@@ -222,7 +232,7 @@ function fadePoster(node      ) {
 
 const selector = 'form.rate-edit:not([data-nagi-frost])'
 function attach(form) {
-  if (getComputedStyle(form).getPropertyValue('--n-frost').trim() === '1') mountFrost(form)
+  if (getComputedStyle(form).getPropertyValue('--n-frost').trim() === '1') mountFrost(form,false)
 }
 function scan(node) {
   if (node.nodeType !== 1) return
