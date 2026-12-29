@@ -1,4 +1,7 @@
 body {
+  --n-elevation:
+    inset 0 1px color-mix(in srgb, var(--m-text) 3%, transparent), 0 8px 26px #00000014,
+    0 2px 6px #00000009;
   --n-overlay: color-mix(in srgb, var(--m-card) 93%, transparent);
   --n-tint: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
   --n-stroke: color-mix(in srgb, var(--m-accent) 42%, var(--m-card));
@@ -20,9 +23,7 @@ body .ac_results {
   color: var(--m-text);
   border: none;
   border-radius: var(--m-radius);
-  box-shadow:
-    0 12px 40px #0003,
-    0 2px 6px #0002;
+  box-shadow: var(--n-elevation);
   & .legend {
     color: var(--m-muted);
     background: transparent;
@@ -110,7 +111,7 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
   body .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
     color: var(--m-accent);
     background: var(--pg-fab-bg);
-    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px #0001;
     border-color: var(--m-line);
     border-radius: max(9px, var(--pg-card-radius));
     &:is(:active, :focus-visible) {
@@ -127,13 +128,83 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
   }
 }
 @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* Safari in a tab already reserves the home indicator. In an installed
+     app WebKit can report a zero inset until the first orientation change. */
   :root {
-    --nav-mobile-height: calc(
-      var(--nav-mobile-row) + 2 * var(--nav-mobile-pad) + var(--nav-mobile-safe) + 5px
-    );
+    --nav-mobile-safe: max(5px, env(safe-area-inset-bottom, 0px));
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      --nav-mobile-safe: max(22px, env(safe-area-inset-bottom, 0px));
+    }
   }
+  body {
+    --n-tool-size: var(--nav-mobile-row);
+    --n-slot: calc(var(--n-tool-size) + var(--pg-nav-gap));
+    --n-filter-space: 0px;
+    --n-search-space: 0px;
+    --n-tools-y: calc(var(--nav-mobile-pad) + var(--nav-mobile-safe));
+    &:has(.l-page .menu-toggler):has(.l-top_menu-v2:not(.is-fullscreen-mode)) {
+      --n-filter-space: var(--n-slot);
+    }
+    &:has(.l-top_menu-v2 > .global-search):has(.l-top_menu-v2 > .menu-icon.search.mobile) {
+      --n-search-space: var(--n-side-search, var(--n-slot));
+    }
+  }
+  /* Use the outer end of the bar for the side search and filters. Keep
+     the invisible native profile link centred over the moving avatar. */
   body .l-top_menu-v2:not(.is-fullscreen-mode) {
+    --n-nav-end: calc(var(--pg-nav-right) + var(--n-filter-space) + var(--n-search-space));
+    padding-inline-end: var(--n-nav-end);
+    --pg-avatar-start: calc(
+      (100vw + var(--pg-nav-left) - var(--n-nav-end) + var(--pg-nav-gap)) / 2
+    );
     margin: 0;
-    padding-block-end: calc(var(--nav-mobile-pad) + var(--nav-mobile-safe) + 5px);
+    box-shadow:
+      0 -1px color-mix(in srgb, var(--m-text) 6%, transparent),
+      0 -4px 16px #00000008;
+    &:not(
+        .is-search-focus,
+        .is-search-shade,
+        .is-search-mobile,
+        :has(> .global-search .field:focus-within)
+      ):has(> .global-search)
+      > .menu-icon.search.mobile {
+      inset: auto var(--pg-nav-right) var(--n-tools-y) auto !important;
+      width: var(--n-tool-size) !important;
+      height: var(--n-tool-size) !important;
+      background: var(--nav-surface);
+      border: 0;
+      border-radius: var(--nav-radius);
+      box-shadow: none;
+    }
+  }
+  /* The native page has z-index: 1. Let only its fixed filter trigger
+     cross the navigation layer, without raising the page itself. */
+  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded):has(.menu-toggler) {
+    z-index: auto;
+  }
+  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded) .menu-toggler {
+    position: fixed;
+    inset: auto calc(var(--pg-nav-right) + var(--n-search-space)) var(--n-tools-y) auto;
+    margin: 0;
+    width: var(--n-tool-size);
+    height: var(--n-tool-size);
+    z-index: 11;
+    & > .toggler {
+      background: var(--m-card);
+      border-radius: var(--nav-radius, 10px);
+      border: 0;
+      box-shadow: none;
+      &::after {
+        content: none;
+      }
+    }
+  }
+  body:has(
+      .l-top_menu-v2:is(.is-search-focus, .is-search-mobile, .is-fullscreen-mode, .is-search-shade),
+      .l-top_menu-v2 .global-search .field:focus-within
+    )
+    .l-page:not(.menu-expanded)
+    .menu-toggler {
+    visibility: hidden;
   }
 }

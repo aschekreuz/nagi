@@ -55,7 +55,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       --icon: var(--pg-i-mail);
       --ink: var(--n-ink);
       --paper: var(--n-paper);
-      --length: 54px;
+      --length: 39px;
       --seal: 5px;
       --lift: 0px;
       --stamp: color-mix(in srgb, #cf5142 45%, var(--m-alert));
@@ -67,9 +67,9 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       flex: none;
       width: var(--n-tag);
       min-width: 0;
-      height: calc(var(--length) + var(--drop));
+      height: calc(var(--length) + var(--drop) * 0.6);
       margin: 0;
-      padding: 0 0 12px;
+      padding: 0 0 8px;
       border: 0;
       box-shadow: none;
       appearance: none;
@@ -141,7 +141,14 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
         content: '';
         display: block;
         position: absolute;
-        inset: var(--drop) 2px 0;
+        /* Shikimori sets explicit dimensions on the pseudo-icon. */
+        box-sizing: border-box;
+        width: auto;
+        height: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        inset: calc(var(--drop) * 0.6) 2px 0;
         z-index: -1;
         background:
           radial-gradient(circle at 50% 6px, var(--pin) 1.35px, transparent 1.9px),
@@ -206,7 +213,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       gap: 8px;
       color: var(--n-activity-ink, var(--m-muted));
       border: 0;
-      border-bottom: 1px solid color-mix(in srgb, currentColor 21%, transparent);
+      box-shadow: none;
       & > b,
       &::before,
       &::after {
@@ -275,7 +282,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
             650 11.5px/1 'Nagi Activity',
             var(--font-main);
           white-space: nowrap;
-          text-decoration: none;
+          text-decoration: none !important;
+          box-shadow: none;
           &::before {
             content: '';
             display: block;
@@ -365,18 +373,18 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
 
 /* The site's original modal trigger remains the only click target. */
 body#profiles_show.p-profiles-show .b-feedback {
-  --flag-width: 34px;
   display: block !important;
-  position: fixed;
-  inset: 50% 0 auto auto;
-  transform: translateY(-50%);
+  position: fixed !important;
+  inset: 0 0 0 auto !important;
+  margin: auto 0;
+  transform: none;
   z-index: 18;
-  height: 48px;
-  width: var(--flag-width);
+  height: 42px;
+  width: 35px;
   padding: 0;
-  margin: 0;
   @media (max-width: 767px) {
-    --flag-width: 26px;
+    width: 25px;
+    height: 38px;
   }
   & > .hover-activator {
     display: none;
@@ -391,7 +399,7 @@ body#profiles_show.p-profiles-show .b-feedback {
     transform: none;
     text-decoration: none;
     cursor: pointer;
-    filter: drop-shadow(0 2px 4px #0002);
+    filter: none;
     & > .marker-text {
       box-sizing: border-box;
       display: grid;
@@ -402,19 +410,20 @@ body#profiles_show.p-profiles-show .b-feedback {
       min-width: 0;
       height: 100%;
       margin: 0;
-      padding: 1px 1px 0 0;
+      padding: 0 0 0 2px;
       color: var(--m-accent);
       transform: none;
       text-shadow: none;
       font-size: 0;
       border: 0;
-      border-radius: 5px 0 0;
-      clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
-      background:
-        radial-gradient(circle at 50% 6px, currentColor 1.2px, transparent 1.8px),
-        linear-gradient(90deg, currentColor 0 1px, transparent 1px) 4px 5px/1px 31px no-repeat,
-        var(--m-card);
-      box-shadow: var(--n-reflection);
+      border-radius: 50px 0 0 50px;
+      background: color-mix(in srgb, var(--m-accent) 9%, var(--m-card));
+      box-shadow:
+        inset -2px 0 var(--m-accent),
+        0 1px 5px #0001;
+      transition:
+        background-color 160ms ease,
+        color 160ms ease;
       &::before {
         content: '';
         display: block;
@@ -440,7 +449,7 @@ body#profiles_show.p-profiles-show .b-feedback {
           position: absolute;
           top: 50%;
           right: calc(100% + 8px);
-          transform: translateY(-55%);
+          transform: translateY(-50%);
           border-radius: 7px;
           padding: 7px 10px;
           font: 600 12px/1.4 var(--font-main);
@@ -456,7 +465,13 @@ body#profiles_show.p-profiles-show .b-feedback {
 body#profiles_show.p-profiles-show:has(
     .b-modal > .inner,
     .l-top_menu-v2.is-fullscreen-mode,
-    .editor-container:focus-within
+    :is(
+      .editor-container,
+      .b-shiki_editor-v2,
+      .b-shiki_editor,
+      textarea,
+      [contenteditable='true']
+    ):focus-within
   )
   .b-feedback {
   visibility: hidden;

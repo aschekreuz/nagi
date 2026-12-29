@@ -640,7 +640,7 @@ export const List = memo(function List({
                   const collapsed = closed.includes(tab)
                   return (
                     <Fragment key={tab}>
-                      <header className={'status-' + tab}>
+                      <header className={'status-' + (tab === 5 ? 9 : tab)}>
                         <a
                           ref={(el) => {
                             el?.setAttribute('name', String(tab))

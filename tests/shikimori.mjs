@@ -332,10 +332,105 @@ async function check(engine, executablePath) {
             parseFloat(getComputedStyle(e).paddingTop) > 0 && e.scrollWidth <= e.clientWidth + 1,
         ),
     )
+    // The site sends status 9 for repeat views. Include native navigation and
+    // check the hit targets with a simulated zero-inset installed app.
+    await page.evaluate(() => {
+      document.querySelector('.l-page').insertAdjacentHTML(
+        'beforebegin',
+        `
+        <header class="l-top_menu-v2">
+          <div class="menu-logo"><a class="logo-container"></a><div class="menu-dropdown main"><span class="submenu-triangle"></span></div></div>
+          <span class="menu-icon search mobile"></span><div class="global-search"><label class="field"><input></label></div>
+          <div class="menu-dropdown profile"><span><a class="submenu-triangle"><img alt=""><span class="nickname">Имя</span></a></span>
+            <div class="submenu"><a class="icon-profile" href="/profile"></a></div>
+          </div>
+        </header>`,
+      )
+    })
+    for (const docked of [false, true]) {
+      const css =
+        published.replaceAll('(display-mode: standalone)', '(min-width: 1px)') +
+        (docked ? readFileSync('dist/search.css', 'utf8') : '')
+      await render(
+        'user_rates_index',
+        'p-user_rates-index',
+        `
+        <div class="block">
+          <div class="menu-toggler"><div class="toggler"></div></div>
+          <div class="menu-slide-inner"><div class="l-content"><div class="list-groups">
+            <header class="status-9"><div class="collapse"><span class="action">развернуть (1)</span></div><div class="subheadline">Пересматриваю</div></header>
+            <div class="b-postloader collapsed"><a class="next">Вперёд →</a>...</div>
+          </div></div><aside class="l-menu"></aside></div>
+        </div>`,
+        css,
+      )
+      for (const width of [320, 440]) {
+        await page.setViewportSize({ width, height: 812 })
+        const check = await page.evaluate(() => {
+          const el = (s) => document.querySelector(s)
+          const box = (s) => el(s).getBoundingClientRect()
+          const target = (s) => {
+            const b = box(s)
+            return (
+              b.width >= 40 &&
+              b.bottom <= innerHeight - 22 &&
+              b.y >= box('.l-top_menu-v2').y &&
+              el(s).contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2))
+            )
+          }
+          return {
+            balanced:
+              Math.abs(
+                parseFloat(getComputedStyle(el('.profile .submenu')).paddingRight) -
+                  parseFloat(getComputedStyle(el('.profile .submenu')).paddingLeft),
+              ) < 1,
+            filter: target('.menu-toggler .toggler'),
+            search: target('.menu-icon.search.mobile'),
+            avatar:
+              Math.abs(
+                box('a.icon-profile').x +
+                  box('a.icon-profile').width / 2 -
+                  box('.profile img').x -
+                  box('.profile img').width / 2,
+              ) < 2,
+            repeat: getComputedStyle(el('.status-9 .subheadline'), '::before').maskImage.includes(
+              'svg',
+            ),
+            pager:
+              getComputedStyle(el('.b-postloader')).backgroundColor ===
+              getComputedStyle(el('.menu-icon.search.mobile')).backgroundColor,
+          }
+        })
+        assert.ok(Object.values(check).every(Boolean), JSON.stringify({ width, docked, check }))
+      }
+    }
+    await render(
+      'profiles_show',
+      'p-profiles-show',
+      `
+      <div class="editor-container"><div class="b-shiki_editor-v2">
+        <div class="menubar"></div>
+        <div class="ProseMirror" contenteditable="true"><blockquote class="b-quote">Ответ</blockquote></div>
+        <footer><button class="b-button">Написать</button><a class="hide">Скрыть</a>
+          <aside class="markers"><span class="b-offtopic_marker off" data-text="Оффтоп"></span></aside>
+        </footer>
+      </div></div>`,
+    )
+    await page.setViewportSize({ width: 320, height: 440 })
+    const composer = page.locator('.ProseMirror')
+    await composer.focus()
+    assert.equal(await page.locator('.l-top_menu-v2').isVisible(), false)
+    assert.ok(
+      await composer.evaluate(
+        (e) => e.scrollWidth <= e.clientWidth && parseFloat(getComputedStyle(e).fontSize) >= 16,
+      ),
+    )
+    await composer.blur()
+    assert.ok(await page.locator('.l-top_menu-v2').isVisible())
     console.log(
       engine.name(),
       browser.version(),
-      'saved CSS, chart values, activity, tooltip and status proportions passed',
+      'saved CSS, charts, activity, status proportions and mobile navigation passed',
     )
   } finally {
     await browser.close()

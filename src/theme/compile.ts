@@ -215,7 +215,7 @@ body{
   if (s.sticky) rule('body', '--n-settings-top:calc(var(--top-menu-height,44px) + 12px)')
   if (s.sticky)
     rules.push(
-      '@media(min-width:768px){body .l-top_menu-v2 {position:sticky !important;top:0;z-index:10;}}',
+      '@media(min-width:1024px),(min-width:768px) and (hover:hover),(min-width:768px) and (pointer:fine){body .l-top_menu-v2 {position:sticky !important;top:0;z-index:10;}}',
     )
   if (!s.motion)
     rule(

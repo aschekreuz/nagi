@@ -141,6 +141,12 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           flex-basis: min(100%, 285px);
           & > a {
             justify-content: center;
+            gap: 9px;
+            background: color-mix(in srgb, var(--m-text) 4%, var(--m-card));
+            padding: 6px 12px;
+            &::after {
+              max-width: 25ch;
+            }
           }
         }
         & > a:not([title])::after {
@@ -167,6 +173,20 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         &.b-club > a img {
           background: var(--n-logo-bg);
           border-radius: 7px;
+        }
+      }
+    }
+    @media (max-width: 767px) {
+      gap: 6px;
+      padding-block: 11px;
+      & > :is(.cc-friends, .b-clubs) {
+        row-gap: 3px;
+        & > :is(.b-user, .b-club) > a {
+          min-height: 36px;
+          & img {
+            width: 29px;
+            height: 29px;
+          }
         }
       }
     }

@@ -35,10 +35,11 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief > .avatar > 
   }
   @media (max-width: 767px) {
     top: 6px;
+    gap: 4px;
     & > :is(a, button) {
       margin-block-start: calc(var(--lift) * 0.28);
       &::after {
-        inset: 2px;
+        inset: 3px;
       }
     }
   }

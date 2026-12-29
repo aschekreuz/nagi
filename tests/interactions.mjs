@@ -80,6 +80,22 @@ async function check(engine, executablePath) {
         assert.ok(
           Math.abs(flag.x + flag.width - width) < 1 && Math.abs(flag.y + flag.height / 2 - 410) < 1,
         )
+        assert.equal(
+          await at('.c-additionals').evaluate((e) => getComputedStyle(e).borderBottomWidth),
+          '0px',
+        )
+        if (profileActions === 'Тандзаку') {
+          const length = await at('.profile-actions .talk').evaluate((e) =>
+            parseFloat(getComputedStyle(e, '::after').height),
+          )
+          assert.ok(Math.abs(length - (width < 768 ? 34 : 39)) < 1, String(length))
+        }
+        await page.evaluate(() => {
+          document.body.style.minHeight = '1800px'
+          window.scrollTo(0, 400)
+        })
+        assert.deepEqual(await rect('.b-feedback .marker-text'), flag)
+        await page.evaluate(() => window.scrollTo(0, 0))
         const control = at('.b-comment .buttons')
         assert.equal(await control.locator('[data-text]:visible').count(), 4)
         assert.ok((await control.boundingBox()).width <= 122)

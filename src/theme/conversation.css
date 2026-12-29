@@ -204,9 +204,8 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
     width: 2px;
     background:
       linear-gradient(to bottom, var(--n-thread), transparent 88px),
-      linear-gradient(to top, var(--n-thread), transparent 88px),
-      color-mix(in srgb, var(--m-text) 6%, transparent);
-    --n-thread: color-mix(in srgb, var(--m-text) 9%, transparent);
+      linear-gradient(to top, var(--n-thread), transparent 88px);
+    --n-thread: color-mix(in srgb, var(--m-text) 11%, transparent);
     border-radius: 2px;
     pointer-events: none;
   }
@@ -246,7 +245,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content {
         padding-bottom: 4px;
       }
       & .b-comments {
-        padding-right: 0;
+        padding-right: 4px;
+        /* Soften the cut through a long comment at the scroll boundary. */
+        mask-image: linear-gradient(transparent, black 7px, black calc(100% - 6px), transparent);
       }
     }
   }
@@ -299,9 +300,36 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
       overflow: auto;
       resize: vertical;
       font: 500 14px/1.55 var(--font-main);
+      scroll-padding-block: 12px;
+      overflow-wrap: anywhere;
       &:focus-visible {
-        outline: 2px solid var(--n-stroke);
-        outline-offset: -2px;
+        outline: 1px solid var(--n-stroke);
+        outline-offset: -1px;
+        border-radius: 6px 6px 13px 13px;
+      }
+      & :is(blockquote, .b-quote) {
+        box-sizing: border-box;
+        max-width: 100%;
+        margin: 2px 0 9px;
+        padding: 8px 11px;
+        font: 500 0.94em/1.45 var(--font-main);
+        border: 0;
+        border-left: 2px solid var(--n-stroke);
+        border-radius: 7px;
+        color: var(--m-text);
+        background: color-mix(in srgb, var(--m-text) 6%, var(--n-writing));
+        & > :first-child {
+          margin-top: 0;
+        }
+        & > :last-child {
+          margin-bottom: 0;
+        }
+      }
+      & > :first-child {
+        margin-block-start: 0;
+      }
+      & > :last-child {
+        margin-block-end: 0;
       }
     }
     & textarea:not(.CodeMirror *) {
@@ -324,9 +352,50 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
       padding: 0;
       min-height: 36px;
     }
-    & .hide,
-    & .cancel {
-      color: var(--m-muted);
+    & footer {
+      column-gap: 6px;
+      row-gap: 5px;
+      & :is(.hide, .cancel, .b-button, button[type='submit']) {
+        box-sizing: border-box;
+        min-height: 34px;
+        padding: 6px 10px;
+        line-height: 1.4;
+        margin: 0;
+        border-radius: 10px;
+        font-size: 13px;
+      }
+      & :is(.hide, .cancel) {
+        color: var(--m-muted);
+        border: 0;
+        text-decoration: none;
+        &:is(:hover, :focus-visible) {
+          color: var(--m-accent);
+        }
+      }
+      & aside.markers {
+        margin-inline-start: auto;
+        gap: 4px;
+        flex-wrap: wrap;
+        & :is(.b-offtopic_marker, .b-summary_marker) {
+          margin: 0;
+          width: auto;
+          &::before {
+            box-sizing: border-box;
+            width: auto;
+            min-width: 0;
+            padding: 7px 10px;
+            font: 600 12px/1.5 var(--font-main);
+            border-radius: 9px;
+            border: 0;
+            color: var(--m-accent);
+            background: var(--n-tint);
+          }
+          &.off::before {
+            color: var(--m-muted);
+            background: color-mix(in srgb, var(--m-text) 5%, var(--m-card));
+          }
+        }
+      }
     }
     @media (max-width: 600px) {
       & :is(.editor-controls, .menubar),
@@ -351,13 +420,24 @@ body:is(#profiles_show, .p-dialogs, .p-messages, .p-dialogs-show, .p-messages-in
   }
 }
 
-/* A side search tab should not intercept a tap while composing. */
-@media (max-width: 767px) {
-  body:has(.l-page .editor-container:focus-within)
-    .l-top_menu-v2:not(.is-fullscreen-mode)
-    > .menu-icon.search.mobile {
-    opacity: var(--n-writing-search, 0);
-    pointer-events: var(--n-writing-target, none);
+/* The mobile toolbar and its search action stay below the composer,
+   including when the virtual keyboard reduces the visual viewport. */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  body .l-page :is(.b-shiki_editor, .b-shiki_editor-v2, form.rate-edit) {
+    scroll-margin-bottom: calc(var(--nav-mobile-height) + 12px);
+  }
+  /* Reclaim the row if the keyboard leaves only a short viewport. */
+  @media (max-height: 520px) {
+    body:has(
+      .l-page
+        :is(.b-shiki_editor, .b-shiki_editor-v2, form.rate-edit)
+        :is(textarea, [contenteditable='true']):focus
+    ) {
+      & .l-top_menu-v2:not(.is-fullscreen-mode),
+      & .l-page:not(.menu-expanded) .menu-toggler {
+        display: none !important;
+      }
+    }
   }
 }
 

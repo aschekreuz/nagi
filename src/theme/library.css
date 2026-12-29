@@ -253,7 +253,7 @@ body#user_rates_index.p-user_rates-index .l-page {
         justify-content: center;
         min-width: 0;
         min-height: 70px;
-        padding: 6px 0 6px 4px;
+        padding: 6px 0 6px 8px;
         box-sizing: border-box;
         gap: 5px;
         background: none;
@@ -408,8 +408,8 @@ body#user_rates_index.p-user_rates-index .l-page {
             mask: none;
             border: 0;
             background: var(--label);
-            border-radius: 4px;
-            box-shadow: inset -1.5px 0 var(--m-page);
+            border-radius: 1px;
+            box-shadow: inset -1px 0 var(--m-page);
             pointer-events: none;
           }
         }
@@ -420,6 +420,28 @@ body#user_rates_index.p-user_rates-index .l-page {
       min-width: 0;
       width: 100%;
       margin: 0;
+    }
+  }
+  /* Pagination stays native, including its collapsed/loading states. */
+  & .l-content :is(.b-postloader, .postloader-progress) {
+    box-sizing: border-box;
+    background: var(--m-card);
+    border: 0;
+    border-radius: min(10px, var(--m-radius));
+    color: var(--m-muted);
+    font: 550 12px/1.5 var(--font-main);
+    padding: 10px 12px;
+    margin: 8px 0;
+    & > a {
+      color: var(--m-accent);
+      font: inherit;
+      padding-block: 9px;
+      margin-block: -9px;
+      text-decoration: none;
+      &:is(:hover, :focus-visible) {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
     }
   }
   & .list-groups {
@@ -451,13 +473,26 @@ body#user_rates_index.p-user_rates-index .l-page {
         min-height: 32px;
       }
       & .action {
+        white-space: nowrap;
+        text-decoration: none;
         color: var(--m-muted);
         font: 550 12px/1.5 var(--font-main);
         padding: 5px;
         cursor: pointer;
       }
-      & .action:hover {
+      & .action:is(:hover, :focus-visible) {
         color: var(--m-accent);
+        text-decoration: none;
+      }
+      @media (max-width: 380px) {
+        & .subheadline {
+          font-size: 14px;
+          gap: 5px;
+        }
+        & .action {
+          font-size: 11px;
+          padding-inline: 1px;
+        }
       }
       /* Keep the native expand trigger. Its sibling is a second, empty row. */
       & > .collapsed.tiny {
@@ -725,7 +760,12 @@ body#user_rates_index.p-user_rates-index .l-page {
       & > a[data-id] {
         min-height: 54px;
         font-size: clamp(10px, 2.77vw, 12px);
-        padding: 4px 0;
+        padding: 5px 0 5px clamp(4px, calc(6vw - 15px), 10px);
+        text-indent: 8px;
+        & > span::before {
+          width: 4px;
+          height: 4px;
+        }
       }
     }
     & > .b-collection_search .field input {
@@ -859,6 +899,10 @@ body#user_rates_index.p-user_rates-index .l-page {
   body#user_rates_index.p-user_rates-index .l-page .l-content {
     & > .mylist > a[data-id] {
       font-size: 9.5px;
+      text-indent: 0;
+      & > span::before {
+        content: none;
+      }
     }
     & > .subheadline {
       font-size: 15px;
