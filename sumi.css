@@ -24,6 +24,7 @@ body {
 body#profiles_show.p-profiles-show .l-page {
   & .profile-head > .c-brief {
     &::after {
+      border-radius: 7px;
       color: var(--m-text);
     }
   }
@@ -52,6 +53,20 @@ body#profiles_show.p-profiles-show .l-page {
     background: var(--n-ink-rule) left bottom/100% 1px no-repeat;
     padding-bottom: 8px;
   }
+  &
+    :is(
+      .c-brief,
+      .c-history,
+      .b-stats_bar:is(.anime, .manga),
+      .cc-2a > .c-column,
+      .achievements,
+      .cc-2 > .c-left,
+      .cc-2 > .c-left > :is(.lifetime, .activity),
+      .profile-head > .c-info > .c-lists-info,
+      .profile-content .c-right > .cc-2a
+    ) {
+    border-radius: var(--n-glass-radius, var(--m-radius));
+  }
 }
 body#user_rates_index.p-user_rates-index .l-page {
   & .mini-charts > .block + .block {
@@ -73,6 +88,10 @@ body
 
 /* Carry the brush line through the catalogue, list and editor. */
 body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed {
+  border-radius: var(--n-glass-radius, var(--m-radius));
+  & .name-logo img.logo {
+    border-radius: min(8px, var(--m-radius));
+  }
   & .info:not(.author) {
     border-top-color: transparent;
     background: var(--n-ink-rule) top left/100% 1px no-repeat;
@@ -88,11 +107,95 @@ body#user_rates_index.p-user_rates-index {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  & .l-page .list-groups .summary .stat-value {
+    border-radius: min(4px, var(--m-radius));
+  }
 }
 body {
+  --n-edit-radius: min(7px, var(--m-radius));
   --n-edit-field: color-mix(in srgb, var(--m-text) 5%, var(--m-card));
   --n-edit-action: var(--n-tab);
   --n-edit-ink: var(--m-card);
+}
+
+body {
+  --n-glass: linear-gradient(
+    126deg,
+    color-mix(in srgb, var(--m-text) 10%, transparent),
+    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
+    transparent 24% 78%,
+    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
+    color-mix(in srgb, var(--m-text) 9%, transparent)
+  );
+}
+/* Only the two glancing highlights are painted. No solid rim and no
+   backdrop filter or new scroll container above the content. */
+body#profiles_show.p-profiles-show
+  .l-page
+  :is(
+    .profile-head > .c-history,
+    .profile-head > .c-info > .c-lists-info > .b-stats_bar,
+    .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
+    .profile-content .cc-2 > .c-left,
+    .profile-content .cc-2 > .c-left > :is(.lifetime, .activity)
+  ),
+body#user_rates_index.p-user_rates-index
+  .l-page
+  .menu-slide-inner
+  > .l-menu
+  > :is(.block:not(.avatar), .c-filters) {
+  position: relative;
+  border-radius: var(--n-glass-radius, var(--m-radius));
+  &::before {
+    content: var(--n-edge, '') !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    margin: 0;
+    width: auto;
+    height: auto;
+    background: var(--n-glass);
+    mask:
+      linear-gradient(black, black) content-box,
+      linear-gradient(black, black);
+    mask-composite: exclude;
+  }
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-head > .c-brief {
+    border-radius: var(--n-glass-radius, var(--m-radius));
+    & header.head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 1px;
+      background: var(--n-glass);
+      border-radius: var(--n-glass-radius, var(--m-radius));
+      mask:
+        linear-gradient(black, black) content-box,
+        linear-gradient(black, black);
+      mask-composite: exclude;
+    }
+  }
+  & .profile-content .cc-2 > .c-left {
+    & > :is(.lifetime, .activity) {
+      --n-edge: none;
+    }
+    @media (max-width: 767px) {
+      &:has(> .lifetime):has(> .activity) {
+        --n-edge: none;
+        & > :is(.lifetime, .activity) {
+          --n-edge: '';
+        }
+      }
+    }
+  }
 }
 
 /* Three overlapping fans of fine wave crests fade into the paper.
@@ -109,7 +212,7 @@ body {
     var(--n-wave) 11.4px 12.1px,
     transparent 12.5px
   );
-  --n-waves:
+  --n-foam:
     var(--n-crest) right 14px bottom/56px 13px no-repeat,
     var(--n-crest) right bottom 8px/56px 13px no-repeat,
     var(--n-crest) right 28px bottom 8px/56px 13px no-repeat;
@@ -122,15 +225,14 @@ body#profiles_show.p-profiles-show
   ),
 body#user_rates_index.p-user_rates-index .l-page .mini-charts > .block:last-child,
 body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed {
-  background: var(--n-foam, var(--n-waves)), var(--m-card);
+  background: var(--n-foam), var(--m-card);
 }
 body#user_rates_index.p-user_rates-index .l-page .list-groups .summary.list {
-  padding-inline-end: calc(clamp(54px, 16vw, 84px) + 12px);
   background:
-    var(--n-foam, var(--n-waves)),
+    var(--n-foam),
     linear-gradient(
       108deg,
-      color-mix(in srgb, var(--n-summary, var(--m-accent)) 6%, var(--m-card)),
+      color-mix(in srgb, var(--m-accent) 6%, var(--m-card)),
       var(--m-card) 70%
     );
 }
@@ -144,7 +246,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     color-mix(in srgb, var(--m-accent) 65%, var(--m-text))
   );
   & header.head::before {
-    border-radius: var(--m-radius);
+    border-radius: var(--n-glass-radius, var(--m-radius));
     background: linear-gradient(175deg, var(--m-accent) 30%, var(--m-text) 72%);
     --n-light: linear-gradient(to right, transparent 40%, black 69%);
     @media (max-width: 767px) {
