@@ -138,9 +138,9 @@ try {
     await page.getByRole('button', { name: 'Скрипты', exact: true }).click()
     const addon = page.locator('.addon-library')
     assert.ok(await addon.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
-    assert.equal(
-      await addon.locator('.addon-install').getAttribute('href'),
-      site + 'userscripts/nagi-frost.user.js',
+    assert.deepEqual(
+      await addon.locator('.addon-install').evaluateAll((links) => links.map((a) => a.href)),
+      ['steps', 'frost'].map((name) => site + 'userscripts/nagi-' + name + '.user.js'),
     )
     await page.keyboard.press('Escape')
     await page.getByTitle('Как установить', { exact: true }).click()

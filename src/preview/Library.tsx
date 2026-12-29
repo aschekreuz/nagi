@@ -1,3 +1,4 @@
+import type { EditorAddon } from '../../userscripts/frost/editor'
 import { mountFrost } from '../../userscripts/frost/editor'
 import { Fragment, useLayoutEffect, useState, useRef, useEffect, memo } from 'react'
 import { RailButton } from './Community'
@@ -63,10 +64,15 @@ function TypeFilter({
   change: (values: string[]) => void
 }) {
   const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState('')
   const field = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (!open || !field.current) return
+    if (!open) {
+      setQuery('')
+      return
+    }
+    if (!field.current) return
     const doc = field.current.ownerDocument
     function outside(e: PointerEvent) {
       if (!field.current?.contains(e.target as Node)) setOpen(false)
@@ -115,24 +121,34 @@ function TypeFilter({
           <span className="c-ms-caret" />
         </button>
         <div className="c-ms-dropdown" id="preview-kinds" hidden={!open}>
+          <input
+            className="c-ms-search"
+            type="search"
+            aria-label="Поиск по типам"
+            placeholder="Поиск…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
           <div className="c-ms-options" role="group" aria-label="Типы">
-            {items.map((item) => {
-              const active = selected.includes(item)
-              return (
-                <button
-                  type="button"
-                  key={item}
-                  aria-pressed={active}
-                  className={'c-ms-option' + (active ? ' is-on' : '')}
-                  onClick={() =>
-                    change(active ? selected.filter((v) => v !== item) : [...selected, item])
-                  }
-                >
-                  <span className="c-ms-option-mark" />
-                  {item}
-                </button>
-              )
-            })}
+            {items
+              .filter((item) => item.toLowerCase().includes(query.trim().toLowerCase()))
+              .map((item) => {
+                const active = selected.includes(item)
+                return (
+                  <button
+                    type="button"
+                    key={item}
+                    aria-pressed={active}
+                    className={'c-ms-option' + (active ? ' is-on' : '')}
+                    onClick={() =>
+                      change(active ? selected.filter((v) => v !== item) : [...selected, item])
+                    }
+                  >
+                    <span className="c-ms-option-mark" />
+                    {item}
+                  </button>
+                )
+              })}
           </div>
         </div>
       </div>
@@ -168,7 +184,7 @@ function RateEditor({
   save,
 }: {
   row: LibraryRow
-  frost: boolean
+  frost: EditorAddon
   modal: boolean
   manga: boolean
   labels: string[]
@@ -178,7 +194,7 @@ function RateEditor({
   const form = useRef<HTMLFormElement>(null)
   const popup = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
-    if (frost) return mountFrost(form.current!)
+    if (frost) return mountFrost(form.current!, frost === 'Steps')
   }, [frost])
   useLayoutEffect(() => {
     const dialog = popup.current
@@ -408,7 +424,7 @@ export const List = memo(function List({
   frost,
 }: {
   manga?: boolean
-  frost: boolean
+  frost: EditorAddon
 }) {
   const [editing, setEditing] = useState<number | null>(null)
   const [edits, setEdits] = useState<Record<number, EntryFields | null>>({})
@@ -653,33 +669,6 @@ export const List = memo(function List({
                           ...
                         </div>
                       </header>
-                      {collapsed && (
-                        <div className="summary list lines">
-                          {kinds.map((kind) => {
-                            const n = entries.filter((row) => row.type === kind).length
-                            return (
-                              n > 0 && (
-                                <Fragment key={kind}>
-                                  {kind}:&nbsp;<span className="stat-value">{n}</span>{' '}
-                                </Fragment>
-                              )
-                            )
-                          })}
-                          {columns[progress]}:&nbsp;
-                          <span className="stat-value">
-                            {entries.reduce((n, row) => n + row.current, 0)}
-                          </span>
-                          {manga && (
-                            <>
-                              {' '}
-                              Томов:&nbsp;
-                              <span className="stat-value">
-                                {entries.reduce((n, row) => n + row.volumes, 0)}
-                              </span>
-                            </>
-                          )}
-                        </div>
-                      )}
                       {!collapsed &&
                         (posters ? (
                           <div className="list-posters cc-5">
@@ -794,6 +783,32 @@ export const List = memo(function List({
                             </tbody>
                           </table>
                         ))}
+                      <div className="summary list lines">
+                        {kinds.map((kind) => {
+                          const n = entries.filter((row) => row.type === kind).length
+                          return (
+                            n > 0 && (
+                              <Fragment key={kind}>
+                                {kind === 'Сериал' ? 'Сериалы' : kind === 'Фильм' ? 'Фильмы' : kind}
+                                :&nbsp;<span className="stat-value">{n}</span>{' '}
+                              </Fragment>
+                            )
+                          )
+                        })}
+                        {columns[progress]}:&nbsp;
+                        <span className="stat-value">
+                          {entries.reduce((n, row) => n + row.current, 0)}
+                        </span>
+                        {manga && (
+                          <>
+                            {' '}
+                            Томов:&nbsp;
+                            <span className="stat-value">
+                              {entries.reduce((n, row) => n + row.volumes, 0)}
+                            </span>
+                          </>
+                        )}
+                      </div>
                     </Fragment>
                   )
                 })}

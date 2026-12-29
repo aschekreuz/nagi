@@ -21,7 +21,8 @@ export function frostScale(score: number, current: number, total: number, repeat
   }
 }
 
-export function mountFrost(form: HTMLFormElement) {
+export type EditorAddon = false | 'Steps' | 'Frost'
+export function mountFrost(form: HTMLFormElement, stepsOnly = false) {
   if (form.hasAttribute('data-nagi-frost')) return
   const doc = form.ownerDocument
   const input = (name: string) =>
@@ -32,6 +33,11 @@ export function mountFrost(form: HTMLFormElement) {
   const volumes = input('volumes')
   const repeats = input('rewatches')
   if (!score || !(episodes || chapters || volumes)) return
+  // If both versions are installed, Frost takes priority in either load order.
+  if (form.hasAttribute('data-nagi-steps')) {
+    if (stepsOnly) return
+    form.dispatchEvent(new doc.defaultView!.Event('nagi:upgrade'))
+  }
   const controls = [
     [episodes, 'Эпизоды', 'episodes'],
     [chapters, 'Главы', 'chapters'],
@@ -108,7 +114,7 @@ export function mountFrost(form: HTMLFormElement) {
         ? volumes
         : chapters || volumes)!
   const total = limits.get(unit)
-  const bar = total ? add(form, 'div', 'n-frost') : null
+  const bar = !stepsOnly && total ? add(form, 'div', 'n-frost') : null
   if (bar) {
     bar.setAttribute('role', 'progressbar')
     bar.setAttribute(
@@ -150,11 +156,15 @@ export function mountFrost(form: HTMLFormElement) {
   const onInput = (e: Event) => {
     if (e.target === score || controls.some(([field]) => field === e.target)) update()
   }
-  form.dataset.nagiFrost = ''
+  const flag = stepsOnly ? 'data-nagi-steps' : 'data-nagi-frost'
+  form.setAttribute(flag, '')
+  if (stepsOnly) form.addEventListener('nagi:upgrade', cleanup)
   form.addEventListener('input', onInput)
   form.addEventListener('change', onInput)
   update()
-  return () => {
+  return cleanup
+  function cleanup() {
+    form.removeEventListener('nagi:upgrade', cleanup)
     form.removeEventListener('input', onInput)
     form.removeEventListener('change', onInput)
     for (const [field] of controls) {
@@ -162,7 +172,7 @@ export function mountFrost(form: HTMLFormElement) {
       field?.removeAttribute('data-wide')
     }
     for (const el of created) el.remove()
-    delete form.dataset.nagiFrost
+    form.removeAttribute(flag)
   }
 }
 

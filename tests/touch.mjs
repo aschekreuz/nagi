@@ -120,25 +120,18 @@ try {
       assert.ok(direction === 1 ? Math.abs(pos[0] - pos[1]) < 2 : pos[0] === 0)
     }
   }
-  const actions = f.locator('.b-comment .item-mobile').last()
-  await actions.tap()
-  const inline = f.locator('.b-comment.aside-expanded aside.buttons')
+  const inline = f.locator('.b-comment aside.buttons').last()
+  assert.equal(await f.locator('.b-comment .item-mobile:visible').count(), 0)
   assert.ok(
-    await inline.evaluate((e) => {
-      const bounds = e.getBoundingClientRect()
-      const content = e.parentElement.querySelector('.body').getBoundingClientRect()
-      return (
+    await inline.evaluate(
+      (e) =>
         getComputedStyle(e).position === 'static' &&
-        bounds.bottom <= content.top + 1 &&
-        bounds.width > 240
-      )
-    }),
+        e.getBoundingClientRect().top >=
+          e.parentElement.querySelector('.body').getBoundingClientRect().bottom - 1,
+    ),
   )
-  await inline.locator('.item-cancel').tap()
-  assert.equal(await inline.count(), 0)
-  await actions.tap()
-  await actions.tap()
-  assert.equal(await inline.count(), 0)
+  await inline.locator('.item-reply').tap()
+  assert.match(await f.locator('.b-shiki_editor textarea').inputValue(), /Гость,/)
   await f.locator('.c-brief').evaluate((e) => e.ownerDocument.defaultView.scrollTo(0, 0))
   await page.waitForTimeout(320)
   await page.locator('.arrange').tap()

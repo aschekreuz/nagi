@@ -7,17 +7,20 @@ import {
   PanelsTopLeft,
   ALargeSmall,
   Library,
+  Menu,
   Clapperboard,
   Sparkles,
   ListVideo,
 } from 'lucide-react'
 export const tools = {
   palette: ['Цветовая схема', Palette],
-  layouts: ['Шаблоны профиля', LayoutTemplate],
+  appearance: ['Карточки и анимации', ALargeSmall],
+  decor: ['Узоры Суми', Sparkles],
+  layouts: ['Макет и отступы', LayoutTemplate],
   cover: ['Обложка', Image],
   avatar: ['Аватар', UserRound],
   blocks: ['Блоки профиля', PanelsTopLeft],
-  interface: ['Шрифт и вид', ALargeSmall],
+  interface: ['Меню и поиск', Menu],
   home: ['Главная страница', House],
 } as const
 export type Tool = keyof typeof tools | 'closed'

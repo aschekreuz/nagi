@@ -24,6 +24,11 @@ export default defineConfig({
           fileName: 'userscripts/nagi-frost.user.js',
           source: userscript(),
         })
+        this.emitFile({
+          type: 'asset',
+          fileName: 'userscripts/nagi-steps.user.js',
+          source: userscript(true),
+        })
         this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
       },
     },

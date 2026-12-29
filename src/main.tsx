@@ -1,3 +1,4 @@
+import type { EditorAddon } from '../userscripts/frost/editor'
 import graphic from './nagi.svg?raw'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -95,7 +96,7 @@ function App() {
   const [menu, setMenu] = useState(false)
   const [dialog, setDialog] = useState<'help' | 'scripts' | 'reset' | 'directory' | null>(null)
   const [message, setMessage] = useState('')
-  const [frost, setFrost] = useState(false)
+  const [frost, setFrost] = useState<EditorAddon>(false)
   const [copied, setCopied] = useState(false)
   const [full, setFull] = useState(false)
   const [code, showCode] = useState(false)
@@ -126,7 +127,7 @@ function App() {
     setMobilePreview(false)
     setCode(false)
     if (t === 'home') setPage('home')
-    if (['avatar', 'blocks', 'cover', 'layouts'].includes(t)) setPage('profile')
+    if (['avatar', 'blocks', 'cover', 'layouts', 'decor'].includes(t)) setPage('profile')
   }
   function navigate(id: Page) {
     setPage(id)
@@ -413,14 +414,14 @@ function App() {
           <Scripts
             settings={s}
             enabled={frost}
-            preview={() => {
+            preview={(next) => {
               setDialog(null)
-              setFrost(!frost)
-              if (!frost) {
+              setFrost(next)
+              if (next) {
                 setMoving(false)
                 compareTo(false)
                 navigate(page === 'mangaList' ? 'mangaList' : 'list')
-                notify('Frost включён в макете. Нажмите на строку тайтла.')
+                notify(next + ' включён в макете. Нажмите на строку тайтла.')
               }
             }}
           />

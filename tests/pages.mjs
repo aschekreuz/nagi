@@ -85,7 +85,7 @@ try {
   await activityMode.selectOption('Двойной контур')
   assert.equal(await mirror(), '""')
   await activityMode.selectOption('Орбитальная траектория')
-  await click('Шаблоны профиля')
+  await click('Макет и отступы')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')
   const sample = page.getByLabel('Пример профиля')

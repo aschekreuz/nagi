@@ -767,6 +767,9 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
       min-width: 1.25ch;
       &::-webkit-inner-spin-button,
       &::-webkit-outer-spin-button {
+        display: none;
+        width: 0;
+        background: none;
         appearance: none;
         margin: 0;
       }
@@ -886,8 +889,15 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   & > .n-frost,
   &:not(:has(> .n-frost)) > .user_rate_text {
     --segments: min(var(--parts), max(1, round(down, tan(atan2(100cqw, 12px)), 1)));
-    --gap: clamp(2px, 0.6cqw, 4px);
-    --radius: min(4px, 0.15 * 100cqw / var(--segments));
+    /* Intersect two full-width rounded rectangles shifted ±2px (±1px
+       on narrow forms). No viewBox scaling: gutters and corner radii
+       stay in pixels and the entire tile is rasterized together. */
+    --gap: 4px;
+    --segment-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iLTIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSI0Ii8+PC9jbGlwUGF0aD48cmVjdCB4PSIyIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iNCIgY2xpcC1wYXRoPSJ1cmwoI2MpIi8+PC9zdmc+');
+    @container (max-width: 510px) {
+      --gap: 2px;
+      --segment-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iLTEiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJ4PSIzIi8+PC9jbGlwUGF0aD48cmVjdCB4PSIxIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iMyIgY2xpcC1wYXRoPSJ1cmwoI2MpIi8+PC9zdmc+');
+    }
     &::before {
       content: '';
       position: absolute;
@@ -900,34 +910,8 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         linear-gradient(to right, var(--start), var(--end)) left/ calc(var(--complete) * 100%) 100%
           no-repeat,
         color-mix(in srgb, var(--m-text) 11%, var(--m-card));
-      --r: var(--radius);
-      --x: calc(var(--gap) / 2 + var(--r));
-      --corner: black calc(var(--r) - 0.5px), transparent var(--r);
-      mask-image:
-        linear-gradient(
-          to right,
-          transparent var(--x),
-          black var(--x) calc(100% - var(--x)),
-          transparent 0
-        ),
-        linear-gradient(
-          to right,
-          transparent calc(var(--gap) / 2),
-          black 0 calc(100% - var(--gap) / 2),
-          transparent 0
-        ),
-        radial-gradient(circle at var(--x) var(--r), var(--corner)),
-        radial-gradient(circle at var(--x) calc(100% - var(--r)), var(--corner)),
-        radial-gradient(circle at calc(100% - var(--x)) var(--r), var(--corner)),
-        radial-gradient(circle at calc(100% - var(--x)) calc(100% - var(--r)), var(--corner));
-      --cell: calc(100% / var(--segments)) 100%;
-      mask-size:
-        var(--cell),
-        calc(100% / var(--segments)) calc(100% - 2 * var(--r)),
-        var(--cell),
-        var(--cell),
-        var(--cell),
-        var(--cell);
+      mask-image: var(--segment-mask);
+      mask-size: calc(100% / var(--segments)) 100%;
       mask-position: center left;
       mask-repeat: repeat-x;
     }

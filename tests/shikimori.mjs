@@ -86,6 +86,22 @@ async function check(engine, executablePath) {
         { id, cls, html, css },
       )
     }
+    const heading = 'Всего 95 дней: 72 дня аниме и 23 дня манги'
+    await render(
+      'profiles_show',
+      'p-profiles-show',
+      '<div class="profile-content"><div class="cc-2"><div class="c-left"><div class="lifetime"><div class="title"><div class="value" title="' +
+        heading +
+        '">3 месяца и 5 дней</div></div></div></div></div></div>',
+    )
+    const lifetime = page.locator('.lifetime .value')
+    const explanation = () => lifetime.evaluate((e) => getComputedStyle(e, '::after').content)
+    assert.ok((await explanation()).includes(heading))
+    await lifetime.evaluate((e) => {
+      e.setAttribute('original-title', e.title)
+      e.removeAttribute('title')
+    })
+    assert.ok((await explanation()).includes(heading))
     await render('profiles_show', 'p-profiles-show', profile)
     for (const width of [530, 270]) {
       const graph = page.locator('.graph')
@@ -297,6 +313,25 @@ async function check(engine, executablePath) {
           )
       }
     }
+    await page.setViewportSize({ width: 375, height: 800 })
+    await render(
+      'user_rates_index',
+      'p-user_rates-index',
+      '<div class="l-menu"><div class="c-ms-dropdown"><input class="c-ms-search"></div></div><div class="list-groups"><header class="status-0"></header><table class="list-lines"></table><div class="nothing-found"></div><div class="summary list lines">Сериалы:&nbsp;<span class="stat-value">118</span> Эпизоды:&nbsp;<span class="stat-value">47</span></div></div>',
+    )
+    assert.ok(
+      await page
+        .locator('.c-ms-search')
+        .evaluate((e) => parseFloat(getComputedStyle(e).fontSize) >= 16),
+    )
+    assert.ok(
+      await page
+        .locator('.summary')
+        .evaluate(
+          (e) =>
+            parseFloat(getComputedStyle(e).paddingTop) > 0 && e.scrollWidth <= e.clientWidth + 1,
+        ),
+    )
     console.log(
       engine.name(),
       browser.version(),

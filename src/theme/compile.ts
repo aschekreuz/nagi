@@ -1,3 +1,4 @@
+import { ornamentImage } from './ornaments.ts'
 import { sceneKey } from './landscapes.ts'
 import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
@@ -101,7 +102,13 @@ body{
       'body .l-top_menu-v2',
       '--n-legend-bg:transparent;--n-legend-ink:var(--m-muted);--n-legend-line:var(--m-line);',
     )
-  if (s.base === 'Суми' && s.radius === defaults.radius) rule('body', '--n-glass-radius:11px;')
+  if (sumiEnabled(s, 'sumiDecor'))
+    rule(
+      'body',
+      '--n-foam:' +
+        ornamentImage(s.ornament, s.accent) +
+        ' right 6px bottom/clamp(54px,16vw,84px) auto no-repeat;',
+    )
   if (!cover && s.horizon && sceneKey(s) !== 'torii')
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',
@@ -169,7 +176,11 @@ body{
     )
   }
   const info = profile + '.l-page .profile-head > .c-info'
-  if (!s.stats) hide(info)
+  if (!s.stats) {
+    hide(info + ' > .c-lists-info')
+    hide(info + ':not(:has(.c-additionals a))')
+    rule(info + ':has(.c-additionals a)', 'grid-column:1/-1;order:-2;')
+  }
   if (!s.history) hide(profile + '.profile-head > .c-history')
   if (!s.friends && !s.clubs) hide(profile + '.profile-content .c-right > .cc-2a')
   else if (!s.friends || !s.clubs)

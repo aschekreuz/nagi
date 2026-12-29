@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ProfileFeed } from './Conversation'
 import { useSample } from './Sample'
 import { mix } from '../theme/color'
@@ -232,7 +233,52 @@ function Social() {
   )
 }
 
-export function Profile({ accent }: { accent: string }) {
+function ProfileActions() {
+  const [friend, setFriend] = useState(false)
+  const [ignored, setIgnored] = useState(false)
+  return (
+    <div className="c-mobile-actions">
+      <a href="#dialogs" data-jump="mail">
+        Написать
+      </a>
+      <span
+        role="button"
+        tabIndex={0}
+        className="friend-action"
+        data-method={friend ? 'delete' : 'post'}
+        onClick={() => setFriend(!friend)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setFriend(!friend)
+          }
+        }}
+      >
+        {friend ? 'Удалить из друзей' : 'Добавить в друзья'}
+      </span>
+      <span
+        role="button"
+        tabIndex={0}
+        className="ignore-action"
+        data-method={ignored ? 'delete' : 'post'}
+        onClick={() => setIgnored(!ignored)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setIgnored(!ignored)
+          }
+        }}
+      >
+        {ignored ? 'Убрать из игнора' : 'Добавить в игнор'}
+      </span>
+      <a className="history-action" data-jump="history">
+        История
+      </a>
+      <a data-jump="moderation">История банов</a>
+    </div>
+  )
+}
+export function Profile({ accent, signed }: { accent: string; signed: boolean }) {
   const sample = useSample()
   const name = 'Пользователь'
   return (
@@ -250,11 +296,30 @@ export function Profile({ accent }: { accent: string }) {
             </div>
           </header>
         </div>
+        {signed && <ProfileActions />}
         <div className="c-info" data-edit="blocks" data-field="stats">
           <div className="c-lists-info">
             <Stats anime />
             <Stats />
           </div>
+          {sample !== 2 && (
+            <div className="c-additionals">
+              <b>Активность</b>
+              <div data-type="comments">
+                <a
+                  href="#comments-head"
+                  onClick={(e) =>
+                    e.currentTarget.ownerDocument.getElementById('comments-head')?.scrollIntoView()
+                  }
+                >
+                  9 комментариев
+                </a>
+              </div>
+              <div data-type="collections">
+                <a data-jump="collections">2 коллекции</a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
       <div className="profile-content">

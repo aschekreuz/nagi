@@ -1,0 +1,181 @@
+body {
+  --n-glass: linear-gradient(
+    126deg,
+    color-mix(in srgb, var(--m-text) 10%, transparent),
+    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
+    transparent 24% 78%,
+    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
+    color-mix(in srgb, var(--m-text) 9%, transparent)
+  );
+}
+/* Only the two glancing highlights are painted. No solid rim and no
+   backdrop filter or new scroll container above the content. */
+body#profiles_show.p-profiles-show
+  .l-page
+  :is(
+    .profile-head > .c-history,
+    .profile-content > .about,
+    .profile-content > .achievements,
+    .profile-content .c-right > .block:has(.cc-favourites),
+    .profile-head > .c-info > .c-lists-info > .b-stats_bar,
+    .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
+    .profile-content .cc-2 > .c-left,
+    .profile-content .cc-2 > .c-left > :is(.lifetime, .activity)
+  ),
+body#user_rates_index.p-user_rates-index .l-page .list-groups .summary,
+body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed,
+body#user_rates_index.p-user_rates-index
+  .l-page
+  .menu-slide-inner
+  > .l-menu
+  > :is(.block:not(.avatar), .c-filters) {
+  position: relative;
+  border-radius: var(--m-radius);
+  &::before {
+    content: var(--n-edge, '') !important;
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    margin: 0;
+    width: auto;
+    height: auto;
+    background: var(--n-glass);
+    mask:
+      linear-gradient(black, black) content-box,
+      linear-gradient(black, black);
+    mask-composite: exclude;
+  }
+}
+body#profiles_show.p-profiles-show .l-page {
+  & .profile-head > .c-brief {
+    border-radius: var(--m-radius);
+    & header.head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 1px;
+      background: var(--n-glass);
+      border-radius: var(--m-radius);
+      mask:
+        linear-gradient(black, black) content-box,
+        linear-gradient(black, black);
+      mask-composite: exclude;
+    }
+  }
+  & .profile-content .cc-2 > .c-left {
+    & > :is(.lifetime, .activity) {
+      --n-edge: none;
+    }
+    @media (max-width: 767px) {
+      &:has(> .lifetime):has(> .activity) {
+        --n-edge: none;
+        & > :is(.lifetime, .activity) {
+          --n-edge: '';
+        }
+      }
+    }
+  }
+}
+
+/* Inset light on controls, table rows and components whose pseudo-elements
+   already contain icons or status markers. Preserve focus rings and elevation. */
+body {
+  --n-reflection:
+    inset 1px 1px 1px -0.6px color-mix(in srgb, var(--m-text) 10%, transparent),
+    inset -1px -1px 1px -0.6px color-mix(in srgb, var(--m-accent) 9%, transparent);
+}
+body
+  .l-page
+  :is(
+    .profile-content > .block:has(.b-comments, #comments-head, [data-dynamic='topic']),
+    .b-club.detailed,
+    .b-user.detailed,
+    .b-collection_item,
+    .b-collection-topic,
+    .b-review-topic,
+    .b-topic > .inner,
+    .b-dialog,
+    .b-message > .inner > .body,
+    .b-comment > .inner > .body > .b-quote,
+    .b-shiki_editor,
+    .b-shiki_editor-v2,
+    .block2,
+    .b-options-floated,
+    .b-anime_status_tag,
+    .b-entry-info,
+    .b-achievement,
+    .b-collection_search .field,
+    .mini-charts,
+    .b-catalog_entry .image-cutter,
+    .b-catalog_entry .image-decor > img,
+    .cc-friends .b-user > a,
+    .b-clubs .b-club > a,
+    .c-history .entry img,
+    .compatibility a,
+    .cc-favourites .cover,
+    .b-poster,
+    .list-posters .user_rate,
+    .b-button,
+    .b-link_button,
+    .b-input input:not([type='hidden'], [type='checkbox'], [type='radio']),
+    .b-input select,
+    .b-input textarea,
+    .b-input .c-ms-value,
+    .c-ms-control,
+    .b-form button:not(.n-step),
+    .b-tabs a,
+    .b-tabs .tab,
+    .b-subposter-action,
+    .b-user_rate,
+    .b-user_rate-extended .text,
+    .b-blockquote,
+    .b-spoiler > label,
+    .b-status-line,
+    .b-db_entry,
+    .b-news_wall-topic,
+    .b-forum-topic,
+    .b-tag
+  ):not(:focus-visible),
+body
+  :is(
+    .l-top_menu-v2 .menu-dropdown > :is(span, summary),
+    .l-top_menu-v2 .global-search,
+    .l-top_menu-v2 .logo-container,
+    .l-top_menu-v2 .menu-icon,
+    .b-modal > .inner,
+    .b-user_rate-extended .b-catalog_entry-tooltip,
+    form.rate-edit,
+    form.rate-edit :is(.user_rate_status, .b-button, .cancel, .delete),
+    form.rate-edit .user_rate_text textarea
+  ):not(:focus-visible) {
+  box-shadow: var(--n-reflection);
+}
+body .l-page .list-groups table.b-table.list-lines tr.user_rate > td {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--m-text) 4%, transparent);
+  &:first-child {
+    box-shadow: inset 1px 1px color-mix(in srgb, var(--m-text) 6%, transparent);
+  }
+  &:last-child {
+    box-shadow: inset -1px -1px color-mix(in srgb, var(--m-accent) 6%, transparent);
+  }
+}
+body :is(.l-top_menu-v2 .submenu, .c-ms-dropdown, .b-menu-line .select-options, .b-modal > .inner) {
+  box-shadow:
+    var(--n-reflection),
+    0 10px 28px #0003;
+}
+
+body form.rate-edit .b-input .n-step::before {
+  box-shadow: var(--n-reflection);
+}
+@media (max-width: 600px) {
+  body .l-page .b-comment > .inner > .body:not(:empty) {
+    box-shadow: var(--n-reflection);
+  }
+}

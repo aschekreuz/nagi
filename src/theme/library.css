@@ -469,40 +469,9 @@ body#user_rates_index.p-user_rates-index .l-page {
         content: none !important;
       }
     }
+    /* Labels are text nodes. NBSP keeps each label with its value. */
     & .summary {
-      font-family: var(--font-main);
       color: var(--m-muted);
-      font-size: 12px;
-      line-height: 1.75;
-    }
-    & .summary .stat-value {
-      color: var(--m-text);
-    }
-    /* The site emits the labels as text nodes. Keep the nonbreaking
-       spaces with their values and let complete groups wrap naturally. */
-    & header:has(.action[aria-expanded='false']) + .summary,
-    &
-      header:has(> .collapsed[style*='display: block'], > .collapse.triggered)
-      + :is(.list-lines, .list-posters)
-      + .nothing-found
-      + .summary,
-    &
-      :is(.list-lines, .list-posters):is(
-        [hidden],
-        .hidden,
-        [style*='display: none'],
-        [style*='display:none']
-      )
-      + .summary,
-    &
-      :is(.list-lines, .list-posters):is(
-        [hidden],
-        .hidden,
-        [style*='display: none'],
-        [style*='display:none']
-      )
-      + .nothing-found
-      + .summary {
       --n-summary: var(--m-accent);
       &:is(
         header.status-0 + .summary,
@@ -531,25 +500,27 @@ body#user_rates_index.p-user_rates-index .l-page {
       box-sizing: border-box;
       display: block;
       margin: 4px 0 16px;
-      padding: 7px 14px;
+      padding: 7px 18px;
       border: 0;
+      border-inline-start: 2px solid color-mix(in srgb, var(--n-summary) 48%, transparent);
       border-radius: min(var(--m-radius), 10px);
       background: linear-gradient(
         105deg,
         color-mix(in srgb, var(--n-summary) 5%, var(--m-card)),
         var(--m-card) 75%
       );
-      font: 550 12px/2.55 var(--font-main);
+      font: 550 12px/2.45 var(--font-main);
+      text-wrap: balance;
       text-align: start;
       white-space: normal;
       & .stat-value {
-        display: inline-block;
-        min-width: 2ch;
-        text-align: center;
-        font: 750 13px/1.65 var(--font-main);
+        /* An atomic inline-block allows a break after NBSP on WebKit/Blink. */
+        display: inline;
+        white-space: nowrap;
+        font: 750 13px/1.4 var(--font-main);
         font-variant-numeric: tabular-nums;
         margin: 0 14px 0 2px;
-        padding: 0 7px;
+        padding: 2px 7px;
         border-radius: 6px;
         background: color-mix(in srgb, var(--n-summary) 10%, transparent);
         color: color-mix(in srgb, var(--n-summary) 80%, var(--m-text));

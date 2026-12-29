@@ -1,0 +1,185 @@
+/* Use the native text actions at every width. The site swaps pairs of
+   friend/ignore controls by changing their inline display property. */
+body#profiles_show.p-profiles-show .l-page .profile-head {
+  & .avatar .profile-actions {
+    display: none !important;
+  }
+  & > .c-mobile-actions:has(> :is(a, span)) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 0;
+    grid-column: 1/-1 !important;
+    grid-row: auto !important;
+    order: -1;
+    color: var(--m-muted);
+    & > :is(a, span):not(.hidden, [hidden], [style*='display: none'], [style*='display:none']) {
+      --icon: var(--pg-i-shield);
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 13px;
+      box-sizing: border-box;
+      border-radius: min(12px, var(--m-radius));
+      background: var(--m-card);
+      color: var(--m-muted);
+      box-shadow: var(--n-reflection);
+      text-align: center;
+      font: 630 12px/1.32 var(--font-main);
+      cursor: pointer;
+      text-decoration: none;
+      &::before {
+        content: '';
+        flex: none;
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: var(--icon) center/contain no-repeat;
+      }
+      &::after {
+        content: none;
+      }
+      &:first-child {
+        --icon: var(--pg-i-mail);
+        background: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
+        color: var(--m-accent);
+      }
+      &.friend-action {
+        --icon: var(--pg-i-add-user);
+        color: var(--m-text);
+      }
+      &.friend-action[data-method='delete'] {
+        --icon: var(--pg-i-remove-user);
+      }
+      &.ignore-action {
+        --icon: var(--pg-i-eye-off);
+      }
+      &.ignore-action[data-method='delete'] {
+        --icon: var(--pg-i-eye);
+      }
+      &.history-action {
+        --icon: var(--pg-i-history);
+      }
+      &[href*='/edit'] {
+        --icon: var(--pg-i-settings);
+      }
+      &:is(:hover, :focus-visible) {
+        background: var(--m-raised);
+        color: var(--m-accent);
+      }
+      &:active {
+        background: var(--n-tint);
+      }
+      @media (max-width: 767px) {
+        flex: 1 1 40%;
+        padding-inline: 6px;
+        min-height: 42px;
+      }
+    }
+    @media (max-width: 767px) {
+      &:has(> .friend-action):has(> .history-action) > a:first-child {
+        flex-basis: 100%;
+      }
+    }
+  }
+  & .c-info > .c-additionals:has(a) {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 7px;
+    grid-column: 1/-1;
+    margin: 9px 0 0;
+    padding: 0;
+    font: 560 12px/1.45 var(--font-main);
+    & > b {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--m-muted);
+      &::before {
+        content: '';
+        width: 15px;
+        height: 15px;
+        background: var(--m-accent);
+        mask: var(--pg-i-chart) center/contain no-repeat;
+      }
+    }
+    & > div::after {
+      content: none;
+    }
+    & a {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: min(10px, var(--m-radius));
+      box-shadow: var(--n-reflection);
+      background: var(--m-card);
+      color: var(--m-text);
+      font: inherit;
+      &:is(:hover, :focus-visible) {
+        color: var(--m-accent);
+        background: var(--m-raised);
+      }
+    }
+  }
+}
+/* Reuse the site's feedback modal trigger in normal flow below the footer. */
+body#profiles_show.p-profiles-show .b-feedback {
+  display: flex !important;
+  position: static;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  padding: 8px 0 28px;
+  @media (max-width: 767px) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  & > .hover-activator {
+    display: none;
+  }
+  & > .marker-positioner {
+    display: block !important;
+    position: static;
+    inset: auto;
+    height: auto;
+    width: auto;
+    margin: 0;
+    & > .marker-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      min-width: 0;
+      height: auto;
+      width: auto;
+      margin: 0;
+      padding: 0 12px;
+      transform: none;
+      background: transparent;
+      border: 0;
+      border-radius: min(var(--m-radius), 10px);
+      color: var(--m-muted);
+      text-shadow: none;
+      box-shadow: var(--n-reflection);
+      font: 560 12px/1.4 var(--font-main);
+      &::before {
+        content: '';
+        width: 15px;
+        height: 15px;
+        background: currentColor;
+        mask: var(--pg-i-flag) center/contain no-repeat;
+      }
+      &::after {
+        content: attr(data-text);
+        color: inherit;
+      }
+    }
+    &:is(:hover, :focus-visible) > .marker-text {
+      color: var(--m-accent);
+      background: var(--m-card);
+    }
+  }
+}

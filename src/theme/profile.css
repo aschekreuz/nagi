@@ -81,6 +81,8 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       white-space: normal;
       font-size: clamp(20px, 4.9vw, 25px);
       font-variant-numeric: tabular-nums;
+      /* The desktop tooltip moves title into original-title. */
+      &[original-title]:not([original-title=''])::after,
       &[title]:not([title=''])::after {
         display: block;
         content: attr(title);
@@ -88,6 +90,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         font: 510 12px/1.45 var(--font-main);
         letter-spacing: 0;
         margin-top: 4px;
+      }
+      &[original-title]:not([original-title=''])::after {
+        content: attr(original-title);
       }
     }
     &::before {
@@ -683,7 +688,9 @@ body#profiles_show.p-profiles-show .l-page {
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  & .profile-head > .c-info:not(:has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here)),
+  &
+    .profile-head
+    > .c-info:not(:has(> .c-lists-info > :is(.anime, .manga), .b-nothing_here, .c-additionals a)),
   & .profile-head > .c-history:not(:has(.entry, .b-nothing_here)) {
     display: none !important;
   }

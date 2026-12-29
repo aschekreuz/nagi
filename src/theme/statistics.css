@@ -1247,3 +1247,18 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
     }
   }
 }
+
+/* Prevent iOS focus zoom without restricting the user's viewport scale. */
+@media (max-width: 1023px), (pointer: coarse) {
+  body
+    .l-page
+    :is(
+      .c-ms-dropdown .c-ms-search,
+      .b-collection_search input,
+      .l-menu input[type='search'],
+      .select2-search__field
+    ),
+  body .l-top_menu-v2 .global-search input {
+    font-size: 16px !important;
+  }
+}

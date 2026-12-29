@@ -2,14 +2,18 @@ import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { release } from '../../src/theme/release.ts'
 
-export function userscript() {
+export function userscript(stepsOnly = false) {
+  const name = stepsOnly ? 'Steps' : 'Frost'
+  const description = stepsOnly
+    ? 'Кнопки «−» и «+» со шкалой оценки Nagi'
+    : 'Живая шкала прогресса и кнопки счётчиков в редакторе Nagi'
   const code = readFileSync('userscripts/frost/editor.ts', 'utf8')
   return `// ==UserScript==
-// @name         Nagi Frost
-// @description  Живая шкала прогресса и кнопки счётчиков в редакторе Nagi
+// @name         Nagi ${name}
+// @description  ${description}
 // @namespace    https://aschekreuz.github.io/nagi/
-// @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
-// @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
+// @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-${name.toLowerCase()}.user.js
+// @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-${name.toLowerCase()}.user.js
 // @version      ${release}
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
@@ -20,9 +24,9 @@ export function userscript() {
 (() => {
 'use strict'
 ${stripTypeScriptTypes(code.replaceAll('export function ', 'function '))}
-const selector = 'form.rate-edit:not([data-nagi-frost])'
+const selector = 'form.rate-edit:not([data-nagi-frost])${stepsOnly ? ':not([data-nagi-steps])' : ''}'
 function attach(form) {
-  if (getComputedStyle(form).getPropertyValue('--n-frost').trim() === '1') mountFrost(form)
+  if (getComputedStyle(form).getPropertyValue('--n-frost').trim() === '1') mountFrost(form,${stepsOnly})
 }
 function scan(node) {
   if (node.nodeType !== 1) return
@@ -33,7 +37,7 @@ scan(document.body)
 new MutationObserver(records => {
   for (const record of records) {
     record.addedNodes.forEach(scan)
-    if (record.target === document.body) record.removedNodes.forEach(fadePoster)
+    ${stepsOnly ? '' : 'if (record.target === document.body) record.removedNodes.forEach(fadePoster)'}
   }
 }).observe(document.documentElement, { childList:true, subtree:true })
 })()

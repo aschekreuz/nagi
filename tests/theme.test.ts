@@ -571,3 +571,21 @@ test('Sumi decoration and cover treatment are independent from the colour base',
   const { sumiCover, sumiDecor, ...legacy } = sumi
   assert.deepEqual(parseSettings(JSON.stringify(legacy)), sumi)
 })
+
+test('Glass is shared by all bases and every optional print is exported independently', () => {
+  const theme = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    () => '',
+  )['theme.css']
+  assert.ok(theme.includes('--n-glass:') && theme.includes('mask-composite: exclude'))
+  const settings = { ...defaults, base: 'Суми' as const }
+  const { ornament, ...legacy } = settings
+  assert.deepEqual(parseSettings(JSON.stringify(legacy)), settings)
+  const prints = options.ornament.map((ornament) => plan({ ...settings, ornament }).custom)
+  assert.equal(new Set(prints).size, options.ornament.length)
+  for (const css of prints) {
+    assert.match(css, /--n-foam:url\("data:image\/svg\+xml;base64,/)
+    assert.ok(!css.includes('--n-glass-radius'))
+  }
+  assert.ok(!plan({ ...settings, sumiDecor: 'Выключить' }).custom.includes('--n-foam:'))
+})

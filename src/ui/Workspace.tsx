@@ -1,3 +1,4 @@
+import type { EditorAddon } from '../../userscripts/frost/editor'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   Move,
@@ -80,7 +81,7 @@ function CodeView({
 }
 
 type Props = {
-  frost: boolean
+  frost: EditorAddon
   scripts: () => void
   device: number
   setDevice: (value: number) => void
@@ -282,11 +283,11 @@ export function Workspace({
               {library && frost && (
                 <button
                   className="script-enabled"
-                  aria-pressed={frost}
-                  title="Предпросмотр надстройки Frost"
+                  aria-pressed={true}
+                  title={'Предпросмотр надстройки ' + frost}
                   onClick={scripts}
                 >
-                  Frost
+                  {frost}
                 </button>
               )}
               {!library && !canMove && !full && !compare && (

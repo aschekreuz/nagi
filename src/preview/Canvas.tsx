@@ -1,3 +1,4 @@
+import type { EditorAddon } from '../../userscripts/frost/editor'
 import { actionFor, installInspector } from './inspect'
 import site from './site.json'
 import { Arrange } from './Arrange'
@@ -35,7 +36,7 @@ ${policy.outerHTML}
 </head><body></body></html>`
 export type Inspect = (tool: Tool, field?: string) => void
 type Props = {
-  frost: boolean
+  frost: EditorAddon
   s: Settings
   page: Page
   inspect: Inspect
@@ -362,7 +363,7 @@ export function Canvas({
               <Menu name="Профиль" signed={signed} setSigned={setSigned} />
               <section className="l-page">
                 {page === 'profile' ? (
-                  <Profile accent={s.accent} />
+                  <Profile accent={s.accent} signed={signed} />
                 ) : page === 'list' || page === 'mangaList' ? (
                   <List manga={page === 'mangaList'} frost={frost} />
                 ) : page === 'title' || page === 'mangaTitle' || page === 'novelTitle' ? (
@@ -379,6 +380,20 @@ export function Canvas({
                   <Extra key={page} page={page} signed={signed} />
                 )}
               </section>
+              {page === 'profile' && (
+                <div className="b-feedback">
+                  <a
+                    className="marker-positioner"
+                    href="https://shikimori.io/feedback"
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label="Сообщить об ошибке"
+                  >
+                    <div className="marker-text" data-text="Сообщить об ошибке" />
+                  </a>
+                </div>
+              )}
             </div>
           ),
           doc.body,

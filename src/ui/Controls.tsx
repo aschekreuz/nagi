@@ -1,3 +1,4 @@
+import { ornamentImage } from '../theme/ornaments'
 import { Layouts } from './Layouts'
 import { Cover } from './Cover'
 import { Palette } from './Palette'
@@ -7,6 +8,7 @@ import { CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
 import {
   avatarShapes,
   schemeOf,
+  sumiEnabled,
   customColors,
   defaults,
   colors,
@@ -160,6 +162,9 @@ export function Controls({
           const [title, Icon] = tools[id]
           return (
             <section key={id} data-tool={id}>
+              {id === 'palette' && <h2 className="tool-group">Оформление</h2>}
+              {id === 'layouts' && <h2 className="tool-group">Профиль</h2>}
+              {id === 'interface' && <h2 className="tool-group">Страницы сайта</h2>}
               <button
                 className="section"
                 aria-expanded={tool === id}
@@ -178,13 +183,16 @@ export function Controls({
               {tool === id && (
                 <div className="body">
                   {id === 'layouts' && (
-                    <Layouts
-                      s={s}
-                      change={change}
-                      mobile={device === 2}
-                      select={setDevice}
-                      arrange={arrange}
-                    />
+                    <>
+                      {slider('gap', 'Между блоками')}
+                      <Layouts
+                        s={s}
+                        change={change}
+                        mobile={device === 2}
+                        select={setDevice}
+                        arrange={arrange}
+                      />
+                    </>
                   )}
                   {id === 'palette' && (
                     <>
@@ -266,6 +274,7 @@ export function Controls({
                       {(s.cover || s.coverData) && (
                         <>
                           {slider('position', 'Кадр по вертикали', '%')}
+                          {switches('gradientEnabled')}
                           {s.gradientEnabled && slider('coverGradient', 'Градиент', '%')}
                           {choice('coverTone', 'Свет и тень')}
                           {slider('coverDim', s.coverTone, '%')}
@@ -273,13 +282,10 @@ export function Controls({
                         </>
                       )}
                       <details className="seed-box">
-                        <summary>Дополнительно</summary>
+                        <summary>Обложка на телефоне</summary>
                         {slider('mobileHeight', 'Высота на телефоне')}
                         {(s.cover || s.coverData) && (
-                          <>
-                            {slider('mobileY', 'Кадр на телефоне', '%')}
-                            {switches('gradientEnabled')}
-                          </>
+                          <>{slider('mobileY', 'Кадр на телефоне', '%')}</>
                         )}
                       </details>
                     </>
@@ -314,9 +320,9 @@ export function Controls({
                       {s.stats && (
                         <p>На телефоне смахните список аниме влево, чтобы увидеть мангу.</p>
                       )}
-                      {slider('gap', 'Между блоками')}
-                      {s.history && choice('historyMode', 'История')}
-                      {switches('history', 'activity')}
+                      {switches('history')}
+                      {s.history && choice('historyMode', 'Вид истории')}
+                      {switches('activity')}
                       {s.activity && choice('activityMode', 'График активности')}
                       {s.activity && (
                         <p>
@@ -324,9 +330,10 @@ export function Controls({
                           активности.
                         </p>
                       )}
-                      <h3 className="legend-title">Общение и коллекции</h3>
-                      {switches('friends', 'clubs', 'favorites', 'achievements')}
+                      <h3 className="legend-title">Друзья и клубы</h3>
+                      {switches('friends')}
                       {s.friends && choice('socialMode', 'Вид друзей')}
+                      {switches('clubs')}
                       {s.clubs && choice('clubMode', 'Вид клубов')}
                       {(s.friends || s.clubs) && (
                         <p>
@@ -337,15 +344,19 @@ export function Controls({
                             ' На телефоне смахните друзей влево, чтобы увидеть клубы.'}
                         </p>
                       )}
+                      <h3 className="legend-title">Коллекции</h3>
+                      {switches('favorites', 'achievements')}
                       {(s.favorites || s.achievements) &&
                         choice('extrasMode', 'Избранное и награды')}
-                      {switches('about', 'comments')}
+                      <h3 className="legend-title">Описание и лента</h3>
+                      {switches('about')}
                       {s.about && (
                         <p>
                           «Обо мне» показывает описание из профиля Shikimori. Оно перемещается
                           вместе с лентой и остаётся видимым, если отключить комментарии.
                         </p>
                       )}
+                      {switches('comments')}
                       {s.comments && slider('feedHeight', 'Высота ленты до')}
                       <p>
                         Прокручиваются только комментарии. Заголовок и поле ввода остаются на месте.
@@ -371,29 +382,62 @@ export function Controls({
                       </button>
                     </>
                   )}
-                  {id === 'interface' && (
+                  {id === 'appearance' && (
                     <>
+                      {slider('radius', 'Скругление карточек')}
+                      <p>Стеклянная кромка повторяет форму карточек во всех цветовых основах.</p>
+                      {switches('motion')}
+                      <p>Плавные переходы учитывают системное ограничение движения.</p>
                       <div className="row">
                         Шрифт <b>Manrope</b>
                       </div>
-                      {slider('radius', 'Скругление карточек')}
-                      {choice('sumiDecor', 'Декор Суми')}
+                    </>
+                  )}
+                  {id === 'decor' && (
+                    <>
+                      {choice('sumiDecor', 'Узор на карточках')}
                       <p>
-                        Тонкие блики на карточках и узор волн. Можно включить на любой основе
-                        независимо от обработки обложки.
+                        «По основе» добавляет узор только в Суми. Выберите «Включить», чтобы
+                        использовать его в любой палитре.
                       </p>
+                      {sumiEnabled(s, 'sumiDecor') && (
+                        <div
+                          className="pattern-list"
+                          data-option="ornament"
+                          role="group"
+                          aria-label="Узор"
+                        >
+                          {options.ornament.map((ornament) => (
+                            <button
+                              key={ornament}
+                              aria-pressed={ornament === s.ornament}
+                              onClick={() => change({ ornament })}
+                            >
+                              <span
+                                aria-hidden
+                                style={{
+                                  backgroundImage: ornamentImage(ornament, '#efadbe', 0.88),
+                                }}
+                              />
+                              {ornament}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      <button className="link" onClick={() => select('cover', 'sumiCover')}>
+                        Обработка обложки Суми
+                      </button>
+                    </>
+                  )}
+                  {id === 'interface' && (
+                    <>
                       {choice('menuLabels', 'Заголовки меню')}
-                      <p>Оформление групп в меню «Разделы» и в меню профиля.</p>
-                      {choice('searchMode', 'Поиск на телефоне')}
-                      {switches('sticky', 'motion')}
+                      {switches('sticky')}
                       <p>
-                        Плавная смена вкладок, появление меню и подсветка ссылок. Учитывается
-                        системное уменьшение движения.
-                      </p>
-                      <p>
-                        Закреплённое меню остаётся у верхнего края при прокрутке. На телефоне меню
+                        На компьютере меню остаётся сверху при прокрутке. На телефоне панель
                         находится внизу.
                       </p>
+                      {choice('searchMode', 'Поиск на телефоне')}
                     </>
                   )}
                 </div>
