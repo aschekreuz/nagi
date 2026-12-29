@@ -35,10 +35,16 @@ async function check(engine, executablePath) {
       <div class="b-input user_rate_rewatches"><label>Повторы</label><input type="number" value="1"></div>
       <div class="b-input user_rate_text"><label>Заметки</label><textarea></textarea><span class="user-rate-note-limit">0 / 8192 символов</span></div>
       <div class="buttons"><a class="cancel">Отмена</a><input type="submit" value="Сохранить"></div></form></div>
-      <div class="c-column"><div class="b-catalog_entry"><a class="cover"><img alt="Обложка"></a>
-      <div class="b-catalog_entry-tooltip"><div class="inner"><div class="text">Краткое описание</div>
-      <div class="line"><span class="key">Эпизоды:</span> <span class="value">12</span></div></div></div>
-      </div></div></div></div></div>`
+      <div class="c-column"><article class="c-column b-catalog_entry cc"><a class="cover"><span class="image-decor"><span class="image-cutter"><img alt="Обложка"></span></span><span class="title">Тайтл</span></a>
+      <div class="content"><div class="b-catalog_entry-tooltip"><div class="entry-tooltip_container"><div class="inner">
+      <div class="line name">Название</div><div class="text">Краткое описание</div>
+      <div class="line"><span class="key">Тип:</span> <span class="value"><span class="b-tag">Сериал</span> 1998 год</span></div>
+      <div class="line"><span class="key">Студия:</span> <span class="value">Madhouse</span></div>
+      <div class="line"><span class="key">Эпизоды:</span> <span class="value">12</span></div>
+      <div class="line">Жанры: Драма, Триллер, Ужасы</div>
+      <div class="rating"><span>8.14</span><span class="text">рейтинг</span></div></div></div>
+      <div class="flexible-button">Мой список</div></div></div>
+      </article></div></div></div></div>`
       document.body.append(dialog)
     })
     const popup = page.locator('.b-modal')
@@ -56,19 +62,46 @@ async function check(engine, executablePath) {
         .evaluate((el) => getComputedStyle(el, '::before').backgroundSize),
       /80%/,
     )
+    async function checkPalette(selector) {
+      const bar = fields.locator(selector)
+      const gradient = () => bar.evaluate((el) => getComputedStyle(el, '::before').backgroundImage)
+      const initial = await gradient()
+      assert.match(initial, /linear-gradient/)
+      await fields.evaluate((el) => el.style.setProperty('--m-accent', '#2879d5'))
+      assert.notEqual(await gradient(), initial)
+      await fields.evaluate((el) => el.style.removeProperty('--m-accent'))
+      assert.equal(await gradient(), initial)
+    }
+    await checkPalette('.user_rate_text')
     const counter = fields.locator('.user-rate-note-limit')
     assert.ok((await counter.boundingBox()).height < 20)
     const rect = await artwork.boundingBox()
     assert.ok(rect.width > 60 && rect.x + rect.width <= (await fields.boundingBox()).x)
     assert.ok((await header.boundingBox()).y < rect.y)
+    const description = await popup.locator('.inner > .text').boundingBox()
+    assert.ok(description.x >= rect.x + rect.width && Math.abs(description.y - rect.y) < 2)
+    assert.equal(await popup.locator('.flexible-button').isVisible(), false)
+    assert.ok((await popup.locator('.b-user_rate-extended').boundingBox()).height < 440)
+    const noteField = fields.locator('textarea')
+    await noteField.fill('Длинная заметка '.repeat(8))
+    assert.ok(
+      await noteField.evaluate(
+        (el) =>
+          el.offsetWidth >= el.parentElement.clientWidth - 2 &&
+          parseInt(getComputedStyle(el).paddingRight) < 24,
+      ),
+    )
+    await noteField.blur()
+    assert.ok(await noteField.evaluate((el) => parseInt(getComputedStyle(el).paddingRight) < 24))
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.addScriptTag({ content: addon })
     assert.equal(await popup.getByRole('progressbar').getAttribute('aria-valuemax'), '12')
+    await checkPalette('.n-frost')
     await page.setViewportSize({ width: 320, height: 700 })
     assert.ok((await artwork.boundingBox()).y < (await fields.boundingBox()).y)
     const note = await fields.locator('textarea').boundingBox()
     const limit = await counter.boundingBox()
-    assert.ok(limit.height < 20 && limit.x >= note.x + note.width - 1)
+    assert.ok(limit.height < 20 && limit.x + limit.width <= note.x + note.width)
     assert.ok(
       await popup.locator('> .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
     )
@@ -126,8 +159,8 @@ async function check(engine, executablePath) {
       await form.evaluate((el) => {
         const tr = el.closest('tr')
         if (
-          tr.getBoundingClientRect().bottom >
-          tr.previousElementSibling.getBoundingClientRect().top + 1
+          tr.previousElementSibling.getBoundingClientRect().bottom >
+          tr.getBoundingClientRect().top + 1
         )
           return false
         el.classList.add('animated-collapse')

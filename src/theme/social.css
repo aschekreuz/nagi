@@ -166,7 +166,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
         }
         &.b-club > a img {
           background: var(--n-logo-bg);
-          filter: none;
           border-radius: 7px;
         }
       }

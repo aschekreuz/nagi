@@ -227,6 +227,11 @@ export function Controls({
                   {id === 'cover' && (
                     <>
                       <Cover {...editor} />
+                      {choice('sumiCover', 'Обработка Суми')}
+                      <p>
+                        Тонирует фото в цвета схемы или добавляет переход от акцента к цвету туши на
+                        пейзаже. «По основе» включает эффект только в Суми.
+                      </p>
                       {!s.cover && !s.coverData && switches('horizon')}
                       {!s.cover && !s.coverData && s.horizon && (
                         <div
@@ -372,6 +377,11 @@ export function Controls({
                         Шрифт <b>Manrope</b>
                       </div>
                       {slider('radius', 'Скругление карточек')}
+                      {choice('sumiDecor', 'Декор Суми')}
+                      <p>
+                        Тонкие блики на карточках и узор волн. Можно включить на любой основе
+                        независимо от обработки обложки.
+                      </p>
                       {choice('menuLabels', 'Заголовки меню')}
                       <p>Оформление групп в меню «Разделы» и в меню профиля.</p>
                       {choice('searchMode', 'Поиск на телефоне')}

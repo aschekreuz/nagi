@@ -1,7 +1,7 @@
 import { sceneKey } from './landscapes.ts'
 import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
-import { defaults, keys, normalizeURL, type Settings } from './model.ts'
+import { defaults, keys, sumiEnabled, normalizeURL, type Settings } from './model.ts'
 
 import { glint, mix, luminance } from './color.ts'
 export { mix, luminance, contrast } from './color.ts'
@@ -117,7 +117,10 @@ body{
         '");' +
         'background-image:' +
         coverOverlay(s) +
-        ',var(--profile-cover,none),radial-gradient(ellipse at 86% 28%,#704456,#3e3046 43%,#211b24 76%)!important;' +
+        ',var(--profile-cover,none),' +
+        (sumiEnabled(s, 'sumiCover')
+          ? 'var(--n-ink-wash)!important;background-blend-mode:normal,luminosity,normal;'
+          : 'radial-gradient(ellipse at 86% 28%,#704456,#3e3046 43%,#211b24 76%)!important;') +
         'background-size:cover!important;' +
         'background-position:center,50% ' +
         s.position +
@@ -177,7 +180,7 @@ body{
         ')',
     )
   if (!s.friends || !s.clubs)
-    rule(profile + '.l-page .profile-content .c-right > .cc-2a', '--n-pager:none;--n-foot:15px;')
+    rule(profile + '.l-page .profile-content .c-right > .cc-2a', '--n-pager:none;')
   if (!s.favorites)
     hide(
       profile +

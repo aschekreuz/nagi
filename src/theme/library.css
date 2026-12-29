@@ -478,6 +478,96 @@ body#user_rates_index.p-user_rates-index .l-page {
     & .summary .stat-value {
       color: var(--m-text);
     }
+    /* The site emits the labels as text nodes. Keep the nonbreaking
+       spaces with their values and let complete groups wrap naturally. */
+    & header:has(.action[aria-expanded='false']) + .summary,
+    &
+      header:has(> .collapsed[style*='display: block'], > .collapse.triggered)
+      + :is(.list-lines, .list-posters)
+      + .nothing-found
+      + .summary,
+    &
+      :is(.list-lines, .list-posters):is(
+        [hidden],
+        .hidden,
+        [style*='display: none'],
+        [style*='display:none']
+      )
+      + .summary,
+    &
+      :is(.list-lines, .list-posters):is(
+        [hidden],
+        .hidden,
+        [style*='display: none'],
+        [style*='display:none']
+      )
+      + .nothing-found
+      + .summary {
+      --n-summary: var(--m-accent);
+      &:is(
+        header.status-0 + .summary,
+        header.status-0 + :is(.list-lines, .list-posters) + .nothing-found + .summary
+      ) {
+        --n-summary: var(--m-alt);
+      }
+      &:is(
+        header.status-2 + .summary,
+        header.status-2 + :is(.list-lines, .list-posters) + .nothing-found + .summary
+      ) {
+        --n-summary: var(--m-positive);
+      }
+      &:is(
+        header.status-3 + .summary,
+        header.status-3 + :is(.list-lines, .list-posters) + .nothing-found + .summary
+      ) {
+        --n-summary: var(--m-score);
+      }
+      &:is(
+        header.status-4 + .summary,
+        header.status-4 + :is(.list-lines, .list-posters) + .nothing-found + .summary
+      ) {
+        --n-summary: var(--m-alert);
+      }
+      box-sizing: border-box;
+      display: block;
+      margin: 4px 0 16px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: min(var(--m-radius), 10px);
+      background: linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--n-summary) 5%, var(--m-card)),
+        var(--m-card) 75%
+      );
+      font: 550 12px/2.55 var(--font-main);
+      text-align: start;
+      white-space: normal;
+      & .stat-value {
+        display: inline-block;
+        min-width: 2ch;
+        text-align: center;
+        font: 750 13px/1.65 var(--font-main);
+        font-variant-numeric: tabular-nums;
+        margin: 0 14px 0 2px;
+        padding: 0 7px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--n-summary) 10%, transparent);
+        color: color-mix(in srgb, var(--n-summary) 80%, var(--m-text));
+        &:last-child {
+          margin-inline-end: 0;
+        }
+        &::before,
+        &::after {
+          content: none !important;
+        }
+      }
+      @media (max-width: 500px) {
+        padding: 6px 10px;
+        & .stat-value {
+          margin-inline-end: 7px;
+        }
+      }
+    }
     & table.b-table.list-lines {
       width: 100%;
       margin: 0;

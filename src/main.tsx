@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
+  Puzzle,
   Check,
   ChevronDown,
   Copy,
@@ -18,7 +19,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { SampleProvider } from './preview/Sample'
-import { site } from './theme/publish'
+import { Scripts } from './ui/Scripts'
 import { release } from './theme/release'
 import { useEditor } from './ui/useEditor'
 import { Controls } from './ui/Controls'
@@ -92,8 +93,9 @@ function App() {
   const editor = useEditor()
   const { s, change } = editor
   const [menu, setMenu] = useState(false)
-  const [dialog, setDialog] = useState<'help' | 'reset' | 'directory' | null>(null)
+  const [dialog, setDialog] = useState<'help' | 'scripts' | 'reset' | 'directory' | null>(null)
   const [message, setMessage] = useState('')
+  const [frost, setFrost] = useState(false)
   const [copied, setCopied] = useState(false)
   const [full, setFull] = useState(false)
   const [code, showCode] = useState(false)
@@ -225,6 +227,15 @@ function App() {
             <Redo2 size={18} />
           </button>
           <button
+            className="icon-btn guide scripts-open"
+            title="Пользовательские скрипты"
+            aria-label="Скрипты"
+            onClick={() => setDialog('scripts')}
+          >
+            <Puzzle size={18} />
+            <span>Скрипты</span>
+          </button>
+          <button
             className="icon-btn guide"
             title="Как установить"
             onClick={() => setDialog('help')}
@@ -334,6 +345,8 @@ function App() {
         reset={() => setDialog('reset')}
       />
       <Workspace
+        frost={frost}
+        scripts={() => setDialog('scripts')}
         device={device}
         setDevice={setDevice}
         setAutomatic={setAutomatic}
@@ -395,6 +408,24 @@ function App() {
           </div>
         </Modal>
       )}
+      {dialog === 'scripts' && (
+        <Modal title="Пользовательские скрипты" close={() => setDialog(null)}>
+          <Scripts
+            settings={s}
+            enabled={frost}
+            preview={() => {
+              setDialog(null)
+              setFrost(!frost)
+              if (!frost) {
+                setMoving(false)
+                compareTo(false)
+                navigate(page === 'mangaList' ? 'mangaList' : 'list')
+                notify('Frost включён в макете. Нажмите на строку тайтла.')
+              }
+            }}
+          />
+        </Modal>
+      )}
       {dialog === 'help' && (
         <Modal title="Как установить Nagi" close={() => setDialog(null)}>
           <p className="update-note">
@@ -416,15 +447,6 @@ function App() {
               стояли в самом начале. Сохраните изменения.
             </li>
           </ol>
-          <p className="update-note">
-            <strong>Надстройки для списков</strong>В теме шкала показывает оценку из десяти. Для
-            прогресса по сериям и главам, градиента с учётом повторов и кнопок «−» и «+» установите{' '}
-            <a href={site + 'userscripts/nagi-frost.user.js'} target="_blank" rel="noreferrer">
-              Nagi Frost <ExternalLink size={13} />
-            </a>{' '}
-            через менеджер пользовательских скриптов. Кнопка «Frost» под макетом списка включает
-            надстройку только в предпросмотре.
-          </p>
           <p>
             После изменения настроек в сборщике скопируйте код заново. Чтобы зафиксировать текущую
             версию, скачайте «Полный CSS» в меню загрузки.

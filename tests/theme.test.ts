@@ -456,7 +456,7 @@ test('Chart rules scale with the ten grades and never enumerate title counts', (
   assert.doesNotMatch(charts, /\[title=/)
 })
 
-import { assets } from '../src/theme/publish.ts'
+import { assets, plan } from '../src/theme/publish.ts'
 test('Published charts survive Shikimori CSS rewriting', () => {
   const read = (name: string) => readFileSync('src/theme/' + name + '.css', 'utf8')
   const css = assets(read, (file) => readFileSync('public/' + file).toString('base64'))['theme.css']
@@ -549,4 +549,25 @@ test('Frost clamps progress and responds independently to score, completion and 
     assert.notEqual(regular.start, other.start)
     assert.notEqual(regular.end, other.end)
   }
+})
+
+test('Sumi decoration and cover treatment are independent from the colour base', () => {
+  const sumi = { ...defaults, base: 'Суми' as const }
+  const auto = plan(sumi).files
+  assert.ok(
+    auto.includes('sumi.css') && !auto.includes('ink.css') && !auto.includes('inkcover.css'),
+  )
+  const off = plan({ ...sumi, sumiCover: 'Выключить', sumiDecor: 'Выключить' }).files
+  assert.ok(
+    off.includes('sumibase.css') && !off.includes('ink.css') && !off.includes('inkcover.css'),
+  )
+  const decor = plan({ ...defaults, sumiDecor: 'Включить' }).files
+  assert.ok(
+    decor.includes('ink.css') && !decor.includes('sumi.css') && !decor.includes('inkcover.css'),
+  )
+  const photo = plan({ ...defaults, sumiCover: 'Включить', cover: 'https://example.org/photo.jpg' })
+  assert.ok(photo.files.includes('inkcover.css') && !photo.files.includes('ink.css'))
+  assert.match(photo.custom, /background-blend-mode:normal,luminosity,normal/)
+  const { sumiCover, sumiDecor, ...legacy } = sumi
+  assert.deepEqual(parseSettings(JSON.stringify(legacy)), sumi)
 })

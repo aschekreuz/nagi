@@ -339,7 +339,7 @@ function RateEditor({
           <div className="cc">
             <div className="c-column">{fields}</div>
             <div className="c-column">
-              <article className="b-catalog_entry">
+              <article className="b-catalog_entry c-column cc">
                 <a
                   className="cover"
                   href="#title"
@@ -352,24 +352,37 @@ function RateEditor({
                     </span>
                   </span>
                 </a>
-                <div className="b-catalog_entry-tooltip">
-                  <div className="inner">
-                    <div className="text">{synopsis}</div>
-                    <div className="line">
-                      <span className="value">
-                        {row.type} · {2016 + id} · {row.category}
-                      </span>
-                    </div>
-                    <div className="line">
-                      <span className="key">{manga ? 'Издатель' : 'Студия'} </span>
-                      <span className="value">{row.studio}</span>
-                    </div>
-                    <div className="line">
-                      <span className="key">{manga ? 'Главы' : 'Эпизоды'} </span>
-                      <span className="value">{row.total}</span>
-                    </div>
-                    <div className="rating">
-                      <span className="text">Рейтинг</span> {score.toFixed(2).replace('.', ',')}
+                <div className="content">
+                  <div className="b-catalog_entry-tooltip">
+                    <div className="entry-tooltip_container">
+                      <div className="inner">
+                        <div className="text">{synopsis}</div>
+                        <div className="line">
+                          <span className="value">
+                            {row.type} · {2016 + id} · {row.category}
+                          </span>
+                        </div>
+                        <div className="line">
+                          <span className="key">{manga ? 'Издатель' : 'Студия'} </span>
+                          <span className="value">{row.studio}</span>
+                        </div>
+                        <div className="line">
+                          <span className="key">{manga ? 'Главы' : 'Эпизоды'} </span>
+                          <span className="value">{row.total}</span>
+                        </div>
+                        <div className="line">
+                          <span className="key">Жанры </span>
+                          {genres.map((g) => (
+                            <span className="b-tag" key={g}>
+                              {g}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="rating">
+                          <span>{score.toFixed(2).replace('.', ',')}</span>
+                          <span className="text">Рейтинг</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -632,6 +645,33 @@ export const List = memo(function List({
                           ...
                         </div>
                       </header>
+                      {collapsed && (
+                        <div className="summary list lines">
+                          {kinds.map((kind) => {
+                            const n = entries.filter((row) => row.type === kind).length
+                            return (
+                              n > 0 && (
+                                <Fragment key={kind}>
+                                  {kind}:&nbsp;<span className="stat-value">{n}</span>{' '}
+                                </Fragment>
+                              )
+                            )
+                          })}
+                          {columns[progress]}:&nbsp;
+                          <span className="stat-value">
+                            {entries.reduce((n, row) => n + row.current, 0)}
+                          </span>
+                          {manga && (
+                            <>
+                              {' '}
+                              Томов:&nbsp;
+                              <span className="stat-value">
+                                {entries.reduce((n, row) => n + row.volumes, 0)}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      )}
                       {!collapsed &&
                         (posters ? (
                           <div className="list-posters cc-5">

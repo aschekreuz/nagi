@@ -47,3 +47,33 @@
       translate 145ms ease;
   }
 }
+
+/* One sweep over the filled portion only. Never animate the measured width. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nagi-time-glint {
+    from {
+      transform: translateX(-105%);
+    }
+    to {
+      transform: translateX(265%);
+    }
+  }
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left
+    > .lifetime
+    > .bar
+    > .first {
+    overflow: hidden;
+    &::after {
+      display: block;
+      content: '';
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      animation: nagi-time-glint 1.25s 0.16s ease-in-out both !important;
+    }
+  }
+}

@@ -80,6 +80,8 @@ function CodeView({
 }
 
 type Props = {
+  frost: boolean
+  scripts: () => void
   device: number
   setDevice: (value: number) => void
   setAutomatic: (value: number) => void
@@ -101,6 +103,8 @@ type Props = {
   compareTo: (v: boolean) => void
 }
 export function Workspace({
+  frost,
+  scripts,
   device,
   setDevice,
   setAutomatic,
@@ -122,7 +126,6 @@ export function Workspace({
   compareTo,
 }: Props) {
   const [width, setWidth] = useState(0)
-  const [frost, setFrost] = useState(false)
   const library = page === 'list' || page === 'mangaList'
   const [zoom, setZoom] = useState(100)
   const [editing, setEditing] = useState(true)
@@ -276,12 +279,12 @@ export function Workspace({
             </>
           ) : (
             <>
-              {library && (
+              {library && frost && (
                 <button
-                  className="frost-toggle"
+                  className="script-enabled"
                   aria-pressed={frost}
                   title="Предпросмотр надстройки Frost"
-                  onClick={() => setFrost(!frost)}
+                  onClick={scripts}
                 >
                   Frost
                 </button>

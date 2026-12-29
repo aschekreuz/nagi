@@ -37,10 +37,29 @@
         display: none;
       }
       & > :is(.lifetime, .activity) .title {
-        padding-inline-end: 0;
+        padding-inline-end: 58px;
       }
     }
-    /* Two page markers follow native scroll snap. */
+    /* Each mask contains two translucent flags and opaque line icons.
+       Their colour follows the visible page of the native scroll container. */
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar {
+      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjQuNSIgeT0iNiIgd2lkdGg9IjE1IiBoZWlnaHQ9IjEwIiByeD0iMiIvPjxwYXRoIGQ9Ik0xMCA5bDQgMi00IDJ6TTkgMTloNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4KSI+PHBhdGggZD0iTTQgNnE0LTEgOCAyIDQtMyA4LTJ2MTJxLTQtMS04IDItNC0zLTgtMnpNMTIgOHYxMiIvPjwvZz48L2c+PC9zdmc+');
+    }
+    & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column {
+      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjEwIiBjeT0iOSIgcj0iMy4xIi8+PHBhdGggZD0iTTQgMThxLjYtNSA2LTV0NiA1TTE2IDZxNCAzIDAgNk0xNyAxM3EzIDEgMyA1Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgpIj48cmVjdCB4PSI0LjUiIHk9IjYiIHdpZHRoPSIxNSIgaGVpZ2h0PSI0IiByeD0iMSIvPjxwYXRoIGQ9Ik02IDEwdjhoMTJ2LThNMTAgMTNoNCIvPjwvZz48L2c+PC9zdmc+');
+    }
+    &
+      .profile-content
+      .cc-2
+      > .c-left:has(> .lifetime):has(> .activity)
+      > :is(.lifetime, .activity) {
+      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjcuNCIvPjxwYXRoIGQ9Ik0xMiA4djRsMyAyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgpIj48cGF0aCBkPSJNNSAxOHYtNWgzdjV6TTExIDE4VjloM3Y5ek0xNyAxOFY1aDN2MTN6Ii8+PC9nPjwvZz48L3N2Zz4=');
+    }
+    & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar {
+      & .compatibility {
+        margin-inline-end: 58px;
+      }
+    }
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar,
     & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column,
     &
@@ -49,31 +68,27 @@
       > .c-left:has(> .lifetime):has(> .activity)
       > :is(.lifetime, .activity) {
       position: relative;
-      padding-bottom: var(--n-foot, 25px) !important;
+      --n-inactive: color-mix(in srgb, var(--m-muted) 62%, transparent);
+      --n-left: var(--m-accent);
+      --n-right: var(--n-inactive);
+      &:is(.activity, .manga, :has(> .b-clubs)) {
+        --n-left: var(--n-inactive);
+        --n-right: var(--m-accent);
+      }
       &::after {
         content: var(--n-pager, '') !important;
         display: block !important;
         position: absolute;
-        inset: auto 0 10px;
-        width: 28px;
-        height: 5px;
-        margin: auto;
+        inset: 0 13px auto auto;
+        width: 52px;
+        height: 30px;
+        margin: 0;
         padding: 0;
         border: 0;
         border-radius: 0;
         pointer-events: none;
-        background:
-          radial-gradient(circle at 2.5px 50%, var(--m-accent) 2.1px, transparent 2.6px),
-          linear-gradient(var(--m-accent) 0 0) 2.5px center / 13px 100% no-repeat,
-          radial-gradient(circle at 15.5px 50%, var(--m-accent) 2.1px, transparent 2.6px),
-          radial-gradient(
-            circle at 25.5px 50%,
-            color-mix(in srgb, var(--m-muted) 48%, transparent) 2.1px,
-            transparent 2.6px
-          );
-      }
-      &:is(.activity, .manga, :has(> .b-clubs))::after {
-        transform: scaleX(-1);
+        background: linear-gradient(to right, var(--n-left) 50%, var(--n-right) 50%);
+        mask: var(--n-bookmarks) center/contain no-repeat;
       }
     }
   }

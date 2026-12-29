@@ -191,7 +191,20 @@ try {
     )
   }
   await beforeFeed()
-  assert.equal(await css('.cc-2a .b-club a img', 'filter'), 'none')
+  const clubLogo = '.cc-2a .b-club a img'
+  assert.equal(await css(clubLogo, 'filter'), 'grayscale(1)')
+  assert.equal(
+    await css(clubLogo, 'transition-duration'),
+    await css('.cc-2a .b-user a img', 'transition-duration'),
+  )
+  await frame.locator(clubLogo).first().hover()
+  await frame
+    .locator(clubLogo)
+    .first()
+    .evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished))
+    })
+  assert.equal(await css(clubLogo, 'filter'), 'none')
   await bioToggle.click()
   assert.equal(await about.isVisible(), false)
   await bioToggle.click()

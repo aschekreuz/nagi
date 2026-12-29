@@ -49,7 +49,7 @@ const labels = {
 }
 const profile = `<div class="profile-content"><div class="cc-2"><div class="c-left">
   <div class="activity"><div class="graph x26 bar simple vertical">
-  ${Array.from({ length: 26 }, (_, i) => line(labels[i] || '', 'Активность за период ' + i, 'height: ' + (i + 1) * 3 + '%')).join('')}
+  ${Array.from({ length: 26 }, (_, i) => line(labels[i] || '', 'Активность за период ' + i, i === 5 ? 'height: 0%' : 'height: ' + (i + 1) * 3 + '%')).join('')}
   </div></div></div></div></div>`
 async function check(engine, executablePath) {
   const browser = await engine.launch({ executablePath })
@@ -106,6 +106,21 @@ async function check(engine, executablePath) {
       assert.ok(ticks.x.every((x, i) => Math.abs(x - ticks.x[0] - (i * (width - 6)) / 5) < 2))
       assert.ok(ticks.range > 25)
       assert.match(ticks.mask, /image\/svg\+xml;base64/)
+      assert.ok(
+        await graph
+          .locator('.bar-container .bar')
+          .nth(5)
+          .evaluate((el) => {
+            const style = getComputedStyle(el)
+            return (
+              el.offsetWidth > 0 &&
+              el.offsetHeight === 4 &&
+              Number(style.opacity) > 0 &&
+              Number(style.opacity) < 0.36
+            )
+          }),
+        'A zero interval retains a subdued dot',
+      )
       for (const i of [0, 10, 25]) {
         const bar = graph.locator('.bar-container').nth(i)
         await bar.hover()

@@ -1672,13 +1672,13 @@ dialog:has(.directory) {
     max-width: none;
   }
 }
-.inspector .frost-toggle {
+.inspector .script-enabled {
   gap: 6px;
   padding-inline: 9px;
   border: 1px solid var(--border);
   border-radius: 7px;
 }
-.inspector .frost-toggle::before {
+.inspector .script-enabled::before {
   content: '';
   width: 7px;
   height: 7px;
@@ -1686,15 +1686,124 @@ dialog:has(.directory) {
   background: currentColor;
   opacity: 0.4;
 }
-.inspector .frost-toggle[aria-pressed='true'] {
+.inspector .script-enabled[aria-pressed='true'] {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
-.inspector .frost-toggle[aria-pressed='true']::before {
+.inspector .script-enabled[aria-pressed='true']::before {
   opacity: 1;
 }
 @media (max-width: 480px) {
-  .inspector:has(.frost-toggle) .pick span {
+  .inspector:has(.script-enabled) .pick span {
     display: none;
+  }
+}
+.addon-library {
+  font-size: 14px;
+  & article {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+  & h3 {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font: 700 17px/1.5 Manrope;
+    margin: 0;
+  }
+  & h3 svg {
+    color: var(--accent);
+  }
+  & small {
+    margin-left: auto;
+    color: #bdbac6;
+    font: 500 12px/1.4 Manrope;
+  }
+  & .addon-sample {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  & .addon-meter {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 3px;
+  }
+  & .addon-meter i {
+    flex: 1;
+    height: 14px;
+    border-radius: 3px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  & label {
+    font-size: 12px;
+  }
+  & output {
+    font-weight: 700;
+    float: right;
+  }
+  & input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    accent-color: var(--m-accent);
+  }
+  & .frost-toggle,
+  & a.addon-install {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--accent);
+    min-height: 40px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  & a.addon-install {
+    margin-top: 16px;
+    color: #19181d;
+    background: var(--accent);
+  }
+  & .frost-toggle:hover,
+  & a.addon-install:hover {
+    filter: brightness(1.1);
+  }
+  @media (max-width: 510px) {
+    & .addon-sample {
+      gap: 9px;
+      padding: 12px;
+    }
+    & label {
+      display: flex;
+      flex-direction: column;
+    }
+    & output {
+      float: none;
+    }
+  }
+}
+@media (max-width: 1250px) and (min-width: 861px) {
+  .actions .scripts-open span {
+    display: none;
+  }
+  .actions .scripts-open {
+    width: 32px;
+    padding: 0;
+  }
+}
+@media (max-width: 389px) {
+  .actions .icon-btn,
+  .actions .download {
+    width: 29px;
+    padding: 0;
+  }
+  .actions {
+    gap: 1px;
   }
 }

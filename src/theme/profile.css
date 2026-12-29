@@ -74,6 +74,38 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     justify-content: center;
     box-sizing: border-box;
   }
+  & > .lifetime > .title:has(.value) {
+    grid-template-columns: 24px minmax(0, 1fr);
+    & .value {
+      pointer-events: none;
+      white-space: normal;
+      font-size: clamp(20px, 4.9vw, 25px);
+      font-variant-numeric: tabular-nums;
+      &[title]:not([title=''])::after {
+        display: block;
+        content: attr(title);
+        color: var(--m-muted);
+        font: 510 12px/1.45 var(--font-main);
+        letter-spacing: 0;
+        margin-top: 4px;
+      }
+    }
+    &::before {
+      grid-row: 1/3;
+      align-self: start;
+      margin-top: 1px;
+    }
+    & .label {
+      color: var(--m-muted);
+      font-size: 13px;
+    }
+    @media (max-width: 767px) {
+      padding-inline-end: 0;
+      & .label {
+        padding-inline-end: 52px;
+      }
+    }
+  }
   & > .lifetime > .bar {
     display: flex !important;
     width: 100%;
@@ -96,7 +128,13 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       min-height: 100%;
     }
     & > .first {
-      background: var(--m-accent) !important;
+      background: linear-gradient(
+        100deg,
+        var(--m-alt),
+        var(--m-accent) 70%,
+        color-mix(in srgb, var(--m-accent) 73%, var(--m-text))
+      ) !important;
+      border-radius: inherit;
     }
     & > .third {
       background: transparent !important;
@@ -337,8 +375,19 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
       &.s3 {
         opacity: 0.36;
       }
-      &[style*='height: 0%'] {
-        opacity: 0;
+      /* A zero still represents a real interval. Keep it smaller than
+         the minimum measured point and preserve its original tooltip. */
+      &:is(
+        [style*='height: 0%'],
+        [style*='height:0%'],
+        [style*='height: 0px'],
+        [style*='height:0px'],
+        [title^='0 ч'],
+        [title^='0 hour']
+      ) {
+        height: 4px !important;
+        min-height: 4px;
+        opacity: 0.25;
       }
     }
     & .line .bar-container:hover > .bar {
@@ -425,6 +474,13 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
     align-items: start;
     gap: 2px;
     justify-content: space-between;
+    & .time.checked {
+      color: color-mix(in srgb, var(--m-text) 60%, var(--m-accent));
+      font-weight: 650;
+      &:not(:has(~ .checked)) {
+        color: var(--m-accent);
+      }
+    }
     & .time {
       margin: 0;
       padding: 0;

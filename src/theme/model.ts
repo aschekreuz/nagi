@@ -62,6 +62,8 @@ export const options = {
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
+  sumiCover: ['По основе', 'Включить', 'Выключить'],
+  sumiDecor: ['По основе', 'Включить', 'Выключить'],
   landscape: ['По основе', 'Тории', 'Фудзи', 'Волна', 'Пагода'],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
 } as const
@@ -256,6 +258,8 @@ export function fromSeed(seed: string, light: boolean) {
 const author = {
   searchMode: 'Сбоку',
   base: 'Классика',
+  sumiCover: 'По основе',
+  sumiDecor: 'По основе',
   landscape: 'По основе',
   menuLabels: 'Подложка',
   feedHeight: 820,
@@ -391,6 +395,8 @@ export function parseSettings(raw: string): Settings {
     'gradientEnabled',
     'horizon',
     'landscape',
+    'sumiCover',
+    'sumiDecor',
     'coverTone',
     'activityMode',
     'clubMode',
@@ -470,4 +476,8 @@ export function restoreSettings(text: string) {
   )?.[1]
   if (!jpeg) throw Error()
   return parseSettings(settings.replace('"coverData":"@embedded"', '"coverData":"' + jpeg + '"'))
+}
+
+export function sumiEnabled(s: Settings, key: 'sumiDecor' | 'sumiCover') {
+  return s[key] === 'По основе' ? s.base === 'Суми' : s[key] === 'Включить'
 }

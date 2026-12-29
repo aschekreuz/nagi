@@ -10,14 +10,6 @@ body {
       transparent 56%
     ),
     var(--m-text);
-  --n-glass: linear-gradient(
-    126deg,
-    color-mix(in srgb, var(--m-text) 10%, transparent),
-    color-mix(in srgb, var(--m-accent) 6%, transparent) 10%,
-    transparent 24% 78%,
-    color-mix(in srgb, var(--m-accent) 5%, transparent) 90%,
-    color-mix(in srgb, var(--m-text) 9%, transparent)
-  );
   --n-logo-bg: color-mix(in srgb, var(--m-accent) 20%, white);
   --pg-stat-fill1: var(--m-text);
   --pg-stat-fill2: var(--m-muted);
@@ -31,16 +23,6 @@ body {
 }
 body#profiles_show.p-profiles-show .l-page {
   & .profile-head > .c-brief {
-    & header.head::before {
-      border-radius: var(--n-glass-radius, var(--m-radius));
-      background: linear-gradient(175deg, var(--m-accent) 30%, var(--m-text) 72%);
-      --n-light: linear-gradient(to right, transparent 40%, black 69%);
-      @media (max-width: 767px) {
-        --n-scene-x: calc(100% + 121px);
-        --n-light: linear-gradient(to right, transparent 54%, black 94%);
-        opacity: 0.7;
-      }
-    }
     &::after {
       border-radius: 7px;
       color: var(--m-text);
@@ -86,75 +68,6 @@ body#profiles_show.p-profiles-show .l-page {
     border-radius: var(--n-glass-radius, var(--m-radius));
   }
 }
-/* Only the two glancing highlights are painted. No solid rim and no
-   backdrop filter or new scroll container above the content. */
-body#profiles_show.p-profiles-show
-  .l-page
-  :is(
-    .profile-head > .c-history,
-    .profile-head > .c-info > .c-lists-info > .b-stats_bar,
-    .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
-    .profile-content .cc-2 > .c-left,
-    .profile-content .cc-2 > .c-left > :is(.lifetime, .activity)
-  ),
-body#user_rates_index.p-user_rates-index
-  .l-page
-  .menu-slide-inner
-  > .l-menu
-  > :is(.block:not(.avatar), .c-filters) {
-  position: relative;
-  border-radius: var(--n-glass-radius, var(--m-radius));
-  &::before {
-    content: var(--n-edge, '') !important;
-    display: block !important;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    box-sizing: border-box;
-    pointer-events: none;
-    border-radius: inherit;
-    padding: 1px;
-    margin: 0;
-    width: auto;
-    height: auto;
-    background: var(--n-glass);
-    mask:
-      linear-gradient(black, black) content-box,
-      linear-gradient(black, black);
-    mask-composite: exclude;
-  }
-}
-body#profiles_show.p-profiles-show .l-page {
-  & .profile-head > .c-brief {
-    border-radius: var(--n-glass-radius, var(--m-radius));
-    & header.head::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      padding: 1px;
-      background: var(--n-glass);
-      border-radius: var(--n-glass-radius, var(--m-radius));
-      mask:
-        linear-gradient(black, black) content-box,
-        linear-gradient(black, black);
-      mask-composite: exclude;
-    }
-  }
-  & .profile-content .cc-2 > .c-left {
-    & > :is(.lifetime, .activity) {
-      --n-edge: none;
-    }
-    @media (max-width: 767px) {
-      &:has(> .lifetime):has(> .activity) {
-        --n-edge: none;
-        & > :is(.lifetime, .activity) {
-          --n-edge: '';
-        }
-      }
-    }
-  }
-}
 body#user_rates_index.p-user_rates-index .l-page {
   & .mini-charts > .block + .block {
     border-top-color: transparent;
@@ -171,4 +84,36 @@ body
   ):not(:hover, :focus-visible) {
   color: var(--m-card);
   background: var(--n-tab);
+}
+
+/* Carry the brush line through the catalogue, list and editor. */
+body:is(.p-profiles-clubs, .p-clubs-index) .l-page .b-clubs.index .b-club.detailed {
+  border-radius: var(--n-glass-radius, var(--m-radius));
+  & .name-logo img.logo {
+    border-radius: min(8px, var(--m-radius));
+  }
+  & .info:not(.author) {
+    border-top-color: transparent;
+    background: var(--n-ink-rule) top left/100% 1px no-repeat;
+    & .grouped {
+      background: transparent;
+      padding-inline: 0;
+    }
+  }
+}
+body#user_rates_index.p-user_rates-index {
+  & .l-page .list-groups header .action:hover {
+    color: var(--m-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .l-page .list-groups .summary .stat-value {
+    border-radius: min(4px, var(--m-radius));
+  }
+}
+body {
+  --n-edit-radius: min(7px, var(--m-radius));
+  --n-edit-field: color-mix(in srgb, var(--m-text) 5%, var(--m-card));
+  --n-edit-action: var(--n-tab);
+  --n-edit-ink: var(--m-card);
 }

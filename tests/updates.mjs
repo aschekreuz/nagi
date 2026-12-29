@@ -51,6 +51,8 @@ try {
     {
       ...defaults,
       ...schemes[5],
+      sumiCover: 'Включить',
+      sumiDecor: 'Включить',
       cover: 'https://demo.test/banner.jpg',
       coverDim: 10,
       coverGradient: 75,
@@ -133,7 +135,16 @@ try {
       await bar.evaluate((el) => el.scrollWidth <= el.clientWidth),
       'Toolbar overflow at ' + width,
     )
-    await page.locator('.guide').click()
+    await page.getByRole('button', { name: 'Скрипты', exact: true }).click()
+    const addon = page.locator('.addon-library')
+    assert.ok(await addon.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
+    assert.equal(
+      await addon.locator('.addon-install').getAttribute('href'),
+      site + 'userscripts/nagi-frost.user.js',
+    )
+    await page.keyboard.press('Escape')
+    await page.getByTitle('Как установить', { exact: true }).click()
+    assert.equal(await page.locator('dialog a[href$=".user.js"]').count(), 0)
     await page.locator('dialog .primary').click()
     assert.ok((await page.evaluate(() => navigator.clipboard.readText())).startsWith('@import'))
     await page.reload()

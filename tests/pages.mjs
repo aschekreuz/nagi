@@ -330,11 +330,17 @@ try {
         )
         await card.locator('.sample-edit').click()
         const popup = frame.locator('dialog.b-modal')
-        const details = popup.locator('.b-catalog_entry')
+        const details = popup.locator('.cc > .c-column:nth-child(2)').first()
         const fields = popup.locator('form')
         assert.equal(await popup.locator('.subheadline').textContent(), 'Тайтл 11')
         assert.ok(await details.locator('img').isVisible())
         assert.ok(await details.locator('.text').first().isVisible())
+        const thumb = await details.locator('img').boundingBox()
+        const description = await details.locator('.text').first().boundingBox()
+        assert.ok(
+          thumb.x + thumb.width <= description.x + 1 && Math.abs(thumb.y - description.y) < 5,
+          'Poster and description share the top row',
+        )
         const picture = await details.boundingBox()
         const controls = await fields.boundingBox()
         assert.ok(
@@ -362,6 +368,12 @@ try {
         await collapse.click()
         assert.equal(await collapse.getAttribute('aria-expanded'), 'false')
         assert.equal(await section.locator('.collapsed.tiny').isVisible(), false)
+        assert.ok(
+          await frame
+            .locator('header:has([aria-expanded=false]) + .summary .stat-value')
+            .first()
+            .isVisible(),
+        )
         await collapse.click()
         const edit = frame.getByRole('button', { name: 'Изменить оценку Тайтл 01' })
         await edit.click()
@@ -370,11 +382,11 @@ try {
           await editor.evaluate((el) => {
             const row = el.closest('tr')
             return (
-              row.getBoundingClientRect().bottom <=
-              row.previousElementSibling.getBoundingClientRect().top + 1
+              row.previousElementSibling.getBoundingClientRect().bottom <=
+              row.getBoundingClientRect().top + 1
             )
           }),
-          'Selected title follows its editor',
+          'Inline editor follows the selected title',
         )
         assert.equal(await editor.locator('.n-step').count(), 0)
         await editor.locator('.user_rate_score select').selectOption('7')
@@ -384,8 +396,11 @@ try {
         ])
         assert.equal(stock[0], '"7"')
         assert.match(stock[1], /^70%/)
-        const toggle = page.locator('.frost-toggle')
-        await toggle.click()
+        const toggle = async () => {
+          await page.getByRole('button', { name: 'Скрипты', exact: true }).click()
+          await page.locator('.addon-library .frost-toggle').click()
+        }
+        await toggle()
         const bar = editor.getByRole('progressbar')
         const unit = editor.locator('.user_rate_episodes, .user_rate_chapters')
         const initial = Number(await bar.getAttribute('aria-valuenow'))
@@ -424,7 +439,7 @@ try {
         assert.deepEqual(stable.initial, stable.expanded)
         assert.ok(stable.middle > 0 && stable.middle < stable.initial[0])
         assert.equal(stable.hidden, 0)
-        await toggle.click()
+        await toggle()
         assert.ok(stable.initial[2] <= stable.initial[1] + 1)
         await editor.locator('textarea').fill('Тест 🌸')
         assert.equal(await editor.locator('.user-rate-note-limit').textContent(), '6 / 8192')
@@ -617,6 +632,12 @@ try {
         assert.equal(await frame.locator('.l-page.menu-expanded').count(), 0)
         assert.equal(await frame.locator('.list-groups header').count(), 1)
         await page.waitForTimeout(330)
+      }
+      if (name === 'Мои клубы') {
+        const cols = await frame
+          .locator('.b-clubs.index > .b-clubs')
+          .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+        assert.ok(width === 320 ? cols === 1 : cols > 1)
       }
       if (name === 'Клубы') {
         assert.ok(

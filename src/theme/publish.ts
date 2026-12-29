@@ -1,7 +1,7 @@
 import { charts } from './charts.ts'
 import { release } from './release.ts'
 import { landscapes } from './landscapes.ts'
-import { defaults, type Settings } from './model.ts'
+import { defaults, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
 import { surfaces } from './surfaces.ts'
@@ -58,7 +58,11 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
-    'sumi.css': read('sumi'),
+    // Keep the single import used by earlier Sumi installations complete.
+    'sumi.css': ['sumi', 'ink', 'inkcover'].map(read).join('\n'),
+    'sumibase.css': read('sumi'),
+    'ink.css': read('ink'),
+    'inkcover.css': read('inkcover'),
     // Old linked exports still import these URLs. The base now separates both pairs.
     'split.css': '/* Included in theme.css */',
     'swipe.css': '/* Included in theme.css */',
@@ -73,7 +77,14 @@ export function plan(s: Settings) {
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
   if (s.motion) files.push('motion.css')
-  if (s.base === 'Суми') files.push('sumi.css')
+  const decor = sumiEnabled(s, 'sumiDecor')
+  const cover = sumiEnabled(s, 'sumiCover')
+  if (s.base === 'Суми' && decor && cover) files.push('sumi.css')
+  else {
+    if (s.base === 'Суми') files.push('sumibase.css')
+    if (decor) files.push('ink.css')
+    if (cover) files.push('inkcover.css')
+  }
   const layout = profileRows(s)
   const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))
   if (layout === standardLayout) files.push('layout.css')
