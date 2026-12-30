@@ -1,21 +1,20 @@
 import { revision } from './release'
 import type { Settings } from './model'
-import { assets, plan, site } from './publish'
+import { assets, fontFaces, plan, site } from './publish'
 
 const sources = import.meta.glob<string>('./*.css', {
   eager: true,
   query: '?raw',
   import: 'default',
 })
-const chartFonts = import.meta.glob<string>('../../public/nagi-*.woff', {
+const fonts = import.meta.glob<string>('../../public/nagi-*.woff*', {
   eager: true,
   query: '?inline',
   import: 'default',
 })
-const sheets = assets(
-  (name) => sources['./' + name + '.css'],
-  (file) => chartFonts['../../public/' + file].split(',')[1],
-)
+const fontData = (file: string) => fonts['../../public/' + file].split(',')[1]
+export const nagiFonts = fontFaces(fontData)
+const sheets = assets((name) => sources['./' + name + '.css'], fontData)
 const core = sheets['theme.css']
 
 // Only the embedded SVGs used as non-mask backgrounds require recoloring.

@@ -404,15 +404,37 @@ export function Controls({
                       </button>
                     </>
                   )}
+                  {id === 'typography' && (
+                    <>
+                      <div className="font-proof" style={{ color: s.text, background: s.card }}>
+                        <span style={{ color: s.accent }} aria-hidden="true">
+                          ☾
+                        </span>
+                        <strong style={{ fontFamily: s.titleFace, fontWeight: s.titleWeight }}>
+                          Лунный прилив
+                        </strong>
+                        <div style={{ fontFamily: s.textFace }}>
+                          У берега тихо. На воде дрожит свет.
+                        </div>
+                        <small style={{ fontFamily: s.textFace, color: s.muted }}>
+                          Nagi · Аа Бб Ёё · 0123456789
+                        </small>
+                      </div>
+                      {choice('textFace', 'Основной текст')}
+                      {choice('titleFace', 'Заголовки и имя')}
+                      {slider('titleWeight', 'Насыщенность заголовков', '')}
+                      <p>
+                        У Sora открытые округлые буквы, у Kaku чёткие углы и срезы. Попробуйте Nami
+                        для основного текста и Tsuki с засечками для заголовков.
+                      </p>
+                    </>
+                  )}
                   {id === 'appearance' && (
                     <>
                       {slider('radius', 'Скругление карточек')}
                       <p>Стеклянная кромка повторяет форму карточек во всех цветовых основах.</p>
                       {switches('motion')}
                       <p>Плавные переходы учитывают системное ограничение движения.</p>
-                      <div className="row">
-                        Шрифт <b>Manrope</b>
-                      </div>
                     </>
                   )}
                   {id === 'decor' && (

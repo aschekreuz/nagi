@@ -24,7 +24,7 @@ import { release } from './theme/release'
 import { useEditor } from './ui/useEditor'
 import { Controls } from './ui/Controls'
 import { Workspace } from './ui/Workspace'
-import { buildTheme, type Format } from './theme/source'
+import { buildTheme, nagiFonts, type Format } from './theme/source'
 import { PageDirectory } from './ui/PageDirectory'
 import { primary, pages, pageLabel, type Page, type Tool } from './ui/tools'
 
@@ -34,7 +34,7 @@ import { clipboard, download } from './ui/files'
 import './ui/editor.css'
 import { localFonts } from './fonts/local'
 const typefaces = document.createElement('style')
-typefaces.textContent = localFonts
+typefaces.textContent = localFonts + nagiFonts
 document.head.append(typefaces)
 
 function Brand({ disc, glint }: { disc: string; glint: string }) {

@@ -599,3 +599,52 @@ test('Banner actions migrate to Tanzaku and only import the Hanko stamps when se
   assert.ok(!plan(stamped).files.includes('motion.css'))
   assert.throws(() => parseSettings(JSON.stringify({ ...old, profileActions: 'Unknown' })))
 })
+
+test('Older presets adopt the Nagi pair and independent font settings survive export', () => {
+  const { textFace, titleFace, titleWeight, ...legacy } = defaults
+  assert.deepEqual(parseSettings(JSON.stringify(legacy)), defaults)
+  assert.equal(textFace, 'Nagi Sora')
+  assert.equal(titleFace, 'Nagi Kaku')
+  const saved = { ...defaults, textFace: 'Nagi Nami', titleFace: 'Nagi Tsuki' }
+  assert.deepEqual(parseSettings(JSON.stringify(saved)), saved)
+  assert.throws(() => parseSettings(JSON.stringify({ ...defaults, titleWeight: 801 })))
+  assert.throws(() => parseSettings(JSON.stringify({ ...defaults, textFace: 'unknown' })))
+  const choice = parseSettings(
+    JSON.stringify({ ...defaults, textFace: 'Manrope', titleFace: 'Nagi Nami', titleWeight: 680 }),
+  )
+  const { custom } = plan(choice)
+  assert.ok(custom.includes('--font-main:"Manrope"'))
+  assert.ok(custom.includes('--n-heading:"Nagi Nami"'))
+  assert.ok(custom.includes('--n-heading-weight:680'))
+  const css = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (name) => readFileSync('public/' + name).toString('base64'),
+  )['theme.css']
+  assert.ok(css.includes('--n-heading-weight:' + titleWeight))
+  for (const name of ['sora', 'kaku', 'nami', 'tsuki']) {
+    const bytes = readFileSync('public/nagi-' + name + '.woff2')
+    assert.equal(bytes.toString('ascii', 0, 4), 'wOF2')
+    assert.ok(css.includes('data:application/octet-stream;base64,' + bytes.toString('base64')))
+  }
+})
+
+import { shio, shioCSS, svg, type Glyph } from '../src/theme/shio.ts'
+
+test('Shio covers every theme mask, background and mobile tab without external files', () => {
+  const all = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (file) => readFileSync('public/' + file).toString('base64'),
+  )
+  const css = Object.values(all).join('\n')
+  for (const [, name] of css.matchAll(/var\((--(?:pg-(?:i|bg)|n-pair)-[\w-]+)/g))
+    assert.ok(shioCSS.includes(name + ':url("data:image/svg+xml;base64,'), name)
+  const glyphs = Object.keys(shio) as Glyph[]
+  assert.equal(glyphs.length, 81)
+  assert.equal(new Set(glyphs.map(svg)).size, glyphs.length)
+  for (const key of glyphs) {
+    const icon = svg(key)
+    assert.ok(icon.includes('viewBox="0 0 24 24"'))
+    assert.doesNotMatch(icon, /<script|<image|undefined|NaN/)
+    assert.ok(css.includes('--pg-i-' + key + ':url("data:image/svg+xml;base64,' + btoa(icon)))
+  }
+})

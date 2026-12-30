@@ -18,6 +18,10 @@ const files = [
   'nagi-axis.woff',
   'nagi-activity.woff',
   'nagi-total.woff',
+  'nagi-sora.woff2',
+  'nagi-kaku.woff2',
+  'nagi-nami.woff2',
+  'nagi-tsuki.woff2',
   ...Object.keys(styles),
 ]
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version

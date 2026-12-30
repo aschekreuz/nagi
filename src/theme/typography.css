@@ -1,0 +1,31 @@
+/* Display letters belong to short labels. Keep usernames in conversations,
+   content, scores, time and progress bars in the reading face. */
+body .l-page :is(header.head > h1, .b-db_entry .c-about > h1),
+body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief > header.head > h1,
+body#profiles_show.p-profiles-show
+  .l-page
+  :is(
+    .profile-head > .c-history,
+    .profile-content > .about,
+    .profile-content > .achievements,
+    .profile-content .c-right > .block:has(.cc-favourites),
+    .profile-content .c-right > .cc-2a > .c-column,
+    .profile-content > .block:has(.b-comments)
+  )
+  > .subheadline,
+body#profiles_show.p-profiles-show
+  .l-page
+  .profile-head
+  > .c-info
+  > .c-lists-info
+  > .b-stats_bar
+  > .title,
+body#user_rates_index.p-user_rates-index .l-page .list-groups header .subheadline,
+body .b-feedback-inner > .subheadline {
+  &,
+  & > a {
+    font-family: var(--n-heading) !important;
+    font-weight: var(--n-heading-weight) !important;
+    letter-spacing: var(--n-tracking) !important;
+  }
+}

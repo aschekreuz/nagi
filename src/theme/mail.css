@@ -494,6 +494,11 @@ body:is(
         font-size: 11px;
       }
     }
+    /* Balance compact inbox previews without altering full conversations. */
+    & .b-dialog:not(.hidden, [hidden]) > .inner > .body {
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
     & .b-dialog:not(.hidden, [hidden]) > .inner > header > .name-date {
       display: block;
       padding-right: 42px !important;

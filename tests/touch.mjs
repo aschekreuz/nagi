@@ -75,6 +75,9 @@ try {
         return {
           gap: chip.x - name.right,
           space: left - chip.right,
+          stampGap:
+            document.querySelector('.b-feedback').getBoundingClientRect().left -
+            (nodes[0].getBoundingClientRect().right - parseFloat(bookmarks.right)),
           height: name.height,
           overlap: chip.top >= name.bottom,
         }
@@ -83,7 +86,13 @@ try {
     assert.ok(
       measurements.length === 2 &&
         measurements.every(
-          (m) => m.gap >= 4 && m.gap < 20 && m.space >= 8 && !m.overlap && m.height <= 24,
+          (m) =>
+            m.gap >= 4 &&
+            m.gap < 20 &&
+            m.space >= 8 &&
+            m.stampGap >= 0 &&
+            !m.overlap &&
+            m.height <= 24,
         ),
       JSON.stringify(measurements),
     )

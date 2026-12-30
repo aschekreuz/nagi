@@ -1912,3 +1912,26 @@ dialog:has(.directory) {
     }
   }
 }
+
+.font-proof {
+  display: grid;
+  gap: 7px;
+  overflow: hidden;
+  padding: 18px 14px;
+  border-radius: 13px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.font-proof > span {
+  font: 470 26px/1 'Nagi Tsuki';
+}
+.font-proof > strong {
+  font-size: clamp(21px, 6.2vw, 29px);
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.font-proof small {
+  font-size: 12px;
+  font-weight: 530;
+}

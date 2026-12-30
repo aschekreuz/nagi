@@ -93,6 +93,18 @@ async function check(engine, executablePath) {
       'p-profiles-show',
       '<div class="profile-content"><div class="cc-2"><div class="c-left"><div class="lifetime"></div><div class="activity"></div></div></div></div>',
     )
+    const loaded = await page.evaluate(async () =>
+      Promise.all(
+        ['Nagi Sora', 'Nagi Kaku', 'Nagi Nami', 'Nagi Tsuki'].map(async (family) => {
+          const matches = await document.fonts.load(
+            '610 24px "' + family + '"',
+            'Ёж в тумане · Nagi 123',
+          )
+          return matches.some((font) => font.status === 'loaded')
+        }),
+      ),
+    )
+    assert.deepEqual(loaded, [true, true, true, true])
     const strengths = []
     for (const width of [390, 1370]) {
       await page.setViewportSize({ width, height: 940 })

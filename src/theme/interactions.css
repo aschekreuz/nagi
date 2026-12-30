@@ -456,15 +456,20 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
 body#profiles_show.p-profiles-show .b-feedback {
   display: block !important;
   position: fixed !important;
-  inset: 0 0 0 auto !important;
+  --n-seal-gap: clamp(12px, 1.45vw, 24px);
+  --n-seal-size: 32px;
+  --n-seal-tilt: -7deg;
+  inset: 0 calc(var(--n-seal-gap) + env(safe-area-inset-right, 0px)) 0 auto !important;
   margin: auto 0;
   transform: none;
   z-index: 18;
+  width: 42px;
   height: 42px;
-  width: 36px;
   padding: 0;
   @media (max-width: 767px) {
-    width: 24px;
+    --n-seal-gap: 5px;
+    --n-seal-size: 26px;
+    width: 34px;
     height: 38px;
   }
   & > .hover-activator {
@@ -495,41 +500,59 @@ body#profiles_show.p-profiles-show .b-feedback {
       height: 100%;
       margin: 0;
       padding: 0;
-      color: color-mix(in srgb, var(--m-muted) 70%, var(--m-accent));
+      --n-ink: color-mix(in srgb, var(--m-accent) 80%, var(--m-muted));
+      color: var(--n-ink);
       transform: none;
       text-shadow: none;
       font-size: 0;
       border: 0;
       background: none;
       box-shadow: none;
-      transition: color 160ms ease;
-      &::before {
-        content: '';
-        position: relative;
-        z-index: 1;
-        display: block;
-        width: 14px;
-        height: 14px;
-        background: currentColor;
-        mask: var(--pg-i-flag) center/contain no-repeat;
-      }
-      /* Short horizontal backing, independent of the larger tap area. */
+      &::before,
       &::after {
         content: '';
         position: absolute;
-        inset: 0 0 0 auto;
-        margin-block: auto;
-        width: 100%;
-        height: 23px;
-        background: color-mix(in srgb, var(--m-muted) 8%, var(--m-card));
-        border-radius: 6px 0 0 6px;
-        transition: background-color 160ms ease;
+        inset: 0;
+        margin: auto;
+        pointer-events: none;
+        rotate: var(--n-seal-tilt);
+      }
+      &::before {
+        z-index: 1;
+        width: calc(var(--n-seal-size) * 0.55);
+        height: calc(var(--n-seal-size) * 0.55);
+        background: currentColor;
+        mask: var(--pg-i-flag) center/contain no-repeat;
+      }
+      /* A second ink line follows the slightly uneven outer stamp. */
+      &::after {
+        box-sizing: border-box;
+        width: var(--n-seal-size);
+        height: var(--n-seal-size);
+        border: 1.5px solid var(--n-ink);
+        outline: 1px solid color-mix(in srgb, var(--n-ink) 62%, transparent);
+        outline-offset: -4px;
+        border-radius: 22% 15% 20% 14% / 16% 19% 15% 21%;
+        background: color-mix(in srgb, var(--m-card) 96%, var(--n-ink));
+        box-shadow: 0 2px 5px #0002;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition: color 160ms ease;
+        &::before,
+        &::after {
+          transition:
+            rotate 180ms ease,
+            background-color 160ms ease,
+            outline-color 160ms ease;
+        }
       }
     }
     &:is(:hover, :focus-visible) > .marker-text {
-      color: var(--m-accent);
+      --n-seal-tilt: 0deg;
+      color: var(--m-on);
       &::after {
-        background: var(--n-tint);
+        background: var(--m-accent);
+        outline-color: color-mix(in srgb, var(--m-on) 62%, transparent);
       }
     }
     &:focus-visible,

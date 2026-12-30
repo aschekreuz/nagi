@@ -82,8 +82,16 @@ async function check(engine, executablePath) {
         assert.ok(status.y + status.height <= nickname.y + 1)
         if (width < 768) assert.ok(Math.abs(nickname.x - counts.x) <= 5)
         const flag = await rect('.b-feedback')
+        const seal = await at('.b-feedback .marker-text').evaluate((e) => {
+          const style = getComputedStyle(e, '::after')
+          return [style.width, style.height, style.borderStyle, style.outlineStyle]
+        })
+        const size = width < 768 ? '26px' : '32px'
+        assert.deepEqual(seal, [size, size, 'solid', 'solid'])
         assert.ok(
-          Math.abs(flag.x + flag.width - width) < 1 && Math.abs(flag.y + flag.height / 2 - 410) < 1,
+          width - flag.x - flag.width >= 5 &&
+            width - flag.x - flag.width <= 24 &&
+            Math.abs(flag.y + flag.height / 2 - 410) < 1,
         )
         assert.equal(
           await at('.c-additionals').evaluate((e) => getComputedStyle(e).borderBottomWidth),

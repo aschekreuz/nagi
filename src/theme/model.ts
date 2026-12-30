@@ -37,6 +37,7 @@ export const blocks = {
   sticky: 'Закрепить меню на компьютере',
 }
 export const ranges = {
+  titleWeight: [350, 800],
   radius: [0, 24],
   height: [96, 300],
   position: [0, 100],
@@ -53,6 +54,8 @@ export const avatarShapes = {
   Квадрат: '5%',
 } as const
 export const options = {
+  textFace: ['Nagi Sora', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
+  titleFace: ['Nagi Kaku', 'Nagi Sora', 'Nagi Tsuki', 'Nagi Nami', 'Manrope'],
   shape: Object.keys(avatarShapes) as (keyof typeof avatarShapes)[],
   coverTone: ['Затемнение', 'Осветление'],
   activityMode: ['Орбитальная траектория', 'Двойной контур'],
@@ -258,6 +261,9 @@ export function fromSeed(seed: string, light: boolean) {
   return { ...one, generated: pack(one), partner: pack(two) }
 }
 const author = {
+  textFace: 'Nagi Sora',
+  titleFace: 'Nagi Kaku',
+  titleWeight: 610,
   searchMode: 'Сбоку',
   base: 'Классика',
   sumiCover: 'По основе',
@@ -395,6 +401,9 @@ export function parseSettings(raw: string): Settings {
     'homeCommunity',
     'homeUpdates',
     'mobileHeight',
+    'textFace',
+    'titleFace',
+    'titleWeight',
     'avatarFrame',
     'gradientEnabled',
     'horizon',

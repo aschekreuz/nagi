@@ -1,6 +1,10 @@
 /* Each mobile pair is one grid item. Keep the second page in the native
    tab order, with no gesture handler competing with vertical scrolling. */
 @media (max-width: 767px) {
+  /* Leave the rightmost bookmark clear when the feedback stamp scrolls past. */
+  body#profiles_show.p-profiles-show:has(.b-feedback) {
+    --n-pager-shift: 14px;
+  }
   body#profiles_show.p-profiles-show .l-page {
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga),
     & .profile-content .c-right > .cc-2a {
@@ -41,7 +45,7 @@
       --n-chart-height: 92px;
       --n-chart-pad: 12px;
       & > .activity > .title {
-        padding-inline-end: 54px;
+        padding-inline-end: calc(54px + var(--n-pager-shift, 0px));
         margin: 0;
         font-size: 13px;
       }
@@ -86,22 +90,22 @@
     /* Each mask contains two translucent flags and opaque line icons.
        Their colour follows the visible page of the native scroll container. */
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar {
-      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxyZWN0IHg9IjQuNSIgeT0iNiIgd2lkdGg9IjE1IiBoZWlnaHQ9IjEwIiByeD0iMiIvPjxwYXRoIGQ9Ik0xMCA5bDQgMi00IDJ6TTkgMTloNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI4KSI+PHBhdGggZD0iTTQgNnE0LTEgOCAyIDQtMyA4LTJ2MTJxLTQtMS04IDItNC0zLTgtMnpNMTIgOHYxMiIvPjwvZz48L2c+PC9zdmc+');
+      --n-bookmarks: var(--n-pair-lists);
     }
     & .profile-content .c-right > .cc-2a:has(.cc-friends):has(.b-clubs) > .c-column {
-      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjEwIiBjeT0iOSIgcj0iMy4xIi8+PHBhdGggZD0iTTQgMThxLjYtNSA2LTV0NiA1TTE2IDZxNCAzIDAgNk0xNyAxM3EzIDEgMyA1Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgpIj48cmVjdCB4PSI0LjUiIHk9IjYiIHdpZHRoPSIxNSIgaGVpZ2h0PSI0IiByeD0iMSIvPjxwYXRoIGQ9Ik02IDEwdjhoMTJ2LThNMTAgMTNoNCIvPjwvZz48L2c+PC9zdmc+');
+      --n-bookmarks: var(--n-pair-people);
     }
     &
       .profile-content
       .cc-2
       > .c-left:has(> .lifetime):has(> .activity)
       > :is(.lifetime, .activity) {
-      --n-bookmarks: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MiIgaGVpZ2h0PSIzMCI+PHBhdGggZmlsbC1vcGFjaXR5PSIuMTYiIGQ9Ik0wIDBoMjR2MzBsLTEyLTZMMCAzMFpNMjggMGgyNHYzMGwtMTItNi0xMiA2WiIvPjxnIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjcuNCIvPjxwYXRoIGQ9Ik0xMiA4djRsMyAyIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjgpIj48cGF0aCBkPSJNNSAxOHYtNWgzdjV6TTExIDE4VjloM3Y5ek0xNyAxOFY1aDN2MTN6Ii8+PC9nPjwvZz48L3N2Zz4=');
+      --n-bookmarks: var(--n-pair-time);
     }
     & .profile-head > .c-info > .c-lists-info:has(> .anime):has(> .manga) > .b-stats_bar {
       /* Keep the rate with the title and give the bookmarks their
          own track. The status counters span all three tracks. */
-      grid-template-columns: fit-content(57%) minmax(0, 1fr) 52px;
+      grid-template-columns: fit-content(57%) minmax(0, 1fr) calc(54px + var(--n-pager-shift, 0px));
       column-gap: 8px;
       & > .compatibility {
         min-width: 0;
@@ -146,7 +150,7 @@
         content: var(--n-pager, '') !important;
         display: block !important;
         position: absolute;
-        inset: 0 13px auto auto;
+        inset: 0 calc(13px + var(--n-pager-shift, 0px)) auto auto;
         width: 52px;
         height: 30px;
         margin: 0;

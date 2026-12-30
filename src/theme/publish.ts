@@ -4,6 +4,7 @@ import { landscapes } from './landscapes.ts'
 import { defaults, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
+import { shioCSS } from './shio.ts'
 import { surfaces } from './surfaces.ts'
 
 // These paths are part of the installed CSS. Keep them stable across releases.
@@ -11,9 +12,19 @@ import { surfaces } from './surfaces.ts'
 export const site = 'https://aschekreuz.github.io/nagi/'
 const baseRules = new Set(settingRules(defaults).filter(Boolean))
 const standardLayout = profileRows(defaults)
+export function fontFaces(font: (file: string) => string) {
+  return ['Sora', 'Kaku', 'Nami', 'Tsuki']
+    .map(
+      (name) =>
+        `@font-face{font-family:"Nagi ${name}";font-weight:350 800;font-display:swap;src:url("data:application/octet-stream;base64,${font('nagi-' + name.toLowerCase() + '.woff2')}") format("woff2");}`,
+    )
+    .join('\n')
+}
 export function assets(read: (name: string) => string, font: (file: string) => string) {
   const common = [
     surfaces(read('core')),
+    shioCSS,
+    fontFaces(font),
     landscapes,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
@@ -45,6 +56,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
       'glass',
       'interactions',
       'feedback',
+      'typography',
     ].map(read),
     charts,
     ...baseRules,

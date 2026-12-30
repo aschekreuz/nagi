@@ -40,7 +40,7 @@ export function coverOverlay({ coverDim, coverGradient, gradientEnabled, coverTo
 
 export function settingRules(s: Settings) {
   const cover = s.coverData || normalizeURL(s.cover)
-  const font = '"Manrope",system-ui,sans-serif'
+  const font = '"' + s.textFace + '",system-ui,sans-serif'
   const root = keys.map((k) => '--m-' + k + ':' + s[k] + ';').join('\n')
   // Even when a neutral color matches Sakura, replace its pink fallbacks.
   const original = keys.every((k) => s[k] === defaults[k])
@@ -70,6 +70,9 @@ export function settingRules(s: Settings) {
 }
 body{
  --font-main:${font};
+ --n-heading:"${s.titleFace}",var(--font-main);
+ --n-heading-weight:${s.titleWeight};
+ --n-tracking:${s.titleFace === 'Nagi Tsuki' ? '0em' : s.titleFace === 'Nagi Kaku' ? '-0.01em' : '-0.02em'};
  --editor-scheme:${luminance(s.card) > 0.35 ? 'light' : 'dark'};
  --pg-card-radius:var(--m-radius);--pg-control-radius:min(10px,var(--m-radius));--pg-chip-radius:min(7px,var(--m-radius));
  --pg-score-fg:var(--m-score);
