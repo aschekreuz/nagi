@@ -6,6 +6,7 @@ import { revision } from '../src/theme/release.ts'
 import { site } from '../src/theme/publish.ts'
 
 const read = (file) => readFileSync('dist/' + file, 'utf8')
+assert.ok(read('shio.css') === read('theme.css'), 'Both import paths must contain the same theme')
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
 })
@@ -25,7 +26,7 @@ try {
     const url = route.request().url()
     if (!url.startsWith(site)) return route.abort()
     const file = url.slice(site.length).split('?')[0]
-    const update = file === 'theme.css' ? 'body{--release:' + release + '}' : ''
+    const update = file === 'shio.css' ? 'body{--release:' + release + '}' : ''
     return route.fulfill({
       headers: { 'cache-control': 'no-store' },
       contentType: 'text/css',
@@ -80,7 +81,7 @@ try {
     await page.getByText('Настройки загружены').waitFor()
     await page.locator('[title="Код CSS"]').click()
     const linked = await css.inputValue()
-    assert.ok(linked.startsWith('@import url("' + site + 'theme.css' + revision + '");'))
+    assert.ok(linked.startsWith('@import url("' + site + 'shio.css' + revision + '");'))
     assert.ok(linked.length < 19000)
     assert.equal(linked.includes('--n-legend-bg:transparent'), settings.menuLabels === 'Линия')
     const migrated = parseSettings(JSON.stringify(settings))

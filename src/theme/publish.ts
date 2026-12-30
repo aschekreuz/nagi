@@ -61,15 +61,19 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     charts,
     ...baseRules,
   ]
+  // Shikimori proxies remote font URLs as images. Its stylesheet compiler
+  // accepts base64 application/octet-stream for binary assets.
+  const theme = common
+    .join('\n')
+    .replace(
+      /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
+      (_, file) => 'data:application/octet-stream;base64,' + font(file),
+    )
+  // Shikimori can serve an older theme.css even with a new query string.
+  // Keep old installations working and give Shio a distinct import path.
   return {
-    // Shikimori proxies remote font URLs as images. Its stylesheet compiler
-    // accepts base64 application/octet-stream for binary assets.
-    'theme.css': common
-      .join('\n')
-      .replace(
-        /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
-        (_, file) => 'data:application/octet-stream;base64,' + font(file),
-      ),
+    'theme.css': theme,
+    'shio.css': theme,
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
@@ -89,7 +93,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
 }
 export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
-  const files: (keyof Stylesheets)[] = ['theme.css']
+  const files: (keyof Stylesheets)[] = ['shio.css']
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
   if (s.profileActions === 'Ханко') files.push('hanko.css')
