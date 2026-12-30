@@ -291,12 +291,13 @@ try {
   const art = async () =>
     frame.locator('.c-brief header.head').evaluate((e) => getComputedStyle(e, '::before').maskImage)
   const scenes = new Set()
-  for (const button of await picker.locator('button:not(:first-child)').all()) {
+  for (const button of await picker.locator('[role=group] button').all()) {
     await button.click()
     assert.equal(await button.getAttribute('aria-pressed'), 'true')
     scenes.add(await art())
   }
-  assert.equal(scenes.size, 4)
+  assert.equal(scenes.size, 8)
+  assert.equal([...scenes].filter((s) => s.includes('data:image/png;base64,')).length, 4)
   await picker.locator('button').first().click()
   await page
     .getByLabel('Локальная обложка')

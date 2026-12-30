@@ -1556,6 +1556,24 @@ dialog:has(.directory) {
 }
 
 .scene-picker {
+  & > div {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  & strong {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 7px 1px 2px;
+  }
+  & > div:last-child i {
+    mask-size: contain;
+    mask-position: center;
+    height: 58px;
+  }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;

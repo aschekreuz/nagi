@@ -1,5 +1,5 @@
 import { ornamentImage } from './ornaments.ts'
-import { sceneKey } from './landscapes.ts'
+import { sceneKey, prints } from './landscapes.ts'
 import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, sumiEnabled, normalizeURL, type Settings } from './model.ts'
@@ -115,7 +115,10 @@ body{
   if (!cover && s.horizon && sceneKey(s) !== 'torii')
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',
-      '--n-horizon:var(--n-scene-' + sceneKey(s) + ');',
+      '--n-horizon:var(--n-scene-' +
+        sceneKey(s) +
+        ');' +
+        (s.motion && Object.hasOwn(prints, s.landscape) ? '--n-print-content:"";' : ''),
     )
   if (cover || !s.horizon) hide(profile + '.l-page .profile-head>.c-brief header.head::before')
   if (cover) {

@@ -32,7 +32,7 @@ export const blocks = {
   achievements: 'Достижения',
   gradientEnabled: 'Градиент под именем',
   avatarFrame: 'Рамка аватара',
-  horizon: 'Пейзаж Nagi',
+  horizon: 'Иллюстрация Nagi',
   motion: 'Анимации',
   sticky: 'Закрепить меню на компьютере',
 }
@@ -52,6 +52,10 @@ export const avatarShapes = {
   Круг: '50%',
   'Скруглённый квадрат': '27%',
   Квадрат: '5%',
+} as const
+export const sceneGroups = {
+  Пейзажи: ['Тории', 'Фудзи', 'Волна', 'Пагода'],
+  Натюрморты: ['Энсо', 'Кицунэ', 'Письмо весны', 'Чайный дух'],
 } as const
 export const options = {
   iconSet: ['Shio', 'Matsuri', 'Yomi'],
@@ -80,7 +84,7 @@ export const options = {
   profileActions: ['Тандзаку', 'Ханко'],
   ornament: ['Волны', 'Звёзды', 'Лепестки', 'Бамбук', 'Туман', 'Журавли'],
   sumiDecor: ['По основе', 'Включить', 'Выключить'],
-  landscape: ['По основе', 'Тории', 'Фудзи', 'Волна', 'Пагода'],
+  landscape: ['По основе', ...sceneGroups.Пейзажи, ...sceneGroups.Натюрморты],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
 } as const
 export type Settings = Record<Color, string> &

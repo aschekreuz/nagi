@@ -76,11 +76,22 @@ const skyline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240">
 </svg>`
 
 const scenes = { torii, fuji, coast, skyline }
+export const prints = {
+  Энсо: 'enso',
+  Кицунэ: 'kitsune',
+  'Письмо весны': 'tsuru',
+  'Чайный дух': 'neko',
+} as const
+export type Print = (typeof prints)[keyof typeof prints]
+export function printImage(id: Print, binary: (file: string) => string) {
+  return 'url("data:image/png;base64,' + binary('prints/' + id + '.png') + '")'
+}
 export const sceneNames = {
   Тории: 'torii',
   Фудзи: 'fuji',
   Волна: 'coast',
   Пагода: 'skyline',
+  ...prints,
 } as const
 const nativeScene = {
   Классика: 'Тории',

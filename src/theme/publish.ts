@@ -1,7 +1,8 @@
+import { printEffect } from './printEffects.ts'
 import { charts } from './charts.ts'
 import { release } from './release.ts'
-import { landscapes } from './landscapes.ts'
-import { defaults, sumiEnabled, type Settings } from './model.ts'
+import { landscapes, printImage, prints, type Print } from './landscapes.ts'
+import { defaults, normalizeURL, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
 import { yomi } from './yomi.ts'
@@ -25,11 +26,26 @@ export function fontFaces(
     )
     .join('\n')
 }
-export function assets(read: (name: string) => string, font: (file: string) => string) {
+export function assets(read: (name: string) => string, binary: (file: string) => string) {
+  // Isolate the prints so a linked profile only downloads its selected image.
+  const layout = read('print')
+  const printSheets = Object.fromEntries(
+    Object.values(prints).map((id) => [
+      id + '.css',
+      ':root{--n-scene-' +
+        id +
+        ':' +
+        printImage(id, binary) +
+        ';' +
+        printEffect(id) +
+        '}\n' +
+        layout,
+    ]),
+  ) as Record<`${Print}.css`, string>
   const common = [
     surfaces(read('core')),
     shioCSS,
-    fontFaces(font),
+    fontFaces(binary),
     landscapes,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
@@ -72,19 +88,20 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     .join('\n')
     .replace(
       /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
-      (_, file) => 'data:application/octet-stream;base64,' + font(file),
+      (_, file) => 'data:application/octet-stream;base64,' + binary(file),
     )
   // Shikimori can serve an older theme.css even with a new query string.
   // Keep old installations working and give Shio a distinct import path.
   return {
+    ...printSheets,
     'theme.css': theme,
     'shio.css': theme,
     'matsuri.css': iconSheet(matsuri),
     'yomi.css': iconSheet(yomi),
-    'fude.css': fontFaces(font, ['Fude']),
-    'kairo.css': fontFaces(font, ['Kairo']),
-    'mochi.css': fontFaces(font, ['Mochi']),
-    'raijin.css': fontFaces(font, ['Raijin']),
+    'fude.css': fontFaces(binary, ['Fude']),
+    'kairo.css': fontFaces(binary, ['Kairo']),
+    'mochi.css': fontFaces(binary, ['Mochi']),
+    'raijin.css': fontFaces(binary, ['Raijin']),
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
@@ -122,6 +139,9 @@ export function plan(s: Settings) {
     if (s.base === 'Суми') files.push('sumibase.css')
     if (decor) files.push('ink.css')
     if (cover) files.push('inkcover.css')
+  }
+  if (s.horizon && !s.coverData && !normalizeURL(s.cover) && Object.hasOwn(prints, s.landscape)) {
+    files.push((prints[s.landscape as keyof typeof prints] + '.css') as `${Print}.css`)
   }
   const layout = profileRows(s)
   const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))

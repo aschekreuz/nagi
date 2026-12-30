@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
 import {
   avatarShapes,
+  sceneGroups,
   schemeOf,
   sumiEnabled,
   customColors,
@@ -22,7 +23,8 @@ import {
   type Color,
   type Settings,
 } from '../theme/model'
-import { sceneImages, sceneKey } from '../theme/landscapes'
+import { sceneNames } from '../theme/landscapes'
+import { thumbnails } from '../theme/source'
 import { contrast } from '../theme/compile'
 import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
@@ -248,34 +250,43 @@ export function Controls({
                       {choice('sumiCover', 'Обработка Суми')}
                       <p>
                         Тонирует фото в цвета схемы или добавляет переход от акцента к цвету туши на
-                        пейзаже. «По основе» включает эффект только в Суми.
+                        иллюстрации. «По основе» включает эффект только в Суми.
                       </p>
                       {!s.cover && !s.coverData && switches('horizon')}
                       {!s.cover && !s.coverData && s.horizon && (
                         <div
                           className="scene-picker"
                           role="group"
-                          aria-label="Пейзаж"
+                          aria-label="Иллюстрация Nagi"
                           data-option="landscape"
                         >
-                          {options.landscape.map((landscape) => (
-                            <button
-                              key={landscape}
-                              aria-pressed={s.landscape === landscape}
-                              onClick={() => change({ landscape })}
-                            >
-                              {landscape !== 'По основе' && (
-                                <span style={{ background: s.header }}>
-                                  <i
-                                    style={{
-                                      maskImage: sceneImages[sceneKey({ ...s, landscape })],
-                                      background: s.accent,
-                                    }}
-                                  />
-                                </span>
-                              )}
-                              {landscape}
-                            </button>
+                          <button
+                            aria-pressed={s.landscape === 'По основе'}
+                            onClick={() => change({ landscape: 'По основе' })}
+                          >
+                            По основе
+                          </button>
+                          {Object.entries(sceneGroups).map(([group, names]) => (
+                            <div key={group} role="group" aria-label={group}>
+                              <strong>{group}</strong>
+                              {names.map((landscape) => (
+                                <button
+                                  key={landscape}
+                                  aria-pressed={s.landscape === landscape}
+                                  onClick={() => change({ landscape })}
+                                >
+                                  <span style={{ background: s.header }}>
+                                    <i
+                                      style={{
+                                        maskImage: thumbnails[sceneNames[landscape]],
+                                        background: s.accent,
+                                      }}
+                                    />
+                                  </span>
+                                  {landscape}
+                                </button>
+                              ))}
+                            </div>
                           ))}
                         </div>
                       )}

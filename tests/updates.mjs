@@ -38,6 +38,7 @@ try {
     {
       ...defaults,
       iconSet: 'Yomi',
+      landscape: 'Кицунэ',
       textFace: 'Nagi Kairo',
       titleFace: 'Nagi Fude',
       accent: '#ff624e',

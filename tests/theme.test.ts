@@ -14,7 +14,7 @@ import {
   restoreSettings,
 } from '../src/theme/model.ts'
 import { frostScale } from '../userscripts/frost/editor.ts'
-import { sceneKey } from '../src/theme/landscapes.ts'
+import { sceneKey, prints } from '../src/theme/landscapes.ts'
 import { contrast, mix, overrides } from '../src/theme/compile.ts'
 
 test('All palettes have complete, readable surfaces', () => {
@@ -740,4 +740,43 @@ test('Yomi has distinct mask artwork and both new faces are opt-in', () => {
     styles['theme.css'],
     /background(?:-image)?:[^;{}]*var\(--(?:pg-i-|pg-glyph|pg25-art)/,
   )
+})
+
+test('Still lifes load exactly one self-contained print, never over a custom cover', () => {
+  const sheets = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (file) => readFileSync('public/' + file).toString('base64'),
+  )
+  assert.equal(Object.keys(prints).length, 4)
+  for (const landscape of Object.keys(prints) as (keyof typeof prints)[]) {
+    const id = prints[landscape]
+    const file = (id + '.css') as keyof typeof sheets
+    const alpha = readFileSync('public/prints/' + id + '.png')
+    assert.ok(alpha.includes(Buffer.from('tRNS')))
+    assert.ok(
+      sheets[file].includes(
+        '--n-scene-' + id + ':url("data:image/png;base64,' + alpha.toString('base64'),
+      ),
+    )
+    assert.ok(!sheets['theme.css'].includes('--n-scene-' + id))
+    for (const base of options.base) {
+      const settings = parseSettings(JSON.stringify({ ...defaults, base, landscape }))
+      assert.equal(sceneKey(settings), id)
+      const selected = plan(settings)
+      assert.deepEqual(
+        selected.files.filter((name) => Object.values(prints).some((key) => name === key + '.css')),
+        [file],
+      )
+      assert.ok(selected.custom.includes('--n-horizon:var(--n-scene-' + id + ')'))
+      assert.ok(selected.custom.includes('--n-print-content:'))
+      assert.ok(!plan({ ...settings, motion: false }).custom.includes('--n-print-content:'))
+      for (const patch of [
+        { horizon: false },
+        { cover: 'https://img.test/a.jpg' },
+        { coverData: 'data:image/jpeg;base64,/9j/AAAA' },
+      ]) {
+        assert.ok(!plan({ ...settings, ...patch }).files.includes(file))
+      }
+    }
+  }
 })
