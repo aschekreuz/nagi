@@ -14,6 +14,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief > .avatar > 
     transform-origin: center;
     filter: none;
     &::after {
+      mask: none;
+      color: inherit;
       clip-path: none;
       inset: 1px;
       border-radius: var(--seal);

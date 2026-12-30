@@ -2466,7 +2466,7 @@ body.p-recommendations .reco{
 }
 
 :root{--n-scene-torii:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj4KPGRlZnM+CjxwYXRoIGlkPSJwaW5lIiBkPSJNLTEgMHYtN2wtMTAgMSA3LTYtNCAxIDYtNy01IDIgNi04LTQgMSA1LTEyIDQgMTEtMi0xIDUgOC00LTEgNSA3LTUtMiA3IDYtOS0xdjh6Ii8+CjxwYXRoIGlkPSJiaXJkIiBkPSJNMCAwcTggMCAxMiA0IDQtNiAxNC03LTEwIDQtMTMgMTFRMTAgMyAwIDBaIi8+CjxtYXNrIGlkPSJiYXkiPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4NDB2MjQwSDB6Ii8+CjxwYXRoIGQ9Ik0zODIgMTYwaDk5bC0yMCAxLTMyIDF6bTE0Mi02aDExNWwtMjAgMmgtNTJ6bTY1LTI5IDEyMSAySDU2NHpNNDAzIDgybDkyLTEgMTIgMnpNNDk3IDg5aC02NGwtMTIgMnoiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDY5IDcwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDk4IDYxKSBzY2FsZSguNTQpIi8+CjxwYXRoIGQ9Ik01MzQgOTlxMzUgOSA3MyAwbC0zIDZxLTMxIDYtNjcgMHptNSAxM2g2M3YzaC02M3pNNTUxIDEwNGg0bC0zIDYxaC02em0zNSAwaDRsNSA2M2gtNnptLTE4IDFoNXY5aC01eiIvPgo8cGF0aCBkPSJNNTEyIDE2OGwyNy01IDYtNSA5IDIgMTQtNCA4IDIgNi0xIDE0IDIgNyAzIDEzLTEgNyA0IDE4IDIgMTEtNCAyMy01IDUtNCAxMyAzIDE0LTIgMzEtMTAgMjQtNyAxMi00IDY2IDh2MTAwSDc5OWwtNjgtMzUtMzMtMi0zLTQtNDUgMi0zNi03IDE5LTQgMzMtMS0xOC02LTMxIDItNDMtNCAzOS0yLTEzLTMtMzItMS0yOS00LTQyLTJ6Ii8+Cjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOSAxNzApIHNjYWxlKDAuNDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQ3IDE2OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY2MiAxNjYpIHNjYWxlKDAuNTMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjY3IDE3MCkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzkgMTY0KSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5MCAxNjApIHNjYWxlKDAuNzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzAwIDE2MSkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MTEgMTYzKSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzI3IDE1OCkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MSAxNTIpIHNjYWxlKDEuNTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU0IDE1MCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjMgMTQ2KSBzY2FsZSgxLjc1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NiAxNDMpIHNjYWxlKDEuMjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzg4IDE0OSkgc2NhbGUoMS40OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDAgMTUzKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODEwIDE1Mikgc2NhbGUoMi4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMyAxNTMpIHNjYWxlKDEuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MzkgMTQ5KSBzY2FsZSgyLjEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODU0IDE0OSkgc2NhbGUoMS4zKSIvPgo8L21hc2s+CjwvZGVmcz4KPGcgbWFzaz0idXJsKCNiYXkpIj4KPGcgb3BhY2l0eT0iLjIzIiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9Ii44Ij4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI5NSIvPjxjaXJjbGUgY3g9IjUwOSIgY3k9IjExNiIgcj0iMTAyIiBzdHJva2UtZGFzaGFycmF5PSIxIDUiLz4KPHBhdGggZD0iTTEyOCAxMzBRMzg4IDEyMyA1ODYgNTBUODcxIDI0TTI3NCAxNTNRNDEwIDEyNSA1ODAgNzhUODYyIDU0Ii8+CjwvZz4KPGNpcmNsZSBjeD0iNTA5IiBjeT0iMTE2IiByPSI3OCIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4xMiIgZD0iTTU1IDE3NXE5My0xMSAxODQtNDh0MTM3LTJsMzQgMTMgNzItMyA1NyAxOXE1My00OSAxNDAtNDhsNTMtMjNxNDktMjAgMTA4LTI1djE0NEgxODN6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjE4IiBkPSJNMCAyMDJxMTEyLTQyIDE2Ni0zOWM4MCA0IDkyLTE3IDE3Mi0xMHMxMjYgMiAxNzMgNGM5NS0yIDE5Ny0zOSAzMjktNjF2MTQwSDE0MXoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuMjgiIGQ9Ik00NTggMTc5cTYwLTIxIDExOC0yOWMxMTktMjAgMTcxLTQ3IDI2NC0yOXYxMTlIMHExMDEtMjAgMjA3LTI5dDI1MS0zMiIvPgo8cGF0aCBmaWxsLW9wYWNpdHk9Ii4zIiBkPSJNODQwIDEyM3YxMTdINjM2cTE3OC01Mi01NC02N2wtNzItNnoiLz4KPHBhdGggZmlsbC1vcGFjaXR5PSIuODYiIGQ9Ik00NTMgMTY1aDk2bC0yOCAzaC01MHptLTE1IDdoMTE1bC00IDJoLTY2em0yMiA2aDY0bDEyIDJoLTU2em00IDhoNjlsLTQ2IDJ6bTI3IDZoNTdsLTIyIDJoLTIxem0tMzEgNmg2MGwtMTAgMmgtMjJ6bTI0IDdoMzFsLTMgMmgtMTJ6bTE0IDdoMzVsLTIzIDJ6Ii8+CjxwYXRoIGZpbGwtb3BhY2l0eT0iLjEyIiBkPSJNMTMgMTg2cTExOC0yMiAxOTItNnQxODkgMmw0MC0xLTQ0IDQgNjIgMy0zNiA0LTYwIDIgNjggMy0xMSA0LTg1IDQgMzMgMyA2NyA1IDM0IDggODAgNyA1NSAxMkgweiIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxwYXRoIG9wYWNpdHk9Ii42IiBkPSJNMjUgMTY4UTEzNCAxNDUgMjQxIDE2NlQ0MjMgMTc5TTExMSAxOTZxNzctMTYgMTMyLTN0ODQgME01NzMgMjExaDM0bS0yMDQtNDNoMjZtLTI0IDNoMzZtLTEzNiA0M2g0NW0yMzUgMTNoMjJtMzQtNDNoNDRNMjk5IDEwNmg3NWwtMjUgM2g0NE02MzkgNzRoMTEzbC0yMiA0aDU0Ii8+CjxwYXRoIG9wYWNpdHk9Ii42NSIgZD0iTTQwMSA1MGgxMm0tNi02djEybTIzMi0yMWg3bS0zLjUtMy41djdNMjYzIDk0aDhtLTQtNHY4bTQ3My0zMGgxMm0tNi02djEyIi8+CjwvZz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDIxIDU0KSBzY2FsZSgxLjE1KSIvPgo8dXNlIGhyZWY9IiNiaXJkIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcgNzQpIHNjYWxlKC42OCkiLz4KPHVzZSBocmVmPSIjYmlyZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ2IDQxKSBzY2FsZSguNTUpIi8+Cjwvc3ZnPg==");--n-scene-fuji:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIwIiB5Mj0iMSI+CiAgPHN0b3Agc3RvcC1vcGFjaXR5PSIuOTciLz48c3RvcCBvZmZzZXQ9Ii40NCIgc3RvcC1vcGFjaXR5PSIuNjQiLz4KICA8c3RvcCBvZmZzZXQ9Ii44NiIgc3RvcC1vcGFjaXR5PSIuMTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iMCIvPgogPC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0icmlkZ2UiIHgyPSIwIiB5Mj0iMSI+CiAgPHN0b3Agc3RvcC1vcGFjaXR5PSIuNjIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iLjAyIi8+CiA8L2xpbmVhckdyYWRpZW50PgogPHBhdGggaWQ9InR1ZnQiIGQ9Ik0wIDBxLTEyIDEtMjQgNGw0LTQtMTAgMiA4LTUtNCAxIDctNXYzcTgtOSAxNi02bC0yLTQgOSAyLTItM3E3IDAgMTIgNmwtMS00IDggNi0zLTEgMTMgNi05LTEgNSA0LTE2LTMgNCAzWiIvPgogPHBhdGggaWQ9ImNyYW5lIiBkPSJNMCAwUTEzLTcgMjItMXE0IDMgOSAybDEyLTEtMTEgM3EtNCAwLTggNkw4IDIwbDExLTE1UTEzLTEgMCAwWiIvPgogPG1hc2sgaWQ9InNub3ciPgogIDxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMCAwaDgyMHYyNDBIMHoiLz4KICA8cGF0aCBkPSJNNDY3IDMzbDEwIDEgNC0zIDggMiAxMC0zIDggMyA2LTIgOCAyIDE3IDIxIDIzIDE4LTIyLTExIDMxIDMwLTM0LTI0IDEwIDE0LTIxLTIwIDkgMjUtMTYtMzIgMSAxMS05LTE2IDkgNDQtMTctNDUtMyAyNy0yLTIxLTEyIDQwIDItMzYtNiAxNy0xLTE2LTIxIDI4IDgtMjEtMzYgMzMgMjMtMjktNDEgMjUgMzMtMjktMTUgNnoiLz4KICA8cGF0aCBkPSJNNDkwIDgwcS0xNyAyOS02MiA1Mmw0Ni0zNXptMjAtMTMgMTkgMzkgMTggOS0xOS0xN3ptLTczIDMyLTUgOS03MSAyN3ptMTIwLTkgMTcgMTEgMTQgOC0yMC03eiIvPgogPC9tYXNrPgo8L2RlZnM+CjxwYXRoIGZpbGw9InVybCgjd2FzaCkiIG1hc2s9InVybCgjc25vdykiIGQ9Ik0xMTcgMTg5UTM1NCAxNDggNDQ5IDYxbDIxLTI3IDEwLTEgNC0zIDcgMiA4LTMgMTEgNCA3LTIgNiA0cTY3IDkzIDI5NyAxMzd2MzFIMTE3WiIvPgo8cGF0aCBvcGFjaXR5PSIuNTUiIGQ9Ik0zNzYgMTEzcTYxLTM1IDk0LTc5bDExLTEgNC00IDggMiA2LTMgMTAgNCA4LTIgNyA1cTIwIDMyIDc4IDY4LTU1LTMyLTgwLTY2bC01LTQtOCAyLTExLTMtNSAyLTgtMi00IDMtMTAgMnEtMzIgNDEtOTUgNzZaIi8+CjxwYXRoIGZpbGw9InVybCgjcmlkZ2UpIiBvcGFjaXR5PSIuNTMiIGQ9Ik04MyAxODJxODctNjQgMTUyLTQwbDU4LTE1IDUwIDExIDQzLTggNTAgMjAgNjMgOCA3My0xOCA1MS0yNCAzMy05IDQwIDE2IDcxLTQ5IDUzIDIydjk3SDgzWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI3JpZGdlKSIgZD0iTTUxIDIwOXExMDItNjggMTY0LTQzbDUzLTE4IDY2IDEwIDY1LTExIDg4IDMxIDM4IDQgNzktMTUgNDYtMTggMzctNyA5Mi00MSA0MS00djEzNEg1MVoiLz4KPHBhdGggb3BhY2l0eT0iLjI2IiBkPSJNMjE1IDEwOGgxODNsLTQzIDNoLTg4em03MCA5IDE0OS0xLTM2IDNoLTgxem0yNTcgMTYgMTY0LTMtNjUgNHptLTE1OSAzOSAxMjcgMi01NSAyem0xMDggMTggMTY0LTQtNzYgNXoiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM2OCA0NSkgcm90YXRlKC04KSBzY2FsZSguNzIpIiBvcGFjaXR5PSIuODUiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzOSAzMikgcm90YXRlKDExKSBzY2FsZSguNDUpIiBvcGFjaXR5PSIuNDgiLz4KPHVzZSBocmVmPSIjY3JhbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwOSAyNikgcm90YXRlKC0xNSkgc2NhbGUoLjM3KSIgb3BhY2l0eT0iLjY0Ii8+CjxnIG9wYWNpdHk9Ii44MyI+CiA8cGF0aCBkPSJNODIwIDIwMnEtNDYtNDItNzctNTBsLTMzLTZxLTE4LTE2LTM0LTI1bC02NC0xMSA1OCA2cS0xNS0xOC0xNy0zOSAxMiAzMiAyOCAzOWwzNCAyMyA0MSA2cS0xNy0zMS0yMi01NGwtMzItMzUgNDEgMzJxNSAyMiAyMyA0NGw1NCAzNXoiLz4KIDxwYXRoIGQ9Ik03NDggMTA5cTYtMjcgMzQtNzItMTYgNDAtMjMgODNsLTIgNnptLTQ4IDE1cS0xMi00Ny00Ny03NCA0MCAyNSA1NiA3OXptMTAgMTdxLTQ3LTYtODMgMjcgNDUtMjggOTUtMjB6bTY4IDExcS0xMy01NCA0Mi04MC00MiAyOC0zMyA4NnoiLz4KIDx1c2UgaHJlZj0iI3R1ZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY1OCA4OSkgcm90YXRlKC0xNSkgc2NhbGUoMS41NiAxLjEpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTQgMTE1KSByb3RhdGUoLTgpIHNjYWxlKDEuNDggLjg4KSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjg3IDY3KSByb3RhdGUoOSkgc2NhbGUoMS4zNiAuOTMpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MjMgNTQpIHJvdGF0ZSgtNykgc2NhbGUoMS44MiAxLjM1KSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzU2IDgzKSByb3RhdGUoNSkgc2NhbGUoMS42OCAxLjMzKSIvPgogPHVzZSBocmVmPSIjdHVmdCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzgzIDQwKSByb3RhdGUoNikgc2NhbGUoMi4xNCAxLjcpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4MDEgMTAzKSByb3RhdGUoMykgc2NhbGUoMS43MSAxLjMpIi8+CiA8dXNlIGhyZWY9IiN0dWZ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MTggMTY2KSByb3RhdGUoLTEyKSBzY2FsZSgxLjIzIC44MikiLz4KIDx1c2UgaHJlZj0iI3R1ZnQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4MiAxNTIpIHJvdGF0ZSgtNikgc2NhbGUoMS42NCAxLjA1KSIvPgo8L2c+CjxwYXRoIG9wYWNpdHk9Ii4zNyIgZD0iTTMxOCAyNDBxODctMTkgMTI5LTE3bDQwLTExIDQ2IDJxNTMtMTkgMTIyIDFsMzktMyAxMjYtMjZ2NTRaIi8+CjxwYXRoIGQ9Ik0zNzAgMjQwcTYwLTYgMTA0LTE0bDQwIDQgNjEtMTMgMzEgM3E1Ni0yOSAxMTItMjFsNDQtMTQgNTgtMTR2NjlaIiBvcGFjaXR5PSIuNzQiLz4KPC9zdmc+");--n-scene-coast:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1vcGFjaXR5PSIuOTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iLjQiLz48L2xpbmVhckdyYWRpZW50PgogIDxtYXNrIGlkPSJzcHJheSI+CiAgICA8cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTAgMGg4MjB2MjQwSDB6Ii8+CiAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgICA8cGF0aCBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yMTUgMjI1UTM2NSAyMzcgNDE4IDEyMEM0NTIgNDggNTEzIDE1IDU2OCA3N00zMTAgMjIyUTM5NSAyMTIgNDMzIDExOVE0NTIgNzUgNDg3IDYxTTM2MiAyMjZDNDU4IDIwNSA0MjcgODUgNTE5IDc5Ii8+CiAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMi41IiBkPSJNMzAzIDE5NVEzNjMgMTg4IDQwNCAxMThRNDQ5IDQyIDQ5MCA0M000MjQgMTgzUTQ0MCAxNTYgNDQ5IDEyNVQ0ODggNzlNNDI2IDIxNlE0NTggMTk1IDQ2MSAxNjBUNDkzIDk1TTQ0NyAyMjdRNDg4IDE4OSA0NzggMTQ2TTQ4NyAxMjJDNDgzIDE5MiA1MzYgMTg5IDU2NyAxNjdNMjM5IDIwNFEzMzggMjE2IDM4NSAxNDYiLz4KICAgICAgPHBhdGggc3Ryb2tlLXdpZHRoPSI2IiBkPSJNNDc4IDIxMFE1MTQgMjE5IDU2MSAxOTdDNjM5IDE2MiA2NDYgMTIzIDcxNSAxMzZNNTIwIDIyNEM2MDUgMjE3IDYzOSAxNDkgNzIyIDE1M002MzUgMjA3UTY4NCAxODIgNzMwIDE5OFQ4MjAgMTUxIi8+CiAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMiIgZD0iTTU0NiAyMzFDNjQwIDIxMiA2NjAgMTQ4IDc1MiAxNjlNNDk3IDE5N1E1NDggMjA3IDYxOCAxNDdNNTc4IDIzMVE2MzYgMTk4IDY4NSAxODVNNDEzIDIwNVEzODAgMjI4IDMzNiAyMzMiLz4KICAgIDwvZz4KICA8L21hc2s+CiAgPHBhdGggaWQ9ImRyb3AiIGQ9Ik0wIDBRMS03IDExLTkgNy02IDYtMVQwIDBaIi8+CjwvZGVmcz4KPGcgb3BhY2l0eT0iLjMiPgogPHBhdGggZD0iTTQ5IDE1N3E3My0zOSAxMjEtMjZsNTYtMjUgNTYgMTggMjktMTEgNDUgMjMgNTAtOC0yMSAzNUg0OVpNNTk3IDEzMGw1Ni0zNiAyNyA0IDIwLTE3IDIxIDYgNDgtMjIgNTEgMTJ2NjJINTg3WiIvPgogPHBhdGggZD0iTTEyMCA3OHEzMiAwIDU5LTE0dDU4IDFxMjAtMTYgMzktM3Q2NCAxMkwyMzcgNzhabTEwNCA3IDE3My0zLTMzIDR6bTMyNC02M3ExOSAzIDMzLTZ0NDMgMmw2OSA2LTExMCAyeiIvPgo8L2c+CjxwYXRoIGZpbGw9InVybCgjc2VhKSIgbWFzaz0idXJsKCNzcHJheSkiIGQ9Ik0wIDIwNXExMzQgOSAyMDUtMTBDMzM3IDE4NyAzNTAgMTU0IDQwMSA4NFE0NTcgNyA1MjQgMzdDNTU1IDQ0IDU4MSA3NCA1NjggMTA3UTUzNiA2OSA1MTIgOThDNDc5IDE0MSA1MDkgMTk4IDU2NyAxNjVRNjMzIDEyNiA2NjQgMTE2UTczMSAxMDAgNzcwIDEzN2w1MC0zMnYxMzVIMFoiLz4KPHBhdGggZD0iTTM5OSA4N3ExNi00OCA0Ny00OWwtOS00cTE3LTExIDM2LTRsLTYtN3ExNy03IDM5IDZsLTQtOHExNSAwIDMxIDE3IDE0LTEgMjYgMTRsLTEyLTVxMjMgMTMgMjYgMzNsLTEyLTEwcTE4IDE3IDExIDM4bC00LTEwLTQgMTZxLTQtMjEtMjUtMTdsOS03cS0xOS02LTI3IDYgNi0xOCAyMC0xNi0xNC0xMi0zNC02bDgtN3EtMjUtMy00MiAxMWw0LTlxLTI2IDktNDAgMzVsMy0xNi0yMSAyMCAxMC0yNC00MSAyMnoiLz4KPHBhdGggb3BhY2l0eT0iLjk0IiBkPSJNNTU2IDE3MHExNy0xNSAzMi0xNWwtOC0zIDMzLTE1LTUtMnEzMS0yNCA1OS0yMWwtMy00cTE1LTUgMzQgM2wtNC01cTI3IDEgMzQgMTNsMjggNC0xMyA1cTI3IDExIDIzIDMxbC0xMi0xNS03IDUtNi0xNS0xMSA4cS0xOC0yMS00NC0xNWw5LTdxLTQxIDctNjkgMjVsNS0xMHoiLz4KPGcgb3BhY2l0eT0iLjYzIj4KIDx1c2UgaHJlZj0iI2Ryb3AiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwOSA1MykiLz48dXNlIGhyZWY9IiNkcm9wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzODUgNzEpIHNjYWxlKC42KSIvPgogPHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI0IDEzKSByb3RhdGUoNzUpIi8+PHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTY5IDQ2KSByb3RhdGUoOTUpIHNjYWxlKC44KSIvPgogPHVzZSBocmVmPSIjZHJvcCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc3IDExNSkgcm90YXRlKDExOCkiLz48dXNlIGhyZWY9IiNkcm9wIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NDYgMTAxKSByb3RhdGUoMTY2KSBzY2FsZSguNTUpIi8+CiA8Y2lyY2xlIGN4PSI0MzgiIGN5PSIyNyIgcj0iMyIvPjxjaXJjbGUgY3g9IjQ0OCIgY3k9IjE5IiByPSIxLjYiLz48Y2lyY2xlIGN4PSI1MzYiIGN5PSIyNiIgcj0iMi40Ii8+PGNpcmNsZSBjeD0iNTY1IiBjeT0iMzUiIHI9IjIiLz48Y2lyY2xlIGN4PSI1ODkiIGN5PSI4MCIgcj0iMy4yIi8+PGNpcmNsZSBjeD0iNTg4IiBjeT0iOTIiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjU1MyIgY3k9IjExMiIgcj0iMyIvPjxjaXJjbGUgY3g9IjU0NyIgY3k9IjEyMCIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iNTIyIiBjeT0iMTA0IiByPSIyLjciLz48Y2lyY2xlIGN4PSI2NjQiIGN5PSI5OSIgcj0iMi4zIi8+CjwvZz4KPHBhdGggZD0iTTU5NSA5MnEyNCAzIDQ4LTVsLTcgNy0zMiA0em0xOS0zIDQtMzggMSAzN3ptNy0xLTEtMzMgMTggMzBaIi8+CjxwYXRoIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii42IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNiIgZD0iTTEwMyAxNzFoMTg1bTQ3LTcwaDUzbTE4MyAzM2gyOW00MC01OHExMy01IDE5IDIgNy0xMCAxNi05bS01NC03cTgtMyAxMSAwIDctNiAxMi02Ii8+Cjwvc3ZnPg==");--n-scene-skyline:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJtaXN0IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHBhdGggaWQ9ImNlZGFyIiBkPSJNMCAwdi0xOGwtMTQgMyA4LTgtNSAyIDctMTAtNSAzIDctMTQtNCAzIDctMjMgNSAyNC0zLTMgNyAxNC01LTMgOSAxMC03LTIgOSA4LTEzLTRWMFoiLz4KICA8ZyBpZD0icm9vZiI+CiAgICA8cGF0aCBkPSJNLTYyLTlRLTQ1IDEtMTctMTNMMC0yNCAxNy0xM1E0NSAxIDYyLTlsLTcgOS0xOCA0LTUgNGgtNjRsLTUtNC0xOC00WiIvPgogICAgPHBhdGggZD0iTS0zMCA3aDV2MTloLTV6bTU1IDBoNXYxOWgtNXptLTQ2IDBoM3YxNmgtM3ptMzkgMGgzdjE2aC0zem0tMzIgMGgyMnYxNWgtMjJ6TS00MSAyMWg4MnYzaC04MnptMS02aDgwdjJoLTgweiIvPgogICAgPHBhdGggc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIyIDUiIGQ9Ik0tMzkgMThoNzhNLTM5IDIwaDc4Ii8+CiAgPC9nPgogIDxwYXRoIGlkPSJzdGFyIiBkPSJtMC02IDEgNSA1IDEtNSAxLTEgNS0xLTUtNS0xIDUtMVoiLz4KPC9kZWZzPgo8cGF0aCBvcGFjaXR5PSIuNSIgZD0iTTM1NSA2OVE0ODItMzAgNzQ4IDYwIDUzNy0xMSAzNTUgNjlaIi8+CjxnIG9wYWNpdHk9Ii42NSI+CiA8dXNlIGhyZWY9IiNzdGFyIiB4PSI0MjAiIHk9IjUwIi8+PHVzZSBocmVmPSIjc3RhciIgeD0iNTczIiB5PSIzMSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9IjY1OCIgeT0iODQiLz4KIDxwYXRoIGQ9Ik0zNzIgNTNsLTQ5IDQxIDQxLTM3em0yNTAgOSA2Ny00NC01NyA0MnoiLz4KIDxjaXJjbGUgY3g9IjU4MyIgY3k9IjY1IiByPSIxLjciLz48Y2lyY2xlIGN4PSI0MDgiIGN5PSIyNiIgcj0iMS42Ii8+PGNpcmNsZSBjeD0iNjAyIiBjeT0iOTEiIHI9IjEuNSIvPjxjaXJjbGUgY3g9IjU1MyIgY3k9IjE3IiByPSIxLjEiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIxMDQiIHI9IjIiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNMzAgMTc1cTcxLTg5IDE0MC01NWw2OS0yMyAzOSAxMCA0Mi0xMSA2MSAyMyAxMTYgNCA3Ny0yNCA0OCAxNCA1Mi0zMCAyMCA0IDcxLTU1IDU1IDQwdjEyNkgwWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNMCAyMDZxMTUzLTk2IDMwOC03NWw2OS0xNCA5NiAzMCA2Ni0xMCAzNyA3IDU1LTIyIDIyIDIgOTAtNDcgNzcgMjB2MTEzSDBaIi8+CjxwYXRoIGQ9Ik01MDAgNjJsMi01MyAyIDUzaC00ek00OTcgMjNoMTB2MmgtMTB6bS0xIDVoMTJ2MmgtMTJ6bS0xIDVoMTR2MmgtMTR6bS0xIDVoMTZ2MmgtMTZ6Ii8+Cjx1c2UgaHJlZj0iI3Jvb2YiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwMiA2Mikgc2NhbGUoLjcyKSIvPgo8dXNlIGhyZWY9IiNyb29mIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDIgODkpIHNjYWxlKC44MykiLz4KPHVzZSBocmVmPSIjcm9vZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAyIDExOSkgc2NhbGUoLjk0KSIvPgo8dXNlIGhyZWY9IiNyb29mIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MDIgMTUzKSBzY2FsZSgxLjA2KSIvPgo8cGF0aCBkPSJNMzA5IDIzOXEzNC0xMSA2Ny0zOWw0Mi05IDI5LTE4IDg5LTQgMzkgMjMgODEgNyA2NiA0MVoiLz4KPGcgb3BhY2l0eT0iLjY1Ij4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3OSAyMTEpIHNjYWxlKC45NSkiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NSAyMTIpIHNjYWxlKDEuNDYpIi8+Cjx1c2UgaHJlZj0iI2NlZGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTggMjAwKSBzY2FsZSguOCkiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4MCAyMDIpIHNjYWxlKDEuMykiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5NSAyMTIpIHNjYWxlKDEuNykiLz4KPHVzZSBocmVmPSIjY2VkYXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYxNiAyMjApIHNjYWxlKDEuMykiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI21pc3QpIiBkPSJNNDUgMjM2UTE2OCAxNzQgMzI1IDE2MGwxMjggNjcgMTExLTYgMTQ3LTk5IDEwOS0yMHYxMzhINDVaIi8+CjxwYXRoIG9wYWNpdHk9Ii44IiBkPSJNMTAyIDI0MHExMDMtNTIgMTcxLTMzbDIzLTggNDggMjEgMTE4IDIwem00NTkgMCA3Mi00MyA2Ni05IDEyMS03MnYxMjR6Ii8+CjxwYXRoIG9wYWNpdHk9Ii4yNiIgZD0iTTIyMyAxNTVoMTU5bC04OSAzem0tNjQgMTYgMTQ5LTUtMjYgNXptNDAxLTYzIDE3OC00LTE1MSA3em03OCAyNiAxMjMtMy02NiA1eiIvPgo8L3N2Zz4=");--n-horizon:var(--n-scene-torii)}
-:root{--n-signature:"Nagi  2.19.3"}
+:root{--n-signature:"Nagi  2.19.4"}
 /* Public profile defaults. Keep the native dimensions and mobile rules. */
 html,
 body {
@@ -6774,8 +6774,10 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    /* A bounded sample even when Shikimori supplies a plain heading.
-       Only the two panels swipe, never the individual contacts. */
+    /* Do not crop a short list when the site omits the link. */
+    & > .subheadline:not(:has(a)) + .cc-friends > .b-user:nth-child(n + 5) {
+      display: block !important;
+    }
     & > :is(.cc-friends, .b-clubs) {
       /* Every line is centred independently, including a short last line.
          Three columns are useful for three, five and six friends only. */
@@ -7082,9 +7084,7 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
 }
 
 body {
-  --n-elevation:
-    inset 0 1px color-mix(in srgb, var(--m-text) 3%, transparent), 0 8px 26px #00000014,
-    0 2px 6px #00000009;
+  --n-elevation: inset 0 1px var(--n-rim), 0 8px 26px #00000014, 0 2px 6px #00000009;
   --n-overlay: color-mix(in srgb, var(--m-card) 93%, transparent);
   --n-tint: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
   --n-stroke: color-mix(in srgb, var(--m-accent) 42%, var(--m-card));
@@ -7107,6 +7107,14 @@ body .ac_results {
   border: none;
   border-radius: var(--m-radius);
   box-shadow: var(--n-elevation);
+  /* Frost only the floating desktop menu. Never blur the scrolling cards
+     or turn the mobile toolbar into a containing block for fixed controls. */
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-transparency: no-preference) {
+    @supports (backdrop-filter: blur(10px)) {
+      background: var(--n-overlay) !important;
+      backdrop-filter: blur(10px);
+    }
+  }
   & .legend {
     color: var(--m-muted);
     background: transparent;
@@ -7219,67 +7227,17 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
       --nav-mobile-safe: max(22px, env(safe-area-inset-bottom, 0px));
     }
   }
-  body {
-    --n-tool-size: var(--nav-mobile-row);
-    --n-slot: calc(var(--n-tool-size) + var(--pg-nav-gap));
-    --n-filter-space: 0px;
-    --n-search-space: 0px;
-    --n-tools-y: calc(var(--nav-mobile-pad) + var(--nav-mobile-safe));
-    &:has(.l-page .menu-toggler):has(.l-top_menu-v2:not(.is-fullscreen-mode)) {
-      --n-filter-space: var(--n-slot);
-    }
-    &:has(.l-top_menu-v2 > .global-search):has(.l-top_menu-v2 > .menu-icon.search.mobile) {
-      --n-search-space: var(--n-side-search, var(--n-slot));
-    }
-  }
-  /* Use the outer end of the bar for the side search and filters. Keep
-     the invisible native profile link centred over the moving avatar. */
   body .l-top_menu-v2:not(.is-fullscreen-mode) {
-    --n-nav-end: calc(var(--pg-nav-right) + var(--n-filter-space) + var(--n-search-space));
-    padding-inline-end: var(--n-nav-end);
-    --pg-avatar-start: calc(
-      (100vw + var(--pg-nav-left) - var(--n-nav-end) + var(--pg-nav-gap)) / 2
-    );
     margin: 0;
     box-shadow:
       0 -1px color-mix(in srgb, var(--m-text) 6%, transparent),
       0 -4px 16px #00000008;
-    &:not(
-        .is-search-focus,
-        .is-search-shade,
-        .is-search-mobile,
-        :has(> .global-search .field:focus-within)
-      ):has(> .global-search)
-      > .menu-icon.search.mobile {
-      inset: auto var(--pg-nav-right) var(--n-tools-y) auto !important;
-      width: var(--n-tool-size) !important;
-      height: var(--n-tool-size) !important;
-      background: var(--nav-surface);
-      border: 0;
-      border-radius: var(--nav-radius);
-      box-shadow: none;
-    }
   }
-  /* The native page has z-index: 1. Let only its fixed filter trigger
-     cross the navigation layer, without raising the page itself. */
-  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded):has(.menu-toggler) {
-    z-index: auto;
-  }
-  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded) .menu-toggler {
-    position: fixed;
-    inset: auto calc(var(--pg-nav-right) + var(--n-search-space)) var(--n-tools-y) auto;
-    margin: 0;
-    width: var(--n-tool-size);
-    height: var(--n-tool-size);
-    z-index: 11;
-    & > .toggler {
-      background: var(--m-card);
-      border-radius: var(--nav-radius, 10px);
-      border: 0;
-      box-shadow: none;
-      &::after {
-        content: none;
-      }
+  /* The floating tools are independent of the four navigation cells. */
+  body:has(.l-page :is(textarea, [contenteditable='true'], .c-ms-search):focus) {
+    & .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
+      visibility: var(--n-search-writing, hidden) !important;
+      pointer-events: var(--n-search-taps, none) !important;
     }
   }
   body:has(
@@ -10779,9 +10737,8 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   }
 }
 
-/* Only fine-pointer tablets retain floating controls next to the editor. */
-@media (min-width: 768px) and (max-width: 1023px) and (hover: hover),
-  (min-width: 768px) and (max-width: 1023px) and (pointer: fine) {
+/* Keep floating tools clear of the open editor. */
+@media (max-width: 1023px) {
   body#user_rates_index:has(.edit-form form.rate-edit:not(.hidden, [hidden], .animated-collapse)) {
     & .l-page:not(.menu-expanded) .menu-toggler,
     & .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
@@ -11954,15 +11911,6 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   & > .inner {
     min-height: 42px;
   }
-  &:has(> .inner > .markers .b-new_marker.active:not(.off)) .name-date > .name::after {
-    content: '';
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    margin: 0 0 2px 8px;
-    background: var(--m-accent);
-  }
   & > .inner > .body {
     max-width: 80ch;
   }
@@ -12410,6 +12358,49 @@ body
     --n-hit: 26px;
     & > aside.buttons {
       max-width: calc(var(--n-hit) * 5);
+    }
+  }
+}
+
+/* The native unread control is a toggle. Its label occupies real space so
+   it cannot overlap the body, even when the author wraps to two lines. */
+body .l-page .b-comment:not(.tooltipped) > .inner > aside.markers {
+  height: auto !important;
+  min-height: 0;
+  & > .b-new_marker {
+    position: static;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 2px 0 0;
+    padding: 0;
+    color: var(--m-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    &::before {
+      content: attr(data-text);
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: top;
+      width: auto;
+      height: auto;
+      padding: 2px 8px 2px 16px;
+      font: 650 10.5px/1.45 var(--font-main);
+      text-transform: none;
+      letter-spacing: 0;
+      color: inherit;
+      border: 0;
+      border-radius: 6px;
+      background: radial-gradient(circle at 8px 50%, currentColor 2px, transparent 2.5px)
+        var(--n-tint);
+    }
+    &.off {
+      color: var(--m-muted);
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--m-text);
     }
   }
 }
@@ -13544,14 +13535,24 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
   }
 }
 
-/* One short reflection on the cover. The card contents, thumbnails and
-   controls keep their own surfaces and focus indicators. */
+/* The cover catches a longer highlight than the cards below it. */
+body {
+  --n-rim: color-mix(in srgb, var(--m-text) 7%, transparent);
+  --n-wash: color-mix(in srgb, var(--m-accent) 6%, transparent);
+  --n-card-light: inset 0 1px var(--n-rim), inset 8px 15px 26px -18px var(--n-wash);
+  @media (max-width: 767px) {
+    --n-rim: color-mix(in srgb, var(--m-text) 5%, transparent);
+    --n-wash: color-mix(in srgb, var(--m-accent) 4%, transparent);
+  }
+}
 @supports (mask-composite: exclude) {
   body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
-    --n-glass: radial-gradient(
-      ellipse 168px 76px at top left,
-      color-mix(in srgb, var(--m-text) 5%, transparent),
-      transparent
+    --n-glass: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--m-text) 12%, transparent),
+      var(--n-wash) 16%,
+      transparent 37% 74%,
+      var(--n-rim)
     );
     & header.head::after {
       content: '';
@@ -13568,8 +13569,31 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-info > .c-lists-in
     }
   }
 }
-
-/* Only raised surfaces need separation from whatever scrolls behind them. */
+/* Only the outer reading surfaces. The time graph and its title share
+   one edge on desktop. Each snap page draws its own edge on phones. */
+body#profiles_show.p-profiles-show .l-page {
+  &
+    :is(
+      .profile-head > .c-history,
+      .profile-content > .about,
+      .profile-content > .achievements,
+      .profile-content .c-right > .block:has(.cc-favourites),
+      .profile-head > .c-info > .c-lists-info > .b-stats_bar,
+      .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
+      .profile-content > .block:has(#comments-head, .b-comments),
+      .profile-content .cc-2 > .c-left
+    ) {
+    box-shadow: var(--n-card-light);
+  }
+  @media (max-width: 767px) {
+    & .profile-content .cc-2 > .c-left:has(> .lifetime):has(> .activity) {
+      box-shadow: none;
+      & > :is(.lifetime, .activity) {
+        box-shadow: var(--n-card-light);
+      }
+    }
+  }
+}
 body :is(.c-ms-dropdown, .b-menu-line .select-options, .b-modal > .inner) {
   box-shadow: var(--n-elevation);
 }
@@ -13579,6 +13603,59 @@ body :is(.c-ms-dropdown, .b-menu-line .select-options, .b-modal > .inner) {
 body#profiles_show.p-profiles-show .l-page .profile-head {
   & > .c-mobile-actions {
     display: none !important;
+  }
+  & > .c-brief {
+    & > header.head {
+      display: flex;
+      flex-flow: column nowrap;
+      align-items: stretch;
+      justify-content: center;
+      overflow: visible;
+      & > .misc {
+        order: -1;
+        position: static;
+        display: block;
+        float: none;
+        margin: 0 0 4px;
+        padding: 0;
+        min-height: 0;
+        height: auto;
+        font: 510 11.5px/1.3 var(--font-main);
+        color: var(--m-muted);
+        white-space: normal;
+        &:empty {
+          display: none;
+        }
+      }
+      & > h1 {
+        margin: 0;
+        padding: 0;
+        line-height: 1.1;
+        min-height: 0;
+        white-space: normal;
+      }
+      & > .notice {
+        margin: 4px 0 0;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+    }
+    @media (max-width: 767px) {
+      --profile-avatar-size: clamp(60px, 17vw, 78px);
+      column-gap: 14px;
+      padding-inline: 14px;
+      & > header.head {
+        padding: 0;
+        & > .misc {
+          font-size: 11px;
+          margin-bottom: 3px;
+        }
+        & > .notice {
+          font-size: 11.5px;
+          margin-top: 3px;
+        }
+      }
+    }
   }
   & > .c-brief:has(.profile-actions) {
     --n-tags-x: max(45%, min(380px, 52%));
@@ -13597,7 +13674,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       }
     }
     @media (max-width: 767px) {
-      padding-block: 44px 34px;
+      padding-block: 43px 30px;
       & > header.head {
         padding-block: 0;
       }
@@ -13638,6 +13715,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       --pin: color-mix(in srgb, var(--ink) 58%, transparent);
       position: relative;
       box-sizing: border-box;
+      outline-offset: 3px;
       justify-items: center;
       align-items: end;
       flex: none;
@@ -13729,8 +13807,14 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
         background:
           radial-gradient(circle at 50% 6px, var(--pin) 1.35px, transparent 1.9px),
           linear-gradient(105deg, #ffffff09, transparent 50%, #00000009), var(--paper);
-        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
-        clip-path: polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+        /* One continuous paper edge, including the rounded point. */
+        box-shadow: none;
+        border: 0;
+        border-radius: 0;
+        color: transparent;
+        font-size: 0;
+        mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzOSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PHBhdGggZD0iTTIgMEgzMFEzMiAwIDMyIDJWMzRRMzIgMzUuMiAzMC44IDM1LjVMMTcgMzguN1ExNiAzOSAxNSAzOC43TDEuMiAzNS41UTAgMzUuMiAwIDM0VjJRMCAwIDIgMFoiLz48L3N2Zz4=')
+          center/100% 100% no-repeat;
       }
       &:is(:hover, :focus-visible) {
         --paper: var(--n-ink);
@@ -13877,6 +13961,33 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       }
     }
   }
+  @media (max-width: 767px) {
+    /* A second baseline for the counters, aligned to the name. Leave
+       the last 30px for the signature, also on custom short banners. */
+    &:has(> .c-info > .c-additionals > [data-type]) > .c-brief {
+      padding-bottom: 31px;
+    }
+    & > .c-info > .c-additionals {
+      gap: 6px;
+      height: 27px;
+      & > [data-type] {
+        &::after {
+          content: none;
+        }
+        & > :is(a, span) {
+          padding-inline: 3px;
+          gap: 4px;
+          height: 26px;
+          font-size: 12px;
+          &::before {
+            width: 13px;
+            height: 13px;
+            color: var(--n-activity-ink, var(--m-accent));
+          }
+        }
+      }
+    }
+  }
   /* Before anchor positioning, place the counters in the last 36px of
      the banner. The list cards keep the user's independent grid order. */
   @supports not (anchor-name: --n-profile) {
@@ -13885,7 +13996,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
         padding-bottom: 43px;
         margin-bottom: calc(-36px - var(--m-gap)) !important;
         @media (max-width: 767px) {
-          margin-bottom: -48px !important;
+          padding-bottom: 60px;
+          margin-bottom: calc(-59px - var(--m-gap)) !important;
         }
       }
       & > .c-info {
@@ -13897,7 +14009,11 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
         & > .c-additionals {
           z-index: 3;
           margin: 0 0 7px 15px;
-          max-width: calc(100% - 132px);
+          @media (max-width: 767px) {
+            --n-offset: calc(25px + clamp(60px, 17vw, 78px));
+            margin: 0 0 32px var(--n-offset);
+            max-width: calc(100% - var(--n-offset) - 12px);
+          }
           @media (min-width: 768px) {
             margin-left: calc(18px + clamp(92px, 9.5vw, 112px) + clamp(16px, 3vw, 32px));
             max-width: calc(100% - 300px);
@@ -13923,25 +14039,14 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       max-width: calc(anchor-size(--n-profile width) - 300px);
       margin: 0;
       @media (max-width: 767px) {
-        left: calc(anchor(--n-profile left) + 10px);
-        top: calc(anchor(--n-profile bottom) - 35px);
-        max-width: calc(anchor-size(--n-profile width) - 130px);
-        gap: 4px;
-        & > [data-type] > :is(a, span) {
-          padding-inline: 4px;
-          gap: 4px;
-        }
-        & > [data-type]::after {
-          left: -3px;
-        }
+        left: calc(anchor(--n-name left) - 3px);
+        top: calc(anchor(--n-name bottom) + 2px);
+        max-width: anchor-size(--n-name width);
       }
     }
     @media (max-width: 767px) {
       &:has(> .c-info > .c-additionals > [data-type]) > .c-brief > header.head {
-        margin-bottom: 0;
-      }
-      &:has(> .c-info > .c-additionals > [data-type]) > .c-brief {
-        padding-bottom: 36px;
+        margin-bottom: 29px;
       }
     }
   }
@@ -13956,10 +14061,10 @@ body#profiles_show.p-profiles-show .b-feedback {
   transform: none;
   z-index: 18;
   height: 42px;
-  width: 35px;
+  width: 36px;
   padding: 0;
   @media (max-width: 767px) {
-    width: 25px;
+    width: 24px;
     height: 38px;
   }
   & > .hover-activator {
@@ -13975,6 +14080,9 @@ body#profiles_show.p-profiles-show .b-feedback {
     transform: none;
     text-decoration: none;
     cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
     filter: none;
     & > .marker-text {
       box-sizing: border-box;
@@ -13986,35 +14094,43 @@ body#profiles_show.p-profiles-show .b-feedback {
       min-width: 0;
       height: 100%;
       margin: 0;
-      padding: 0 0 0 2px;
-      color: var(--m-accent);
+      padding: 0;
+      color: color-mix(in srgb, var(--m-muted) 70%, var(--m-accent));
       transform: none;
       text-shadow: none;
       font-size: 0;
       border: 0;
-      border-radius: 50px 0 0 50px;
-      background: color-mix(in srgb, var(--m-accent) 9%, var(--m-card));
-      box-shadow:
-        inset -2px 0 var(--m-accent),
-        0 1px 5px #0001;
-      transition:
-        background-color 160ms ease,
-        color 160ms ease;
+      background: none;
+      box-shadow: none;
+      transition: color 160ms ease;
       &::before {
         content: '';
+        position: relative;
+        z-index: 1;
         display: block;
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
         background: currentColor;
         mask: var(--pg-i-flag) center/contain no-repeat;
       }
+      /* Short horizontal backing, independent of the larger tap area. */
       &::after {
-        content: none;
+        content: '';
+        position: absolute;
+        inset: 0 0 0 auto;
+        margin-block: auto;
+        width: 100%;
+        height: 23px;
+        background: color-mix(in srgb, var(--m-muted) 8%, var(--m-card));
+        border-radius: 6px 0 0 6px;
+        transition: background-color 160ms ease;
       }
     }
     &:is(:hover, :focus-visible) > .marker-text {
-      color: var(--m-on);
-      background-color: var(--m-accent);
+      color: var(--m-accent);
+      &::after {
+        background: var(--n-tint);
+      }
     }
     &:focus-visible,
     &:hover {
@@ -14039,18 +14155,233 @@ body#profiles_show.p-profiles-show .b-feedback {
   }
 }
 body#profiles_show.p-profiles-show:has(
-    .b-modal > .inner,
+    .b-modal:not(dialog) > .inner,
+    dialog[open] .b-feedback-inner,
     .l-top_menu-v2.is-fullscreen-mode,
-    :is(
-      .editor-container,
-      .b-shiki_editor-v2,
-      .b-shiki_editor,
-      textarea,
-      [contenteditable='true']
-    ):focus-within
+    .l-page
+      :is(
+        .editor-container,
+        .b-shiki_editor-v2,
+        .b-shiki_editor,
+        textarea,
+        [contenteditable='true']
+      ):focus-within
   )
   .b-feedback {
   visibility: hidden;
+}
+
+/* The site measures the generic modal before inserting the form. Recenter
+   the feedback panel without touching list editors, galleries or tooltips. */
+body .b-modal:has(> .inner .b-feedback-inner) {
+  --n-sheet-width: min(560px, calc(100vw - 24px));
+  --n-sheet-top: max(12px, env(safe-area-inset-top, 0px));
+  --n-sheet-end: max(12px, env(safe-area-inset-bottom, 0px));
+  @media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+    --n-sheet-end: calc(var(--nav-mobile-height, 58px) + 8px);
+  }
+  position: fixed !important;
+  z-index: 1002;
+  inset: var(--n-sheet-top) 0 var(--n-sheet-end) !important;
+  box-sizing: border-box;
+  width: var(--n-sheet-width) !important;
+  max-width: 100%;
+  height: fit-content !important;
+  max-height: calc(100dvh - var(--n-sheet-top) - var(--n-sheet-end));
+  margin: auto !important;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  &::backdrop {
+    background: #08090c88;
+  }
+  & > .inner {
+    position: relative !important;
+    inset: auto !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    max-height: inherit;
+    margin: 0 !important;
+    padding: clamp(14px, 2vw, 20px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: none;
+    border-radius: var(--m-radius);
+    background: var(--m-card);
+    color: var(--m-text);
+    box-shadow: var(--n-elevation);
+  }
+}
+body#pages_feedback .l-page .b-feedback-inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+body .b-feedback-inner {
+  min-width: 0;
+  color: var(--m-text);
+  & > .subheadline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 12px;
+    border: 0;
+    background: none;
+    font: 720 17px/1.35 var(--font-main);
+    color: var(--m-text);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    white-space: normal;
+    &::before {
+      content: '';
+      width: 17px;
+      height: 17px;
+      flex: none;
+      background: var(--m-accent);
+      mask: var(--pg-i-flag) center/contain no-repeat;
+    }
+  }
+  & > .about {
+    margin: 0 0 14px;
+    color: var(--m-muted);
+    font: 500 12.5px/1.5 var(--font-main);
+    overflow-wrap: anywhere;
+    & .b-prgrph {
+      margin: 0 0 5px !important;
+    }
+    & a {
+      color: var(--m-accent);
+    }
+  }
+  & :is(form, .b-shiki_editor, .b-shiki_editor-v2, .editor-container, .body, .editor) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+  & .message_feedback_address input[type='text'] {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    border-radius: 9px;
+  }
+  & :is(.b-shiki_editor, .b-shiki_editor-v2) {
+    background: transparent;
+    border: none;
+    padding: 0;
+    & > .controls {
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 10px 10px 0 0;
+      background: var(--m-raised);
+      & > .markers:not(:has(*)) {
+        display: none;
+      }
+      & > .buttons {
+        width: 100%;
+        float: none;
+      }
+    }
+    & > .body,
+    & .message_body {
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+  }
+  & :is(.menubar, .editor-controls) {
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 5px;
+    border: 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--m-raised);
+    color: var(--m-muted);
+  }
+  & :is(.ProseMirror, textarea:not(.CodeMirror *)) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 92px;
+    max-height: clamp(110px, 28dvh, 230px);
+    overflow: auto;
+    padding: 10px 12px;
+    margin: 0;
+    font: 500 14px/1.5 var(--font-main);
+    color: var(--m-text);
+    border: 0;
+    border-radius: 0 0 10px 10px;
+    background: color-mix(in srgb, var(--m-page) 65%, var(--m-card));
+    resize: vertical;
+    &:focus-visible {
+      outline: 1px solid var(--n-stroke);
+      outline-offset: -1px;
+    }
+  }
+  & .b-shiki_editor-v2 > textarea:only-of-type {
+    border-radius: 10px;
+  }
+  & footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 0;
+    background: transparent;
+    padding: 0;
+    & > :is(.btn-submit, .preview, .hide, .unpreview) {
+      margin: 0;
+    }
+    & > .about-bb_codes {
+      width: auto;
+      margin: 0 0 0 auto;
+    }
+  }
+  & :is(.b-button, .btn-submit, button[type='submit']) {
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 9px;
+    font: 700 13px/1.4 var(--font-main);
+    background: var(--m-accent);
+    color: var(--m-on);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  & .hide {
+    color: var(--m-muted);
+    font: 550 13px/1.4 var(--font-main);
+    margin: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    &:hover {
+      color: var(--m-accent);
+    }
+  }
+  @media (max-width: 767px) {
+    & :is(.ProseMirror, textarea:not(.CodeMirror *), input[type='text']) {
+      font-size: 16px;
+    }
+    & .menubar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    & .menubar > * {
+      flex-shrink: 0;
+    }
+  }
 }
 
 
