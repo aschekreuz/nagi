@@ -13,6 +13,8 @@ const styles = assets(
 const addons = readdirSync('dist/userscripts').filter((file) => file.endsWith('.user.js'))
 const files = [
   'index.html',
+  'assets.html',
+  'matsuri.html',
   ...addons.map((file) => 'userscripts/' + file),
   '.nojekyll',
   'nagi-axis.woff',
