@@ -1,3 +1,4 @@
+import { radio, nekoNet, yoru, koi } from './urban.ts'
 import { torii } from './horizon.ts'
 import { fuji } from './sumi.ts'
 import type { Settings } from './model.ts'
@@ -75,23 +76,17 @@ const skyline = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240">
 <path opacity=".26" d="M223 155h159l-89 3zm-64 16 149-5-26 5zm401-63 178-4-151 7zm78 26 123-3-66 5z"/>
 </svg>`
 
-const scenes = { torii, fuji, coast, skyline }
-export const prints = {
-  Энсо: 'enso',
-  Кицунэ: 'kitsune',
-  'Письмо весны': 'tsuru',
-  'Чайный дух': 'neko',
-} as const
-export type Print = (typeof prints)[keyof typeof prints]
-export function printImage(id: Print, binary: (file: string) => string) {
-  return 'url("data:image/png;base64,' + binary('prints/' + id + '.png') + '")'
-}
+export const scenes = { torii, fuji, coast, skyline, radio, nekoNet, yoru, koi }
+export type Scene = keyof typeof scenes
 export const sceneNames = {
   Тории: 'torii',
   Фудзи: 'fuji',
   Волна: 'coast',
   Пагода: 'skyline',
-  ...prints,
+  'Ночной эфир': 'radio',
+  'Нэко-сеть': 'nekoNet',
+  'Линия ночи': 'yoru',
+  Кои: 'koi',
 } as const
 const nativeScene = {
   Классика: 'Тории',

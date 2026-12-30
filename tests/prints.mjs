@@ -21,8 +21,13 @@ for (const [engine, executablePath] of [
       <div class="profile-actions"><a class="talk"></a><a class="friend-action fav-add"></a><a class="ignore-action"></a><a class="ban"></a></div>
       </div><header class="head"><h1 class="aliases">Пользователь</h1></header></div></div>
       </div></main></body>`)
-    const set = async (landscape, motion) => {
-      const { files, custom } = plan({ ...defaults, profileActions: 'Ханко', landscape, motion })
+    const set = async (landscape, coverMotion) => {
+      const { files, custom } = plan({
+        ...defaults,
+        profileActions: 'Ханко',
+        landscape,
+        coverMotion,
+      })
       await p
         .locator('#selection')
         .evaluate((e, css) => (e.textContent = css), files.slice(1).map(read).join('\n') + custom)
@@ -43,12 +48,12 @@ for (const [engine, executablePath] of [
         }
       })
     const animations = new Set()
-    for (const landscape of sceneGroups.Натюрморты) {
+    for (const landscape of Object.values(sceneGroups).flat()) {
       await set(landscape, true)
       for (const width of [320, 390, 768, 1024, 1440]) {
         await p.setViewportSize({ width, height: 840 })
         const state = await paint()
-        assert.match(state.source, /data:image\/png;base64/)
+        assert.match(state.source, /data:image\/svg.*base64/)
         assert.ok(state.width > 70)
         assert.equal(state.content, '""')
         assert.equal(state.layerLeft, state.artLeft)
@@ -61,8 +66,8 @@ for (const [engine, executablePath] of [
       await p.emulateMedia({ reducedMotion: 'no-preference' })
       assert.ok(['normal', 'none'].includes((await paint()).content))
     }
-    assert.ok(!animations.has('none') && animations.size === 4)
-    console.log(engine.name(), 'four print masks, registration and motion preferences passed')
+    assert.ok(!animations.has('none') && animations.size === 8)
+    console.log(engine.name(), 'eight SVG masks, registration and motion preferences passed')
   } finally {
     await browser.close()
   }

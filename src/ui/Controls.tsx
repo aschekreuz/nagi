@@ -23,8 +23,7 @@ import {
   type Color,
   type Settings,
 } from '../theme/model'
-import { sceneNames } from '../theme/landscapes'
-import { thumbnails } from '../theme/source'
+import { sceneImages, sceneNames } from '../theme/landscapes'
 import { contrast } from '../theme/compile'
 import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
@@ -278,7 +277,7 @@ export function Controls({
                                   <span style={{ background: s.header }}>
                                     <i
                                       style={{
-                                        maskImage: thumbnails[sceneNames[landscape]],
+                                        maskImage: sceneImages[sceneNames[landscape]],
                                         background: s.accent,
                                       }}
                                     />
@@ -290,6 +289,12 @@ export function Controls({
                           ))}
                         </div>
                       )}
+                      {(s.cover || s.coverData || s.horizon) &&
+                        (s.motion ? (
+                          switches('coverMotion')
+                        ) : (
+                          <p>Движение обложки отключено в разделе «Карточки и анимации».</p>
+                        ))}
                       {(s.cover || s.coverData) && <FromCover {...editor} />}
                       {slider('height', 'Высота на компьютере')}
                       {(s.cover || s.coverData) && (

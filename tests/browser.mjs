@@ -297,7 +297,7 @@ try {
     scenes.add(await art())
   }
   assert.equal(scenes.size, 8)
-  assert.equal([...scenes].filter((s) => s.includes('data:image/png;base64,')).length, 4)
+  assert.equal([...scenes].filter((s) => s.includes('data:image/svg+xml;base64,')).length, 8)
   await picker.locator('button').first().click()
   await page
     .getByLabel('Локальная обложка')

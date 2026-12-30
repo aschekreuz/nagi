@@ -14,7 +14,7 @@ import {
   restoreSettings,
 } from '../src/theme/model.ts'
 import { frostScale } from '../userscripts/frost/editor.ts'
-import { sceneKey, prints } from '../src/theme/landscapes.ts'
+import { sceneKey, scenes, sceneNames } from '../src/theme/landscapes.ts'
 import { contrast, mix, overrides } from '../src/theme/compile.ts'
 
 test('All palettes have complete, readable surfaces', () => {
@@ -742,41 +742,44 @@ test('Yomi has distinct mask artwork and both new faces are opt-in', () => {
   )
 })
 
-test('Still lifes load exactly one self-contained print, never over a custom cover', () => {
+test('All eight banner masks are standalone SVG with independent motion', () => {
   const sheets = assets(
     (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
-    (file) => readFileSync('public/' + file).toString('base64'),
+    () => '',
   )
-  assert.equal(Object.keys(prints).length, 4)
-  for (const landscape of Object.keys(prints) as (keyof typeof prints)[]) {
-    const id = prints[landscape]
-    const file = (id + '.css') as keyof typeof sheets
-    const alpha = readFileSync('public/prints/' + id + '.png')
-    assert.ok(alpha.includes(Buffer.from('tRNS')))
+  assert.equal(Object.keys(scenes).length, 8)
+  assert.equal(new Set(Object.values(scenes)).size, 8)
+  for (const landscape of Object.keys(sceneNames) as (keyof typeof sceneNames)[]) {
+    const id = sceneNames[landscape]
+    const vector = scenes[id]
+    assert.match(vector, /^<svg /)
+    assert.doesNotMatch(vector, /<image|<text|data:image|href="(?!#)/)
     assert.ok(
-      sheets[file].includes(
-        '--n-scene-' + id + ':url("data:image/png;base64,' + alpha.toString('base64'),
+      sheets['shio.css'].includes(
+        '--n-scene-' + id + ':url("data:image/svg+xml;base64,' + btoa(vector),
       ),
     )
-    assert.ok(!sheets['theme.css'].includes('--n-scene-' + id))
+    assert.ok(sheets['breeze.css'].includes('--n-drift-' + id + ':'))
     for (const base of options.base) {
-      const settings = parseSettings(JSON.stringify({ ...defaults, base, landscape }))
-      assert.equal(sceneKey(settings), id)
-      const selected = plan(settings)
-      assert.deepEqual(
-        selected.files.filter((name) => Object.values(prints).some((key) => name === key + '.css')),
-        [file],
-      )
-      assert.ok(selected.custom.includes('--n-horizon:var(--n-scene-' + id + ')'))
-      assert.ok(selected.custom.includes('--n-print-content:'))
-      assert.ok(!plan({ ...settings, motion: false }).custom.includes('--n-print-content:'))
+      const s = parseSettings(JSON.stringify({ ...defaults, base, landscape }))
+      assert.equal(sceneKey(s), id)
+      assert.ok(plan(s).files.includes('breeze.css'))
+      for (const patch of [{ coverMotion: false }, { motion: false }, { horizon: false }])
+        assert.ok(!plan({ ...s, ...patch }).files.includes('breeze.css'))
       for (const patch of [
-        { horizon: false },
         { cover: 'https://img.test/a.jpg' },
         { coverData: 'data:image/jpeg;base64,/9j/AAAA' },
       ]) {
-        assert.ok(!plan({ ...settings, ...patch }).files.includes(file))
+        const photo = plan({ ...s, ...patch })
+        assert.ok(!photo.custom.includes('--n-scene-' + id))
+        assert.ok(photo.custom.includes('nagi-light'))
       }
     }
+  }
+  for (const landscape of ['Энсо', 'Кицунэ', 'Письмо весны', 'Чайный дух']) {
+    const { coverMotion, ...old } = defaults
+    const migrated = parseSettings(JSON.stringify({ ...old, landscape }))
+    assert.equal(migrated.coverMotion, coverMotion)
+    assert.ok(sceneKey(migrated) in scenes)
   }
 })

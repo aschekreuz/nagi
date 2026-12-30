@@ -1,5 +1,5 @@
 import { ornamentImage } from './ornaments.ts'
-import { sceneKey, prints } from './landscapes.ts'
+import { sceneKey } from './landscapes.ts'
 import { groups, profileRows } from './rows.ts'
 import { variants } from './variants.ts'
 import { defaults, keys, sumiEnabled, normalizeURL, type Settings } from './model.ts'
@@ -112,14 +112,32 @@ body{
         ornamentImage(s.ornament, s.accent) +
         ' right 6px bottom/clamp(54px,16vw,84px) auto no-repeat;',
     )
-  if (!cover && s.horizon && sceneKey(s) !== 'torii')
+  const scene = sceneKey(s)
+  if (!cover && s.horizon && scene !== 'torii') {
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',
       '--n-horizon:var(--n-scene-' +
-        sceneKey(s) +
-        ');' +
-        (s.motion && Object.hasOwn(prints, s.landscape) ? '--n-print-content:"";' : ''),
+        scene +
+        ');--n-drift:var(--n-drift-' +
+        scene +
+        ');--n-loop:var(--n-loop-' +
+        scene +
+        ');',
     )
+  }
+  if (!cover && s.horizon && ['radio', 'nekoNet', 'yoru', 'koi'].includes(scene)) {
+    rules.push(
+      '@media(max-width:767px){' +
+        profile +
+        '.l-page .profile-head>.c-brief header.head{--n-drift-width:auto min(81%,30vw);--n-align:center;--n-art-x:calc(100% + min(90px,18.5vw))}}',
+    )
+  }
+  if (cover && s.motion && s.coverMotion) {
+    rule(
+      profile + '.l-page .profile-head>.c-brief header.head',
+      '--n-drift:linear-gradient(100deg,transparent 42%,#0006 54%,transparent 66%);--n-loop:nagi-light 22s ease-in-out infinite;--n-drift-width:180% 100%;--n-clear:linear-gradient(transparent,transparent);',
+    )
+  }
   if (cover || !s.horizon) hide(profile + '.l-page .profile-head>.c-brief header.head::before')
   if (cover) {
     const header = profile + '.l-page .profile-head>.c-brief'

@@ -1,7 +1,7 @@
-import { printEffect } from './printEffects.ts'
+import { coverEffects } from './printEffects.ts'
 import { charts } from './charts.ts'
 import { release } from './release.ts'
-import { landscapes, printImage, prints, type Print } from './landscapes.ts'
+import { landscapes } from './landscapes.ts'
 import { defaults, normalizeURL, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
@@ -27,21 +27,6 @@ export function fontFaces(
     .join('\n')
 }
 export function assets(read: (name: string) => string, binary: (file: string) => string) {
-  // Isolate the prints so a linked profile only downloads its selected image.
-  const layout = read('print')
-  const printSheets = Object.fromEntries(
-    Object.values(prints).map((id) => [
-      id + '.css',
-      ':root{--n-scene-' +
-        id +
-        ':' +
-        printImage(id, binary) +
-        ';' +
-        printEffect(id) +
-        '}\n' +
-        layout,
-    ]),
-  ) as Record<`${Print}.css`, string>
   const common = [
     surfaces(read('core')),
     shioCSS,
@@ -93,7 +78,12 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
   // Shikimori can serve an older theme.css even with a new query string.
   // Keep old installations working and give Shio a distinct import path.
   return {
-    ...printSheets,
+    // Imports saved with Nagi 2.23 still resolve to a cover.
+    'enso.css': ':root{--n-scene-enso:var(--n-scene-radio)}',
+    'neko.css': ':root{--n-scene-neko:var(--n-scene-nekoNet)}',
+    'tsuru.css': ':root{--n-scene-tsuru:var(--n-scene-koi)}',
+    'kitsune.css': ':root{--n-scene-kitsune:var(--n-scene-yoru)}',
+    'breeze.css': coverEffects + read('print'),
     'theme.css': theme,
     'shio.css': theme,
     'matsuri.css': iconSheet(matsuri),
@@ -140,9 +130,8 @@ export function plan(s: Settings) {
     if (decor) files.push('ink.css')
     if (cover) files.push('inkcover.css')
   }
-  if (s.horizon && !s.coverData && !normalizeURL(s.cover) && Object.hasOwn(prints, s.landscape)) {
-    files.push((prints[s.landscape as keyof typeof prints] + '.css') as `${Print}.css`)
-  }
+  if (s.motion && s.coverMotion && (s.horizon || s.coverData || normalizeURL(s.cover)))
+    files.push('breeze.css')
   const layout = profileRows(s)
   const custom = settingRules(s).filter((rule) => rule && !baseRules.has(rule))
   if (layout === standardLayout) files.push('layout.css')

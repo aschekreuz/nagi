@@ -33,6 +33,7 @@ export const blocks = {
   gradientEnabled: 'Градиент под именем',
   avatarFrame: 'Рамка аватара',
   horizon: 'Иллюстрация Nagi',
+  coverMotion: 'Анимация обложки',
   motion: 'Анимации',
   sticky: 'Закрепить меню на компьютере',
 }
@@ -55,7 +56,7 @@ export const avatarShapes = {
 } as const
 export const sceneGroups = {
   Пейзажи: ['Тории', 'Фудзи', 'Волна', 'Пагода'],
-  Натюрморты: ['Энсо', 'Кицунэ', 'Письмо весны', 'Чайный дух'],
+  'Город и сеть': ['Ночной эфир', 'Нэко-сеть', 'Линия ночи', 'Кои'],
 } as const
 export const options = {
   iconSet: ['Shio', 'Matsuri', 'Yomi'],
@@ -84,7 +85,7 @@ export const options = {
   profileActions: ['Тандзаку', 'Ханко'],
   ornament: ['Волны', 'Звёзды', 'Лепестки', 'Бамбук', 'Туман', 'Журавли'],
   sumiDecor: ['По основе', 'Включить', 'Выключить'],
-  landscape: ['По основе', ...sceneGroups.Пейзажи, ...sceneGroups.Натюрморты],
+  landscape: ['По основе', ...sceneGroups.Пейзажи, ...sceneGroups['Город и сеть']],
   base: ['Классика', 'Суми', 'Тушь', 'По схеме'],
 } as const
 export type Settings = Record<Color, string> &
@@ -362,6 +363,10 @@ export function parseSettings(raw: string): Settings {
   }
   if (!o) throw Error()
   if (typeof o !== 'object') throw Error()
+  if (o.landscape === 'Энсо') o.landscape = 'Ночной эфир'
+  if (o.landscape === 'Кицунэ') o.landscape = 'Линия ночи'
+  if (o.landscape === 'Письмо весны') o.landscape = 'Кои'
+  if (o.landscape === 'Чайный дух') o.landscape = 'Нэко-сеть'
   if (o.landscape === 'Маяк') o.landscape = 'Волна'
   if (o.landscape === 'Ночной город') o.landscape = 'Пагода'
   if (o.historyMode === 'Компактно') o.historyMode = defaults.historyMode
@@ -424,6 +429,7 @@ export function parseSettings(raw: string): Settings {
     'avatarFrame',
     'gradientEnabled',
     'horizon',
+    'coverMotion',
     'landscape',
     'sumiCover',
     'sumiDecor',

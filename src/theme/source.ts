@@ -1,4 +1,3 @@
-import { prints, printImage, sceneImages } from './landscapes'
 import { revision } from './release'
 import type { Settings } from './model'
 import { assets, fontFaces, plan, site } from './publish'
@@ -8,19 +7,12 @@ const sources = import.meta.glob<string>('./*.css', {
   query: '?raw',
   import: 'default',
 })
-const resources = import.meta.glob<string>(
-  ['../../public/nagi-*.woff*', '../../public/prints/*.png'],
-  {
-    eager: true,
-    query: '?inline',
-    import: 'default',
-  },
-)
+const resources = import.meta.glob<string>('../../public/nagi-*.woff*', {
+  eager: true,
+  query: '?inline',
+  import: 'default',
+})
 const binary = (file: string) => resources['../../public/' + file].split(',')[1]
-export const thumbnails: Record<string, string> = {
-  ...sceneImages,
-  ...Object.fromEntries(Object.values(prints).map((id) => [id, printImage(id, binary)])),
-}
 const sheets = assets((name) => sources['./' + name + '.css'], binary)
 const core = sheets['theme.css']
 export const nagiFonts =

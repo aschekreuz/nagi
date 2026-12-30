@@ -593,12 +593,12 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
         var(--n-horizon), var(--n-light),
         var(--profile-cover, linear-gradient(transparent, transparent));
       mask-size:
-        auto 100%,
+        var(--n-drift-width,auto 100%),
         100% 100%,
         100% 100%;
       mask-repeat: no-repeat;
       mask-position:
-        var(--n-scene-x, 100%) bottom,
+        var(--n-art-x, var(--n-scene-x, 100%)) var(--n-align,bottom),
         center,
         center;
       mask-composite: intersect, subtract, add;
@@ -614,13 +614,15 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
     letter-spacing: -0.055em;
   }
   @media (max-width: 980px) {
-    & header.head::before {
+    & header.head {
       --n-scene-x: calc(100% + 50px);
     }
   }
   @media (max-width: 767px) {
-    & header.head::before {
+    & header.head {
       --n-scene-x: calc(100% + 152px);
+    }
+    & header.head::before {
       --n-light: linear-gradient(to right, transparent 56%, black 98%);
       opacity: 0.53;
     }
