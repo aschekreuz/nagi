@@ -178,7 +178,7 @@ async function check(engine, executablePath) {
     await at('dialog').evaluate((e) => e.close())
     await at('.b-feedback').waitFor({ state: 'visible', timeout: 3000 })
 
-    // Some profiles have a bare heading even with six visible friends.
+    // The mobile cap must work before and after a friend link is added.
     const url = 'https://shikimori.io/Example'
     await page.route(url, (r) =>
       r.fulfill({
@@ -197,8 +197,25 @@ async function check(engine, executablePath) {
       at('.cc-friends').evaluate((e, n) => {
         e.innerHTML = '<div class="b-user"><a title="User">User</a></div>'.repeat(n)
       }, count)
+    const visibleFriends = () => page.locator('.cc-friends > .b-user:visible').count()
+    for (const width of [320, 390, 480, 610, 767]) {
+      await page.setViewportSize({ width, height: 820 })
+      for (const count of [1, 3, 4, 5, 6, 8]) {
+        await setCount(count)
+        assert.equal(await visibleFriends(), Math.min(4, count))
+      }
+      const list = at('.cc-friends')
+      const positions = await list
+        .locator('> .b-user:visible')
+        .evaluateAll((items) => items.map((e) => e.offsetTop))
+      assert.deepEqual(positions, [positions[0], positions[0], positions[2], positions[2]])
+      assert.ok(positions[2] > positions[0])
+      assert.ok(await list.evaluate((e) => e.scrollWidth <= e.clientWidth))
+    }
+    await page.setViewportSize({ width: 1024, height: 820 })
     await setCount(6)
-    assert.equal(await page.locator('.cc-friends .b-user:visible').count(), 6)
+    assert.equal(await visibleFriends(), 6)
+    await page.setViewportSize({ width: 390, height: 820 })
     await setCount(3)
     await page.addScriptTag({
       content: readFileSync('userscripts/friends/nagi-friends.user.js', 'utf8'),
@@ -221,6 +238,7 @@ async function check(engine, executablePath) {
     for (const count of [4, 6]) {
       await setCount(count)
       assert.equal(await link.count(), 1)
+      assert.equal(await visibleFriends(), 4)
       assert.equal(await link.getAttribute('href'), '/Example/friends')
       assert.equal(await link.textContent(), 'Друзья')
       addedStyle = await linkStyle()
@@ -233,6 +251,7 @@ async function check(engine, executablePath) {
     })
     assert.deepEqual(await linkStyle(), addedStyle)
     await setCount(6)
+    assert.equal(await visibleFriends(), 4)
     assert.equal(await link.getAttribute('href'), '/original')
     assert.deepEqual(await linkStyle(), addedStyle)
     console.log(

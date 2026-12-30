@@ -49,9 +49,14 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    /* Do not crop a short list when the site omits the link. */
-    & > .subheadline:not(:has(a)) + .cc-friends > .b-user:nth-child(n + 5) {
-      display: block !important;
+    /* A bare heading should not expand the mobile friends / clubs pager. */
+    @media (min-width: 768px) {
+      &
+        > .subheadline:not(:has(a))
+        + .cc-friends
+        > :nth-child(n + 5 of .b-user):nth-child(-n + 6 of .b-user) {
+        display: block !important;
+      }
     }
     & > :is(.cc-friends, .b-clubs) {
       /* Every line is centred independently, including a short last line.
@@ -77,15 +82,22 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       & > :nth-child(n + 5 of .b-club) {
         display: none !important;
       }
-      @container contacts (min-width: 410px) {
-        &.cc-friends:has(> :nth-child(3 of .b-user)):not(:has(> :nth-child(4 of .b-user))),
-        &.cc-friends:has(> :nth-child(5 of .b-user)) {
-          --contact-width: calc((100% - 2 * var(--contact-gap)) / 3);
-        }
-      }
-      @container contacts (max-width: 409.99px) {
+      @media (max-width: 767px) {
         & > :nth-child(n + 5 of .b-user) {
           display: none !important;
+        }
+      }
+      @media (min-width: 768px) {
+        @container contacts (min-width: 410px) {
+          &.cc-friends:has(> :nth-child(3 of .b-user)):not(:has(> :nth-child(4 of .b-user))),
+          &.cc-friends:has(> :nth-child(5 of .b-user)) {
+            --contact-width: calc((100% - 2 * var(--contact-gap)) / 3);
+          }
+        }
+        @container contacts (max-width: 409.99px) {
+          & > :nth-child(n + 5 of .b-user) {
+            display: none !important;
+          }
         }
       }
       & > .b-nothing_here {
