@@ -4,6 +4,7 @@ import { landscapes } from './landscapes.ts'
 import { defaults, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
+import { yomi } from './yomi.ts'
 import { matsuri } from './matsuri.ts'
 import { iconSheet, shioCSS } from './shio.ts'
 import { surfaces } from './surfaces.ts'
@@ -79,6 +80,9 @@ export function assets(read: (name: string) => string, font: (file: string) => s
     'theme.css': theme,
     'shio.css': theme,
     'matsuri.css': iconSheet(matsuri),
+    'yomi.css': iconSheet(yomi),
+    'fude.css': fontFaces(font, ['Fude']),
+    'kairo.css': fontFaces(font, ['Kairo']),
     'mochi.css': fontFaces(font, ['Mochi']),
     'raijin.css': fontFaces(font, ['Raijin']),
     'search.css': read('dock'),
@@ -101,6 +105,9 @@ export function assets(read: (name: string) => string, font: (file: string) => s
 export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['shio.css']
+  if (s.iconSet === 'Yomi') files.push('yomi.css')
+  if (s.textFace === 'Nagi Kairo' || s.titleFace === 'Nagi Kairo') files.push('kairo.css')
+  if (s.titleFace === 'Nagi Fude') files.push('fude.css')
   if (s.iconSet === 'Matsuri') files.push('matsuri.css')
   if (s.textFace === 'Nagi Mochi' || s.titleFace === 'Nagi Mochi') files.push('mochi.css')
   if (s.titleFace === 'Nagi Raijin') files.push('raijin.css')

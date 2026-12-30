@@ -202,6 +202,30 @@ export const shio = {
     line('M2 9Q12-1.2 22 9L12 20.5ZM8.5 5.7 12 18.7 15.5 5.7M7.5 14.2Q12 11.2 16.5 14.2') +
     ink('M7.5 14.2Q12 11.2 16.5 14.2L12 20.5Z', 0.38),
   heading: columns + line('M6.4 12H17.6'),
+  // A separate sign for each Shikimori destination.
+  club: line('M2 9Q12-2 22 9L12 19ZM8 6L12 19L16 6M8 21Q12 18 16 21') + sun(12, 9, 1.55),
+  collection:
+    line('M3 5L16 2M2 9L19 5M3 11H21V21H3Z') +
+    ink('M3 16Q7 13 12 16T21 16V21H3Z', 0.26) +
+    sun(15.8, 15.2, 1.7),
+  novel: line(
+    'M15 3H5Q3 3 3 6V18Q3 21 6 21H18V14M3 18Q4 16 6 16H8M12 12Q11 5 22 2Q21 10 12 12ZM10 15L17 8',
+  ),
+  critique:
+    line('M2.7 21L6 10 14 5 19 10 14 18ZM14 5L17 2 22 7 19 10M3 21L9 15') + sun(10.5, 13.5, 2.2),
+  article:
+    line('M2 7V18Q2 21 5 21H19Q22 21 22 18V3H6V18Q6 21 4 21M10 7H18M10 12H13M10 16H17') +
+    sun(17.8, 11.9, 1.55),
+  forum: line('M3 17V6Q3 3 6 3H15Q18 3 18 6V10Q18 13 15 13H8ZM9 17H16L21 21V9M7 8H13'),
+  contest:
+    line('M6 3H18Q18 15 12 15T6 3ZM6 5H2Q2 11 7 11M18 5H22Q22 11 17 11M12 15V20M7 21Q12 19 17 21') +
+    sun(12, 8, 2),
+  ranking:
+    line('M2 6L8 11 12 3 16 11 22 6 19 17H5ZM6 21H18') +
+    ink('M4 13Q7 11 12 13T20 13L19 17H5Z', 0.33),
+  tierlist:
+    line('M3 3H21V21H3ZM3 9H21M3 15H21M9 3V21M13 6H18M13 12H16M13 18H14') +
+    ink('M3 3H9V21H3Z', 0.25),
 }
 
 export type Glyph = keyof typeof shio
@@ -226,6 +250,7 @@ const backgroundIcons: Record<string, Glyph> = {
   swipe: 'swipe',
   bookmark: 'bookmark',
   award: 'award',
+  chat: 'chat',
 }
 export function iconSheet(icons: Artwork) {
   const tabs = (a: Glyph, b: Glyph) =>
@@ -250,7 +275,7 @@ export function iconSheet(icons: Artwork) {
           '--pg-bg-' + name + ':' + url(render(icons, id).replaceAll('currentColor', '#eea5b1')),
       ),
       '--n-pair-lists:' + tabs('screen', 'book'),
-      '--n-pair-people:' + tabs('users', 'archive'),
+      '--n-pair-people:' + tabs('users', 'club'),
       '--n-pair-time:' + tabs('clock', 'chart'),
     ].join(';') +
     '}'

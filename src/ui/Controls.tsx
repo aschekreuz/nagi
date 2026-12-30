@@ -1,3 +1,4 @@
+import { yomi } from '../theme/yomi'
 import { matsuri } from '../theme/matsuri'
 import { shio, render } from '../theme/shio'
 import { ornamentImage } from '../theme/ornaments'
@@ -25,6 +26,13 @@ import { sceneImages, sceneKey } from '../theme/landscapes'
 import { contrast } from '../theme/compile'
 import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
+
+const iconSets = { Shio: shio, Matsuri: matsuri, Yomi: yomi }
+const samples = {
+  Shio: ['Лунный прилив', 'У берега тихо. На воде дрожит свет.'],
+  Matsuri: ['Ночной фестиваль', 'Вдоль реки зажигают фонарики.'],
+  Yomi: ['Ночная процессия', 'За воротами мелькнул лисий огонь.'],
+}
 
 type Props = {
   device: number
@@ -411,27 +419,31 @@ export function Controls({
                       <div className="font-proof" style={{ color: s.text, background: s.card }}>
                         <div className="glyph-proof" style={{ color: s.accent }} aria-hidden="true">
                           {(
-                            ['grid', 'screen', 'book', 'chat', 'bell', 'award', 'search'] as const
+                            [
+                              'grid',
+                              'screen',
+                              'book',
+                              'user',
+                              'character',
+                              'club',
+                              'search',
+                            ] as const
                           ).map((key) => (
                             <i
                               key={key}
                               style={{
                                 mask:
                                   'url("data:image/svg+xml;base64,' +
-                                  btoa(render(s.iconSet === 'Matsuri' ? matsuri : shio, key)) +
+                                  btoa(render(iconSets[s.iconSet], key)) +
                                   '") center/contain no-repeat',
                               }}
                             />
                           ))}
                         </div>
                         <strong style={{ fontFamily: s.titleFace, fontWeight: s.titleWeight }}>
-                          {s.iconSet === 'Matsuri' ? 'Ночной фестиваль' : 'Лунный прилив'}
+                          {samples[s.iconSet][0]}
                         </strong>
-                        <div style={{ fontFamily: s.textFace }}>
-                          {s.iconSet === 'Matsuri'
-                            ? 'Вдоль реки зажигают фонарики.'
-                            : 'У берега тихо. На воде дрожит свет.'}
-                        </div>
+                        <div style={{ fontFamily: s.textFace }}>{samples[s.iconSet][1]}</div>
                         <small style={{ fontFamily: s.textFace, color: s.muted }}>
                           Nagi · Аа Бб Ёё · 0123456789
                         </small>
@@ -441,8 +453,8 @@ export function Controls({
                       {choice('titleFace', 'Заголовки и имя')}
                       {slider('titleWeight', 'Насыщенность заголовков', '')}
                       <p>
-                        Shio — тонкие линии и волны. Matsuri — обакэ, фонарики и сакура. У Mochi
-                        мягкие штрихи, у Raijin резкие срезы в духе манги.
+                        В Shio тонкие линии и волны, в Matsuri фонарики и сакура, в Yomi маски и
+                        духи. Кисть Fude подходит для имени и заголовков, а Kairo для текста и цифр.
                       </p>
                       <button
                         className="link"
@@ -456,6 +468,19 @@ export function Controls({
                         }
                       >
                         Примерить комплект Matsuri
+                      </button>
+                      <button
+                        className="link"
+                        onClick={() =>
+                          change({
+                            iconSet: 'Yomi',
+                            textFace: 'Nagi Kairo',
+                            titleFace: 'Nagi Fude',
+                            titleWeight: 600,
+                          })
+                        }
+                      >
+                        Примерить комплект Yomi
                       </button>
                     </>
                   )}

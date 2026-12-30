@@ -138,8 +138,39 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
      app WebKit can report a zero inset until the first orientation change. */
   :root {
     --nav-mobile-safe: max(5px, env(safe-area-inset-bottom, 0px));
-    @media (display-mode: standalone), (display-mode: fullscreen) {
-      --nav-mobile-safe: max(22px, env(safe-area-inset-bottom, 0px));
+  }
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    /* Use a stable inset for the row, page padding, sheets and avatar link.
+       WebKit can alternate between zero and the gesture inset on scroll. */
+    :root {
+      --nav-mobile-safe: max(
+        22px,
+        env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px))
+      );
+    }
+    @supports (-webkit-touch-callout: none) {
+      :root {
+        --nav-mobile-safe: max(22px, env(safe-area-max-inset-bottom, 34px));
+        @media (orientation: landscape) {
+          --nav-mobile-safe: max(22px, env(safe-area-max-inset-bottom, 22px));
+        }
+      }
+    }
+    html:has(body > .l-top_menu-v2:not(.is-fullscreen-mode)),
+    body:has(> .l-top_menu-v2:not(.is-fullscreen-mode)) {
+      overscroll-behavior-y: none;
+    }
+    /* Cancel site scroll-state offsets. A transform here would also rebase
+       the fixed search, profile target and submenus onto the bottom row. */
+    body > .l-top_menu-v2:not(.is-fullscreen-mode) {
+      position: fixed !important;
+      inset: auto 0 0 !important;
+      margin: 0 !important;
+      transform: none !important;
+      translate: none !important;
+      transition: none !important;
+      animation: none !important;
+      will-change: auto;
     }
   }
   body .l-top_menu-v2:not(.is-fullscreen-mode) {

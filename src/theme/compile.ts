@@ -72,7 +72,7 @@ body{
  --font-main:${font};
  --n-heading:"${s.titleFace}",var(--font-main);
  --n-heading-weight:${s.titleWeight};
- --n-tracking:${['Nagi Raijin', 'Nagi Mochi', 'Nagi Tsuki'].includes(s.titleFace) ? '0em' : s.titleFace === 'Nagi Kaku' ? '-0.01em' : '-0.02em'};
+ --n-tracking:${['Nagi Kairo', 'Nagi Fude', 'Nagi Raijin', 'Nagi Mochi', 'Nagi Tsuki'].includes(s.titleFace) ? '0em' : s.titleFace === 'Nagi Kaku' ? '-0.01em' : '-0.02em'};
  --editor-scheme:${luminance(s.card) > 0.35 ? 'light' : 'dark'};
  --pg-card-radius:var(--m-radius);--pg-control-radius:min(10px,var(--m-radius));--pg-chip-radius:min(7px,var(--m-radius));
  --pg-score-fg:var(--m-score);

@@ -15,7 +15,12 @@ const fonts = import.meta.glob<string>('../../public/nagi-*.woff*', {
 const fontData = (file: string) => fonts['../../public/' + file].split(',')[1]
 const sheets = assets((name) => sources['./' + name + '.css'], fontData)
 const core = sheets['theme.css']
-export const nagiFonts = fontFaces(fontData) + sheets['mochi.css'] + sheets['raijin.css']
+export const nagiFonts =
+  fontFaces(fontData) +
+  sheets['mochi.css'] +
+  sheets['raijin.css'] +
+  sheets['fude.css'] +
+  sheets['kairo.css']
 
 // Only the embedded SVGs used as non-mask backgrounds require recoloring.
 const backgrounds = (css: string) =>
@@ -23,7 +28,11 @@ const backgrounds = (css: string) =>
     css.matchAll(/(--pg-bg-[\w-]+):url\("data:image\/svg\+xml;base64,([^"]+)"\)/g),
     ([, key, src]) => [key, atob(src)],
   )
-const sets = { Shio: backgrounds(core), Matsuri: backgrounds(sheets['matsuri.css']) }
+const sets = {
+  Shio: backgrounds(core),
+  Yomi: backgrounds(sheets['yomi.css']),
+  Matsuri: backgrounds(sheets['matsuri.css']),
+}
 function iconRules(accent: string, set: Settings['iconSet']) {
   return (
     'body{' +

@@ -639,7 +639,7 @@ test('Shio covers every theme mask, background and mobile tab without external f
   for (const [, name] of css.matchAll(/var\((--(?:pg-(?:i|bg)|n-pair)-[\w-]+)/g))
     assert.ok(shioCSS.includes(name + ':url("data:image/svg+xml;base64,'), name)
   const glyphs = Object.keys(shio) as Glyph[]
-  assert.equal(glyphs.length, 81)
+  assert.equal(glyphs.length, 90)
   assert.equal(new Set(glyphs.map(svg)).size, glyphs.length)
   for (const key of glyphs) {
     const icon = svg(key)
@@ -661,7 +661,7 @@ test('Matsuri is independent from text and heading faces and has no fallback to 
     (file) => readFileSync('public/' + file).toString('base64'),
   )
   assert.deepEqual(Object.keys(matsuri).sort(), Object.keys(shio).sort())
-  assert.equal(new Set(Object.values(matsuri)).size, 81)
+  assert.equal(new Set(Object.values(matsuri)).size, 90)
   for (const key of Object.keys(shio) as Glyph[]) {
     assert.notEqual(matsuri[key], shio[key])
     assert.ok(
@@ -685,4 +685,59 @@ test('Matsuri is independent from text and heading faces and has no fallback to 
       styles[(family + '.css') as 'mochi.css' | 'raijin.css'].includes(bytes.toString('base64')),
     )
   }
+})
+
+import { yomi } from '../src/theme/yomi.ts'
+test('Yomi has distinct mask artwork and both new faces are opt-in', () => {
+  const styles = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (file) => readFileSync('public/' + file).toString('base64'),
+  )
+  const keys = Object.keys(shio) as Glyph[]
+  assert.deepEqual(Object.keys(yomi).sort(), keys.slice().sort())
+  assert.equal(
+    new Set([...Object.values(yomi), ...Object.values(matsuri), ...Object.values(shio)]).size,
+    270,
+  )
+  for (const k of keys) {
+    const data = render(yomi, k)
+    assert.doesNotMatch(data, /<script|<image|undefined|NaN/)
+    assert.ok(
+      styles['yomi.css'].includes('--pg-i-' + k + ':url("data:image/svg+xml;base64,' + btoa(data)),
+    )
+  }
+  const base = plan(defaults).files
+  assert.ok(!base.some((x) => ['yomi.css', 'kairo.css', 'fude.css'].includes(x)))
+  const custom = parseSettings(
+    JSON.stringify({
+      ...defaults,
+      titleFace: 'Nagi Fude',
+      textFace: 'Nagi Kairo',
+      iconSet: 'Yomi',
+    }),
+  )
+  assert.deepEqual(
+    plan(custom).files.filter((f) => !base.includes(f)),
+    ['yomi.css', 'kairo.css', 'fude.css'],
+  )
+  for (const name of ['fude', 'kairo'] as const) {
+    const font = readFileSync('public/nagi-' + name + '.woff2')
+    assert.ok(styles[(name + '.css') as 'kairo.css' | 'fude.css'].includes(font.toString('base64')))
+  }
+  for (const id of [
+    'club',
+    'forum',
+    'contest',
+    'ranking',
+    'novel',
+    'article',
+    'critique',
+    'tierlist',
+    'collection',
+  ])
+    assert.ok(styles['theme.css'].includes('var(--pg-i-' + id + ')'))
+  assert.doesNotMatch(
+    styles['theme.css'],
+    /background(?:-image)?:[^;{}]*var\(--(?:pg-i-|pg-glyph|pg25-art)/,
+  )
 })

@@ -235,13 +235,17 @@ def festival(d, thunder):
         def mark(x, y, rad):
             mark_mochi(d, x, y, rad)
 
+    accents(d,shear,r,mark)
+
+
+def accents(d,shear,r,mark):
     # Recompose accented letters on the new skeleton instead of leaving
     # the inherited face in multilingual titles.
     for ch in list(d.glyphs):
         if len(ch)!=1:
             continue
         parts=unicodedata.normalize('NFD',ch)
-        if len(parts)!=2:
+        if len(parts)!=2 or parts[0] not in d.glyphs:
             continue
         base, accent = parts
         width,paths=d.glyphs[base]

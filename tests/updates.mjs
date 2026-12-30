@@ -37,6 +37,13 @@ try {
     defaults,
     {
       ...defaults,
+      iconSet: 'Yomi',
+      textFace: 'Nagi Kairo',
+      titleFace: 'Nagi Fude',
+      accent: '#ff624e',
+    },
+    {
+      ...defaults,
       iconSet: 'Matsuri',
       textFace: 'Nagi Mochi',
       titleFace: 'Nagi Raijin',

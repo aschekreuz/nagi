@@ -2,7 +2,7 @@
 body.p-topics.p-topics-index .l-page:has(.b-forum) {
   --forum-inset: clamp(14px, 1.8vw, 22px);
   & > div > header.head > h1::before {
-    mask-image: var(--pg-i-chat);
+    mask-image: var(--pg-i-forum);
   }
   & > div > header.head .b-breadcrumbs {
     display: flex;

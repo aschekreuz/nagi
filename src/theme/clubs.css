@@ -25,7 +25,7 @@ body.p-topics-index .l-page:has(.b-forum) {
     background: var(--m-accent);
     width: 0.92em;
     height: 0.92em;
-    mask: var(--pg-i-users) center/contain no-repeat;
+    mask: var(--pg-i-club) center/contain no-repeat;
     flex: none;
   }
   & > div > header.head > h1 > a.misc {

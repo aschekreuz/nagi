@@ -319,10 +319,13 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
           order: -1;
         }
         &[data-type='critiques'] {
-          --icon: var(--pg-i-star);
+          --icon: var(--pg-i-critique);
         }
         &[data-type='articles'] {
-          --icon: var(--pg-i-file);
+          --icon: var(--pg-i-article);
+        }
+        &[data-type='collections'] {
+          --icon: var(--pg-i-collection);
         }
         &[data-type='reviews'] {
           --icon: var(--pg-i-quote);

@@ -50,7 +50,9 @@ body
   clip-path: none;
 }
 body .l-top_menu-v2 .menu-dropdown > .submenu {
-  & .icon-top::before,
+  & .icon-top::before {
+    --pg-glyph: var(--pg-i-ranking);
+  }
   & .icon-favourites::before {
     --pg-glyph: var(--pg-i-star);
   }
@@ -58,10 +60,10 @@ body .l-top_menu-v2 .menu-dropdown > .submenu {
     --pg-glyph: var(--pg-i-shield);
   }
   & .icon-articles::before {
-    --pg-glyph: var(--pg-i-pencil);
+    --pg-glyph: var(--pg-i-article);
   }
   & .icon-tierlists::before {
-    --pg-glyph: var(--pg-i-list);
+    --pg-glyph: var(--pg-i-tierlist);
   }
   & .icon-anime_list::before {
     --pg-glyph: var(--pg-i-screen);

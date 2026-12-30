@@ -54,10 +54,12 @@ export const avatarShapes = {
   Квадрат: '5%',
 } as const
 export const options = {
-  iconSet: ['Shio', 'Matsuri'],
-  textFace: ['Nagi Sora', 'Nagi Mochi', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
+  iconSet: ['Shio', 'Matsuri', 'Yomi'],
+  textFace: ['Nagi Sora', 'Nagi Kairo', 'Nagi Mochi', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
   titleFace: [
     'Nagi Kaku',
+    'Nagi Fude',
+    'Nagi Kairo',
     'Nagi Raijin',
     'Nagi Mochi',
     'Nagi Sora',
