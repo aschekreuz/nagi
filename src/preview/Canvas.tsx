@@ -284,6 +284,87 @@ function Menu({
     </header>
   )
 }
+function Feedback() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <div className="b-feedback">
+        <button
+          type="button"
+          className="marker-positioner"
+          aria-label="Сообщить об ошибке"
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            e.stopPropagation()
+            dialog.current?.showModal()
+          }}
+        >
+          <span className="marker-text" data-text="Сообщить об ошибке" />
+        </button>
+      </div>
+      <dialog
+        className="b-modal"
+        ref={dialog}
+        aria-labelledby="feedback-title"
+        onClick={(e) => {
+          e.stopPropagation()
+          if (e.target === dialog.current) dialog.current?.close()
+        }}
+      >
+        <div className="inner">
+          <div className="b-feedback-inner">
+            <h1 className="subheadline" id="feedback-title">
+              Сообщение администрации
+            </h1>
+            <div className="about">
+              <div className="b-prgrph">
+                Об ошибке можно рассказать в{' '}
+                <a
+                  href="https://shikimori.io/s/102-Tema-ob-oshibkah"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  теме ошибок
+                </a>
+                . Идеи для сайта можно предложить в{' '}
+                <a
+                  href="https://shikimori.io/s/10586-Pozhelaniya-po-saytu"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  обсуждении пожеланий
+                </a>
+                .
+              </div>
+              <div className="b-prgrph">
+                Это пример формы. Для отправки сообщения откройте Shikimori.
+              </div>
+            </div>
+            <div className="b-shiki_editor-v2">
+              <textarea
+                aria-label="Пример сообщения администрации"
+                placeholder="Опишите, что произошло…"
+              />
+              <footer>
+                <a
+                  className="b-button"
+                  href="https://shikimori.io/feedback"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Открыть Shikimori
+                </a>
+                <button type="button" className="hide" onClick={() => dialog.current?.close()}>
+                  Закрыть
+                </button>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </>
+  )
+}
 export function Canvas({
   frost,
   s,
@@ -313,6 +394,7 @@ export function Canvas({
     if (!doc) return
     doc.body.toggleAttribute('data-editing', editing)
     function key(e: KeyboardEvent) {
+      if (doc?.querySelector('dialog[open]')) return
       if (e.key === 'Escape' && !arranging) escape()
       if ((e.ctrlKey || e.metaKey) && ['KeyZ', 'KeyY'].includes(e.code)) {
         e.preventDefault()
@@ -374,20 +456,7 @@ export function Canvas({
                   <Extra key={page} page={page} signed={signed} />
                 )}
               </section>
-              {page === 'profile' && (
-                <div className="b-feedback">
-                  <a
-                    className="marker-positioner"
-                    href="https://shikimori.io/feedback"
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label="Сообщить об ошибке"
-                  >
-                    <div className="marker-text" data-text="Сообщить об ошибке" />
-                  </a>
-                </div>
-              )}
+              {page === 'profile' && <Feedback />}
             </div>
           ),
           doc.body,

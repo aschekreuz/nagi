@@ -112,6 +112,7 @@ function format(value: string): ReactNode {
 }
 
 export function ProfileFeed() {
+  const [unread, setUnread] = useState(true)
   const [added, setAdded] = useState<string[]>([])
   const feed = useRef<HTMLDivElement>(null)
   const [reply, setReply] = useState<{ text: string }>()
@@ -145,6 +146,20 @@ export function ProfileFeed() {
           ].map((text, i) => (
             <div key={i} className="b-comment">
               <div className="inner">
+                {i === 0 && (
+                  <aside className="markers">
+                    <button
+                      type="button"
+                      className={'b-new_marker active' + (unread ? '' : ' off')}
+                      aria-label={unread ? 'Пометить прочитанным' : 'Пометить новым'}
+                      data-text={unread ? 'Новое' : 'Прочитано'}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setUnread(!unread)
+                      }}
+                    />
+                  </aside>
+                )}
                 <aside className="buttons">
                   <div className="main-controls">
                     {(['reply', 'quote'] as const).map((action, n) => {
@@ -241,7 +256,10 @@ function Message({
       <div className="inner">
         <aside className="markers">
           {!own && (
-            <span className={'b-new_marker active' + (unread ? '' : ' off')} data-text="Новое" />
+            <span
+              className={'b-new_marker active' + (unread ? '' : ' off')}
+              data-text={unread ? 'Новое' : 'Прочитано'}
+            />
           )}
         </aside>
         <header>

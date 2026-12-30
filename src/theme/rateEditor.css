@@ -1241,9 +1241,8 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
   }
 }
 
-/* Only fine-pointer tablets retain floating controls next to the editor. */
-@media (min-width: 768px) and (max-width: 1023px) and (hover: hover),
-  (min-width: 768px) and (max-width: 1023px) and (pointer: fine) {
+/* Keep floating tools clear of the open editor. */
+@media (max-width: 1023px) {
   body#user_rates_index:has(.edit-form form.rate-edit:not(.hidden, [hidden], .animated-collapse)) {
     & .l-page:not(.menu-expanded) .menu-toggler,
     & .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {

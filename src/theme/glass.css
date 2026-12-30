@@ -1,11 +1,21 @@
-/* One short reflection on the cover. The card contents, thumbnails and
-   controls keep their own surfaces and focus indicators. */
+/* The cover catches a longer highlight than the cards below it. */
+body {
+  --n-rim: color-mix(in srgb, var(--m-text) 7%, transparent);
+  --n-wash: color-mix(in srgb, var(--m-accent) 6%, transparent);
+  --n-card-light: inset 0 1px var(--n-rim), inset 8px 15px 26px -18px var(--n-wash);
+  @media (max-width: 767px) {
+    --n-rim: color-mix(in srgb, var(--m-text) 5%, transparent);
+    --n-wash: color-mix(in srgb, var(--m-accent) 4%, transparent);
+  }
+}
 @supports (mask-composite: exclude) {
   body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
-    --n-glass: radial-gradient(
-      ellipse 168px 76px at top left,
-      color-mix(in srgb, var(--m-text) 5%, transparent),
-      transparent
+    --n-glass: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--m-text) 12%, transparent),
+      var(--n-wash) 16%,
+      transparent 37% 74%,
+      var(--n-rim)
     );
     & header.head::after {
       content: '';
@@ -22,8 +32,31 @@
     }
   }
 }
-
-/* Only raised surfaces need separation from whatever scrolls behind them. */
+/* Only the outer reading surfaces. The time graph and its title share
+   one edge on desktop. Each snap page draws its own edge on phones. */
+body#profiles_show.p-profiles-show .l-page {
+  &
+    :is(
+      .profile-head > .c-history,
+      .profile-content > .about,
+      .profile-content > .achievements,
+      .profile-content .c-right > .block:has(.cc-favourites),
+      .profile-head > .c-info > .c-lists-info > .b-stats_bar,
+      .profile-content .c-right > .cc-2a > .c-column:has(.cc-friends, .b-clubs),
+      .profile-content > .block:has(#comments-head, .b-comments),
+      .profile-content .cc-2 > .c-left
+    ) {
+    box-shadow: var(--n-card-light);
+  }
+  @media (max-width: 767px) {
+    & .profile-content .cc-2 > .c-left:has(> .lifetime):has(> .activity) {
+      box-shadow: none;
+      & > :is(.lifetime, .activity) {
+        box-shadow: var(--n-card-light);
+      }
+    }
+  }
+}
 body :is(.c-ms-dropdown, .b-menu-line .select-options, .b-modal > .inner) {
   box-shadow: var(--n-elevation);
 }

@@ -11,6 +11,7 @@ const styles = assets(
 const action = (name) => '<span class="item-' + name + '" data-text="action"></span>'
 const comment = (text) => `<div class="b-comment"><div class="inner">
 <span class="item-mobile"></span><span class="item-quote-mobile"></span>
+<aside class="markers"><span class="b-new_marker active" data-text="Новое"></span></aside>
 <aside class="buttons"><div class="main-controls">
 ${['reply', 'quote', 'edit hidden', 'delete', 'moderation', 'cancel'].map(action).join('')}
 </div><div class="delete-controls">${action('delete-confirm') + action('delete-cancel')}</div>
@@ -76,6 +77,10 @@ async function check(engine, executablePath) {
           assert.equal(a.y, m.y)
           assert.ok(m.x >= a.x + a.width)
         }
+        const status = await rect('header.head > .misc')
+        const nickname = await rect('header.head h1')
+        assert.ok(status.y + status.height <= nickname.y + 1)
+        if (width < 768) assert.ok(Math.abs(nickname.x - counts.x) <= 5)
         const flag = await rect('.b-feedback')
         assert.ok(
           Math.abs(flag.x + flag.width - width) < 1 && Math.abs(flag.y + flag.height / 2 - 410) < 1,
@@ -96,6 +101,13 @@ async function check(engine, executablePath) {
         })
         assert.deepEqual(await rect('.b-feedback .marker-text'), flag)
         await page.evaluate(() => window.scrollTo(0, 0))
+        const marker = at('.b-comment .b-new_marker')
+        assert.equal(
+          await marker.evaluate((e) => getComputedStyle(e, '::before').position),
+          'static',
+        )
+        const tag = await marker.boundingBox()
+        assert.ok(tag.height >= 16 && tag.y + tag.height <= (await rect('.b-comment .body')).y + 1)
         const control = at('.b-comment .buttons')
         assert.equal(await control.locator('[data-text]:visible').count(), 4)
         assert.ok((await control.boundingBox()).width <= 122)
@@ -136,9 +148,88 @@ async function check(engine, executablePath) {
       assert.equal(await tools.locator('[data-text]:visible').count(), 2)
       assert.equal(await tools.locator('.item-' + group + '-cancel').isVisible(), true)
     }
+    // A modal can still be in the DOM after closing the preview.
+    await page.evaluate(() =>
+      document.body.insertAdjacentHTML(
+        'beforeend',
+        '<dialog class="b-modal"><div class="inner" style="width:1200px"><div class="b-feedback-inner"><textarea></textarea></div></div></dialog>',
+      ),
+    )
+    assert.ok(await at('.b-feedback').isVisible())
+    await at('dialog').evaluate((e) => e.showModal())
+    assert.equal(await at('.b-feedback').isVisible(), false)
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 560 })
+      const modal = await rect('.b-modal > .inner')
+      assert.ok(
+        modal.width <= Math.min(560, width - 24) + 1 &&
+          Math.abs(modal.x * 2 + modal.width - width) <= 1,
+        JSON.stringify(modal),
+      )
+    }
+    await at('dialog').evaluate((e) => e.close())
+    await at('.b-feedback').waitFor({ state: 'visible', timeout: 3000 })
+
+    // Some profiles have a bare heading even with six visible friends.
+    const url = 'https://shikimori.io/Example'
+    await page.route(url, (r) =>
+      r.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: `<!doctype html>
+      <body id="profiles_show" class="p-profiles-show"><main class="l-page">
+      <div class="profile-content"><div class="c-right"><div class="cc-2a"><div class="c-column">
+      <div class="subheadline">Друзья</div><div class="cc-friends"></div>
+      </div></div></div></div></main></body>`,
+      }),
+    )
+    await page.setViewportSize({ width: 390, height: 820 })
+    await page.goto(url)
+    await page.addStyleTag({ content: styles['theme.css'] })
+    const setCount = (count) =>
+      at('.cc-friends').evaluate((e, n) => {
+        e.innerHTML = '<div class="b-user"><a title="User">User</a></div>'.repeat(n)
+      }, count)
+    await setCount(6)
+    assert.equal(await page.locator('.cc-friends .b-user:visible').count(), 6)
+    await setCount(3)
+    await page.addScriptTag({
+      content: readFileSync('userscripts/friends/nagi-friends.user.js', 'utf8'),
+    })
+    const link = page.locator('.subheadline a')
+    const linkStyle = () =>
+      link.evaluate((a) => {
+        const icon = getComputedStyle(a, '::after')
+        return [
+          icon.content,
+          icon.maskImage,
+          icon.backgroundColor,
+          icon.padding,
+          icon.width,
+          icon.height,
+        ]
+      })
+    let addedStyle
+    assert.equal(await link.count(), 0)
+    for (const count of [4, 6]) {
+      await setCount(count)
+      assert.equal(await link.count(), 1)
+      assert.equal(await link.getAttribute('href'), '/Example/friends')
+      assert.equal(await link.textContent(), 'Друзья')
+      addedStyle = await linkStyle()
+      assert.doesNotMatch(addedStyle[0], /Все/)
+    }
+    await setCount(3)
+    assert.equal(await link.count(), 0)
+    await at('.subheadline').evaluate((e) => {
+      e.innerHTML = '<a href="/original">Друзья</a>'
+    })
+    assert.deepEqual(await linkStyle(), addedStyle)
+    await setCount(6)
+    assert.equal(await link.getAttribute('href'), '/original')
+    assert.deepEqual(await linkStyle(), addedStyle)
     console.log(
       engine.name(),
-      'banner actions, activity, tablet, feedback and long comments passed',
+      'banner actions, activity, tablet, feedback, unread markers, long comments and friend links passed',
     )
   } finally {
     await browser.close()

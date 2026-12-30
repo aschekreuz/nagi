@@ -366,15 +366,22 @@ async function check(engine, executablePath) {
       )
       for (const width of [320, 440]) {
         await page.setViewportSize({ width, height: 812 })
-        const check = await page.evaluate(() => {
+        const check = await page.evaluate((docked) => {
+          const card = document.createElement('i')
+          card.style.backgroundColor = 'var(--m-card)'
+          document.body.append(card)
+          const surface = getComputedStyle(card).backgroundColor
+          card.remove()
           const el = (s) => document.querySelector(s)
           const box = (s) => el(s).getBoundingClientRect()
-          const target = (s) => {
+          const target = (s, inBar) => {
             const b = box(s)
             return (
               b.width >= 40 &&
               b.bottom <= innerHeight - 22 &&
-              b.y >= box('.l-top_menu-v2').y &&
+              (inBar
+                ? b.y >= box('.l-top_menu-v2').y
+                : b.bottom < box('.l-top_menu-v2').y && b.right >= innerWidth - 10) &&
               el(s).contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2))
             )
           }
@@ -384,8 +391,8 @@ async function check(engine, executablePath) {
                 parseFloat(getComputedStyle(el('.profile .submenu')).paddingRight) -
                   parseFloat(getComputedStyle(el('.profile .submenu')).paddingLeft),
               ) < 1,
-            filter: target('.menu-toggler .toggler'),
-            search: target('.menu-icon.search.mobile'),
+            filter: target('.menu-toggler .toggler', false),
+            search: target('.menu-icon.search.mobile', docked),
             avatar:
               Math.abs(
                 box('a.icon-profile').x +
@@ -396,11 +403,9 @@ async function check(engine, executablePath) {
             repeat: getComputedStyle(el('.status-9 .subheadline'), '::before').maskImage.includes(
               'svg',
             ),
-            pager:
-              getComputedStyle(el('.b-postloader')).backgroundColor ===
-              getComputedStyle(el('.menu-icon.search.mobile')).backgroundColor,
+            pager: getComputedStyle(el('.b-postloader')).backgroundColor === surface,
           }
-        })
+        }, docked)
         assert.ok(Object.values(check).every(Boolean), JSON.stringify({ width, docked, check }))
       }
     }

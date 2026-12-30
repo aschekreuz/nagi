@@ -1,7 +1,5 @@
 body {
-  --n-elevation:
-    inset 0 1px color-mix(in srgb, var(--m-text) 3%, transparent), 0 8px 26px #00000014,
-    0 2px 6px #00000009;
+  --n-elevation: inset 0 1px var(--n-rim), 0 8px 26px #00000014, 0 2px 6px #00000009;
   --n-overlay: color-mix(in srgb, var(--m-card) 93%, transparent);
   --n-tint: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
   --n-stroke: color-mix(in srgb, var(--m-accent) 42%, var(--m-card));
@@ -24,6 +22,14 @@ body .ac_results {
   border: none;
   border-radius: var(--m-radius);
   box-shadow: var(--n-elevation);
+  /* Frost only the floating desktop menu. Never blur the scrolling cards
+     or turn the mobile toolbar into a containing block for fixed controls. */
+  @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-transparency: no-preference) {
+    @supports (backdrop-filter: blur(10px)) {
+      background: var(--n-overlay) !important;
+      backdrop-filter: blur(10px);
+    }
+  }
   & .legend {
     color: var(--m-muted);
     background: transparent;
@@ -136,67 +142,17 @@ body .l-page :is(.b-comment, .b-message) .name-date a.name {
       --nav-mobile-safe: max(22px, env(safe-area-inset-bottom, 0px));
     }
   }
-  body {
-    --n-tool-size: var(--nav-mobile-row);
-    --n-slot: calc(var(--n-tool-size) + var(--pg-nav-gap));
-    --n-filter-space: 0px;
-    --n-search-space: 0px;
-    --n-tools-y: calc(var(--nav-mobile-pad) + var(--nav-mobile-safe));
-    &:has(.l-page .menu-toggler):has(.l-top_menu-v2:not(.is-fullscreen-mode)) {
-      --n-filter-space: var(--n-slot);
-    }
-    &:has(.l-top_menu-v2 > .global-search):has(.l-top_menu-v2 > .menu-icon.search.mobile) {
-      --n-search-space: var(--n-side-search, var(--n-slot));
-    }
-  }
-  /* Use the outer end of the bar for the side search and filters. Keep
-     the invisible native profile link centred over the moving avatar. */
   body .l-top_menu-v2:not(.is-fullscreen-mode) {
-    --n-nav-end: calc(var(--pg-nav-right) + var(--n-filter-space) + var(--n-search-space));
-    padding-inline-end: var(--n-nav-end);
-    --pg-avatar-start: calc(
-      (100vw + var(--pg-nav-left) - var(--n-nav-end) + var(--pg-nav-gap)) / 2
-    );
     margin: 0;
     box-shadow:
       0 -1px color-mix(in srgb, var(--m-text) 6%, transparent),
       0 -4px 16px #00000008;
-    &:not(
-        .is-search-focus,
-        .is-search-shade,
-        .is-search-mobile,
-        :has(> .global-search .field:focus-within)
-      ):has(> .global-search)
-      > .menu-icon.search.mobile {
-      inset: auto var(--pg-nav-right) var(--n-tools-y) auto !important;
-      width: var(--n-tool-size) !important;
-      height: var(--n-tool-size) !important;
-      background: var(--nav-surface);
-      border: 0;
-      border-radius: var(--nav-radius);
-      box-shadow: none;
-    }
   }
-  /* The native page has z-index: 1. Let only its fixed filter trigger
-     cross the navigation layer, without raising the page itself. */
-  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded):has(.menu-toggler) {
-    z-index: auto;
-  }
-  body:has(.l-top_menu-v2:not(.is-fullscreen-mode)) .l-page:not(.menu-expanded) .menu-toggler {
-    position: fixed;
-    inset: auto calc(var(--pg-nav-right) + var(--n-search-space)) var(--n-tools-y) auto;
-    margin: 0;
-    width: var(--n-tool-size);
-    height: var(--n-tool-size);
-    z-index: 11;
-    & > .toggler {
-      background: var(--m-card);
-      border-radius: var(--nav-radius, 10px);
-      border: 0;
-      box-shadow: none;
-      &::after {
-        content: none;
-      }
+  /* The floating tools are independent of the four navigation cells. */
+  body:has(.l-page :is(textarea, [contenteditable='true'], .c-ms-search):focus) {
+    & .l-top_menu-v2:not(.is-fullscreen-mode) > .menu-icon.search.mobile {
+      visibility: var(--n-search-writing, hidden) !important;
+      pointer-events: var(--n-search-taps, none) !important;
     }
   }
   body:has(

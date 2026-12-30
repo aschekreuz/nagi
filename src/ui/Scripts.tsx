@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
-import { ExternalLink, Snowflake } from 'lucide-react'
+import friends from '../../userscripts/friends/nagi-friends.user.js?raw'
+import { ExternalLink, Snowflake, Users } from 'lucide-react'
 import { frostScale } from '../../userscripts/frost/editor'
 import type { Settings } from '../theme/model'
 import { site } from '../theme/publish'
@@ -22,9 +23,7 @@ export function Scripts({ settings: s, enabled, preview }: Props) {
   } as CSSProperties
   return (
     <section className="addon-library">
-      <p>
-        Frost — дополнительный скрипт на JavaScript. Его можно попробовать в макете без установки.
-      </p>
+      <p>Скрипты устанавливаются отдельно от CSS. Попробовать их в макете можно без установки.</p>
       <article>
         <h3>
           <Snowflake size={20} /> Nagi Frost <small>Аниме и манга</small>
@@ -114,6 +113,44 @@ export function Scripts({ settings: s, enabled, preview }: Props) {
         >
           Установить Nagi Frost <ExternalLink size={15} />
         </a>
+      </article>
+      <article>
+        <h3>
+          <Users size={20} /> Nagi Friends <small>Профиль</small>
+        </h3>
+        <p>
+          Если у пользователя от четырёх друзей, а в заголовке нет ссылки, скрипт добавит переход ко
+          всему списку. Уже существующие ссылки сохранятся.
+        </p>
+        <details>
+          <summary>Установка и доступ к данным</summary>
+          <p>
+            Откройте файл в Tampermonkey или Violentmonkey и подтвердите установку. Обновите вкладку
+            профиля.
+          </p>
+          <p>
+            Скрипт считает карточки на странице и берёт адрес открытого профиля на shikimori.io или
+            shikimori.one. Он не отправляет запросов и не меняет состав друзей.
+          </p>
+        </details>
+        {location.protocol === 'file:' ? (
+          <a
+            className="addon-install"
+            download="nagi-friends.user.js"
+            href={'data:text/javascript;charset=utf-8,' + encodeURIComponent(friends)}
+          >
+            Скачать Nagi Friends
+          </a>
+        ) : (
+          <a
+            className="addon-install"
+            href={site + 'userscripts/nagi-friends.user.js'}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Установить Nagi Friends <ExternalLink size={15} />
+          </a>
+        )}
       </article>
     </section>
   )

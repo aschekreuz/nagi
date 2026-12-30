@@ -24,6 +24,11 @@ export default defineConfig({
           fileName: 'userscripts/nagi-frost.user.js',
           source: userscript(),
         })
+        this.emitFile({
+          type: 'asset',
+          fileName: 'userscripts/nagi-friends.user.js',
+          source: readFileSync('userscripts/friends/nagi-friends.user.js', 'utf8'),
+        })
         this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
       },
     },

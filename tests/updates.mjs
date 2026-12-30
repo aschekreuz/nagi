@@ -141,7 +141,7 @@ try {
     assert.ok(await addon.evaluate((el) => el.scrollWidth <= el.clientWidth + 1))
     assert.deepEqual(
       await addon.locator('.addon-install').evaluateAll((links) => links.map((a) => a.href)),
-      [site + 'userscripts/nagi-frost.user.js'],
+      [site + 'userscripts/nagi-frost.user.js', site + 'userscripts/nagi-friends.user.js'],
     )
     await page.keyboard.press('Escape')
     await page.getByTitle('Как установить', { exact: true }).click()

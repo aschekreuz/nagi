@@ -49,8 +49,10 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    /* A bounded sample even when Shikimori supplies a plain heading.
-       Only the two panels swipe, never the individual contacts. */
+    /* Do not crop a short list when the site omits the link. */
+    & > .subheadline:not(:has(a)) + .cc-friends > .b-user:nth-child(n + 5) {
+      display: block !important;
+    }
     & > :is(.cc-friends, .b-clubs) {
       /* Every line is centred independently, including a short last line.
          Three columns are useful for three, five and six friends only. */

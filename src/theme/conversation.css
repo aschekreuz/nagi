@@ -164,15 +164,6 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
   & > .inner {
     min-height: 42px;
   }
-  &:has(> .inner > .markers .b-new_marker.active:not(.off)) .name-date > .name::after {
-    content: '';
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    margin: 0 0 2px 8px;
-    background: var(--m-accent);
-  }
   & > .inner > .body {
     max-width: 80ch;
   }
@@ -620,6 +611,49 @@ body
     --n-hit: 26px;
     & > aside.buttons {
       max-width: calc(var(--n-hit) * 5);
+    }
+  }
+}
+
+/* The native unread control is a toggle. Its label occupies real space so
+   it cannot overlap the body, even when the author wraps to two lines. */
+body .l-page .b-comment:not(.tooltipped) > .inner > aside.markers {
+  height: auto !important;
+  min-height: 0;
+  & > .b-new_marker {
+    position: static;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 2px 0 0;
+    padding: 0;
+    color: var(--m-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    &::before {
+      content: attr(data-text);
+      position: static;
+      display: inline-flex;
+      align-items: center;
+      vertical-align: top;
+      width: auto;
+      height: auto;
+      padding: 2px 8px 2px 16px;
+      font: 650 10.5px/1.45 var(--font-main);
+      text-transform: none;
+      letter-spacing: 0;
+      color: inherit;
+      border: 0;
+      border-radius: 6px;
+      background: radial-gradient(circle at 8px 50%, currentColor 2px, transparent 2.5px)
+        var(--n-tint);
+    }
+    &.off {
+      color: var(--m-muted);
+    }
+    &:is(:hover, :focus-visible) {
+      color: var(--m-text);
     }
   }
 }

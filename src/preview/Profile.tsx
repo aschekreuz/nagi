@@ -190,7 +190,13 @@ function Social() {
           data-field={i ? 'clubMode' : 'socialMode'}
         >
           <div className="subheadline">
-            <a data-jump={i ? 'myClubs' : 'friends'}>{title}</a>
+            {sample === 2 && !i ? (
+              title
+            ) : (
+              <a href={i ? '#clubs' : '#friends'} data-jump={i ? 'myClubs' : 'friends'}>
+                {title}
+              </a>
+            )}
           </div>
           <div className={i ? 'b-clubs' : 'cc-friends'}>
             {sample === 2 || (sample === 1 && i === 1) ? (

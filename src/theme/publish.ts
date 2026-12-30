@@ -44,6 +44,7 @@ export function assets(read: (name: string) => string, font: (file: string) => s
       'navigation',
       'glass',
       'interactions',
+      'feedback',
     ].map(read),
     charts,
     ...baseRules,
