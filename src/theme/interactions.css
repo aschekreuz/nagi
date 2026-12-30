@@ -500,7 +500,8 @@ body#profiles_show.p-profiles-show .b-feedback {
       height: 100%;
       margin: 0;
       padding: 0;
-      --n-ink: color-mix(in srgb, var(--m-accent) 80%, var(--m-muted));
+      --n-ink: color-mix(in srgb, var(--m-accent) 52%, var(--m-muted));
+      opacity: 0.82;
       color: var(--n-ink);
       transform: none;
       text-shadow: none;
@@ -537,7 +538,9 @@ body#profiles_show.p-profiles-show .b-feedback {
         box-shadow: 0 2px 5px #0002;
       }
       @media (prefers-reduced-motion: no-preference) {
-        transition: color 160ms ease;
+        transition:
+          color 160ms ease,
+          opacity 160ms ease;
         &::before,
         &::after {
           transition:
@@ -549,6 +552,7 @@ body#profiles_show.p-profiles-show .b-feedback {
     }
     &:is(:hover, :focus-visible) > .marker-text {
       --n-seal-tilt: 0deg;
+      opacity: 1;
       color: var(--m-on);
       &::after {
         background: var(--m-accent);

@@ -37,6 +37,13 @@ try {
     defaults,
     {
       ...defaults,
+      iconSet: 'Matsuri',
+      textFace: 'Nagi Mochi',
+      titleFace: 'Nagi Raijin',
+      accent: '#ae564a',
+    },
+    {
+      ...defaults,
       ...withBase(
         schemes.find((s) => s.scheme === 'Полюс'),
         'Суми',

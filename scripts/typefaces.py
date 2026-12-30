@@ -1,4 +1,4 @@
-"""Draw the four original Nagi families in 1000-unit coordinates.
+"""Draw the six original Nagi families in 1000-unit coordinates.
 
 Run with Python 3.12 and fonttools[woff] 4.61.1. Only the web fonts are
 required at build time. Arguments are the TTF and WOFF2 output folders.
@@ -1781,6 +1781,9 @@ def master(display, weight, family):
         else Design(display, weight)
     )
     design.build()
+    if family in ("Nagi Mochi", "Nagi Raijin"):
+        from festival import festival
+        festival(design, family == "Nagi Raijin")
     design.glyphs[" "] = (254, [])
     design.box(50, 0, 484, 705)
     design.path((95, 46), (438, 46), (438, 659), (95, 659), hole=True)
@@ -1795,14 +1798,15 @@ def master(display, weight, family):
     fb.setupGlyf(g)
     fb.setupHorizontalMetrics(m)
     fb.setupHorizontalHeader(ascent=961, descent=-264, lineGap=0)
+    revision = "1.100" if family == "Nagi Raijin" else "1.000"
     fb.setupNameTable(
         dict(
             familyName=family,
             styleName="Regular",
-            uniqueFontIdentifier="1.000;NAGI;" + family.replace(" ", "") + "-Regular",
+            uniqueFontIdentifier=revision + ";NAGI;" + family.replace(" ", "") + "-Regular",
             fullName=family + " Regular",
             psName=family.replace(" ", "") + "-Regular",
-            version="Version 1.000",
+            version="Version " + revision,
             designer="Nagi",
             manufacturer="Nagi",
             description="Drawn for Nagi. Cyrillic and Latin, variable weight.",
@@ -1885,6 +1889,7 @@ def master(display, weight, family):
         lines.append(f"pos {gname(a)} {gname(b)} {adj};")
     lines += ["} kern;", "feature ss01 {", "sub a by a.ss01;", "sub uni0430 by uni0430.ss01;", "} ss01;"]
     addOpenTypeFeaturesFromString(fb.font, "\n".join(lines))
+    fb.font["head"].fontRevision = float(revision)
     fb.font["head"].created = fb.font["head"].modified = 3850070400
     fb.font.recalcTimestamp = False
     return fb.font
@@ -1934,5 +1939,5 @@ if __name__ == "__main__":
         out.mkdir(exist_ok=True, parents=True)
     web = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "public"
     web.mkdir(exist_ok=True, parents=True)
-    for style in ("Nami", "Tsuki", "Sora", "Kaku"):
+    for style in ("Nami", "Tsuki", "Sora", "Kaku", "Mochi", "Raijin"):
         make("Nagi " + style, out, web)

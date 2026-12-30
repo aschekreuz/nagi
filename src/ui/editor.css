@@ -1923,8 +1923,16 @@ dialog:has(.directory) {
   font-size: 14px;
   line-height: 1.45;
 }
-.font-proof > span {
-  font: 470 26px/1 'Nagi Tsuki';
+.glyph-proof {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+}
+.glyph-proof i {
+  width: 21px;
+  aspect-ratio: 1;
+  background: currentColor;
 }
 .font-proof > strong {
   font-size: clamp(21px, 6.2vw, 29px);

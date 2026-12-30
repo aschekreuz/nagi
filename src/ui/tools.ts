@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 export const tools = {
   palette: ['Цветовая схема', Palette],
-  typography: ['Шрифты', ALargeSmall],
+  typography: ['Шрифты и иконки', ALargeSmall],
   appearance: ['Карточки и анимации', PanelsTopLeft],
   decor: ['Узоры Суми', Sparkles],
   layouts: ['Макет и отступы', LayoutTemplate],

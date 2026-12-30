@@ -1,3 +1,5 @@
+import { matsuri } from '../theme/matsuri'
+import { shio, render } from '../theme/shio'
 import { ornamentImage } from '../theme/ornaments'
 import { Layouts } from './Layouts'
 import { Cover } from './Cover'
@@ -407,26 +409,54 @@ export function Controls({
                   {id === 'typography' && (
                     <>
                       <div className="font-proof" style={{ color: s.text, background: s.card }}>
-                        <span style={{ color: s.accent }} aria-hidden="true">
-                          ☾
-                        </span>
+                        <div className="glyph-proof" style={{ color: s.accent }} aria-hidden="true">
+                          {(
+                            ['grid', 'screen', 'book', 'chat', 'bell', 'award', 'search'] as const
+                          ).map((key) => (
+                            <i
+                              key={key}
+                              style={{
+                                mask:
+                                  'url("data:image/svg+xml;base64,' +
+                                  btoa(render(s.iconSet === 'Matsuri' ? matsuri : shio, key)) +
+                                  '") center/contain no-repeat',
+                              }}
+                            />
+                          ))}
+                        </div>
                         <strong style={{ fontFamily: s.titleFace, fontWeight: s.titleWeight }}>
-                          Лунный прилив
+                          {s.iconSet === 'Matsuri' ? 'Ночной фестиваль' : 'Лунный прилив'}
                         </strong>
                         <div style={{ fontFamily: s.textFace }}>
-                          У берега тихо. На воде дрожит свет.
+                          {s.iconSet === 'Matsuri'
+                            ? 'Вдоль реки зажигают фонарики.'
+                            : 'У берега тихо. На воде дрожит свет.'}
                         </div>
                         <small style={{ fontFamily: s.textFace, color: s.muted }}>
                           Nagi · Аа Бб Ёё · 0123456789
                         </small>
                       </div>
+                      {choice('iconSet', 'Набор иконок')}
                       {choice('textFace', 'Основной текст')}
                       {choice('titleFace', 'Заголовки и имя')}
                       {slider('titleWeight', 'Насыщенность заголовков', '')}
                       <p>
-                        У Sora открытые округлые буквы, у Kaku чёткие углы и срезы. Попробуйте Nami
-                        для основного текста и Tsuki с засечками для заголовков.
+                        Shio — тонкие линии и волны. Matsuri — обакэ, фонарики и сакура. У Mochi
+                        мягкие штрихи, у Raijin резкие срезы в духе манги.
                       </p>
+                      <button
+                        className="link"
+                        onClick={() =>
+                          change({
+                            iconSet: 'Matsuri',
+                            textFace: 'Nagi Mochi',
+                            titleFace: 'Nagi Raijin',
+                            titleWeight: 650,
+                          })
+                        }
+                      >
+                        Примерить комплект Matsuri
+                      </button>
                     </>
                   )}
                   {id === 'appearance' && (

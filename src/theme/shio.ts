@@ -207,12 +207,14 @@ export const shio = {
 export type Glyph = keyof typeof shio
 export const strokeAttrs =
   'fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"'
-export const svg = (name: Glyph) =>
+type Artwork = Record<Glyph, string>
+export const render = (icons: Artwork, name: Glyph) =>
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ' +
   strokeAttrs +
   '>' +
-  shio[name] +
+  icons[name] +
   '</svg>'
+export const svg = (name: Glyph) => render(shio, name)
 const url = (src: string) => 'url("data:image/svg+xml;base64,' + btoa(src) + '")'
 const backgroundIcons: Record<string, Glyph> = {
   'shiki-gate': 'shiki-gate',
@@ -225,26 +227,33 @@ const backgroundIcons: Record<string, Glyph> = {
   bookmark: 'bookmark',
   award: 'award',
 }
-const tabs = (a: Glyph, b: Glyph) =>
-  url(
-    (
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 30"><path fill-opacity=".16" d="M0 0H24V30L12 24 0 30ZM28 0H52V30L40 24 28 30Z"/><g ' +
-      strokeAttrs +
-      '>' +
-      shrink(shio[a], 2.4, 2, 0.8) +
-      shrink(shio[b], 30.4, 2, 0.8) +
-      '</g></svg>'
-    ).replaceAll('currentColor', 'black'),
+export function iconSheet(icons: Artwork) {
+  const tabs = (a: Glyph, b: Glyph) =>
+    url(
+      (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 30"><path fill-opacity=".16" d="M0 0H24V30L12 24 0 30ZM28 0H52V30L40 24 28 30Z"/><g ' +
+        strokeAttrs +
+        '>' +
+        shrink(icons[a], 2.4, 2, 0.8) +
+        shrink(icons[b], 30.4, 2, 0.8) +
+        '</g></svg>'
+      ).replaceAll('currentColor', 'black'),
+    )
+  return (
+    'body{' +
+    [
+      ...(Object.keys(icons) as Glyph[]).map(
+        (name) => '--pg-i-' + name + ':' + url(render(icons, name)),
+      ),
+      ...Object.entries(backgroundIcons).map(
+        ([name, id]) =>
+          '--pg-bg-' + name + ':' + url(render(icons, id).replaceAll('currentColor', '#eea5b1')),
+      ),
+      '--n-pair-lists:' + tabs('screen', 'book'),
+      '--n-pair-people:' + tabs('users', 'archive'),
+      '--n-pair-time:' + tabs('clock', 'chart'),
+    ].join(';') +
+    '}'
   )
-export const shioCSS =
-  'body{' +
-  [
-    ...(Object.keys(shio) as Glyph[]).map((name) => '--pg-i-' + name + ':' + url(svg(name))),
-    ...Object.entries(backgroundIcons).map(
-      ([name, id]) => '--pg-bg-' + name + ':' + url(svg(id).replaceAll('currentColor', '#eea5b1')),
-    ),
-    '--n-pair-lists:' + tabs('screen', 'book'),
-    '--n-pair-people:' + tabs('users', 'archive'),
-    '--n-pair-time:' + tabs('clock', 'chart'),
-  ].join(';') +
-  '}'
+}
+export const shioCSS = iconSheet(shio)
