@@ -441,8 +441,8 @@ export function Controls({
                       {choice('titleFace', 'Заголовки и имя')}
                       {slider('titleWeight', 'Насыщенность заголовков', '')}
                       <p>
-                        Shio — тонкие линии и волны. Matsuri — маски кицунэ, фонарики и сакура. У
-                        Mochi мягкие штрихи, у Raijin резкие срезы в духе манги.
+                        Shio — тонкие линии и волны. Matsuri — обакэ, фонарики и сакура. У Mochi
+                        мягкие штрихи, у Raijin резкие срезы в духе манги.
                       </p>
                       <button
                         className="link"

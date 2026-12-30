@@ -1798,14 +1798,15 @@ def master(display, weight, family):
     fb.setupGlyf(g)
     fb.setupHorizontalMetrics(m)
     fb.setupHorizontalHeader(ascent=961, descent=-264, lineGap=0)
+    revision = "1.100" if family == "Nagi Raijin" else "1.000"
     fb.setupNameTable(
         dict(
             familyName=family,
             styleName="Regular",
-            uniqueFontIdentifier="1.000;NAGI;" + family.replace(" ", "") + "-Regular",
+            uniqueFontIdentifier=revision + ";NAGI;" + family.replace(" ", "") + "-Regular",
             fullName=family + " Regular",
             psName=family.replace(" ", "") + "-Regular",
-            version="Version 1.000",
+            version="Version " + revision,
             designer="Nagi",
             manufacturer="Nagi",
             description="Drawn for Nagi. Cyrillic and Latin, variable weight.",
@@ -1888,6 +1889,7 @@ def master(display, weight, family):
         lines.append(f"pos {gname(a)} {gname(b)} {adj};")
     lines += ["} kern;", "feature ss01 {", "sub a by a.ss01;", "sub uni0430 by uni0430.ss01;", "} ss01;"]
     addOpenTypeFeaturesFromString(fb.font, "\n".join(lines))
+    fb.font["head"].fontRevision = float(revision)
     fb.font["head"].created = fb.font["head"].modified = 3850070400
     fb.font.recalcTimestamp = False
     return fb.font

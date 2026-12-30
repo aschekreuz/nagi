@@ -36,7 +36,10 @@ const face = (x: number, y: number) =>
 const petal = stamp('M12 10C3 5 8 0 10 1L12 3L14 1C16 0 21 5 12 10Z')
 const sakura = [0, 72, 144, 216, 288].map((deg) => rotate(petal, deg)).join('')
 const bolt = stamp('M7 3L20 12L7 21L10 13L6 12L10 11Z')
-const dart = stamp('M1 11L7 8L6 10H14L12 4L23 12L12 20L14 14H6L7 16L1 13L4 12Z')
+// A single taper instead of fletching at the tail.
+const brushArrow = stamp(
+  'M2 11C7 10 13 10 16 10L11 5Q10 4 11.6 3L13 2.5 22 11Q23 12 22 13L13 21.5 11 20Q10.4 19.4 11 18.7L16 14Q8 14.4 2 13.3Z',
+)
 const paw =
   stamp('M3 17C3 14 7 9 10 9S17 14 17 17C17 22 12 19 10 19S3 22 3 17Z') +
   bead(3, 10, 2.2) +
@@ -53,8 +56,9 @@ const roll = stamp('M5 2H22V15L17 21H2V18L5 15ZM7 5V16L5 18H16L19 14V5Z')
 const rise = stamp('M5 11L12 2L19 11L14 10L13 16H10L10 10Z')
 const tray = pen('M3 16Q3 20 7 20H17Q21 20 21 16', 2.7)
 const turn = stamp('M2 11L11 2L10 7Q23 7 21 19L19 21Q19 10 10 11L11 15Z') + pop(12, 18, 0.8)
-const kokeshi = stamp(
-  'M4 12C-1 8 3 1 9 1C15 1 19 8 14 12L17 20Q9 24 1 20ZM4 8C4 14 14 14 14 8L11 5L10 7H5ZM6 14L9 18L12 14Z',
+// Rounded portrait with a yukata collar. Keep a clear lane for the action.
+const portrait = stamp(
+  'M2.3 7.3Q2.3 2.6 7 2Q9 1.9 10.7.8L10.3 2.5Q13.7 3.5 13.7 7.3C13.7 14.5 2.3 14.5 2.3 7.3ZM5 7A1 1 0 0 1 7 7V8.4A1 1 0 0 1 5 8.4ZM9 7A1 1 0 0 1 11 7V8.4A1 1 0 0 1 9 8.4ZM1 19.5Q1.7 15 5.1 14L8 17.2 10.9 14Q14.3 15 15 19.5Q15.5 21.5 13.5 21.5H2.5Q.5 21.5 1 19.5Z',
 )
 const bow = stamp(
   'M11 10Q3 2 2 8Q0 16 4 16L11 13L7 21L12 18L17 21L13 13L20 16Q24 16 22 8Q21 2 13 10ZM5 9L9 11L5 13ZM19 9L15 11L19 13Z',
@@ -87,8 +91,8 @@ export const matsuri: Record<Glyph, string> = {
     'M2 10Q2 3 10 2V21Q2 19 2 10ZM5 11A1.4 1.4 0 1 1 7.8 11A1.4 1.4 0 1 1 5 11ZM14 2Q22 3 22 12T14 21ZM16.5 6V17Q23 11 16.5 6Z',
   ),
   swipe: stamp('M1 8L8 2V6H19L22 10H8V14ZM23 16L16 22V18H5L2 14H16V10Z'),
-  back: mirror(dart),
-  'arrow-up': rotate(dart, -90),
+  back: mirror(brushArrow),
+  'arrow-up': rotate(brushArrow, -90),
   'chevron-right': bolt,
   'chevron-left': mirror(bolt),
   'chevron-up': rotate(bolt, -90),
@@ -145,20 +149,21 @@ export const matsuri: Record<Glyph, string> = {
     bead(8.6, 11, 1) +
     bead(15.4, 11, 1),
   archive: stamp('M2 7L6 2H18L22 7V11H2ZM3 13H21V21H3ZM9 15L10 18H14L15 15ZM6 6V8H18V6Z'),
-  // Kokeshi, a pair of rice cakes, a fox mask and a summer wind bell.
-  user: '<g transform="translate(3 0)">' + kokeshi + bead(7, 9, 0.85) + bead(11, 9, 0.85) + '</g>',
+  // Yukata, a pair of rice cakes, a little ghost and a summer wind bell.
+  user: '<g transform="translate(4 0)">' + portrait + '</g>',
   users: stamp(
     'M1 15Q1 8 8 8Q15 8 15 15Q15 20 8 20Q1 20 1 15ZM4 12V15H6V12ZM10 12V15H12V12ZM9 6Q11 3 16 3Q23 3 23 11Q23 16 17 16Q17 9 9 6ZM17 7V10H19V7Z',
   ),
-  'add-user': kokeshi + pen('M19.5 6V13M16 9.5H23', 2.2),
-  'remove-user': kokeshi + pen('M16 9.5H23', 2.3),
+  'add-user': portrait + pen('M18.6 6.8V13.2M15.4 10H21.8', 2.55),
+  'remove-user': portrait + pen('M15.4 10H21.8', 2.55),
   profile:
     stamp(paper + 'M6 6V18H17L18 6Z') +
     bead(10, 10, 2.3) +
     stamp('M7 16Q10 9 13 16ZM14 8H16V13H14Z'),
-  character: stamp(
-    'M2 1L9 6L12 5L15 6L22 1L21 13L16 18L12 23L8 18L3 13ZM5 9Q7 15 11 13ZM19 9Q17 15 13 13ZM10 16L12 19L14 16ZM11 8L12 11L13 8Z',
-  ),
+  character:
+    stamp(
+      'M2 12C2 6 5 2 10.5 2S19 6 19 11Q19 16 22 15Q23.4 14.5 22.5 16.5C19 24 2 24.5 2 12ZM6 9.5A1.3 1.3 0 1 1 8.6 9.5V11.4A1.3 1.3 0 1 1 6 11.4ZM12.4 9.5A1.3 1.3 0 1 1 15 9.5V11.4A1.3 1.3 0 1 1 12.4 11.4ZM8 14Q10.5 18 13 14Z',
+    ) + pop(20.5, 3.7, 0.65),
   bell:
     stamp('M3 13Q3 3 12 3Q21 3 21 13Q12 16 3 13ZM7 10L10 7V5Q7 6 7 10ZM10 16L16 15L14 22L9 23Z') +
     pen('M12 1V4M12 13V16'),

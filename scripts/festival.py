@@ -1,40 +1,32 @@
 """Original pen skeletons for Mochi and Raijin. Coordinates run up from the baseline.
 
 A slash lifts the pen. ~ indicates a flowing stroke, ! a light stroke.
-A point on its own is a hand-drawn tittle. The families share a writing
-grid but use different pens, joins, rhythm, stress and letter variants.
+A point on its own is a hand-drawn tittle. Raijin uses its own closed outlines in raijin.py.
 """
 from math import hypot
 import unicodedata
 
 
-def festival(design, thunder):
+def mochi(design):
     d = design
-    r = (55 + d.t * 21 if thunder else 40 + d.t * 22)
-    bx = 62 if thunder else 66
-    by = 61 if thunder else 64
-    side = r + (45 if thunder else 48)
-    shear = .155 if thunder else .032
+    r = 40 + d.t * 22
+    bx = 66
+    by = 64
+    side = r + 48
+    shear = .032
     d.x = round(7 * by + 2 * r)
 
     def finish(width, ch, shift=0):
         # Diagonal baseline accents stop short of the next letter.
-        d.shapes = [(h, [(side + x + shear * (y - 320) + (0 if thunder else 12 * (1-((y-300)/350)**2)) + shift, y + r +
-                              (.06 if thunder else .025) * (x - width * bx / 2), on)
+        d.shapes = [(h, [(side + x + shear * (y - 320) + (12 * (1-((y-300)/350)**2)) + shift, y + r +
+                              .025 * (x - width * bx / 2), on)
                           for x, y, on in path]) for h, path in d.shapes]
         d.save(ch, width * bx + 2 * side)
 
     def mark(x, y, rad):
-        if thunder:
-            d.path((x-rad*1.3, y-rad), (x-rad*.68, y+rad),
-                   (x+rad*1.32, y+rad*1.25), (x+rad*.5, y-rad*.82))
-        else:
-            # Tiny heart, the same asymmetric lobes as the festival stickers.
-            s = rad * 1.45
-            d.path((x,y-s), (x-2*s,y+.42*s,x-.62*s,y+1.45*s,x,y+.5*s),
-                   (x+.55*s,y+1.55*s,x+2.07*s,y+.66*s,x,y-s))
+        mark_mochi(d, x, y, rad)
 
-    def stroke(text, yscale, start=True, end=True):
+    def stroke(text, yscale):
         flow, thin = '~' in text, '!' in text
         a = list(map(float, text.strip().lstrip('~!').split()))
         assert len(a) % 2 == 0, text
@@ -43,9 +35,8 @@ def festival(design, thunder):
         if not flow and len(pts)>2:
             # Split hard turns so diagonals keep the full pen width.
             xy=list(zip(a[::2],a[1::2]))
-            closed=xy[0]==xy[-1]
-            for idx,((x,y),(u,v)) in enumerate(zip(xy,xy[1:])):
-                stroke(('!' if thin else '')+f'{x} {y} {u} {v}',yscale,idx==0 and not closed,idx==len(xy)-2 and not closed)
+            for (x,y),(u,v) in zip(xy,xy[1:]):
+                stroke(('!' if thin else '')+f'{x} {y} {u} {v}',yscale)
             return
         if len(pts) == 1:
             mark(*pts[0], radius * 1.1)
@@ -53,8 +44,8 @@ def festival(design, thunder):
         closed = pts[0] == pts[-1]
         if closed:
             pts.pop()
-        # Subdivision softens shoulders. Raijin leaves deliberate facets.
-        for _ in range((1 if thunder else 2) if flow else 0):
+        # Subdivision softens shoulders.
+        for _ in range(2 if flow else 0):
             rounded = [] if closed else [pts[0]]
             for (x,y),(u,v) in zip(pts,pts[1:] + (pts[:1] if closed else [])):
                 rounded.extend([(.75*x+.25*u,.75*y+.25*v),(.25*x+.75*u,.25*y+.75*v)])
@@ -73,19 +64,15 @@ def festival(design, thunder):
             u,v = p[0]+q[0],p[1]+q[1]
             z = max(.001,hypot(u,v))
             u,v = u/z,v/z
-            width = radius * (1 - (.29 if thunder else .065)*v*v)
+            width = radius * (1 - .065*v*v)
             width /= max(.72,u*p[0]+v*p[1])
             dx,dy = u*width,v*width
             left.append((x+dx,y+dy))
             right.append((x-dx,y-dy))
-        def cap(a,b,free):
+        def cap(a,b):
             x,y = a
             u,v = b
             dx,dy = (y-v)/2,(u-x)/2
-            if thunder:
-                if not free:
-                    return [(x+dx*.5, y+dy*.5), (u+dx*.5,v+dy*.5), b]
-                return [(x+dx*.34,y+dy*.34),(u+dx*.97,v+dy*.97),b]
             return [(x+dx,y+dy,(x+u)/2+dx,(y+v)/2+dy),(u+dx,v+dy,u,v)]
 
         if closed:
@@ -96,7 +83,7 @@ def festival(design, thunder):
             d.path(*outer)
             d.path(*inner,hole=True)
         else:
-            d.path(*left,*cap(left[-1],right[-1],end),*right[-2::-1],*cap(right[0],left[0],start))
+            d.path(*left,*cap(left[-1],right[-1]),*right[-2::-1],*cap(right[0],left[0]))
 
     def draw(ch,width,strokes,scale=1,shift=0):
         for text in strokes.split('/'):
@@ -117,8 +104,8 @@ def festival(design, thunder):
     bowl = '~3.8 10.2 6.5 10 7.6 7.4 7.6 2.4 6 0 3.8 -.2 1 0 0 3 0 7 1.1 10 3.8 10.2'
     both('ОO',7.6,bowl)
     draw('Q',8,bowl+'/4.6 2.8 8 -.5')
-    arch = '0 0 3.4 10 4.5 10 8 0' if thunder else '~0 0 2.9 9.3 4 10.8 5 9.3 8 0'
-    draw('АA',8,arch+('/!.9 3 7.7 4' if thunder else '/!~1 3.1 3.7 2.8 7 3.2'))
+    arch = '~0 0 2.9 9.3 4 10.8 5 9.3 8 0'
+    draw('АA',8,arch+'/!~1 3.1 3.7 2.8 7 3.2')
     both('Л',8,arch,'л')
     both('П',7,'0 0 0 9.7 7 10 7 0','п')
     both('НH',7,'0 0 0 10/7 10 7 0/0 4.6 7 5.4','н')
@@ -184,7 +171,7 @@ def festival(design, thunder):
     draw('d',6,loop+'/6 10.6 6 0')
     draw('q',6,loop+'/6 7 6 -2.9')
     draw('g',6,loop+'/~6 7 6 -2.8 2 -3.1 .8 -2.1')
-    draw('aа',6,loop+('/6 7 6 0' if thunder else '/~6 6.8 5.7 1 6.5 0'))
+    draw('aа',6,loop+'/~6 6.8 5.7 1 6.5 0')
     draw(['a.ss01','uni0430.ss01'],6,'~.6 6.1 2.5 7.2 6 7 6 4 6 0/~6 3.9 1 3.8 0 2 1 -.3 4 0 6 1')
     draw('б',6,loop+'/~0 3 0 9 4.5 9.4 5.6 10.6')
     draw('l',2,'~.3 10.6 .3 0 2 0')
@@ -194,23 +181,12 @@ def festival(design, thunder):
     draw('f',4.4,'~1 0 1 9 2 10.6 4.3 10.6/0 6 4 6.3')
     draw('t',4.4,'~1.4 9 1.4 0 3.2 0 4.4 .5/0 6.4 4 6.8')
     draw('yу',6,'0 7 3 0/~6 7 2 -2.8 .1 -2.9')
-    if thunder:
-        # Split flashes echo lettering in a manga sound effect.
-        both('И',7,'0 10 0 0/0 .3 4.7 6.4 2.4 4.6 7 9.8/7 10 7 0','и')
-        draw('N',7,'0 0 0 10/0 9.7 4.7 3.6 2.4 5.4 7 .2/7 0 7 10')
-        draw('EЕ',6,'6 10 0 9 0 0 6 .4/!.3 4.4 5 5.7')
-        draw('TТ',8,'0 9.3 8 10/4 9.6 3 4.3 5.1 5.3 3.6 0')
-        draw('т',6.3,'0 6.5 6.3 7/3.2 6.5 3.2 0')
-        draw('AА',8,'0 0 3.8 9.6 5 10 8 0/!1 2 7 4')
-        both('Z',7,'0 9 7 10 0 0 7 1/!2 4 6 6','z')
-        draw('!',2,'1.6 10 .2 5 1.6 6 .7 3.2/.7 0')
-    else:
-        draw('m',9.4,'~0 0 0 6 .2 7 1 6.8 4.6 7 4.7 4.6 4.7 0/~4.7 4 6 7 9.4 7 9.4 4.6 9.4 0')
-        draw('т',8.6,'~0 0 0 7 2 7.4 4.3 7 4.3 0/~4.3 4.8 5.2 7 8.6 7.3 8.6 0')
-        draw('л',6.3,'~-.2 .1 1 .1 2.9 7.6 4.2 7 6.3 0')
-        draw('д',7.4,'~0 -1.4 0 0 7.4 0 7.4 -1.5/~.6 .1 2 .5 2.6 7 6 7 6 0')
-        draw('к',5.7,'0 7 0 0/~5.3 7 2 3.4 .2 3.3/~1.8 3.4 3.7 3 5.7 0')
-        draw('НH',7,'0 0 0 10/7 10 7 0/~0 5 2 4.6 5 4.8 7 5.5')
+    draw('m',9.4,'~0 0 0 6 .2 7 1 6.8 4.6 7 4.7 4.6 4.7 0/~4.7 4 6 7 9.4 7 9.4 4.6 9.4 0')
+    draw('т',8.6,'~0 0 0 7 2 7.4 4.3 7 4.3 0/~4.3 4.8 5.2 7 8.6 7.3 8.6 0')
+    draw('л',6.3,'~-.2 .1 1 .1 2.9 7.6 4.2 7 6.3 0')
+    draw('д',7.4,'~0 -1.4 0 0 7.4 0 7.4 -1.5/~.6 .1 2 .5 2.6 7 6 7 6 0')
+    draw('к',5.7,'0 7 0 0/~5.3 7 2 3.4 .2 3.3/~1.8 3.4 3.7 3 5.7 0')
+    draw('НH',7,'0 0 0 10/7 10 7 0/~0 5 2 4.6 5 4.8 7 5.5')
     figures = [
         '~3.5 10 6.6 10 6.6 0 3.5 0 .4 0 .4 10 3.5 10/!3.5 5',
         '.8 7.3 3.9 10 3.9 0/!.8 0 6.4 .2',
@@ -226,8 +202,7 @@ def festival(design, thunder):
     for i,strokes in enumerate(figures):
         draw(str(i),7,strokes)
     draw('.',1,'.5 0')
-    if not thunder:
-        draw('!',1,'.5 10 .5 3.2/.5 0')
+    draw('!',1,'.5 10 .5 3.2/.5 0')
     draw('?',6,'~0 8 1 10 5.8 10 6 7 3 5 3 3.3/3 0')
     draw(':',1,'.5 5.8/.5 .6')
     draw('…',7,'.5 0/3.5 0/6.5 0')
@@ -236,6 +211,29 @@ def festival(design, thunder):
     # The crooked roof of 雷 and the two dango on a skewer in 串.
     draw('雷',11,'!1 10 10 10/!0 5.6 0 8 11 8 11 5.6/!5.5 10 5.5 5/!2.5 6/!8.5 6/!1 3.5 10 3.5 10 -1.5 1 -1.5 1 3.5/!1 1 10 1/!5.5 3.5 5.5 -1.5')
     draw('串',10,'!1 9 9 9 9 6 1 6 1 9/!0 4 10 4 10 1 0 1 0 4/!5 11 5 -1.6')
+
+
+def mark_mochi(d, x, y, rad):
+    s = rad * 1.45
+    d.path((x,y-s), (x-2*s,y+.42*s,x-.62*s,y+1.45*s,x,y+.5*s),
+           (x+.55*s,y+1.55*s,x+2.07*s,y+.66*s,x,y-s))
+
+
+def festival(d, thunder):
+    if thunder:
+        from raijin import raijin
+        raijin(d)
+        shear = .155
+        r = 55 + d.t * 21
+        def mark(x, y, rad):
+            d.path((x-rad*1.3, y-rad), (x-rad*.68, y+rad),
+                   (x+rad*1.32, y+rad*1.25), (x+rad*.5, y-rad*.82))
+    else:
+        mochi(d)
+        shear = .032
+        r = 40 + d.t * 22
+        def mark(x, y, rad):
+            mark_mochi(d, x, y, rad)
 
     # Recompose accented letters on the new skeleton instead of leaving
     # the inherited face in multilingual titles.
