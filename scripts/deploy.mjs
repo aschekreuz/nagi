@@ -22,6 +22,8 @@ const files = [
   'nagi-kaku.woff2',
   'nagi-nami.woff2',
   'nagi-tsuki.woff2',
+  'nagi-mochi.woff2',
+  'nagi-raijin.woff2',
   ...Object.keys(styles),
 ]
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version

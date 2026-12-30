@@ -13,19 +13,21 @@ const fonts = import.meta.glob<string>('../../public/nagi-*.woff*', {
   import: 'default',
 })
 const fontData = (file: string) => fonts['../../public/' + file].split(',')[1]
-export const nagiFonts = fontFaces(fontData)
 const sheets = assets((name) => sources['./' + name + '.css'], fontData)
 const core = sheets['theme.css']
+export const nagiFonts = fontFaces(fontData) + sheets['mochi.css'] + sheets['raijin.css']
 
 // Only the embedded SVGs used as non-mask backgrounds require recoloring.
-const icons = Array.from(
-  core.matchAll(/(--pg-bg-[\w-]+):url\("data:image\/svg\+xml;base64,([^"]+)"\)/g),
-  ([, key, src]) => [key, atob(src)],
-)
-function iconRules(accent: string) {
+const backgrounds = (css: string) =>
+  Array.from(
+    css.matchAll(/(--pg-bg-[\w-]+):url\("data:image\/svg\+xml;base64,([^"]+)"\)/g),
+    ([, key, src]) => [key, atob(src)],
+  )
+const sets = { Shio: backgrounds(core), Matsuri: backgrounds(sheets['matsuri.css']) }
+function iconRules(accent: string, set: Settings['iconSet']) {
   return (
     'body{' +
-    icons
+    sets[set]
       .map(
         ([key, svg]) =>
           key +
@@ -44,7 +46,7 @@ export const previewBase = core.replace(
 
 function resolve(s: Settings) {
   const { files, custom } = plan(s)
-  const icons = s.accent === '#eea5b1' ? '' : iconRules(s.accent)
+  const icons = s.accent === '#eea5b1' ? '' : iconRules(s.accent, s.iconSet)
   return { files, overrides: icons + custom }
 }
 export function changes(s: Settings) {

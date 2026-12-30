@@ -4,7 +4,8 @@ import { landscapes } from './landscapes.ts'
 import { defaults, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
-import { shioCSS } from './shio.ts'
+import { matsuri } from './matsuri.ts'
+import { iconSheet, shioCSS } from './shio.ts'
 import { surfaces } from './surfaces.ts'
 
 // These paths are part of the installed CSS. Keep them stable across releases.
@@ -12,8 +13,11 @@ import { surfaces } from './surfaces.ts'
 export const site = 'https://aschekreuz.github.io/nagi/'
 const baseRules = new Set(settingRules(defaults).filter(Boolean))
 const standardLayout = profileRows(defaults)
-export function fontFaces(font: (file: string) => string) {
-  return ['Sora', 'Kaku', 'Nami', 'Tsuki']
+export function fontFaces(
+  font: (file: string) => string,
+  names = ['Sora', 'Kaku', 'Nami', 'Tsuki'],
+) {
+  return names
     .map(
       (name) =>
         `@font-face{font-family:"Nagi ${name}";font-weight:350 800;font-display:swap;src:url("data:application/octet-stream;base64,${font('nagi-' + name.toLowerCase() + '.woff2')}") format("woff2");}`,
@@ -74,6 +78,9 @@ export function assets(read: (name: string) => string, font: (file: string) => s
   return {
     'theme.css': theme,
     'shio.css': theme,
+    'matsuri.css': iconSheet(matsuri),
+    'mochi.css': fontFaces(font, ['Mochi']),
+    'raijin.css': fontFaces(font, ['Raijin']),
     'search.css': read('dock'),
     'gallery.css': read('expanded'),
     'motion.css': read('motion'),
@@ -94,6 +101,9 @@ export function assets(read: (name: string) => string, font: (file: string) => s
 export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['shio.css']
+  if (s.iconSet === 'Matsuri') files.push('matsuri.css')
+  if (s.textFace === 'Nagi Mochi' || s.titleFace === 'Nagi Mochi') files.push('mochi.css')
+  if (s.titleFace === 'Nagi Raijin') files.push('raijin.css')
   if (s.searchMode === 'В меню') files.push('search.css')
   if (expanded(s)) files.push('gallery.css')
   if (s.profileActions === 'Ханко') files.push('hanko.css')

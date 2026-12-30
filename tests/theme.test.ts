@@ -648,3 +648,41 @@ test('Shio covers every theme mask, background and mobile tab without external f
     assert.ok(css.includes('--pg-i-' + key + ':url("data:image/svg+xml;base64,' + btoa(icon)))
   }
 })
+
+import { matsuri } from '../src/theme/matsuri.ts'
+import { render } from '../src/theme/shio.ts'
+
+test('Matsuri is independent from text and heading faces and has no fallback to Shio', () => {
+  const { iconSet, ...old } = defaults
+  assert.equal(parseSettings(JSON.stringify(old)).iconSet, 'Shio')
+  assert.throws(() => parseSettings(JSON.stringify({ ...old, iconSet: 'unknown' })))
+  const styles = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (file) => readFileSync('public/' + file).toString('base64'),
+  )
+  assert.deepEqual(Object.keys(matsuri).sort(), Object.keys(shio).sort())
+  assert.equal(new Set(Object.values(matsuri)).size, 81)
+  for (const key of Object.keys(shio) as Glyph[]) {
+    assert.notEqual(matsuri[key], shio[key])
+    assert.ok(
+      styles['matsuri.css'].includes(
+        '--pg-i-' + key + ':url("data:image/svg+xml;base64,' + btoa(render(matsuri, key)),
+      ),
+    )
+  }
+  const modules = (patch: Partial<typeof defaults>) =>
+    plan({ ...defaults, ...patch }).files.filter((name) =>
+      ['matsuri.css', 'mochi.css', 'raijin.css'].includes(name),
+    )
+  assert.deepEqual(modules({}), [])
+  assert.deepEqual(modules({ iconSet: 'Matsuri' }), ['matsuri.css'])
+  assert.deepEqual(modules({ textFace: 'Nagi Mochi', titleFace: 'Nagi Mochi' }), ['mochi.css'])
+  assert.deepEqual(modules({ titleFace: 'Nagi Raijin' }), ['raijin.css'])
+  for (const family of ['mochi', 'raijin'] as const) {
+    const bytes = readFileSync('public/nagi-' + family + '.woff2')
+    assert.equal(bytes.toString('ascii', 0, 4), 'wOF2')
+    assert.ok(
+      styles[(family + '.css') as 'mochi.css' | 'raijin.css'].includes(bytes.toString('base64')),
+    )
+  }
+})

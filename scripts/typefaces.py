@@ -1,4 +1,4 @@
-"""Draw the four original Nagi families in 1000-unit coordinates.
+"""Draw the six original Nagi families in 1000-unit coordinates.
 
 Run with Python 3.12 and fonttools[woff] 4.61.1. Only the web fonts are
 required at build time. Arguments are the TTF and WOFF2 output folders.
@@ -1781,6 +1781,9 @@ def master(display, weight, family):
         else Design(display, weight)
     )
     design.build()
+    if family in ("Nagi Mochi", "Nagi Raijin"):
+        from festival import festival
+        festival(design, family == "Nagi Raijin")
     design.glyphs[" "] = (254, [])
     design.box(50, 0, 484, 705)
     design.path((95, 46), (438, 46), (438, 659), (95, 659), hole=True)
@@ -1934,5 +1937,5 @@ if __name__ == "__main__":
         out.mkdir(exist_ok=True, parents=True)
     web = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "public"
     web.mkdir(exist_ok=True, parents=True)
-    for style in ("Nami", "Tsuki", "Sora", "Kaku"):
+    for style in ("Nami", "Tsuki", "Sora", "Kaku", "Mochi", "Raijin"):
         make("Nagi " + style, out, web)

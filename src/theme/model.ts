@@ -54,8 +54,17 @@ export const avatarShapes = {
   Квадрат: '5%',
 } as const
 export const options = {
-  textFace: ['Nagi Sora', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
-  titleFace: ['Nagi Kaku', 'Nagi Sora', 'Nagi Tsuki', 'Nagi Nami', 'Manrope'],
+  iconSet: ['Shio', 'Matsuri'],
+  textFace: ['Nagi Sora', 'Nagi Mochi', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
+  titleFace: [
+    'Nagi Kaku',
+    'Nagi Raijin',
+    'Nagi Mochi',
+    'Nagi Sora',
+    'Nagi Tsuki',
+    'Nagi Nami',
+    'Manrope',
+  ],
   shape: Object.keys(avatarShapes) as (keyof typeof avatarShapes)[],
   coverTone: ['Затемнение', 'Осветление'],
   activityMode: ['Орбитальная траектория', 'Двойной контур'],
@@ -261,6 +270,7 @@ export function fromSeed(seed: string, light: boolean) {
   return { ...one, generated: pack(one), partner: pack(two) }
 }
 const author = {
+  iconSet: 'Shio',
   textFace: 'Nagi Sora',
   titleFace: 'Nagi Kaku',
   titleWeight: 610,
@@ -401,6 +411,7 @@ export function parseSettings(raw: string): Settings {
     'homeCommunity',
     'homeUpdates',
     'mobileHeight',
+    'iconSet',
     'textFace',
     'titleFace',
     'titleWeight',
