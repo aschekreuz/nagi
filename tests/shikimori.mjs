@@ -86,6 +86,41 @@ async function check(engine, executablePath) {
         { id, cls, html, css },
       )
     }
+    // A single pair of reflections per visible surface, even when time
+    // and activity switch from one card to two swipeable panels.
+    await render(
+      'profiles_show',
+      'p-profiles-show',
+      '<div class="profile-content"><div class="cc-2"><div class="c-left"><div class="lifetime"></div><div class="activity"></div></div></div></div>',
+    )
+    const strengths = []
+    for (const width of [390, 1370]) {
+      await page.setViewportSize({ width, height: 940 })
+      const cards = await page.locator('.c-left, .lifetime, .activity').evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const layer = getComputedStyle(node, '::before')
+          return {
+            visible: layer.content !== 'none' && layer.display !== 'none',
+            image: layer.backgroundImage,
+            opacity: Number(layer.opacity),
+            interactive: layer.pointerEvents,
+            shadow: getComputedStyle(node).boxShadow,
+          }
+        }),
+      )
+      assert.deepEqual(
+        cards.map((c) => c.visible),
+        width < 768 ? [false, true, true] : [true, false, false],
+      )
+      for (const card of cards.filter((c) => c.visible)) {
+        assert.match(card.image, /linear-gradient\(126deg,.*24%.*78%/)
+        assert.equal(card.interactive, 'none')
+        assert.equal(card.shadow, 'none')
+        assert.ok(card.opacity > 0 && card.opacity <= 1)
+      }
+      strengths.push(cards.find((c) => c.visible).opacity)
+    }
+    assert.ok(strengths[0] < strengths[1])
     const heading = 'Всего 95 дней: 72 дня аниме и 23 дня манги'
     await render(
       'profiles_show',

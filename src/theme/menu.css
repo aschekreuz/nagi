@@ -1,5 +1,5 @@
 body {
-  --n-elevation: inset 0 1px var(--n-rim), 0 8px 26px #00000014, 0 2px 6px #00000009;
+  --n-elevation: 0 8px 26px #00000014, 0 2px 6px #00000009;
   --n-overlay: color-mix(in srgb, var(--m-card) 93%, transparent);
   --n-tint: color-mix(in srgb, var(--m-accent) 11%, var(--m-card));
   --n-stroke: color-mix(in srgb, var(--m-accent) 42%, var(--m-card));
