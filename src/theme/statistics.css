@@ -676,26 +676,47 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
             background: var(--tone);
           }
         }
-        &:not(:has(.line:hover)) .line:has([style*='100%']):not(.line:has([style*='100%']) ~ .line),
-        & > .line:hover {
+        /* Style changes on .value or either pseudo make WebKit resolve
+           anchor-size() against zero. Stack the immutable labels at the grid
+           item instead. The backing fits inside the ring at every size. */
+        isolation: isolate;
+        & > .line {
+          -webkit-tap-highlight-color: transparent;
+          cursor: pointer;
+          & .bar-container,
+          & .bar,
+          & .value,
+          & .value::before,
+          & .value::after {
+            transition: none;
+          }
           & .x_label {
-            color: var(--m-text);
-            font-weight: 730;
-            text-shadow: calc(-0.5 * var(--n-ring) - 32px - var(--n-legend-gap, 18px))
-              calc((var(--rows) + 1 - 2 * var(--row)) * 11px + 14px) 0 var(--m-muted);
+            font-weight: 630;
           }
           & .value::after {
+            background: var(--m-card);
             --tenth: round(nearest, tan(atan2(100cqh, 0.1px)), 1);
             counter-reset: whole round(down, var(--tenth) / 10, 1) fraction mod(var(--tenth), 10);
             content: counter(whole) ',' counter(fraction) '%';
             position: absolute;
-            inset: -8px auto auto 0;
+            inset: -8px auto auto calc(0.12 * var(--n-ring));
             translate: 0 -50%;
-            width: var(--n-ring);
+            width: calc(0.76 * var(--n-ring));
             color: var(--ink-chart);
             text-align: center;
             font: 770 clamp(17px, 0.155 * var(--n-ring), 24px)/1 var(--font-main);
             letter-spacing: -0.04em;
+          }
+        }
+        &:not(:has(> .line:is(:hover, :active)))
+          > .line:has([style*='100%']):not(.line:has([style*='100%']) ~ .line),
+        &:not(:has(> .line:active)) > .line:hover,
+        & > .line:active {
+          z-index: 2;
+          & .x_label {
+            color: var(--m-text);
+            text-shadow: calc(-0.5 * var(--n-ring) - 32px - var(--n-legend-gap, 18px))
+              calc((var(--rows) + 1 - 2 * var(--row)) * 11px + 14px) 0 var(--m-muted);
           }
         }
       }

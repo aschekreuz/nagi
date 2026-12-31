@@ -26,8 +26,8 @@ body .ac_results {
      or turn the mobile toolbar into a containing block for fixed controls. */
   @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-transparency: no-preference) {
     @supports (backdrop-filter: blur(10px)) {
-      background: var(--n-overlay) !important;
-      backdrop-filter: blur(10px);
+      background: var(--n-glass-menu, var(--n-overlay)) !important;
+      backdrop-filter: var(--n-glass-blur, blur(10px));
     }
   }
   & .legend {

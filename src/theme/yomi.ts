@@ -17,22 +17,24 @@ const flame = ink('M1-6C-5-3-5 3 0 5Q-1 2 1 1L2 4C6 1 1-1 1-6Z')
 const fan = (g: string, n: number) =>
   Array.from({ length: n }, (_, i) => turn(g, (i * 360) / n)).join('')
 const shide = ink('M0 0H3L2 3H4L1 7 1 5H-1L.5 2H-1Z')
-const fox = ink(
-  'M1 2Q6 3 9 6Q12 5 15 6Q19 3 23 2L21 12Q18 18 12 22Q6 18 3 12ZM5 10Q6 15 11 13ZM19 10Q18 15 13 13ZM12 7L10.6 9 12 11 13.4 9ZM10 16L12 18 14 16Z',
+// A horned theatre mask, with eye slits and a broken fang.
+const oni = ink(
+  'M2 1L8 6L12 4L16 6L22 1L20 9L23 10L20 18L15 22L12 21L9 22L4 18L1 10L4 9ZM4 10Q6 16 11 13ZM20 10Q18 16 13 13ZM9 8L12 12L15 8L12 9ZM6 15L9 20L10 17L14 17L15 20L18 15Q12 18 6 15Z',
 )
 // Three comma-shaped flames around a clear centre.
 const tomoe = ink('M4.8 9C5 3 12 0 17 3.3C14 3.1 11 3.9 11 6.6C11 11 6 12 4.8 9Z')
 const wind = ink('M1.5 11Q9 8 13 9L11 11Q17 10 22 12Q13 12 10 15L11 13Z', 0.42)
 const dart = ink('M5 3Q12 5 19 12Q12 19 5 21L11.5 12Z') + at(jewel, 6, 12, 0.66)
-const arrow =
-  ink('M1 12L11 3 9 10 19 10 23 7 21 12 23 17 19 14 9 14 11 21Z') +
-  ink('M12 7L19 5 16 8H12ZM12 17H17L19 20Z', 0.45)
+const arrow = ink('M1 12L12 2L10 9L23 10L19 13L9 14L11 21Z') + ink('M11 16L22 14L17 18Z', 0.58)
 const wave = ink('M2 18Q7 14 13 17T23 17Q18 23 11 20T2 18Z', 0.5)
-const portal = ink('M4 2Q10 5 18 2L16 6H8V18H16L18 22Q10 19 4 22Z', 0.5)
-// A wide straw brim with a band of negative space.
-const hat = ink(
-  'M.5 10Q1 8 4 8Q4 2 10 2Q16 2 16 8Q20 8 19.5 10Q11 13 .5 10ZM6 6V8H14V6ZM4 12Q10 14 16 12Q15 18 10 18Q5 18 4 12ZM1 23Q2 18 6 18L10 22 14 18Q18 18 19 23Z',
-)
+// Sliding screen with a half-lit inner panel.
+const portal = ink('M10 2L22 1V22L10 21L12 18H19V5H12Z') + ink('M14 6H18V17H14L18 11Z', 0.5)
+const pass = ink('M1 10H9L7 6L16 12L7 18L9 14L2 15Z')
+// A travelling shinobi with asymmetric bangs, a high scarf and trailing knot.
+const masked =
+  ink(
+    'M1 10L4 5L2 4L10 1L15 4L19 11L16 10L15 14L10 17L4 14L3 10ZM4 9L9 6L8 9L13 7L16 10L10 13ZM1 22L5 16L10 19L15 16L19 22L10 21Z',
+  ) + ink('M2 13L0 19L6 15Z', 0.55)
 const butterfly = ink(
   'M12 11Q1 0 3 9L6 13Q3 21 12 15Q21 21 18 13L21 9Q23 0 12 11ZM7 9L8 12 11 12ZM17 9L16 12 13 12Z',
 )
@@ -46,7 +48,9 @@ const eyelid = ink('M1 13Q7 1 20 7L23 5 21 10Q19 20 7 18Q19 17 19 10Q11 5 1 13Z'
 const eye = eyelid + at(fan(tomoe, 3), 5.4, 6.8, 0.45) + dot(10.8, 12.2, 0.86)
 const note = ink('M4 1L19 3 21 22 3 20ZM7 4L6 17 18 19 16.5 5Z')
 const nib = ink('M2 22C6 17 1 13 9 11L13 15C12 20 8 21 2 22ZM10 9L18 2Q21 0 22 4L15 14Z')
-const returning = ink('M1 11L11 2 9 8C19 5 25 13 20 21Q19 11 9 13L11 18Z') + at(flame, 14, 18, 0.73)
+const returnStroke =
+  ink('M1 8L11 1L9 6C27 3 27 23 12 22Q5 21 5 15Q11 22 17 16C21 11 15 8 9 10L11 14Z') +
+  at(jewel, 13, 14, 0.68)
 const crescentTray = ink('M1 14Q12 24 23 14L21 20Q12 24 3 20Z', 0.65)
 const sword = ink('M1 13L6 11 15 11 15 8H17V11H22V14H17V17H15V14Q6 16 1 13Z')
 const torn = ink('M2 7Q10 6 18 2L22 5Q13 10 5 10ZM4 20Q12 17 22 18L19 21Q12 20 3 23Z', 0.5)
@@ -54,8 +58,8 @@ const torn = ink('M2 7Q10 6 18 2L22 5Q13 10 5 10ZM4 20Q12 17 22 18L19 21Q12 20 3
 export const yomi: Record<Glyph, string> = {
   // The rope, folded paper and crescent reappear throughout the set.
   'shiki-gate':
-    ink('M.5 2Q12 6 23.5 2L21 7H3ZM2 9H22L21 11H3ZM7 7H10L7 22H3ZM14 7H17L21 22H17Z') +
-    at(moon, 12, 15.5, 0.48),
+    ink('M0 2Q12 6 24 2L22 6L16 7L17 9H21V11H3V9H7L8 7L2 6ZM5 11H9L7 22H2ZM15 11H19L22 22H17Z') +
+    at(flame, 12, 16.7, 0.74),
   home:
     ink('M1 12Q9 8 12 1Q15 8 23 12L19 13 20 21H4L5 13ZM9 20V16Q12 11 15 16V20ZM12 7L10 10H14Z') +
     thread('M2 7L6 6M18 6L22 7'),
@@ -88,7 +92,9 @@ export const yomi: Record<Glyph, string> = {
     ink('M1 8L9 1 8 5Q18 3 22 11Q16 7 8 9L10 12Z') +
     turn(ink('M1 8L9 1 8 5Q18 3 22 11Q16 7 8 9L10 12Z', 0.65), 180),
   back: arrow,
-  'arrow-up': turn(arrow, 90),
+  'arrow-up':
+    ink('M12 1L22 12L14 9L13 21L10 17L9 9L2 12Z') +
+    ink('M4 13L8 12L9 21ZM16 12L20 13L15 21Z', 0.52),
   'chevron-right': dart,
   'chevron-left': flip(dart),
   'chevron-up': turn(dart, -90),
@@ -96,8 +102,8 @@ export const yomi: Record<Glyph, string> = {
   external: ink(
     'M2 5L10 4 8 7 5 8V19L16 18 17 15 20 13 19 21 2 22ZM10 3L23 1 20 14 17 9 10 16 8 14 15 6Z',
   ),
-  login: flip(portal) + at(flip(arrow), 0.3, 2.5, 0.78),
-  logout: portal + at(flip(arrow), 5, 2.5, 0.78),
+  login: portal + pass,
+  logout: flip(portal) + at(pass, 7, 0, 1),
   more: at(soot, 4, 13, 0.62) + at(soot, 12, 10, 0.83) + at(soot, 20, 13, 0.62),
   // Midnight TV, a death journal and a bookmark sealed with an ofuda.
   screen:
@@ -121,8 +127,8 @@ export const yomi: Record<Glyph, string> = {
   plus: ink('M10 4L15 1 13 20 10 23Z') + ink('M2 11L22 9 20 13 3 14Z'),
   minus: ink('M1 13Q8 10 20 9L23 12Q12 12 4 15Z') + ink('M6 16L20 13 15 16Z', 0.47),
   heart:
-    ink('M12 22C-9 8 7-3 12 7Q16 1 20 5L12 12 10 10 7 17 14 15 13 14 22 8Q25 12 12 22Z') +
-    ink('M10 14L19 3 23 1 22 5Z'),
+    ink('M12 6C6-6-9 7 12 22C32 8 20-5 12 6ZM4 10L9 10L13 6L12 10L18 11L13 13L11 18L10 13Z') +
+    at(jewel, 19, 4, 0.74),
   star: ink(
     'M12 1L15 8 23 9 17 14 19 22 12 18 5 22 7 14 1 9 9 8ZM12 6L11 11 6 11 10 13 9 17 12 14 15 17 14 13 18 11 13 11Z',
   ),
@@ -131,7 +137,9 @@ export const yomi: Record<Glyph, string> = {
     ink('M15 11L22 6 18 11Z', 0.55) +
     at(jewel, 19, 18, 0.96),
   clock:
-    thread('M16 4A9 9 0 1 0 20 9M12 7V12L8 15', 2.25) + at(jewel, 20, 5, 0.93) + dot(12, 12, 1.65),
+    thread('M19 6A9 9 0 1 1 10 3', 2.65) +
+    ink('M11 6H14L13 13L6 16L10 11Z') +
+    at(flame, 16, 4, 0.73),
   history:
     ink('M1 6L5 9A9 9 0 1 1 5 19L8 17A6.3 6.3 0 1 0 8 11L11 14 1 15Z') +
     thread('M14 8V13L17 15M12 1H16M14 2V4', 2),
@@ -149,38 +157,41 @@ export const yomi: Record<Glyph, string> = {
     ink(
       'M2 11Q0 1 9 2H15Q23 1 22 11H15L12 8 9 11ZM5 9H7V5H5ZM17 9H19V5H17ZM2 13H9L12 17 15 13H22L20 21H4ZM6 15L7 19H9L8 15ZM16 15L15 19H17L18 15Z',
     ) + dot(12, 12.5, 1.5),
-  // A fox wedding. Lantern spirits lead, followed by masked guests.
-  user: at(hat, 2, 0, 1),
+  // Travellers and masked guests in the night parade.
+  user: at(masked, 1, 0, 1) + ink('M16 15L23 10L21 16L17 17L23 20L20 22Z'),
   users:
-    at(hat, 0.5, 2, 0.88) +
-    ink('M13 5Q16 4 17 1C18 5 23 5 23 10Q23 14 18 14V10L14 8ZM16 17L19 15Q23 16 23 21H17Z', 0.68),
-  'add-user': at(hat, 0.2, 2, 0.81) + thread('M16.5 8H23M19.75 4.75V11.25', 2.45),
-  'remove-user': at(hat, 0.2, 2, 0.81) + thread('M16.5 8H23', 2.45),
+    at(masked, 0, 4, 0.81) +
+    ink(
+      'M10 4L16 1L23 4L21 5L23 11L20 10L19 14L17 14L15 9L20 8L15 6L14 8ZM16 16L20 14L23 20H17Z',
+      0.68,
+    ),
+  'add-user': at(masked, 0.1, 4, 0.78) + thread('M15 7H22M18.5 3.5V10.5', 2.75),
+  'remove-user': at(masked, 0.1, 4, 0.78) + thread('M15 7H22', 2.75),
   profile:
-    ink('M1 4L23 2 22 21 2 22ZM3.5 6V19L20 18V5Z') +
-    at(fox, 4, 7, 0.49) +
-    thread('M16 9H18M16 13H18'),
-  character: fox,
+    ink('M2 5L7 1H22V19L18 23H2ZM5 6V20H17L19 18V4H7Z') +
+    at(masked, 6.1, 5.6, 0.57) +
+    at(jewel, 18.3, 17.2, 0.95),
+  character: oni,
   bell:
     ink(
-      'M3 15C6 10 3 4 12 3C20 3 19 11 21 15Q12 18 3 15ZM7 13Q11 8 16 7Q9 5 7 13ZM10 18H15L13 23 8 22Z',
-    ) + thread('M12 2V4'),
+      'M2 16L5 12Q4 5 10 4V2L14 1V4Q20 4 19 12L23 16Q12 21 2 16ZM11 6L8 12L12 10L11 16L16 8L13 9L14 6ZM9 20Q12 25 16 19Z',
+    ) + ink('M1 10L1 5L6 3ZM18 2L23 4V9Z', 0.63),
   chat: ink(
     'M1 12C1 1 21-2 23 10Q23 19 13 19L6 23 7 18Q1 17 1 12ZM5 12L10 14 8 10ZM14 14L19 12 16 10ZM10 7L12 11 14 7Z',
   ),
   mail:
     ink('M1 4L23 3 22 20 2 21ZM4 7L12 15 20 6 12 11ZM4 17L9 14 7 13ZM20 17L17 13 15 14Z') +
     at(jewel, 12, 14, 0.92),
-  reply: returning,
+  reply: ink('M1 11L11 1V7Q23 6 23 21L17 16L18 19L10 13L11 19Z') + at(jewel, 6.5, 19, 0.68),
   quote: ink('M3 18Q0 9 11 3Q6 10 8 11L11 12 9 19ZM14 20Q10 11 23 4Q18 9 19 12L22 13 20 20Z'),
   flag:
     thread('M4 22L5 3', 2.4) +
     ink('M5 5Q11 0 23 4L20 10 22 16Q13 13 5 17ZM10 10L11 11V13H16V11C22 5 7 2 10 10Z') +
     dot(12, 8.8, 0.95) +
     dot(15.3, 8.8, 0.95),
-  shield: ink(
-    'M1 9L6 10 12 1 18 10 23 9 20 17 12 23 4 17ZM12 6L10 12 12 20 14 12ZM5 12L9 14 9 17ZM19 12L15 14 15 17Z',
-  ),
+  shield:
+    ink('M12 1L22 5L20 15L12 23L4 16L2 5ZM12 5L6 8L9 15L12 19L16 14L18 8Z') +
+    at(flame, 12, 11, 0.85),
   ban: thread('M18 5A9 9 0 1 0 21 10', 2.1) + ink('M3 19L22 1 19 8 4 22Z') + dot(15.5, 15.5, 1.4),
   eye,
   'eye-off': ink(
@@ -193,7 +204,10 @@ export const yomi: Record<Glyph, string> = {
   help:
     ink('M2 9C1-1 21-2 21 7C21 13 13 12 12 16L9 15C8 10 18 10 16 6Q12 1 7 9Z') +
     at(jewel, 10, 20, 0.9),
-  settings: fan(ink('M10 1H14L15 5 12 7 9 5Z'), 6) + thread('M12 5L18 15H6ZM6 9H18L12 19Z', 1.5),
+  settings:
+    fan(ink('M6 4L9 1L14 1L13 6L16 8L10 7Z'), 5) +
+    thread('M12 6A6 6 0 1 0 12.1 6', 2.45) +
+    at(jewel, 12, 12, 0.95),
   sliders: thread('M2 8L22 6M2 18L22 16') + at(jewel, 8, 7, 1.48) + at(jewel, 16, 16.5, 1.48),
   pencil: nib + ink('M11 22Q19 20 23 16L21 20Z', 0.46),
   trash: ink(
@@ -210,10 +224,8 @@ export const yomi: Record<Glyph, string> = {
     at(jewel, 20, 4, 0.86),
   upload: crescentTray + ink('M5 10L12 1 19 10 14 8 13 16H10L10 8Z'),
   download: crescentTray + ink('M5 8L12 17 19 8 14 10 13 1H10L10 10Z'),
-  undo: ink('M2 8L10 1 9 6Q23 4 22 15Q20 24 7 20Q18 19 18 14Q18 9 8 10L10 15Z') + dot(4, 18, 1.45),
-  redo: flip(
-    ink('M2 8L10 1 9 6Q23 4 22 15Q20 24 7 20Q18 19 18 14Q18 9 8 10L10 15Z') + dot(4, 18, 1.45),
-  ),
+  undo: returnStroke,
+  redo: flip(returnStroke),
   code: ink('M1 12L8 5 5 12 8 19ZM23 12L16 5 19 12 16 19ZM8 23L13 2 16 1 11 21Z'),
   'code-block': ink(
     'M1 4L22 3 23 20 2 21ZM4 7V18L20 17 19 6ZM6 12L10 8 9 12 10 16ZM18 12L14 8 15 12 14 16Z',
@@ -239,8 +251,9 @@ export const yomi: Record<Glyph, string> = {
   heading: ink('M4 3L9 1 6 21 2 23ZM17 3L22 1 19 21 15 23Z') + ink('M6 11L19 8 18 12 6 15Z'),
   // Places in the catalogue. School, card deck, pocket novel, tournament…
   club:
-    ink('M2 10L12 1 22 10 19 10 19 20 15 20V15H9V20H5V10ZM10 8L12 11 14 8 12 6Z') +
-    thread('M1 21H23M2 12V18M22 12V18'),
+    ink(
+      'M2 7L7 2L12 4L17 2L22 7L20 17L12 22L4 17ZM4 8L10 11L7 6ZM20 8L14 11L17 6ZM6 13L11 19L10 14ZM18 13L13 19L14 14ZM12 5L10 8L12 11L14 8Z',
+    ) + ink('M1 15L7 23L1 20ZM23 15L17 23L23 20Z', 0.6),
   collection:
     ink('M1 6L13 1 15 4 4 8 6 17 3 18ZM6 8L21 5 23 20 9 23ZM9 10L11 20 20 18 19 8Z') +
     at(moon, 14, 13.5, 0.63),

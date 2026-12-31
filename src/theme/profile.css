@@ -582,7 +582,7 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
       position: absolute;
       pointer-events: none;
       z-index: -1;
-      inset: 0;
+      inset: var(--n-art-inset, 0) 0;
       border-radius: var(--m-radius);
       background: var(--m-accent);
       /* An older installation may set only --profile-cover. Subtract that
@@ -593,12 +593,12 @@ body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief {
         var(--n-horizon), var(--n-light),
         var(--profile-cover, linear-gradient(transparent, transparent));
       mask-size:
-        var(--n-drift-width,auto 100%),
+        auto 100%,
         100% 100%,
         100% 100%;
       mask-repeat: no-repeat;
       mask-position:
-        var(--n-art-x, var(--n-scene-x, 100%)) var(--n-align,bottom),
+        var(--n-art-x, var(--n-scene-x, 100%)) bottom,
         center,
         center;
       mask-composite: intersect, subtract, add;

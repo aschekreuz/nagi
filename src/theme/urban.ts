@@ -55,44 +55,38 @@ ${stroke('M244 201h119m-48 6h58m276-98h103m-39 5h88')}</g>
 <g opacity=".48">${boxes(15, (i) => box(709 + i * 4, 93, (i % 3) + 1, 8))}</g>
 `)
 
-// A CRT with a pixel cat, a paper streamer, chat window and an ema plaque.
-const cat = [
-  '1100000000011',
-  '1110000000111',
-  '1111111111111',
-  '1111111111111',
-  '1100111110011',
-  '1100111110011',
-  '1111101011111',
-  '0111111111110',
-  '0001111111000',
-]
-const glyph = boxes(cat.length, (j) =>
-  [...cat[j].matchAll(/1+/g)]
-    .map((m) => box(471 + 6 * m.index, 76 + j * 6, 6 * m[0].length, 6))
-    .join(''),
-)
-const screen = `<path d="M429 55Q433 45 445 45H578Q591 46 592 56Q597 107 592 151Q591 160 577 161H445Q429 161 429 147Q423 100 429 55Z"/>`
+// The three cuts of the Nagi mark, clipped to its original 48-unit disc.
+const crest = (x: number, y: number, s: number) =>
+  `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="disc"><circle cx="24" cy="24" r="20"/></clipPath><g clip-path="url(#disc)"><path d="M0 0H48V21H34L25 12L12 25H0ZM0 30H14L25 19L32 26H48V33H29L25 29L17 37H0ZM0 42H19L25 36L27 38H48V48H0Z"/></g></g>`
+
+// Nagi at the terminal. The locks, headset, ahoge and scarf share the
+// mascot's silhouette. Negative shapes leave the profile colour visible.
+const neko = `<g transform="translate(412 10) scale(.8)" stroke-linejoin="round" stroke-linecap="round">
+<path mask="url(#face)" fill-rule="evenodd" d="M40 95Q15 35 26 25Q33 18 89 34Q107 25 126 26Q105-3 72 16C84-9 141-10 139 27L148 29Q187-5 193 9Q210 39 212 70L233 91L232 126L225 119L216 147L208 139L196 151L224 156L215 177L208 178L212 199L183 187L174 197H59L65 181L55 161L70 156Q53 157 45 147L48 172Q23 169 19 145L10 159Q-3 139 23 119L4 117L29 98ZM36 87Q22 28 31 29Q44 26 81 39L52 62ZM155 32Q185 5 188 14Q201 38 205 63L181 45ZM132 31Q127 12 96 10Q125-2 132 31Z"/>
+<path opacity=".36" d="M34 38L72 43L53 64L45 80ZM164 33L186 22L199 57Z"/>
+<mask id="face"><path fill="white" d="M0 0H240V207H0Z"/><path d="M22 114L38 102L57 65L92 39Q118 25 144 36Q182 46 226 94L227 112L207 88L218 109L213 131L205 121L191 139L201 112L196 89L181 84L163 57L177 96L163 89Q163 102 146 117Q151 73 137 60Q130 84 99 108L102 88L82 121L80 96L64 127L68 108Q44 122 22 114ZM14 145Q13 131 48 119L65 110L62 136L80 150L44 138L40 164L26 135ZM71 131L77 112L84 137L97 149ZM103 149L89 127L130 83L119 97L141 77L140 125Q168 105 165 96L178 104L183 93L195 99L183 128L164 145L135 147ZM60 165L143 150L131 170L120 171L125 160L80 165ZM185 151L182 133L193 126L207 141L196 156ZM177 155L156 151L143 157L166 168L178 167ZM179 171L166 178L171 193L185 180ZM194 163L203 173L214 159L201 158ZM186 155L181 162L188 169L194 161Z"/></mask>
+<path d="M88 118L141 106L138 113L130 114L130 130Q116 138 110 119L96 122L102 130ZM159 103L201 91L194 104L190 102L187 115Q176 121 173 105L156 111ZM152 134L158 132L155 136ZM102 106Q112 90 132 93ZM167 86Q174 77 186 84Z"/>
+${stroke('M109 138L106 142M115 137L112 141M186 121L183 125M191 119L188 123', 2)}
+<path opacity=".23" d="M64 108L94 56L80 97L67 128ZM112 95L136 50L124 87ZM201 111L198 137L188 141ZM89 126L105 143L122 146L102 149ZM133 165L165 155L174 165L150 164Z"/>
+<g transform="rotate(-31 185 72)">${cut('pin', rect(175, 69, 23, 6), rect(172, 66, 29, 12))}</g>
+<path mask="url(#phones)" d="M35 83L44 86L61 62L46 90L59 115L36 122L24 96Z"/>
+${cut('phones', '<circle cx="41" cy="101" r="10"/>', '<circle cx="41" cy="101" r="15"/>')}
+</g>`
+const terminal = `<path d="M390 52Q391 35 411 35H620Q637 35 637 52V168Q637 184 620 184H410Q390 184 390 163Z"/>`
 export const nekoNet = frame(`
-<g opacity=".25">${stroke('M72 92H820M150 183H820M307 169L157 240M417 169L368 240M626 169L676 240M720 169L811 240')}
-${boxes(4, (i) => box(144, 185 + i * i * 5, 680, 1))}${boxes(20, (i) => box(269 + i * 26, 30 + ((i * 37) % 123), 4, 4))}</g>
-<g opacity=".46">${use('cloud', 292, 60, 1.15)}${use('cloud', 698, 151, 1.5)}</g>
-${stroke('M202-18Q320 89 466 25M580-12Q671 68 832 22', 3, 0.66)}
-${[354, 678, 761].map((x, i) => `<path transform="translate(${x} ${[47, 31, 37][i]}) rotate(${[-7, 6, 8][i]})" d="M0 0H5V17H18L11 36H21L7 60 10 44H-1L5 26H-6Z"/>`).join('')}
-<path opacity=".5" d="M418 48L445 25H618L649 44V155L622 191H592V49Z"/>
-${cut('crt', screen + stroke('M442 175h71m63 0h12', 5) + rect(540, 172, 23, 4, 2), rect(408, 33, 206, 159, 13))}
-${stroke('M621 64v58m7-62v58m7-63v58', 3, 0.65)}
-${cut('phosphor', glyph, '<g opacity=".17">' + boxes(26, (i) => box(436, 54 + 4 * i, 149, 2)) + '</g>')}
-${glyph}
-${stroke('M466 68H453V81M554 68H567V81M466 139H453V126M554 139H567V126', 2)}
-${use('pixel', 483, 61, 0.55)}${use('pixel', 563, 99, 0.6)}
-<path d="M474 196H565L571 205H468Z M424 208H609L622 222H405Z"/>
-${stroke('M409 226H619', 3, 0.5)}
-<path fill-rule="evenodd" d="M568 119L604 153 588 154 599 174 588 180 578 159 567 171ZM572 129L594 149H582L593 172 590 173 579 151 572 158Z"/>
-<g transform="translate(640 102) rotate(8)">${cut('ema', '<circle cx="28" cy="10" r="4"/><g transform="translate(10 26) scale(.57)">' + nagi + '</g>', '<path d="M0 15L28 0 56 15V54H0Z"/>')}</g>
-${stroke('M668 117Q635 28 666 88T693 34', 2)}
-<g transform="translate(307 114)">${stroke('M0 0H87V46H69V58L53 46H0ZM0 10H87', 2)}<path d="M43 41L26 25V17H37L43 23 49 17H60V25Z"/></g>
-${stroke('M648 209q89 27 92-10t90-14M184 142h114', 2, 0.5)}`)
+<g opacity=".36">${stroke('M100-15Q264 99 374 9M199-6Q300 73 399-16M590-5Q750 78 850-5M632-7Q730 31 795-5M0 185H820M140 205H388M234 211H370M648 200H813M286 197H404M310 186L207 240M744 186L818 240', 1.8)}${use('cloud', 265, 82, 0.85)}${use('cloud', 719, 72, 0.72)}</g>
+${stroke('M156 167Q187 191 235 173C292 153 300 227 357 201C393 185 320 147 405 154M613 137C708 137 675 222 749 207C789 197 733 154 806 159', 3, 0.63)}
+<path opacity=".45" d="M624 35L667 59V162L625 184Z"/>${stroke('M643 64v31m7-27v30m7-26v30', 3)}
+${cut('display', rect(402, 46, 222, 116, 8) + rect(404, 171, 45, 3, 1) + rect(601, 170, 15, 5, 2) + '<circle cx="591" cy="172" r="2.6"/><path d="M412 49L460 24L596 16L618 97L596 146V164H422V126Z"/>', terminal)}
+${neko}
+${use('star', 428, 77, 1.05)}${use('pixel', 598, 112, 0.7)}${use('star', 604, 67, 0.7)}${use('star', 419, 95, 0.5)}
+<path d="M477 187H552L559 196H470ZM425 199H603L633 217H395Z" opacity=".58"/>
+${repeat(3, (i) => boxes(13, (j) => box(426 - i * 6 + j * (13 + i), 200 + 6 * i, 10 + i, 4)))}${rect(395, 220, 238, 5, 2)}
+<g transform="translate(282 101) rotate(-5)">${stroke('M0 0H90V48H77L79 62L59 48H0ZM0 10H90', 3)}${rect(6, 4, 10, 3)}${rect(19, 4, 4, 3)}<path d="M31 19H42V23H47V19H58V23H62V31L46 44L28 31V23H31Z"/></g>
+<g transform="translate(671 98) rotate(9)">${cut('tag', crest(5, 2, 0.97) + rect(8, 55, 42, 2), '<path d="M0 8L12 0H44L57 8V64H0Z"/>')}${stroke('M18 5Q-6-88 30-67T38 4', 2.2)}</g>
+<g transform="translate(746 108) scale(.68)">${nagi}</g>
+${use('pixel', 367, 83, 0.7)}${use('star', 359, 48, 1.15)}${use('star', 706, 183, 1.2)}${use('pixel', 272, 136, 0.75)}
+${stroke('M262 52V72M260 61H180M255 66H221M719 83H811M197 133H270M241 140H267', 1.3, 0.55)}`)
 
 // Late train, a hand-lettered ヨル sign and a moon behind utility wires.
 const city = boxes(38, (i) => box(i * 23, 99 + ((i * 43) % 64), 24, 141))
@@ -116,24 +110,26 @@ ${[359, 698].map((x) => `<g transform="translate(${x} 5)">${rect(0, 0, 6, 242)}$
 ${use('star', 625, 41)}${use('star', 654, 84, 0.5)}${use('star', 423, 74, 0.75)}
 <g opacity=".36">${stroke('M0 240L386 212M260 244L472 210M486 245L533 208M720 242L648 197', 5)}</g>`)
 
-// A koi swims past 水. The scales, gills and type are all negative space.
-const scales = repeat(6, (i) =>
-  repeat(3, (j) => `M${480 - i * 14} ${68 + j * 15 + i * 4}q-14 4-6 17`),
-)
+// A carp curves out of the Nagi moon. Graded scales hug the spine.
+const carp =
+  'M367 178C430 178 426 47 528 37C565 30 608 54 601 79C591 106 545 98 516 121C474 153 449 194 365 187Z'
+const scales = repeat(9, (i) => {
+  const x = [411, 428, 444, 458, 471, 485, 499, 514, 529][i]
+  const y = [171, 161, 146, 130, 114, 99, 87, 79, 73][i]
+  const angle = [-20, -34, -47, -54, -55, -49, -38, -25, -14][i]
+  const size = [0.33, 0.49, 0.59, 0.76, 0.82, 0.96, 1, 1, 0.89][i]
+  return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})">${stroke(i % 2 ? 'M0-32Q-17-24 0-16Q-17-8 0 0Q-17 8 0 16Q-17 24 0 32' : 'M0-24Q-17-16 0-8Q-17 0 0 8Q-17 16 0 24', 3.3, 0.81)}</g>`
+})
+const stream = `<path d="M382 180C318 168 324 110 201 138Q264 135 279 164L253 168Q282 171 312 195Q291 208 286 232C333 219 363 195 382 185ZM449 96C453 53 403 70 385 24Q436 55 472 44L461 57Q505 42 508 45Q478 57 449 96ZM512 131Q508 156 469 179Q525 175 536 146Q541 125 537 112ZM435 146Q392 118 352 139Q382 147 386 161Z"/>`
 export const koi = frame(`
-<g fill="none" stroke="black" opacity=".26" transform="rotate(-11 530 124)">
-<ellipse cx="530" cy="124" rx="241" ry="86"/><ellipse cx="530" cy="124" rx="255" ry="91"/>
-<ellipse cx="530" cy="124" rx="185" ry="73" stroke-width="3" stroke-dasharray="1 6"/>
-<ellipse cx="530" cy="124" rx="340" ry="100"/></g>
-<g transform="translate(613 122) rotate(5)">${cut('water', '<path d="M-6-69L9-64 6-28Q22-2 61 28L45 36Q19 14 6-9V45Q6 66-19 63L-29 49  -9 51Q-6 50-6 42ZM-61-25L-19-29 -12-23Q-21 15-60 38L-66 31Q-38 10-31-15L-60-11ZM44-51L58-41 20-15 15-21Z"/>', '<circle r="84" opacity=".51"/>')}</g>
-<g transform="translate(30 -12) rotate(-5 457 119)">
-<path opacity=".66" d="M434 82Q445 31 386 24L403 48 388 47Q397 65 434 82ZM468 114Q411 174 470 166L459 173Q488 178 494 106Z"/>
-${cut('fish', '<circle cx="503" cy="77" r="8"/>' + stroke('M481 57Q465 94 503 107M490 57Q475 93 506 103', 2.8) + stroke(scales, 2.4) + '<path d="M499 54Q494 83 484 79L480 60ZM443 60Q460 68 443 84T414 76ZM375 140Q385 147 373 155L360 147Z"/>', '<path d="M523 75C503 34 391 40 354 141Q345 167 316 175Q255 125 206 156Q240 159 252 185L271 183Q257 201 239 219Q275 211 308 185C385 207 385 128 467 117Q531 110 523 75Z"/>')}
-<circle cx="504" cy="78" r="4"/>
-${stroke('M517 89Q538 92 540 74M517 93Q549 108 549 82M298 178Q247 132 189 142M302 187Q263 194 247 212', 2.2)}
-</g>
-<path opacity=".53" d="M416 112Q420 142 450 136L438 142Q411 146 397 134Z"/>
-${repeat(25, (i) => rect(614 + ((i * 31) % 201), 34 + ((i * 43) % 166), 2 + (i % 6), 2 + (i % 6)))}
-${stroke('M258 200h151m-60 6h50M592 207h116m-7-5h103M351 35h86m240 38h108', 2, 0.4)}
-${use('pixel', 606, 19, 0.6)}${use('pixel', 705, 108, 1.5)}${use('star', 389, 41)}
-`)
+<g opacity=".47" fill="none" stroke="black" transform="rotate(-11 490 127)">
+<ellipse cx="490" cy="127" rx="299" ry="76"/><ellipse cx="490" cy="127" rx="323" ry="93" stroke-width="1.7" stroke-dasharray="236 12 68 3 2 4"/><ellipse cx="490" cy="127" rx="262" ry="67" stroke-dasharray="3 5"/></g>
+${cut('eclipse', '<path d="' + carp + '" stroke="black" stroke-width="16"/><path d="M511 117L545 104Q559 170 493 183Z"/>', '<g opacity=".46">' + crest(484, 9, 4.42) + '</g>')}
+${cut('silk', stroke('M366 181Q327 177 305 157T237 135M356 184Q303 150 264 145M348 186L283 169M372 185Q319 199 303 219M360 186Q321 189 304 203M407 41Q419 54 457 65M421 46L460 57M449 74L430 57M529 120Q534 152 491 171M522 127Q511 150 499 157M386 140L421 151', 2.5), '<g opacity=".79">' + stream + '</g>')}
+${cut('nishiki', scales + stroke('M548 49Q526 91 565 99M545 93Q549 103 554 103', 4.2) + '<path opacity=".47" d="M425 125Q448 149 473 135T496 177L398 199ZM482 51Q497 96 513 74T537 52L564 21ZM532 118Q484 60 461 131Q500 110 511 134ZM562 26Q545 62 579 53L610 65Z"/><circle cx="572" cy="64" r="10"/><path d="M584 85Q592 79 605 78L603 85Z"/>', '<path d="' + carp + '"/>')}
+<circle cx="573" cy="64" r="5.6"/><circle cx="561" cy="76" r="1.75" opacity=".58"/>
+${stroke('M591 73C617 85 654 54 628 49M591 88C630 116 657 63 680 89M370 177C324 156 339 94 225 116M365 194Q288 250 235 215', 2.6)}
+${stroke('M333 73H405M299 78H387M629 199H768M587 207H649M228 176H277M701 129H812', 2, 0.52)}
+${use('star', 354, 77, 1.7)}${use('star', 659, 157, 1.7)}${use('star', 733, 77, 0.9)}${use('star', 685, 144, 0.53)}${use('pixel', 321, 56, 0.85)}${use('pixel', 708, 108, 1)}
+${repeat(27, (i) => rect(619 + ((i * 49) % 160), 30 + ((i * 57) % 161), 2 + (i % 4), 2 + (i % 4), 0))}
+<g transform="translate(626 160) scale(.58)">${nagi}</g>`)

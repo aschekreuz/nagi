@@ -148,6 +148,28 @@ async function check(engine, executablePath) {
       assert.equal(await buttons.last().isVisible(), true)
     }
     const tools = at('.b-comment .buttons')
+    // On the site ShikiEditable initializes controls on first mouseover.
+    const permissions = async (profile, checked, edit, remove) => {
+      await tools.evaluate(
+        (e, [own, ready, write, del]) => {
+          document.querySelector('.profile-actions a').classList.toggle('mail', own)
+          e.querySelector('.item-ban').classList.toggle('hidden', ready)
+          e.querySelector('.item-edit').classList.toggle('hidden', ready && !write)
+          e.querySelector('.item-delete').classList.toggle('hidden', ready && !del)
+        },
+        [profile, checked, edit, remove],
+      )
+      assert.equal(await tools.locator('.item-edit').isVisible(), profile && checked && edit)
+      assert.equal(await tools.locator('.item-delete').isVisible(), checked && remove)
+      assert.ok(await tools.locator('.item-reply').isVisible())
+      assert.ok(await tools.locator('.item-quote').isVisible())
+    }
+    for (const own of [false, true]) {
+      await permissions(own, false, true, true)
+      await permissions(own, true, false, false)
+      await permissions(own, true, true, true)
+      await permissions(own, true, false, true)
+    }
     for (const group of ['delete', 'moderation']) {
       await tools.evaluate((e, group) => {
         for (const div of e.children)
@@ -193,6 +215,63 @@ async function check(engine, executablePath) {
     await page.setViewportSize({ width: 390, height: 820 })
     await page.goto(url)
     await page.addStyleTag({ content: styles['theme.css'] })
+    // Swap only the collection in the same slot, including Shikimori's
+    // one-line club markup and the special single-item card.
+    const mode = await page.addStyleTag({ content: ' ' })
+    for (const width of [320, 390, 767, 1024]) {
+      await page.setViewportSize({ width, height: 820 })
+      for (const socialMode of ['С именами', 'Список', 'Аватары']) {
+        await mode.evaluate(
+          (e, css) => (e.textContent = css),
+          plan({ ...defaults, socialMode }).custom,
+        )
+        for (const count of [1, 4, 6, 9]) {
+          const pair = await page
+            .locator('.c-column')
+            .first()
+            .evaluate((slot, n) => {
+              const list = slot.lastElementChild
+              const views = [false, true].map((clubs) => {
+                list.className = clubs ? 'b-clubs one-line' : 'cc-friends'
+                list.innerHTML = (
+                  '<div class="' +
+                  (clubs ? 'b-club c-colum avatar' : 'b-user') +
+                  '"><a title="Contact"><img class="logo" alt=""></a></div>'
+                ).repeat(n)
+                return [...list.children]
+                  .filter((c) => c.offsetWidth)
+                  .map((node) => {
+                    const a = node.firstElementChild,
+                      img = a.firstElementChild
+                    return [
+                      a.offsetWidth,
+                      a.offsetHeight,
+                      img.offsetWidth,
+                      img.offsetHeight,
+                      getComputedStyle(a, '::after').display,
+                      getComputedStyle(a).backgroundColor,
+                    ]
+                  })
+              })
+              list.className = 'cc-friends'
+              return views
+            }, count)
+          assert.deepEqual(pair[0], pair[1], JSON.stringify({ width, socialMode, count, pair }))
+          const max = width < 768 || socialMode === 'Список' ? 4 : 6
+          assert.equal(pair[0].length, Math.min(max, count))
+          if (socialMode === 'Аватары') {
+            assert.ok(
+              pair[0].every(
+                ([w, h, i, j, label]) =>
+                  w === h && w === i && h === j && w <= 36 && label === 'none',
+              ),
+              JSON.stringify(pair),
+            )
+          }
+        }
+      }
+    }
+    await mode.evaluate((e) => e.remove())
     const setCount = (count) =>
       at('.cc-friends').evaluate((e, n) => {
         e.innerHTML = '<div class="b-user"><a title="User">User</a></div>'.repeat(n)
@@ -254,6 +333,20 @@ async function check(engine, executablePath) {
     assert.equal(await visibleFriends(), 4)
     assert.equal(await link.getAttribute('href'), '/original')
     assert.deepEqual(await linkStyle(), addedStyle)
+    await at('.cc-2a').evaluate((e) => {
+      e.insertAdjacentHTML(
+        'beforeend',
+        '<div class="c-column"><div class="subheadline">Клубы</div><div class="b-clubs one-line">' +
+          '<div class="b-club"><a title="Club">Club</a></div>'.repeat(6) +
+          '</div></div>',
+      )
+    })
+    const clubsLink = page.locator('a[href="/Example/clubs"]')
+    assert.equal(await clubsLink.textContent(), 'Клубы')
+    assert.equal(await page.locator('.b-clubs>.b-club:visible').count(), 4)
+    await at('.b-clubs').evaluate((e) => e.replaceChildren(...Array.from(e.children).slice(0, 3)))
+    assert.equal(await clubsLink.count(), 0)
+    assert.equal(await link.getAttribute('href'), '/original')
     console.log(
       engine.name(),
       'banner actions, activity, tablet, feedback, unread markers, long comments and friend links passed',

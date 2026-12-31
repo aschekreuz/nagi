@@ -29,7 +29,6 @@ try {
         ...schemes[24],
         historyMode: 'Хронология',
         socialLayout: 'Вкладки',
-        clubMode: 'Список',
       },
     },
   )
@@ -104,10 +103,10 @@ try {
   const assertCap = async (sel, count) =>
     assert.equal(await f.locator(sel + ':visible').count(), count)
   await assertCap('.cc-friends>.b-user', 6)
-  await assertCap('.b-clubs>.b-club', 4)
+  await assertCap('.b-clubs>.b-club', 6)
   for (const [selector, limit] of [
     ['.cc-friends', 6],
-    ['.b-clubs', 4],
+    ['.b-clubs', 6],
   ]) {
     const rows = await contacts.locator(selector).evaluate((el, limit) => {
       const result = []

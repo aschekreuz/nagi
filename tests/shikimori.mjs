@@ -56,6 +56,7 @@ async function check(engine, executablePath) {
   try {
     const page = await browser.newPage({
       viewport: { width: 1370, height: 940 },
+      hasTouch: true,
       reducedMotion: 'reduce',
     })
     page.setDefaultTimeout(10000)
@@ -86,6 +87,16 @@ async function check(engine, executablePath) {
         { id, cls, html, css },
       )
     }
+    const readings = (ratings) =>
+      ratings.evaluateAll((rows) =>
+        rows.map((row) => {
+          const v = row.querySelector('.value')
+          return [
+            getComputedStyle(v, '::before').backgroundImage,
+            getComputedStyle(v, '::after').counterReset,
+          ]
+        }),
+      )
     // A single pair of reflections per visible surface, even when time
     // and activity switch from one card to two swipeable panels.
     await render(
@@ -231,6 +242,14 @@ async function check(engine, executablePath) {
       assert.match(await numbers('#scores .line:last-child'), /score 6 decimals 49/)
       assert.match(await numbers('#types'), /whole 78 fraction 2/)
       assert.match(await numbers('#ratings .line:nth-child(3)'), /whole 59 fraction 9/)
+      const slices = page.locator('#ratings > .line')
+      const before = await readings(slices)
+      for (const index of [3, 0, 5, 2]) {
+        await slices.nth(index).hover()
+        assert.deepEqual(await readings(slices), before)
+        assert.equal(await slices.nth(index).evaluate((e) => getComputedStyle(e).zIndex), '2')
+      }
+      await page.mouse.move(0, 0)
       const shares = await page
         .locator('.mylist a')
         .evaluateAll((nodes) =>
@@ -361,6 +380,16 @@ async function check(engine, executablePath) {
       }
     }
     await page.setViewportSize({ width: 375, height: 800 })
+    await page.locator('.l-page').evaluate((el) => el.classList.add('menu-expanded'))
+    await render('user_rates_index', 'p-user_rates-index', list)
+    const ratings = page.locator('#ratings > .line')
+    const baseline = await readings(ratings)
+    assert.match(baseline[2][1], /whole 59 fraction 9/)
+    for (const i of [3, 0, 2, 4, 5, 1]) {
+      await ratings.nth(i).tap()
+      assert.deepEqual(await readings(ratings), baseline)
+    }
+    await page.locator('.l-page').evaluate((el) => el.classList.remove('menu-expanded'))
     await render(
       'user_rates_index',
       'p-user_rates-index',

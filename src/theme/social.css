@@ -49,15 +49,6 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
     & > .subheadline a:hover {
       color: var(--m-accent);
     }
-    /* A bare heading should not expand the mobile friends / clubs pager. */
-    @media (min-width: 768px) {
-      &
-        > .subheadline:not(:has(a))
-        + .cc-friends
-        > :nth-child(n + 5 of .b-user):nth-child(-n + 6 of .b-user) {
-        display: block !important;
-      }
-    }
     & > :is(.cc-friends, .b-clubs) {
       /* Every line is centred independently, including a short last line.
          Three columns are useful for three, five and six friends only. */
@@ -78,27 +69,26 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
       overflow: clip;
       margin: 0;
       padding: 0;
-      & > :nth-child(n + 7 of .b-user),
-      & > :nth-child(n + 5 of .b-club) {
-        display: none !important;
-      }
       @media (max-width: 767px) {
-        & > :nth-child(n + 5 of .b-user) {
+        & > :nth-child(n + 5 of .b-user, .b-club) {
           display: none !important;
         }
       }
       @media (min-width: 768px) {
-        @container contacts (min-width: 410px) {
-          &.cc-friends:has(> :nth-child(3 of .b-user)):not(:has(> :nth-child(4 of .b-user))),
-          &.cc-friends:has(> :nth-child(5 of .b-user)) {
+        @container contacts (min-width:410px) {
+          &:has(> :nth-child(3 of .b-user, .b-club)):not(:has(> :nth-child(4 of .b-user, .b-club))),
+          &:has(> :nth-child(5 of .b-user, .b-club)) {
             --contact-width: calc((100% - 2 * var(--contact-gap)) / 3);
           }
         }
-        @container contacts (max-width: 409.99px) {
-          & > :nth-child(n + 5 of .b-user) {
-            display: none !important;
+        @container contacts (max-width:409.99px) {
+          & > :nth-child(n + 5 of .b-user, .b-club) {
+            display: var(--contact-extra, none) !important;
           }
         }
+      }
+      & > :nth-child(n + 7 of .b-user, .b-club) {
+        display: none !important;
       }
       & > .b-nothing_here {
         width: 100%;
@@ -181,12 +171,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .c-right > .cc-2a {
           float: none;
           margin: 0;
         }
-        &.b-club > a::after {
-          max-width: 20ch;
-        }
         &.b-club > a img {
           background: var(--n-logo-bg);
-          border-radius: 7px;
+          border-radius: 50%;
         }
       }
     }

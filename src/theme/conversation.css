@@ -186,7 +186,7 @@ body .l-page .b-comments > .b-comment:not(.tooltipped) {
     }
   }
   /* Fixed gaps at both avatars. Long posts fade to a quieter center. */
-  &:has(> .inner > header img):has(~ .b-comment > .inner > header img)::before {
+  &:has(> .inner > header img):has(+ .b-comment > .inner > header img)::before {
     content: '' !important;
     display: block;
     position: absolute;
@@ -656,4 +656,35 @@ body .l-page .b-comment:not(.tooltipped) > .inner > aside.markers {
       color: var(--m-text);
     }
   }
+}
+
+/* ShikiEditable resolves permissions on first interaction. A hidden ban
+   or abuse action marks the end of that pass, including for moderators.
+   Do not expose a speculative edit or delete action on touch devices. */
+body .l-page .b-comment > .inner > aside.buttons {
+  & > .main-controls > :is(.hidden, [hidden]),
+  &:has(> .moderation-controls):not(
+      :has(> .moderation-controls > :is(.item-ban, .item-abuse).hidden)
+    )
+    > .main-controls
+    > :is(.item-edit, .item-delete) {
+    display: none !important;
+  }
+}
+/* The native mouseover handler can also run on a tapped comment header. */
+@media (hover: none) {
+  body .l-page .b-comment > .inner > header {
+    cursor: pointer;
+  }
+}
+/* Shikimori renders .mail only on the current user's own profile. */
+body#profiles_show
+  .profile-head:not(:has(> .c-brief > .avatar > .profile-actions > .mail))
+  ~ .profile-content
+  .b-comment
+  > .inner
+  > aside.buttons
+  > .main-controls
+  > .item-edit {
+  display: none !important;
 }

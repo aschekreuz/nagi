@@ -183,12 +183,7 @@ function Social() {
   return (
     <div className="cc-2a">
       {['Друзья', 'Клубы'].map((title, i) => (
-        <div
-          key={title}
-          className="c-column"
-          data-edit="blocks"
-          data-field={i ? 'clubMode' : 'socialMode'}
-        >
+        <div key={title} className="c-column" data-edit="blocks" data-field="socialMode">
           <div className="subheadline">
             {sample === 2 && !i ? (
               title
@@ -198,7 +193,7 @@ function Social() {
               </a>
             )}
           </div>
-          <div className={i ? 'b-clubs' : 'cc-friends'}>
+          <div className={i ? 'b-clubs one-line' : 'cc-friends'}>
             {sample === 2 || (sample === 1 && i === 1) ? (
               <div className="b-nothing_here">
                 {i ? 'Не состоит ни в одном из клубов' : 'Пока нет друзей'}
@@ -211,6 +206,8 @@ function Social() {
                     'Киноклуб',
                     'Студия рисования',
                     'Библиотека',
+                    'Каллиграфия',
+                    'Клуб настольных игр',
                   ]
                 : [
                     'Друг 01',

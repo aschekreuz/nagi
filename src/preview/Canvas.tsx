@@ -381,7 +381,7 @@ export function Canvas({
   const [doc, setDoc] = useState<Document>()
   useLayoutEffect(() => {
     if (doc && editing && !arranging) return installInspector(doc)
-  }, [doc, editing, arranging, page, s])
+  }, [doc, editing, arranging, page])
   useLayoutEffect(() => {
     if (!doc) return
     const [classes, id] =
@@ -426,7 +426,9 @@ export function Canvas({
           <>
             <style>{foundation}</style>
             <style>{previewBase}</style>
-            <style>{overrides}</style>
+            {overrides.map(([name, css]) => (
+              <style key={name}>{css}</style>
+            ))}
           </>,
           doc.head,
         )}

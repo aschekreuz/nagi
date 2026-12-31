@@ -33,8 +33,10 @@ const sets = {
   Yomi: backgrounds(sheets['yomi.css']),
   Matsuri: backgrounds(sheets['matsuri.css']),
 }
+let lastInk: { accent: string; set: Settings['iconSet']; css: string } | undefined
 function iconRules(accent: string, set: Settings['iconSet']) {
-  return (
+  if (lastInk?.accent === accent && lastInk.set === set) return lastInk.css
+  const css =
     'body{' +
     sets[set]
       .map(
@@ -46,7 +48,8 @@ function iconRules(accent: string, set: Settings['iconSet']) {
       )
       .join('') +
     '}\n'
-  )
+  lastInk = { accent, set, css }
+  return css
 }
 export const previewBase = core.replace(
   /^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*$/gm,
@@ -60,7 +63,11 @@ function resolve(s: Settings) {
 }
 export function changes(s: Settings) {
   const { files, overrides } = resolve(s)
-  return [...files.slice(1).map((file) => sheets[file]), overrides].join('\n')
+  // Keep large static sheets mounted while colours or sliders change.
+  return [
+    ...files.slice(1).map((file) => [file, sheets[file]] as const),
+    ['overrides', overrides] as const,
+  ]
 }
 
 export type Format = 'linked' | 'snapshot'

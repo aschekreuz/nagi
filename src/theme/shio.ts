@@ -1,231 +1,220 @@
-// Nagi Shio. A 24-unit grid, one ink colour. The roofs, folded corners,
-// waves and small sun use solid shapes so they survive CSS alpha masks.
-const line = (d: string) => '<path d="' + d + '"/>'
-const ink = (d: string, opacity = 1) =>
-  '<path stroke="none" fill="currentColor" opacity="' + opacity + '" d="' + d + '"/>'
-const sun = (x: number, y: number, r: number) =>
-  '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="currentColor" stroke="none"/>'
-const halo = (x: number, y: number, r: number) =>
-  '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"/>'
-const star = 'M12 1.7Q13.8 10.1 22.3 12Q13.8 13.9 12 22.3Q10.3 14 1.7 12Q10.2 10.1 12 1.7Z'
-const crest = 'M2.4 4.1Q12 7.6 21.6 4.1'
-const square = 'M6.3 3.4H17L21 7.5V17Q21 20.6 17.5 20.6H6.3Q3 20.6 3 17V7Q3 3.4 6.3 3.4Z'
-const paper =
-  'M7 2.4H14L19.8 8.3V19Q19.8 21.6 17 21.6H7Q4.2 21.6 4.2 19V5Q4.2 2.4 7 2.4ZM13.8 2.9V6.4Q13.8 8.7 16 8.7H19.3'
-const portrait = 'M2 20C2.7 11 15.1 11 15.8 20Q9 21.3 2 20Z'
-const friend = halo(8.9, 7.1, 3.9) + line(portrait) + ink(portrait, 0.16)
-const pupil = 'M2.1 12C7 3 17 3 21.9 12C17 21 7 21 2.1 12Z'
-const iris = 'M14.8 9.4A3.84 3.84 0 1 1 11.3 8.2A2.28 2.28 0 0 0 14.8 9.4Z'
-const pane = 'M6 4H18Q21.6 4 21.6 7.7V16.3Q21.6 20 18 20H6Q2.4 20 2.4 16.3V7.7Q2.4 4 6 4Z'
-const peak = 'M3 16.8 8 11.2Q8.7 10.4 9.5 11.3L14 16M12.1 14 14.8 11.4Q15.8 10.4 16.8 11.4L21 15.8'
-const medal = 'M12 2.6Q17.8 2.6 19 8L17.4 13.6 12 16.2 6.6 13.6 5 8Q6.2 2.6 12 2.6Z'
-const mirror = (shape: string) => '<g transform="translate(24 0) scale(-1 1)">' + shape + '</g>'
-const turn = (shape: string, a: number) =>
-  '<g transform="rotate(' + a + ' 12 12)">' + shape + '</g>'
+// Shio · lunar tide. Broad silhouettes, cut-out crescents and tapered
+// crests. All gaps are transparent so the marks work as one-colour masks.
+const ink = (d: string, a = 1) =>
+  '<path stroke="none" fill="currentColor" fill-rule="evenodd"' +
+  (a === 1 ? '' : ' opacity="' + a + '"') +
+  ' d="' +
+  d +
+  '"/>'
+const line = (d: string, w = 2) => '<path stroke-width="' + w + '" d="' + d + '"/>'
+const pearl = (x: number, y: number, r = 1.5) =>
+  '<circle stroke="none" fill="currentColor" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'
+const turn = (g: string, a: number) => '<g transform="rotate(' + a + ' 12 12)">' + g + '</g>'
+const mirror = (g: string) => '<g transform="translate(24 0) scale(-1 1)">' + g + '</g>'
 const shrink = (shape: string, x: number, y: number, s: number) =>
   '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' + shape + '</g>'
-const next = line('M8.4 4.9 15.6 11.3Q16.3 12 15.6 12.7L8.4 19.1')
-const arrow = line('M3 12H21M14 5.3 21 12 14 18.7')
-const backtrack = line('M8.5 4 2.7 9.3 8.5 14.6M3.8 9.3H14C23.8 9.3 23.3 20.2 14.4 20.2H10')
-const doorway = line('M10 3.4H17Q20 3.4 20 6.5V17.5Q20 20.6 17 20.6H10')
-const tray = line('M3 16.2V18.6Q3 21 5.4 21H18.6Q21 21 21 18.6V16.2')
-const columns = line('M6.1 4.4V19.6M17.9 4.4V19.6M4 4.4H8.2M15.8 4.4H20M4 19.6H8.2M15.8 19.6H20')
-const quote = ink(
-  'M2.3 13Q2.4 6.4 10 5L10.5 7.4Q6.3 8.3 6.1 11H10V18H2.3ZM13.1 13Q13.2 6.4 20.8 5L21.3 7.4Q17.1 8.3 16.9 11H20.8V18H13.1Z',
+const tide = ink('M1 18C8 11 14 23 23 16C17 27 8 16 1 21Z')
+const glint = ink('M0-5Q.7-.8 4.5 0Q1 .5 0 5Q-.8 1-4.5 0Q-.8-.8 0-5Z')
+const lunar = ink('M3-6A6.7 6.7 0 1 0 6 3A5.2 5.2 0 0 1 3-6Z')
+const fin = ink('M13 2C11 7 11 12 3 19C9 19 14 14 13 9L21 15Q20 9 13 2Z')
+const shoal = ink('M1 12C6 10 8 5 10 3L9 10Q19 9 23 14Q16 12 9 14L11 21Q8 19 1 12Z')
+const curl = ink('M5 2Q14 5 20 12Q15 19 5 22L13 12Z') + pearl(6, 12, 1.9)
+const entry = ink('M8 3Q20 1 22 5V18Q20 23 10 21L9 19H17Q19 19 19 16V7Q19 5 16 5H11Z')
+const sprout = ink('M2 3C10 1 12 3 11 11C4 11 2 9 2 3Z')
+const buds = (shape: string, n: number) =>
+  Array.from({ length: n }, (_, i) => turn(shape, (360 * i) / n)).join('')
+const bow = ink('M1 9L10 2L8 7C22 5 28 20 14 22C20 18 21 10 8 11L10 16Z')
+const cover = ink(
+  'M4 5Q1 8 2 17Q2 21 7 21H16Q22 21 22 16V8Q22 3 15 3H9Q6 3 4 5ZM5 9Q5 6 10 6H16Q19 6 19 9V15Q19 18 15 18H8Q5 18 5 15Z',
 )
-const net = line('M3 7.3Q12 1.1 21 7.3L20.2 13.4Q19.6 18.6 12 21.4Q4.4 18.6 3.8 13.4Z')
-const plus = line('M12 4.3V19.7M4.3 12H19.7')
-const tile = 'M3 3H7.3Q10 3 10 5.7V10H5.7Q3 10 3 7.3Z'
-const three = sun(3.4, 5.3, 1.45) + sun(3.4, 12, 1.45) + sun(3.4, 18.7, 1.45)
+const iris =
+  ink('M1 13C4 3 19 1 23 11C19 21 6 23 1 13ZM4 13Q12 21 20 11Q12 3 4 13Z') +
+  shrink(lunar, 12, 12, 0.54)
+const fisher = ink(
+  'M3 19C5 13 11 11 14 15L17 20Q11 18 2 22ZM11 2C18 3 16 11 10 12C3 12 3 2 11 2ZM8 5Q6 9 11 10Q9 8 11 5Z',
+)
+const scoop = ink('M12 1C13 6 18 8 18 13A6 6 0 1 1 6 13Q6 9 12 1ZM9 11Q6 15 12 17Q10 15 9 11Z')
+const paper = ink('M4 2Q11 1 15 2L21 9Q21 20 18 22H3ZM7 5L6 19H17L18 11Q12 12 13 5Z')
+const ridge = ink('M3 17Q6 14 9 10L13 14L17 11L21 16Q12 20 3 17Z')
+const rod = ink('M2 4H10L7 7V17L10 20H2L4 17V7ZM14 4H22L20 7V17L22 20H14L17 17V7Z')
+const seal = ink('M12 1C29 1 24 22 11 22C-4 22 0 1 12 1ZM12 4C3 4 1 19 11 19C20 19 24 4 12 4Z')
+const chain = ink('M1 13Q1 10 5 8L10 4Q15 1 19 5L16 7Q15 5 12 7L6 11Q3 13 6 16L4 18Z')
 export const shio = {
-  // Navigation. The sun floats between the posts of the torii.
   'shiki-gate':
-    line(crest + 'M4 8Q12 10.2 20 8M7.5 6 6 21M16.5 6 18 21M3 12.3H21') + sun(12, 17, 2.45),
+    ink('M1 2Q12 6 23 2L22 6Q12 8 2 6ZM6 7L9 8L8 18L4 21ZM15 8L18 7L20 21L16 18Z') +
+    line('M3 10Q12 12 21 10', 2.4) +
+    pearl(12, 15.8, 2.4) +
+    ink('M8 21Q12 17 17 21Z', 0.58),
   home:
-    line(
-      'M2 10.6 10.6 3.9Q12 2.7 13.4 3.9L22 10.6M4.4 10V18Q4.4 20.6 7 20.6H17Q19.6 20.6 19.6 18V10M9.4 20V15A2.6 2.6 0 0 1 14.6 15V20',
-    ) + sun(12, 9, 1.45),
-  grid:
-    line(tile) +
-    turn(line(tile), 90) +
-    turn(line(tile), 180) +
-    turn(line(tile), 270) +
-    ink(tile, 0.3),
-  search: halo(10.4, 10.3, 7.4) + line('M16 16 21.2 21.2M6.9 10.1Q7.4 7.1 10.5 6.9'),
-  panel: line(pane + 'M14.4 4V20M17.9 10V14') + ink('M14.5 4H19L21.5 6V18L19 20H14.5Z', 0.22),
-  list: three + line('M8 5.3H20.7M8 12H17.6M8 18.7H20.7'),
-  sort: line('M3 17 6.7 20.7 10.4 17M6.7 20V3.3M12.2 5H21M12.2 10H19M12.2 15H16.1'),
-  compare:
-    line('M12 2V22M8.5 4.9A7.6 7.6 0 0 0 8.5 19.1ZM15.5 4.9A7.6 7.6 0 0 1 15.5 19.1Z') +
-    ink('M15 6V18Q21 17 21 12Q21 7 15 6Z', 0.32),
-  swipe:
-    line(
-      'M2.3 7.3H21.7M6.4 3.2 2.3 7.3 6.4 11.4M17.6 3.2 21.7 7.3 17.6 11.4M4 17Q8 14 12 17T20 17',
-    ) + sun(12, 20.9, 1.1),
-  back: mirror(arrow),
-  'arrow-up': turn(arrow, -90),
-  'chevron-right': next,
-  'chevron-left': mirror(next),
-  'chevron-up': turn(next, -90),
-  'chevron-down': turn(next, 90),
-  external: line(
-    'M12.8 3.6H20.4V11.2M20 4 10.7 13.3M8.3 4H6.8Q3.6 4 3.6 7.2V17.1Q3.6 20.4 7 20.4H16.8Q20 20.4 20 17.2V15.7',
+    ink(
+      'M1 12C7 8 9 6 12 1Q18 9 23 10Q21 12 20 12L19 19C13 20 9 13 4 18V12ZM9 11A3 3 0 1 0 15 11A3 3 0 1 0 9 11Z',
+    ) + ink('M2 21Q6 16 12 19T22 20Q18 24 12 22T2 21Z'),
+  grid: buds(sprout, 4),
+  search:
+    line('M15 5A7.6 7.6 0 1 0 17 11', 2.6) +
+    ink('M14 16L17 14Q24 19 22 22Q20 24 14 16Z') +
+    shrink(lunar, 10, 10, 0.64) +
+    pearl(18, 7, 1.5),
+  panel: cover + ink('M14 4Q11 11 13 20H16V4Z') + line('M8 9H11M8 13H10', 1.8),
+  list:
+    ink('M8 4Q17 2 23 5L20 7H8ZM8 11Q17 9 20 12L17 14H8ZM8 18Q17 16 22 19L19 21H8Z') +
+    pearl(4, 5, 2) +
+    pearl(4, 12, 2) +
+    pearl(4, 19, 2),
+  sort:
+    ink(
+      'M4 3L8 2L7 15L12 12Q10 19 5 22L1 14L4 16ZM11 4Q17 2 23 4L21 7H11ZM11 9H20L18 12H11ZM14 14H18L16 17H14Z',
+    ) + pearl(19, 19),
+  compare: ink(
+    'M12 2C-1 0-3 20 9 22Q6 18 11 12Q17 5 12 2ZM15 2Q18 7 13 13Q8 18 12 22C26 22 26 5 15 2ZM5 8A2 2 0 1 1 9 8A2 2 0 1 1 5 8ZM15 16A2 2 0 1 1 19 16A2 2 0 1 1 15 16Z',
   ),
-  login: doorway + line('M2.5 12H14M9.5 7.5 14 12 9.5 16.5'),
-  logout: mirror(doorway) + line('M10 12H21.5M17 7.5 21.5 12 17 16.5'),
-  more: sun(4.7, 12, 1.9) + sun(19.3, 12, 1.9) + shrink(ink(star), 8.55, 8.55, 0.288),
-  // Library. Animated frames, stitched pages, folded markers and a sun dial.
-  screen:
-    line(
-      'M5.8 3.6Q12 2.7 18.2 3.6Q21.6 4 21.6 7.5V13.7Q21.6 17.3 18.2 17.6Q12 18.2 5.8 17.6Q2.4 17.3 2.4 13.7V7.5Q2.4 4 5.8 3.6ZM7 21Q12 20 17 21',
-    ) + ink('M9.3 6.8Q9.4 6.2 10.1 6.6L16 10Q16.8 10.5 16 11L10.1 14.4Q9.3 14.8 9.3 14Z'),
+  swipe: ink(
+    'M1 8L9 1L8 6C15 3 21 6 23 11Q14 7 8 10L9 13ZM23 16L15 23L16 18C9 21 3 18 1 13Q10 17 16 14L15 11Z',
+  ),
+  back: shoal + pearl(17, 17.4, 1.5),
+  'arrow-up': turn(shoal, 90) + ink('M4 19Q9 23 14 20L19 18Q15 26 4 21Z', 0.7),
+  'chevron-right': curl,
+  'chevron-left': mirror(curl),
+  'chevron-up': turn(curl, -90),
+  'chevron-down': turn(curl, 90),
+  external:
+    line('M9 5Q3 5 3 11V16Q3 21 9 21H15Q20 21 20 15', 2.6) +
+    ink('M11 3L22 2L20 13L18 8L10 16L8 13L16 6Z'),
+  login: entry + shrink(mirror(shoal), -0.3, 3.8, 0.68),
+  logout: mirror(entry) + shrink(mirror(shoal), 7.7, 3.8, 0.68),
+  more: shrink(glint, 12, 12, 1.13) + pearl(3.6, 12, 2.25) + pearl(20.4, 12, 2.25),
+  screen: cover + ink('M10 7Q15 9 17 12L9 17ZM4 23Q12 19 20 23Z'),
   book:
-    line(
-      'M2.2 4.5Q7 3.5 12 6.7Q17 3.5 21.8 4.5V18.7Q17 17.7 12 20.7Q7 17.7 2.2 18.7ZM12 6.7V20.7',
-    ) + ink('M15.8 5.2 19 4V12.2L17.4 11.2 15.8 13Z'),
-  bookmark:
-    line('M5 21.2V5.4Q5 2.8 7.6 2.8H16.4Q19 2.8 19 5.4V21.2L12 16.8Z') +
-    sun(12, 8.6, 2.4) +
-    ink('M5 13Q9 10.8 12 13T19 13V21L12 16.6 5 21Z', 0.21),
-  play:
-    line('M6.1 4.5Q6.1 2.3 8.2 3.5L20 10.8Q21.8 12 20 13.2L8.2 20.5Q6.1 21.7 6.1 19.5Z') +
-    ink('M6.1 17.5 19.2 11 20.5 13 6.1 21Z', 0.3),
-  pause: ink('M5 4H8L9.5 5.5V20H5ZM14.5 4H19V20H16L14.5 18.5Z'),
-  repeat: line(
-    'M3 10Q3.7 5.7 8.7 5.7H20.5M17 2.2 20.5 5.7 17 9.2M21 14Q20.3 18.3 15.3 18.3H3.5M7 14.8 3.5 18.3 7 21.8',
+    ink(
+      'M1 4Q8 2 12 6Q16 2 23 4L22 19Q15 18 12 22Q7 18 2 19ZM4 7L5 16L10 17V8ZM14 8V17Q16 16 19 16L20 7Z',
+    ) + line('M7 10L8 11M16 11L17 10', 1.5),
+  bookmark: ink(
+    'M4 6Q4 2 10 2H17Q20 2 20 6L18 22L11 17L4 22ZM8 9A4.3 4.3 0 0 0 16 10Q12 11 12 6Q9 6 8 9Z',
   ),
-  check: line('M3 12.3 9 18.1Q9.5 18.6 10.1 17.9L21 5.4'),
-  close: line('M5.5 5.5 18.5 18.5M5.5 18.5 18.5 5.5'),
-  plus,
-  minus: line('M4.3 12H19.7'),
+  play: ink('M5 3Q6 1 10 3L21 10Q24 13 19 16L8 22Q4 23 4 19ZM8 7Q5 14 8 18L10 9Z'),
+  pause: ink('M5 3Q9 0 10 5L9 19Q9 22 4 21ZM15 5Q15 1 20 3L19 20Q14 23 14 18Z'),
+  repeat:
+    ink('M2 12Q2 4 14 4V1L22 6L14 11V7Q7 6 2 12ZM22 12Q22 20 10 20V23L2 18L10 13V17Q17 18 22 12Z') +
+    pearl(12, 12, 1.4),
+  check: ink('M1 11Q6 11 10 16Q16 6 23 3Q17 11 12 20L9 21Z'),
+  close: ink('M4 3Q9 6 12 10Q17 4 21 3L14 12Q20 17 21 21Q17 20 12 14L3 22Q4 17 10 12Q4 7 4 3Z'),
+  plus: ink('M11 2L14 3L14 10L22 11L21 14H14L13 22L10 21V14L2 13L3 10H10Z'),
+  minus: ink('M2 11Q13 8 22 11L20 14Q12 13 2 15Z'),
   heart:
-    line(
-      'M12 20.8Q2.2 14.2 2.2 8.5C2.2 2.7 8.7 1.5 12 6.9C15.3 1.5 21.8 2.7 21.8 8.5Q21.8 14.2 12 20.8Z',
-    ) + ink('M4.6 14Q8 11.6 12 14T19.5 14L12 21Z', 0.29),
-  star:
-    line('M12 2.1 15.2 8.1 22 9.4 17.3 14.6 18.2 21.2 12 18.3 5.8 21.2 6.7 14.6 2 9.4 8.8 8.1Z') +
-    ink('M12 2.1V12L8.8 8.1ZM12 12 17.3 14.6 18.2 21.2ZM12 12 5.8 21.2 6.7 14.6Z', 0.46),
-  sparkles:
-    shrink(ink(star), -0.4, 2.4, 0.84) + shrink(ink(star), 14, 0.6, 0.39) + sun(18.7, 18.8, 1.66),
-  clock: halo(12, 12, 9.45) + line('M12 6.1V12L16.6 14.6') + sun(12, 12, 1.6),
-  history: line('M2.6 4V10H8.6M3.1 9.2A9.3 9.3 0 1 1 3.6 16M12 7.2V12L8.6 14.5'),
-  chart: line('M3 20H21M5 16.2V11.5M11.8 16.2V7.6M18.8 16.2V9') + sun(18.8, 4.3, 2.1),
-  calendar:
-    line(pane + 'M7.3 2V6.7M16.7 2V6.7M2.4 9.5H21.6') + sun(8, 14.8, 2.25) + line('M13 14.8H17.4'),
-  award: line(medal + 'M8 15 6 21.8 12 19 18 21.8 16 15') + shrink(ink(star), 7.35, 4.75, 0.39),
-  archive:
-    line(
-      'M2.3 5.8 12 2.6 21.7 5.8V9.6H2.3ZM4.1 10V18.3Q4.1 21 7 21H17Q19.9 21 19.9 18.3V10M9 14Q12 16.2 15 14',
-    ) + ink('M2.3 5.8 12 2.6 21.7 5.8V9.6H2.3Z', 0.17),
-  // People and conversation. Kimono collars, fan-shaped envelopes, a folded flag.
-  user: halo(12, 7, 4.35) + line('M3.6 20.6Q4.7 13.8 12 13.8T20.4 20.6ZM8.5 14.8 12 18 15.5 14.8'),
-  users: friend + line('M15.8 4A3.7 3.7 0 0 1 15.8 11.2M17.7 14Q21.5 15.5 21.8 19.6H19.6'),
-  'add-user': friend + line('M18.7 7.9V15.3M15 11.6H22.4'),
-  'remove-user': friend + line('M15 11.6H22.4'),
-  profile:
-    line(pane + 'M5.5 16.3Q8.7 11 12 16.3M15.7 9.5H18.4M15.7 13.8H17.2') + sun(8.8, 9.6, 2.54),
+    ink('M12 6C2-6-7 12 12 22C31 10 20-5 12 6ZM4 13C8 8 13 17 20 10Q16 17 11 15T4 13Z') +
+    pearl(7, 8, 1),
+  star: ink('M12 1L15 8L23 9L17 14L19 22L12 18L5 22L7 14L1 9L9 8ZM8 11Q11 18 16 12Q13 13 12 8Z'),
+  sparkles: shrink(glint, 9, 13, 1.85) + shrink(glint, 18.3, 5, 0.95) + pearl(18, 18.5, 2),
+  clock: seal + ink('M11 6H14L13 11L17 15L15 16L10 13Z') + pearl(7.2, 12, 1),
+  history: line('M4 9A9 9 0 1 1 4.7 17', 2.4) + ink('M1 4L4 8L9 6L4 13ZM11 6H14L13 13L8 15Z'),
+  chart: ink('M2 17V12L6 10V16ZM9 16V7L13 5V17ZM16 17V4L21 1V15Z') + tide,
+  calendar: cover + line('M8 2V7M16 2V7M4 9H20', 2.4) + pearl(9, 13.3, 1.8) + pearl(15, 13.3, 1.25),
+  award:
+    shrink(seal, 2.6, 0.3, 0.78) +
+    shrink(glint, 12, 9, 1) +
+    ink('M5 14L3 23L10 19L12 15L14 19L21 23L19 14L12 16Z'),
+  archive: ink('M2 4Q12 1 22 4L23 9H1ZM3 11H21L19 20Q10 23 5 20ZM8 13Q12 18 16 13Z'),
+  user:
+    shrink(fisher, 0.5, -0.4, 1.1) +
+    shrink(glint, 19.5, 11, 0.85) +
+    ink('M2 22Q10 17 22 20Q15 23 2 22Z', 0.53),
+  users:
+    shrink(fisher, -0.7, 1, 0.97) +
+    ink('M14 3C24 0 25 12 17 12Q20 7 14 3ZM17 14Q22 13 23 20H18Z', 0.72),
+  'add-user': shrink(fisher, 0, 2, 0.89) + line('M15 9H22M18.5 5.5V12.5', 2.6),
+  'remove-user': shrink(fisher, 0, 2, 0.89) + line('M15 9H22', 2.6),
+  profile: cover + shrink(fisher, 4.4, 5.5, 0.57) + line('M15 9H17M15 13H16.5', 1.7),
   character:
-    line(
-      'M4 4 8.4 6Q12 4.3 15.6 6L20 4 19.4 12Q19.1 17 12 21Q4.9 17 4.6 12ZM8 10.6 10 12.1M16 10.6 14 12.1',
-    ) + sun(12, 15.4, 1.15),
-  bell: line(
-    'M3 17C8 13.4 3 4.7 12 4.7S16 13.4 21 17Q12 18.6 3 17ZM12 2.2V4.7M10.3 20.8Q12 22 13.7 20.8',
+    ink(
+      'M1 5L8 7Q12 4 16 7L23 5L21 14Q18 21 12 22Q6 21 3 14ZM5 11Q6 16 10 14ZM19 11Q18 16 14 14ZM10 17L12 19L14 17ZM12 7L10 10L12 13L14 10Z',
+    ) + shrink(lunar, 12, 2.9, 0.38),
+  bell: ink(
+    'M2 17C8 13 2 5 11 4L12 1L14 4C22 5 16 11 22 16Q13 20 2 17ZM9 8Q6 10 8 14L11 7ZM9 20Q13 25 16 19Z',
   ),
   chat:
-    line(
-      'M7.5 18.8 3.9 21 4.6 16.4Q2.3 14.2 2.3 11C2.3 5.8 6.9 3 12 3S21.7 5.8 21.7 11S16.8 19.6 11.8 19.6Q9 19.6 7.5 18.8Z',
-    ) + line('M7.3 11.2Q9.7 9 12 11.2T16.7 11.2'),
-  mail:
-    line(pane + 'M3 6.6 10.5 12.5Q12 13.8 13.5 12.5L21 6.6M3.9 18.4 9.3 12.8M20.1 18.4 14.7 12.8') +
-    ink('M3 6.5 12 13 21 6.5 19.2 4H4.8Z', 0.15),
-  reply: line('M10.5 4 2 11.5 10.5 18.6V14.2Q17.3 13.9 21.6 19.7Q20.7 8.6 10.5 8.6Z'),
-  quote,
+    ink('M5 17C-4 11 4 1 13 2C28 3 23 20 11 19L4 23ZM4 13C10 7 14 17 20 10Q17 16 11 14T4 13Z') +
+    pearl(8.5, 8, 1.25) +
+    pearl(14, 7, 1.6),
+  mail: ink('M1 6Q9 2 23 5L22 18Q12 22 2 19ZM3 7L12 15L21 6L12 11Z') + shrink(glint, 12, 6, 0.87),
+  reply: ink('M1 12L11 2L10 8Q23 6 23 20Q17 12 10 14L12 20Z') + pearl(16, 18, 1.6),
+  quote: ink(
+    'M1 14Q1 5 11 4Q6 7 6 11A4.4 4.4 0 1 1 1 14ZM12 14Q12 5 22 4Q17 7 17 11A4.4 4.4 0 1 1 12 14Z',
+  ),
   flag:
-    line('M4.5 21V4.4Q8 1.8 13 4.1T21 4.1L18.6 9 21 13.7Q17.7 16.1 13 13.9T4.5 14.2') +
-    sun(10.3, 8.4, 2.08),
-  shield: net + line('M12 8V12.3') + sun(12, 15.9, 1.25),
-  ban: halo(12, 12, 9.3) + line('M5.4 5.4 18.6 18.6'),
-  eye: line(pupil) + ink(iris),
-  'eye-off': line(
-    'M3 3 21 21M6.2 7.3Q3.9 8.7 2 12Q7.6 21 16.2 17.5M10.6 5.5Q17.3 4.6 22 12L19 15.5M9 9Q6.6 15.9 14 14.7',
-  ),
+    line('M5 4L4 22', 2.5) +
+    ink('M6 4C11 0 16 8 23 3L20 14C14 17 10 10 5 15ZM10 6A4 4 0 0 0 17 11Q12 11 13 6Z'),
+  shield:
+    ink('M12 1Q17 5 22 5Q21 18 12 23Q3 18 2 5Q7 5 12 1ZM6 8Q7 18 16 15Q9 14 12 6Z') +
+    shrink(glint, 16, 10, 0.76),
+  ban: seal + line('M6 18Q12 9 19 6', 3),
+  eye: iris,
+  'eye-off': iris + line('M5 21L19 3', 2.8),
   smile:
-    halo(12, 12, 9.45) +
-    line('M7.9 14.1Q12 19.6 16.1 14.1') +
-    sun(8.5, 9.4, 1.28) +
-    sun(15.5, 9.4, 1.28),
-  info: halo(12, 12, 9.45) + sun(12, 7.1, 1.37) + line('M10.4 11H12V17H13.7'),
-  help: halo(12, 12, 9.45) + line('M9 9A3 2.7 0 1 1 14.5 10.4Q12 12 12 13.5') + sun(12, 17, 1.4),
-  // Tools and editor. A brush nib, folded paper and a small hand fan.
+    seal + pearl(8.8, 10.3, 1.4) + pearl(15.6, 10.3, 1.4) + ink('M7 13Q12 16 17 13Q12 21 7 13Z'),
+  info: seal + pearl(12.6, 8, 1.6) + ink('M10 11L14 10L13 15L15 16L10 17Z'),
+  help: seal + line('M9 9C10 4 19 8 13 11L12 12.6', 2.35) + pearl(11.9, 16, 1.35),
   settings:
-    line(
-      'M9.5 2.6H14.5L15.5 5.1 18 6.6 20.4 6.4 22 10.1 20.1 12 22 14 20.4 17.6 18 17.4 15.5 18.9 14.5 21.4H9.5L8.5 18.9 6 17.4 3.6 17.6 2 14 3.9 12 2 10.1 3.6 6.4 6 6.6 8.5 5.1Z',
-    ) + halo(12, 12, 3.38),
-  sliders: line('M3 7H6M11 7H21M3 17H13M18 17H21') + halo(8.5, 7, 2.5) + halo(15.5, 17, 2.5),
+    buds(ink('M8 7Q8 1 14 1L16 6L12 8Z'), 6) +
+    line('M12 7A5 5 0 1 0 12.1 7', 2.4) +
+    pearl(12, 12, 1.7),
+  sliders:
+    ink('M1 6L7 5L8 9H1ZM12 5L23 6L22 9H12ZM2 15H12V18L2 19ZM17 15H23L22 18H17Z') +
+    line('M9 4A3 3 0 1 0 9.1 4M15 13.5A3 3 0 1 0 15.1 13.5', 2.4),
   pencil:
-    line(
-      'M4.5 14.3 15.7 3.1Q16.9 1.9 18.3 3.1L20.9 5.7Q22.1 7.1 20.9 8.3L9.7 19.5 2.6 21.4ZM13.7 5.5 18.5 10.3M4.5 14.3 9.7 19.5',
-    ) + ink('M2.6 21.4 6.2 20.5 3.5 17.8Z'),
-  trash: line(
-    'M2.7 6.4Q12 5.4 21.3 6.4M8.6 5.4 9.6 2.8H14.4L15.4 5.4M5 6.8 6.2 18.6Q6.5 21.3 9.1 21.3H14.9Q17.5 21.3 17.8 18.6L19 6.8M9.7 10.1 10 17M14.3 10.1 14 17',
+    ink('M9 13Q13 5 21 1L23 4Q19 11 13 16ZM11 17Q11 23 1 22C5 19 2 12 8 14Z') +
+    shrink(glint, 5.8, 7.3, 0.8),
+  trash: ink(
+    'M2 6L9 4L10 2H15L16 4L22 5V8H2ZM4 10H20L18 21Q12 23 6 21ZM8 12L9 19H11L10 12ZM14 12L13 19H15L16 12Z',
   ),
-  pin: line('M10.5 4 14 2.3 21.7 10 20 13.5 16.8 12.3 12 17.3 6.7 12 11.7 7.2ZM9.2 14.8 2.8 21.2'),
-  file: line(paper + 'M8.4 12.8H15.5M8.4 16.8H13.6'),
-  'file-image': line(paper + 'M4.8 18.3 11 13.7 15.8 17.6 19.2 15.6') + sun(8.5, 9.5, 1.68),
-  image:
-    line(pane + peak) + sun(14.2, 8, 1.86) + ink('M3 16.8 9 11.2 12 14 15.8 11 21 16V19H3Z', 0.2),
-  link: line(
-    'M11.7 16.8 8.9 19.6A4.1 4.1 0 1 1 3.1 13.8L6.2 10.7Q8.7 8.2 11.3 9.9M12.3 7.2 15.1 4.4A4.1 4.1 0 0 1 20.9 10.2L17.8 13.3Q15.3 15.8 12.7 14.1M8.7 15.3 15.3 8.7',
-  ),
-  upload: tray + line('M12 16V2.7M6.6 8.1 12 2.7 17.4 8.1'),
-  download: tray + line('M12 2.7V15.6M6.8 10.4 12 15.6 17.2 10.4'),
-  undo: backtrack,
-  redo: mirror(backtrack),
-  code: line('M6.9 7.5 2 12 6.9 16.5M17.1 7.5 22 12 17.1 16.5M14 3 10 21'),
-  'code-block': line(pane + 'M9.1 9 6.3 12 9.1 15M14.9 9 17.7 12 14.9 15'),
-  spoiler: line(
-    'M2.3 8.4C7.3 15.6 16.7 15.6 21.7 8.4M5.8 12 3.8 15M10.2 13.5 9.8 17M13.8 13.5 14.2 17M18.2 12 20.2 15',
-  ),
-  'spoiler-block': line(square + 'M6.5 12C9 8 15 8 17.5 12C15 16 9 16 6.5 12Z') + sun(12, 12, 1.7),
-  font: line(
-    'M2 19.8 7.4 4 12.8 19.8M4.3 14H10.5M14.2 12Q21.5 9 21.5 14.8V20M21.5 15C11.5 13 13.1 23.6 21.1 18',
-  ),
-  bold: ink(
-    'M5.1 3.1H12.8Q18.3 3.1 18.3 7.6Q18.3 10.5 15.7 11.2Q19.6 11.8 19.6 15.8Q19.6 21 13.1 21H5.1ZM8.5 6V10.2H12.3Q15 10.2 15 8.1Q15 6 12.3 6ZM8.5 13V18H13Q16.1 18 16.1 15.5Q16.1 13 13 13Z',
-  ).replace('<path', '<path fill-rule="evenodd"'),
-  italic: line('M10.6 4.2H19.5M4.5 19.8H13.4M15.3 4.2 8.7 19.8'),
-  underline: line('M6 3.5V10.5A6 6 0 0 0 18 10.5V3.5M4 20.5H20'),
-  strike: line(
-    'M17.6 6.1C14.6 2.4 6.5 2.8 6.5 7.2Q6.5 9.4 9.4 10.7M14.5 13.3Q18 14.5 18 16.7C18 21 9.5 22.4 5.7 17.8M3 12H21',
+  pin: turn(ink('M5 3Q12 1 19 3L16 6V12L21 16H13L12 23L10 16H3L8 12V6ZM10 6V12L13 6Z'), 34),
+  file: paper + line('M9 15H14'),
+  'file-image': paper + shrink(ridge, 4, 8, 0.62) + pearl(10, 11, 1.65),
+  image: cover + ridge + pearl(14.5, 8.5, 1.85),
+  link: chain + turn(chain, 180) + line('M9 14L15 10', 2.4),
+  upload: shrink(turn(shoal, 90), 2, 0, 0.83) + tide,
+  download: shrink(turn(shoal, -90), 2, 0, 0.83) + tide,
+  undo: bow + pearl(10, 20, 1.6),
+  redo: mirror(bow + pearl(10, 20, 1.6)),
+  code: ink('M9 5L1 12L8 19L9 16L5 12L10 8ZM16 5L23 12L15 19L14 16L19 12L15 8ZM13 3H15L11 21H9Z'),
+  'code-block': cover + line('M10 9L7 12L10 15M14 9L17 12L14 15', 2.2),
+  spoiler: shrink(iris, 1.7, 0, 0.86) + tide,
+  'spoiler-block': cover + shrink(iris, 5, 5, 0.58),
+  font: ink('M1 20L8 3H12L18 21H14L12 16H6L4 20ZM7 13H11L9 8Z') + shrink(glint, 18.5, 7, 1),
+  bold: ink('M5 3Q22-1 18 10C25 16 19 24 4 21ZM9 6V10Q18 8 9 6ZM9 13V18C18 18 18 11 9 13Z'),
+  italic: ink('M9 3Q15 2 21 3L16 6L11 18L15 21Q8 22 3 21L7 18L12 6Z'),
+  underline: ink('M4 3H8V10C8 14 16 14 16 9V3L20 2V9C20 18 4 18 4 10Z') + tide,
+  strike: ink(
+    'M6 10C1 1 18-2 20 6L17 8Q13 2 9 6L10 10ZM3 17L7 15Q10 21 15 17L14 14L18 13C24 21 8 26 3 17ZM1 11L23 9L22 12L2 14Z',
   ),
   color:
-    line('M2 9Q12-1.2 22 9L12 20.5ZM8.5 5.7 12 18.7 15.5 5.7M7.5 14.2Q12 11.2 16.5 14.2') +
-    ink('M7.5 14.2Q12 11.2 16.5 14.2L12 20.5Z', 0.38),
-  heading: columns + line('M6.4 12H17.6'),
-  // A separate sign for each Shikimori destination.
-  club: line('M2 9Q12-2 22 9L12 19ZM8 6L12 19L16 6M8 21Q12 18 16 21') + sun(12, 9, 1.55),
-  collection:
-    line('M3 5L16 2M2 9L19 5M3 11H21V21H3Z') +
-    ink('M3 16Q7 13 12 16T21 16V21H3Z', 0.26) +
-    sun(15.8, 15.2, 1.7),
-  novel: line(
-    'M15 3H5Q3 3 3 6V18Q3 21 6 21H18V14M3 18Q4 16 6 16H8M12 12Q11 5 22 2Q21 10 12 12ZM10 15L17 8',
+    shrink(scoop, -1, -1, 1.04) + shrink(glint, 19, 6, 0.85) + ink('M5 21Q12 23 19 20Q15 25 5 21Z'),
+  heading: rod + line('M6 13Q11 10 18 12', 2.7),
+  club:
+    ink(
+      'M1 14Q1 5 12 2Q23 5 23 14L15 17L12 22L9 17ZM5 10L10 15L7 8ZM11 6L12 14L14 6ZM14 15L20 10L17 8Z',
+    ) + pearl(12, 17, 1.6),
+  collection: ink(
+    'M2 7L12 2L22 7L12 12ZM1 12L4 10L12 14L20 10L23 12L12 18ZM1 17L4 16L12 20L20 16L23 17L12 23Z',
   ),
+  novel: paper + shrink(lunar, 11, 13, 0.63) + shrink(glint, 14.4, 12, 0.48),
   critique:
-    line('M2.7 21L6 10 14 5 19 10 14 18ZM14 5L17 2 22 7 19 10M3 21L9 15') + sun(10.5, 13.5, 2.2),
-  article:
-    line('M2 7V18Q2 21 5 21H19Q22 21 22 18V3H6V18Q6 21 4 21M10 7H18M10 12H13M10 16H17') +
-    sun(17.8, 11.9, 1.55),
-  forum: line('M3 17V6Q3 3 6 3H15Q18 3 18 6V10Q18 13 15 13H8ZM9 17H16L21 21V9M7 8H13'),
+    ink('M2 3L17 1L13 6H5V18L10 19L5 23L6 21H2Z') +
+    shrink(fin, 4, 3, 0.91) +
+    line('M10 20L19 11', 2.2),
+  article: paper + line('M9 9H11M9 12H15M9 15H13', 1.7),
+  forum: ink(
+    'M3 15C-4 10 4 1 12 2C24 4 17 16 9 15L2 19ZM6 7L5 10L14 9L15 7ZM20 8C27 12 22 18 20 18L21 23L14 20L8 19Q19 17 20 8Z',
+  ),
   contest:
-    line('M6 3H18Q18 15 12 15T6 3ZM6 5H2Q2 11 7 11M18 5H22Q22 11 17 11M12 15V20M7 21Q12 19 17 21') +
-    sun(12, 8, 2),
-  ranking:
-    line('M2 6L8 11 12 3 16 11 22 6 19 17H5ZM6 21H18') +
-    ink('M4 13Q7 11 12 13T20 13L19 17H5Z', 0.33),
-  tierlist:
-    line('M3 3H21V21H3ZM3 9H21M3 15H21M9 3V21M13 6H18M13 12H16M13 18H14') +
-    ink('M3 3H9V21H3Z', 0.25),
+    ink('M1 2L6 4L20 19L18 21L3 7ZM23 2L21 7L15 12L13 10L18 4ZM10 15L5 21L3 19L8 13Z') +
+    line('M14 19L20 13M4 13L10 19', 2.25) +
+    pearl(12, 4, 2),
+  ranking: ink(
+    'M1 7L7 12L12 2L17 12L23 7L20 17Q12 15 4 17ZM5 19Q12 17 19 19V22H5ZM12 9L10 12L12 14L14 12Z',
+  ),
+  tierlist: ink(
+    'M2 3H22V8H2ZM2 10H18L16 15H2ZM2 17H13L10 22H2ZM5 5V7H7V5ZM5 12V14H7V12ZM5 19V21H7V19Z',
+  ),
 }
 
 export type Glyph = keyof typeof shio

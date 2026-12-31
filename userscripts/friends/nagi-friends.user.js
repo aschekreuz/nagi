@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Nagi Friends
-// @description  Ссылка на полный список от четырёх друзей в профиле Shikimori
+// @description  Ссылки на полные списки друзей и клубов в профиле Shikimori
 // @namespace    https://aschekreuz.github.io/nagi/
-// @version      1.0.0
+// @version      1.1.0
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
 // @grant        none
@@ -11,24 +11,32 @@
 // ==/UserScript==
 ;(() => {
   'use strict'
+  const collections = [
+    ['.cc-friends', '.b-user', 'friends', 'Все друзья'],
+    ['.b-clubs', '.b-club', 'clubs', 'Все клубы'],
+  ]
   function update() {
-    const list = document.querySelector('body#profiles_show .profile-content .cc-2a .cc-friends')
-    const title = list?.previousElementSibling
-    if (!title?.matches('.subheadline')) return
-    const existing = title.querySelector('a')
-    if (existing && !existing.hasAttribute('data-nagi-friends')) return
+    const group = document.querySelector('body#profiles_show .profile-content .c-right > .cc-2a')
+    if (!group) return
     const profile = location.pathname.replace(/\/+$/, '')
-    if (!/^\/[^/]+$/.test(profile) || list.querySelectorAll(':scope > .b-user').length < 4) {
-      if (existing) existing.replaceWith(...existing.childNodes)
-      return
-    }
-    const link = existing || document.createElement('a')
-    link.href = profile + '/friends'
-    if (!existing) {
-      link.setAttribute('data-nagi-friends', '')
-      link.title = 'Все друзья'
-      link.append(...title.childNodes)
-      title.append(link)
+    for (const [selector, item, route, label] of collections) {
+      const list = group.querySelector(':scope > .c-column > ' + selector)
+      const title = list?.previousElementSibling
+      if (!title?.matches('.subheadline')) continue
+      const existing = title.querySelector('a')
+      if (existing && !existing.hasAttribute('data-nagi-friends')) continue
+      if (!/^\/[^/]+$/.test(profile) || list.querySelectorAll(':scope > ' + item).length < 4) {
+        if (existing) existing.replaceWith(...existing.childNodes)
+        continue
+      }
+      const link = existing || document.createElement('a')
+      link.href = profile + '/' + route
+      if (!existing) {
+        link.setAttribute('data-nagi-friends', '')
+        link.title = label
+        link.append(...title.childNodes)
+        title.append(link)
+      }
     }
   }
   update()
@@ -39,11 +47,12 @@
     if (
       records.some(
         ({ target, addedNodes }) =>
-          target.closest?.('.cc-friends') ||
+          target.matches?.('.cc-friends, .b-clubs') ||
           [...addedNodes].some(
             (node) =>
               node.nodeType === 1 &&
-              (node.matches('body, .cc-friends') || node.querySelector('.cc-friends')),
+              (node.matches('body, .cc-friends, .b-clubs') ||
+                (node.childElementCount && node.querySelector('.cc-friends, .b-clubs'))),
           ),
       )
     )

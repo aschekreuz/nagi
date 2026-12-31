@@ -51,37 +51,35 @@ export function variants(s: Settings) {
       history,
       '--n-event-cover:none;--n-event-tracks:minmax(0,1fr);--n-event-size:69px;--n-event-time:1;--n-event-date-ink:var(--m-accent);--n-event-bullet:"";--n-event-indent:23px;',
     )
-  for (const [container, mode] of [
-    ['.cc-friends', s.socialMode],
-    ['.b-clubs', s.clubMode === 'Как друзья' ? s.socialMode : s.clubMode],
-  ] as const) {
-    const group = '.l-page ' + social + '>.c-column:has(>' + container + ')'
-    const items = group + '>' + container
-    const item = '&>:is(.b-user,.b-club)'
-    if (mode === 'Аватары')
-      style(
-        items,
-        `
-      gap:5px;--contact-width:auto;
-      ${item}{width:auto;max-width:none;flex:none}
-      ${item}>a{padding:1px;min-height:36px}
-      ${item}>a img{width:34px;height:34px}
-      ${item}>a:is([title],a)::after{display:none!important}
+  const items =
+    '.l-page ' + social + '>.c-column:has(>.cc-friends,>.b-clubs)>:is(.cc-friends,.b-clubs)'
+  if (s.socialMode === 'Аватары')
+    style(
+      items,
+      `
+      gap:5px;--contact-extra:block;--contact-avatar:min(36px,calc((100% - 25px)/6));
+      @media(max-width:767px){--contact-avatar:34px}
+      &>:is(.b-user,.b-club):nth-child(n){
+        width:var(--contact-avatar,36px);max-width:100%;flex:0 1 var(--contact-avatar,36px);
+        &>a{padding:0;min-height:0;aspect-ratio:1;width:100%;justify-content:center;border:none;border-radius:50%;background:none}
+        &>a img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+        &>a::after{display:none!important}
+      }
     `,
-      )
-    if (mode === 'Список') {
-      style(group, 'gap:9px;')
-      style(
-        items,
-        `
-        --contact-gap:6px;gap:var(--contact-gap);
-        ${item}>a{box-sizing:border-box;width:100%;max-width:100%!important;gap:7px;padding:6px 9px;flex-direction:row;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius));}
-        ${item}>a img{width:32px;height:32px}
-        ${item}>a[title]::after{white-space:nowrap!important;display:block!important;font-size:12px}
-        &>.b-nothing_here{grid-column:1/-1}
-      `,
-      )
-    }
-  }
+    )
+  if (s.socialMode === 'Список')
+    style(
+      items,
+      `
+      gap:5px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;
+         &>:nth-child(n+5 of .b-user,.b-club){display:none!important}
+      &>:is(.b-user,.b-club):nth-child(n){
+        width:100%;flex:none;
+        &>a{width:100%;justify-content:start;min-height:38px;gap:8px;padding:4px 9px;background:color-mix(in srgb,var(--m-text) 4%,transparent);border-radius:min(11px,var(--m-radius))}
+        &>a img{width:30px;height:30px}
+        &>a[title]::after{max-width:none}
+      }
+    `,
+    )
   return additions.join('\n')
 }

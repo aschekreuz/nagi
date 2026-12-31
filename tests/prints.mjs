@@ -21,12 +21,13 @@ for (const [engine, executablePath] of [
       <div class="profile-actions"><a class="talk"></a><a class="friend-action fav-add"></a><a class="ignore-action"></a><a class="ban"></a></div>
       </div><header class="head"><h1 class="aliases">Пользователь</h1></header></div></div>
       </div></main></body>`)
-    const set = async (landscape, coverMotion) => {
+    const set = async (landscape, coverMotion, glass = true) => {
       const { files, custom } = plan({
         ...defaults,
         profileActions: 'Ханко',
         landscape,
         coverMotion,
+        glass,
       })
       await p
         .locator('#selection')
@@ -45,6 +46,10 @@ for (const [engine, executablePath] of [
           overlay: parseFloat(layer.width),
           layerLeft: layer.left,
           artLeft: image.left,
+          height: parseFloat(image.height),
+          overlayHeight: parseFloat(layer.height),
+          maskSize: image.maskSize,
+          reflection: getComputedStyle(head, '::after').content,
         }
       })
     const animations = new Set()
@@ -58,11 +63,15 @@ for (const [engine, executablePath] of [
         assert.equal(state.content, '""')
         assert.equal(state.layerLeft, state.artLeft)
         assert.equal(state.width, state.overlay)
+        assert.equal(state.height, state.overlayHeight)
+        assert.match(state.maskSize, /^auto 100%/)
+        assert.equal(state.reflection, '""')
         animations.add(state.motion)
       }
       await p.emulateMedia({ reducedMotion: 'reduce' })
       assert.ok(['normal', 'none'].includes((await paint()).content))
-      await set(landscape, false)
+      await set(landscape, false, false)
+      assert.equal((await paint()).reflection, 'none')
       await p.emulateMedia({ reducedMotion: 'no-preference' })
       assert.ok(['normal', 'none'].includes((await paint()).content))
     }

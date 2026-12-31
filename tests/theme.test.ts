@@ -783,3 +783,21 @@ test('All eight banner masks are standalone SVG with independent motion', () => 
     assert.ok(sceneKey(migrated) in scenes)
   }
 })
+
+test('Glass and contact modes round trip old and new settings', () => {
+  const { glass, ...old } = defaults
+  assert.equal(glass, true)
+  const restored = parseSettings(
+    JSON.stringify({ ...old, socialMode: 'Аватары', clubMode: 'Список' }),
+  )
+  assert.equal(restored.glass, true)
+  assert.equal(restored.socialMode, 'Аватары')
+  assert.equal('clubMode' in restored, false)
+  const clubOnly = parseSettings(
+    JSON.stringify({ ...old, friends: false, clubs: true, clubMode: 'Список', glass: false }),
+  )
+  assert.equal(clubOnly.socialMode, 'Список')
+  assert.equal(clubOnly.glass, false)
+  assert.match(plan(clubOnly).custom, /--n-glass-content:none/)
+  assert.match(plan(clubOnly).custom, /--n-glass-blur:none/)
+})

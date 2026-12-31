@@ -100,6 +100,8 @@ body{
     rules.push(selector + ' { ' + content + ' }')
   }
   const hide = (selector: string) => rule(selector, 'display:none !important;')
+  if (!s.glass)
+    rule('body', '--n-glass-content:none;--n-glass-menu:var(--m-card);--n-glass-blur:none;')
   if (s.menuLabels === 'Линия')
     rule(
       'body .l-top_menu-v2',
@@ -129,13 +131,13 @@ body{
     rules.push(
       '@media(max-width:767px){' +
         profile +
-        '.l-page .profile-head>.c-brief header.head{--n-drift-width:auto min(81%,30vw);--n-align:center;--n-art-x:calc(100% + min(90px,18.5vw))}}',
+        '.l-page .profile-head>.c-brief header.head{--n-art-inset:max(9.5%,calc(50% - 15vw));--n-art-x:calc(100% + min(90px,18.5vw))}}',
     )
   }
   if (cover && s.motion && s.coverMotion) {
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',
-      '--n-drift:linear-gradient(100deg,transparent 42%,#0006 54%,transparent 66%);--n-loop:nagi-light 22s ease-in-out infinite;--n-drift-width:180% 100%;--n-clear:linear-gradient(transparent,transparent);',
+      '--n-drift:linear-gradient(100deg,transparent 42%,#0006 54%,transparent 66%);--n-loop:nagi-light 22s ease-in-out infinite;--n-drift-width:180% 100%;',
     )
   }
   if (cover || !s.horizon) hide(profile + '.l-page .profile-head>.c-brief header.head::before')
@@ -244,7 +246,7 @@ body{
   if (!s.motion)
     rule(
       'body *,body *::before,body *::after',
-      'transition-duration:0s !important; animation-duration:0.01ms !important; scroll-behavior:auto !important;',
+      'transition:none !important; animation:none !important; scroll-behavior:auto !important;',
     )
   // A manga row may omit volumes. Reserve only the columns Shikimori sent.
   rules.push(

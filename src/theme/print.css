@@ -2,23 +2,18 @@
   body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief header.head > h1::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: var(--n-art-inset, 0) 0;
     z-index: -1;
     pointer-events: none;
-    background: color-mix(in srgb, var(--m-text) 22%, var(--m-accent));
-    mask-image:
-      var(--n-drift, var(--n-drift-torii)), linear-gradient(90deg, transparent 40%, #000 71%),
-      var(--n-clear, var(--profile-cover, linear-gradient(transparent, transparent)));
+    background: linear-gradient(
+      90deg,
+      transparent 40%,
+      color-mix(in srgb, var(--m-text) 22%, var(--m-accent)) 71%
+    );
+    mask-image: var(--n-drift, var(--n-drift-torii));
     mask-repeat: no-repeat;
-    mask-size:
-      var(--n-drift-width, auto 100%),
-      100% 100%,
-      100% 100%;
-    mask-position:
-      var(--n-art-x, var(--n-scene-x, 100%)) var(--n-align, bottom),
-      center,
-      center;
-    mask-composite: intersect, subtract, add;
+    mask-size: var(--n-drift-width, auto 100%);
+    mask-position: var(--n-art-x, var(--n-scene-x, 100%)) bottom;
     opacity: 0;
     animation: var(--n-loop, var(--n-loop-torii));
   }
@@ -153,10 +148,7 @@
   0%,
   80%,
   100% {
-    mask-position:
-      110% 50%,
-      center,
-      center;
+    mask-position: 110% 50%;
     opacity: 0;
   }
   28%,
@@ -164,10 +156,7 @@
     opacity: 0.17;
   }
   76% {
-    mask-position:
-      -20% 50%,
-      center,
-      center;
+    mask-position: -20% 50%;
     opacity: 0;
   }
 }

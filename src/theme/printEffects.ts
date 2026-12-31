@@ -54,7 +54,7 @@ const effects: Record<Scene, [string, number, string]> = {
     6,
     '<path stroke="black" stroke-width="4" d="M281 114v42m17-44v46m17-61v76m17-54v32m340-43v48m17-36v30m17-41v51m17-39v29m17-37v43"/>',
   ],
-  nekoNet: ['nagi-scan', 14, '<path d="M436 66H585V68H436ZM438 69H584V70H438Z"/>'],
+  nekoNet: ['nagi-scan', 14, '<path d="M404 62H622V64H404ZM404 66H622V67H404Z"/>'],
   yoru: [
     'nagi-night',
     15,
@@ -63,7 +63,7 @@ const effects: Record<Scene, [string, number, string]> = {
   koi: [
     'nagi-rise',
     16,
-    '<g fill="none" stroke="black" stroke-width="1.7"><circle cx="558" cy="59" r="5"/><circle cx="544" cy="37" r="2.8"/><circle cx="523" cy="31" r="1.7"/><circle cx="570" cy="33" r="2"/></g>',
+    '<g fill="none" stroke="black" stroke-width="1.7"><circle cx="604" cy="40" r="5"/><circle cx="617" cy="27" r="2.8"/><circle cx="599" cy="25" r="1.7"/><circle cx="627" cy="37" r="2"/></g>',
   ],
 }
 export const coverEffects =

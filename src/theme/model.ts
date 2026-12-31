@@ -34,6 +34,7 @@ export const blocks = {
   avatarFrame: 'Рамка аватара',
   horizon: 'Иллюстрация Nagi',
   coverMotion: 'Анимация обложки',
+  glass: 'Эффект стекла',
   motion: 'Анимации',
   sticky: 'Закрепить меню на компьютере',
 }
@@ -77,7 +78,6 @@ export const options = {
   activityMode: ['Орбитальная траектория', 'Двойной контур'],
   historyMode: ['С обложками', 'Только текст', 'Хронология'],
   socialMode: ['С именами', 'Аватары', 'Список'],
-  clubMode: ['Как друзья', 'С именами', 'Аватары', 'Список'],
   extrasMode: ['Ссылки', 'Карточки'],
   menuLabels: ['Подложка', 'Линия'],
   searchMode: ['Сбоку', 'В меню'],
@@ -295,7 +295,6 @@ const author = {
   activityMode: 'Орбитальная траектория',
   historyMode: 'С обложками',
   socialMode: 'С именами',
-  clubMode: 'Как друзья',
   extrasMode: 'Ссылки',
 } as const
 export const defaults: Settings = {
@@ -382,7 +381,9 @@ export function parseSettings(raw: string): Settings {
     o.feedHeight = defaults.feedHeight
   if (o.extrasMode === 'По шаблону') o.extrasMode = 'Ссылки'
   if (o.socialMode === 'Портреты') o.socialMode = 'С именами'
-  if (o.clubMode === 'Портреты') o.clubMode = 'С именами'
+  // Old saves had separate modes. Keep the visible collection's choice.
+  if (o.friends === false && o.clubs && ['Аватары', 'Список', 'С именами'].includes(o.clubMode))
+    o.socialMode = o.clubMode
   if (o.base === undefined || o.base === 'Стандартная') {
     // Old exports stored the actual colours, without a separate base name.
     const native = originals.find(
@@ -430,6 +431,7 @@ export function parseSettings(raw: string): Settings {
     'gradientEnabled',
     'horizon',
     'coverMotion',
+    'glass',
     'landscape',
     'sumiCover',
     'sumiDecor',
@@ -437,7 +439,6 @@ export function parseSettings(raw: string): Settings {
     'ornament',
     'coverTone',
     'activityMode',
-    'clubMode',
     'coverGradient',
     'coverDim',
   ] as const)

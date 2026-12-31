@@ -69,8 +69,13 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
   ]
   // Shikimori proxies remote font URLs as images. Its stylesheet compiler
   // accepts base64 application/octet-stream for binary assets.
+  // Only process the bundled sources, never user CSS or uploaded images.
+  // Keep newlines between tokens and preserve licence comments.
   const theme = common
     .join('\n')
+    .replace(/\/\*(?!!)[\s\S]*?\*\//g, ' ')
+    .replace(/^[ \t]+/gm, '')
+    .replace(/\n{2,}/g, '\n')
     .replace(
       /\/\/aschekreuz\.github\.io\/nagi\/(nagi-\w+\.woff)/g,
       (_, file) => 'data:application/octet-stream;base64,' + binary(file),

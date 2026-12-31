@@ -379,18 +379,21 @@ export function Controls({
                         </p>
                       )}
                       <h3 className="legend-title">Друзья и клубы</h3>
-                      {switches('friends')}
-                      {s.friends && choice('socialMode', 'Вид друзей')}
-                      {switches('clubs')}
-                      {s.clubs && choice('clubMode', 'Вид клубов')}
+                      {switches('friends', 'clubs')}
                       {(s.friends || s.clubs) && (
-                        <p>
-                          До 6 друзей и 4 клубов без прокрутки. На узких карточках видны до 4
-                          друзей.
-                          {s.friends &&
-                            s.clubs &&
-                            ' На телефоне смахните друзей влево, чтобы увидеть клубы.'}
-                        </p>
+                        <>
+                          {choice('socialMode', 'Общий вид')}
+                          <p>
+                            {s.socialMode === 'Список'
+                              ? 'До 4 строк в каждом блоке.'
+                              : s.socialMode === 'Аватары'
+                                ? 'До 6 аватаров в ряд. На телефоне до 4.'
+                                : 'До 6 карточек в каждом блоке. На телефоне и в узких блоках до 4.'}
+                            {s.friends &&
+                              s.clubs &&
+                              ' На телефоне смахните друзей влево, чтобы увидеть клубы.'}
+                          </p>
+                        </>
                       )}
                       <h3 className="legend-title">Коллекции</h3>
                       {switches('favorites', 'achievements')}
@@ -469,7 +472,7 @@ export function Controls({
                       {choice('titleFace', 'Заголовки и имя')}
                       {slider('titleWeight', 'Насыщенность заголовков', '')}
                       <p>
-                        В Shio тонкие линии и волны, в Matsuri фонарики и сакура, в Yomi маски и
+                        В Shio лунные серпы и волны, в Matsuri фонарики и сакура, в Yomi маски и
                         духи. Кисть Fude подходит для имени и заголовков, а Kairo для текста и цифр.
                       </p>
                       <button
@@ -503,7 +506,11 @@ export function Controls({
                   {id === 'appearance' && (
                     <>
                       {slider('radius', 'Скругление карточек')}
-                      <p>Стеклянная кромка повторяет форму карточек во всех цветовых основах.</p>
+                      {switches('glass')}
+                      <p>
+                        Блики в углах карточек и обложки, размытие под выпадающими меню на
+                        компьютере.
+                      </p>
                       {switches('motion')}
                       <p>Плавные переходы учитывают системное ограничение движения.</p>
                     </>

@@ -19,7 +19,7 @@
 
   /* The cover already uses both pseudo-elements for the signature. */
   body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief > header.head::after {
-    content: '';
+    content: var(--n-glass-content, '');
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -52,7 +52,7 @@
     > :is(.block:not(.avatar), .c-filters) {
     position: relative;
     &::before {
-      content: var(--n-glass-layer, '') !important;
+      content: var(--n-glass-content, var(--n-glass-layer, '')) !important;
       display: block !important;
       position: absolute;
       inset: 0;
