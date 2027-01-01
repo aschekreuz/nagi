@@ -1,24 +1,19 @@
-:root{--n-drift-torii:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgNjQpIHNjYWxlKDAuNykiIGQ9Ik0tMTItM1EtNS00IDAgMFE0LTcgMTItN1EzLTQgMCA0US01LTItMTItM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTcgNDMpIHNjYWxlKDAuNTQpIiBkPSJNLTEyLTNRLTUtNCAwIDBRNC03IDEyLTdRMy00IDAgNFEtNS0yLTEyLTNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ3IDU1KSBzY2FsZSgwLjQpIiBkPSJNLTEyLTNRLTUtNCAwIDBRNC03IDEyLTdRMy00IDAgNFEtNS0yLTEyLTNaIi8+PC9zdmc+");--n-loop-torii:nagi-wings 23s ease-in-out infinite;--n-drift-fuji:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCBkPSJNMjI2IDExOXEyNi03IDY3LTR0NzYtNnEyMS02IDQ0IDBsNDUgMy05OSA0ek01MTEgMTM4cTcyLTE2IDEyOS02bDY5IDItNzEgMnoiLz48L3N2Zz4=");--n-loop-fuji:nagi-mist 28s ease-in-out infinite;--n-drift-coast:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTIgNjgpIHNjYWxlKDAuOSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ3IDM5KSBzY2FsZSgwLjcpIiBkPSJNMCAxUS00LTIgMy04UTEtNSAyLTNUMCAxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2OSA2NSkgc2NhbGUoMSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTUwIDQ0KSBzY2FsZSgwLjY4KSIgZD0iTTAgMVEtNC0yIDMtOFExLTUgMi0zVDAgMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOTcgODkpIHNjYWxlKDAuNikiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg5IDExMSkgc2NhbGUoMC42NSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc5IDk3KSBzY2FsZSgwLjU1KSIgZD0iTTAgMVEtNC0yIDMtOFExLTUgMi0zVDAgMVoiLz48L3N2Zz4=");--n-loop-coast:nagi-spray 12s ease-in-out infinite;--n-drift-skyline:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjUgNzApIHNjYWxlKDAuNikiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0MiAzNSkgc2NhbGUoMC44NSkiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5OCA1NCkgc2NhbGUoMC43KSIgZD0iTTAtNlExLTEgNiAwUTEgMSAwIDZRLTEgMS02IDBRLTEtMSAwLTZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjg0IDQ4KSBzY2FsZSgwLjgzKSIgZD0iTTAtNlExLTEgNiAwUTEgMSAwIDZRLTEgMS02IDBRLTEtMSAwLTZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjMyIDkxKSBzY2FsZSgwLjYpIiBkPSJNMC02UTEtMSA2IDBRMSAxIDAgNlEtMSAxLTYgMFEtMS0xIDAtNloiLz48L3N2Zz4=");--n-loop-skyline:nagi-twinkle 13s ease-in-out infinite;--n-drift-radio:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yODEgMTE0djQybTE3LTQ0djQ2bTE3LTYxdjc2bTE3LTU0djMybTM0MC00M3Y0OG0xNy0zNnYzMG0xNy00MXY1MW0xNy0zOXYyOW0xNy0zN3Y0MyIvPjwvc3ZnPg==");--n-loop-radio:nagi-meter 6s ease-in-out infinite;--n-drift-nekoNet:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCBkPSJNNDM2IDY2SDU4NVY2OEg0MzZaTTQzOCA2OUg1ODRWNzBINDM4WiIvPjwvc3ZnPg==");--n-loop-nekoNet:nagi-scan 14s ease-in-out infinite;--n-drift-yoru:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCA1MDAgMTUwKSI+PHBhdGggZD0iTTQxNSAxMzNoMjJ2MjVoLTIyem02MCAwaDIydjI1aC0yMnptMzAgMGgyMnYyNWgtMjJ6bTkwIDBoMTJ2MjVoLTEyem00NSAwaDI0djI1aC0yNHoiLz48L2c+PC9zdmc+");--n-loop-yoru:nagi-night 15s ease-in-out infinite;--n-drift-koi:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNyI+PGNpcmNsZSBjeD0iNTU4IiBjeT0iNTkiIHI9IjUiLz48Y2lyY2xlIGN4PSI1NDQiIGN5PSIzNyIgcj0iMi44Ii8+PGNpcmNsZSBjeD0iNTIzIiBjeT0iMzEiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjU3MCIgY3k9IjMzIiByPSIyIi8+PC9nPjwvc3ZnPg==");--n-loop-koi:nagi-rise 16s ease-in-out infinite;}@media (prefers-reduced-motion: no-preference) {
+:root{--n-drift-torii:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjYgNjQpIHNjYWxlKDAuNykiIGQ9Ik0tMTItM1EtNS00IDAgMFE0LTcgMTItN1EzLTQgMCA0US01LTItMTItM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTcgNDMpIHNjYWxlKDAuNTQpIiBkPSJNLTEyLTNRLTUtNCAwIDBRNC03IDEyLTdRMy00IDAgNFEtNS0yLTEyLTNaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ3IDU1KSBzY2FsZSgwLjQpIiBkPSJNLTEyLTNRLTUtNCAwIDBRNC03IDEyLTdRMy00IDAgNFEtNS0yLTEyLTNaIi8+PC9zdmc+");--n-loop-torii:nagi-wings 23s ease-in-out infinite;--n-drift-fuji:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCBkPSJNMjI2IDExOXEyNi03IDY3LTR0NzYtNnEyMS02IDQ0IDBsNDUgMy05OSA0ek01MTEgMTM4cTcyLTE2IDEyOS02bDY5IDItNzEgMnoiLz48L3N2Zz4=");--n-loop-fuji:nagi-mist 28s ease-in-out infinite;--n-drift-coast:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTIgNjgpIHNjYWxlKDAuOSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQ3IDM5KSBzY2FsZSgwLjcpIiBkPSJNMCAxUS00LTIgMy04UTEtNSAyLTNUMCAxWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2OSA2NSkgc2NhbGUoMSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTUwIDQ0KSBzY2FsZSgwLjY4KSIgZD0iTTAgMVEtNC0yIDMtOFExLTUgMi0zVDAgMVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzOTcgODkpIHNjYWxlKDAuNikiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTg5IDExMSkgc2NhbGUoMC42NSkiIGQ9Ik0wIDFRLTQtMiAzLThRMS01IDItM1QwIDFaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc5IDk3KSBzY2FsZSgwLjU1KSIgZD0iTTAgMVEtNC0yIDMtOFExLTUgMi0zVDAgMVoiLz48L3N2Zz4=");--n-loop-coast:nagi-spray 12s ease-in-out infinite;--n-drift-skyline:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjUgNzApIHNjYWxlKDAuNikiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0MiAzNSkgc2NhbGUoMC44NSkiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU5OCA1NCkgc2NhbGUoMC43KSIgZD0iTTAtNlExLTEgNiAwUTEgMSAwIDZRLTEgMS02IDBRLTEtMSAwLTZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjg0IDQ4KSBzY2FsZSgwLjgzKSIgZD0iTTAtNlExLTEgNiAwUTEgMSAwIDZRLTEgMS02IDBRLTEtMSAwLTZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjMyIDkxKSBzY2FsZSgwLjYpIiBkPSJNMC02UTEtMSA2IDBRMSAxIDAgNlEtMSAxLTYgMFEtMS0xIDAtNloiLz48L3N2Zz4=");--n-loop-skyline:nagi-twinkle 13s ease-in-out infinite;--n-drift-radio:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjQiIGQ9Ik0yODEgMTE0djQybTE3LTQ0djQ2bTE3LTYxdjc2bTE3LTU0djMybTM0MC00M3Y0OG0xNy0zNnYzMG0xNy00MXY1MW0xNy0zOXYyOW0xNy0zN3Y0MyIvPjwvc3ZnPg==");--n-loop-radio:nagi-meter 6s ease-in-out infinite;--n-drift-nekoNet:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2ODQgOTkpIHNjYWxlKDAuOSkiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY3NiA3MSkgc2NhbGUoMC41MikiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYwNCAzOCkgc2NhbGUoMC44NSkiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0MCAxMDIpIHNjYWxlKDAuNikiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0NiA2Mikgc2NhbGUoMC42NCkiIGQ9Ik0wLTZRMS0xIDYgMFExIDEgMCA2US0xIDEtNiAwUS0xLTEgMC02WiIvPjxwYXRoIGQ9Ik0yOTEgMTgxaDV2NGgtNXpNNDExIDE3Nmg4djRoLTh6TTcxOCAxOTJoNHY1aC00ek04MDkgMTQ5aDZ2NGgtNnoiLz48L3N2Zz4=");--n-loop-nekoNet:nagi-signal 16s ease-in-out infinite;--n-drift-yoru:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCA1MDAgMTUwKSI+PHBhdGggZD0iTTQxNSAxMzNoMjJ2MjVoLTIyem02MCAwaDIydjI1aC0yMnptMzAgMGgyMnYyNWgtMjJ6bTkwIDBoMTJ2MjVoLTEyem00NSAwaDI0djI1aC0yNHoiLz48L2c+PC9zdmc+");--n-loop-yoru:nagi-night 15s ease-in-out infinite;--n-drift-koi:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MjAgMjQwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNyI+PGNpcmNsZSBjeD0iNjA0IiBjeT0iNDAiIHI9IjUiLz48Y2lyY2xlIGN4PSI2MTciIGN5PSIyNyIgcj0iMi44Ii8+PGNpcmNsZSBjeD0iNTk5IiBjeT0iMjUiIHI9IjEuNyIvPjxjaXJjbGUgY3g9IjYyNyIgY3k9IjM3IiByPSIyIi8+PC9nPjwvc3ZnPg==");--n-loop-koi:nagi-rise 16s ease-in-out infinite;}@media (prefers-reduced-motion: no-preference) {
   body#profiles_show.p-profiles-show .l-page .profile-head > .c-brief header.head > h1::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: var(--n-art-inset, 0) 0;
     z-index: -1;
     pointer-events: none;
-    background: color-mix(in srgb, var(--m-text) 22%, var(--m-accent));
-    mask-image:
-      var(--n-drift, var(--n-drift-torii)), linear-gradient(90deg, transparent 40%, #000 71%),
-      var(--n-clear, var(--profile-cover, linear-gradient(transparent, transparent)));
+    background: linear-gradient(
+      90deg,
+      transparent 40%,
+      color-mix(in srgb, var(--m-text) 22%, var(--m-accent)) 71%
+    );
+    mask-image: var(--n-drift, var(--n-drift-torii));
     mask-repeat: no-repeat;
-    mask-size:
-      var(--n-drift-width, auto 100%),
-      100% 100%,
-      100% 100%;
-    mask-position:
-      var(--n-art-x, var(--n-scene-x, 100%)) var(--n-align, bottom),
-      center,
-      center;
-    mask-composite: intersect, subtract, add;
+    mask-size: var(--n-drift-width, auto 100%);
+    mask-position: var(--n-art-x, var(--n-scene-x, 100%)) bottom;
     opacity: 0;
     animation: var(--n-loop, var(--n-loop-torii));
   }
@@ -101,20 +96,17 @@
     scale: 1;
   }
 }
-@keyframes nagi-scan {
+@keyframes nagi-signal {
   0%,
-  57%,
+  38%,
   100% {
-    translate: 0 0;
-    opacity: 0;
+    opacity: 0.04;
   }
-  15%,
-  38% {
-    opacity: 0.38;
+  21% {
+    opacity: 0.52;
   }
-  54% {
-    translate: 0 30%;
-    opacity: 0;
+  68% {
+    opacity: 0.28;
   }
 }
 @keyframes nagi-night {
@@ -153,10 +145,7 @@
   0%,
   80%,
   100% {
-    mask-position:
-      110% 50%,
-      center,
-      center;
+    mask-position: 110% 50%;
     opacity: 0;
   }
   28%,
@@ -164,10 +153,7 @@
     opacity: 0.17;
   }
   76% {
-    mask-position:
-      -20% 50%,
-      center,
-      center;
+    mask-position: -20% 50%;
     opacity: 0;
   }
 }
