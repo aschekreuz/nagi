@@ -30,7 +30,7 @@ for (const [engine, executablePath] of [
     const update = (id, css) =>
       p.locator('#' + id).evaluate((s, text) => (s.textContent = text), css)
     await update('base', appStyles)
-    for (const [i, set] of ['shio', 'matsuri', 'yomi'].entries()) {
+    for (const [i, set] of ['shio', 'matsuri', 'yomi', 'kiriko'].entries()) {
       await update('modules', (i ? css(set) : '') + css('motion'))
       for (const type of ['animes', 'mangas', 'ranobe']) {
         const glyphs = await p.evaluate((type) => {
@@ -105,7 +105,7 @@ for (const [engine, executablePath] of [
     assert.deepEqual(faces, ['loaded', 'loaded'])
     console.log(
       engine.name(),
-      'all three sets, article menus, installed scroll, rotation, fonts passed',
+      'all four sets, article menus, installed scroll, rotation, fonts passed',
     )
   } finally {
     await browser.close()

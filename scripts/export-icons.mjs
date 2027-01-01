@@ -2,16 +2,18 @@
 import { shio, strokeAttrs, render } from '../src/theme/shio.ts'
 import { matsuri } from '../src/theme/matsuri.ts'
 import { yomi } from '../src/theme/yomi.ts'
+import { kiriko } from '../src/theme/kiriko.ts'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 const out = process.argv[2]
 if (!out) throw new Error('Expected an output directory')
 const palette = {
+  kiriko: ['#c2dbfa', '#81d4cd', '#d2bcf0'],
   shio: ['#bbd4ff', '#95ddd0', '#e6e7ff'],
   matsuri: ['#ffacb9', '#ffc998', '#91d6c6'],
   yomi: ['#f5cb8e', '#ff8278', '#b1c8ca'],
 }
-for (const [name, art] of Object.entries({ shio, matsuri, yomi })) {
+for (const [name, art] of Object.entries({ shio, matsuri, yomi, kiriko })) {
   const keys = Object.keys(shio)
   const colors = palette[name]
   mkdirSync(join(out, name), { recursive: true })

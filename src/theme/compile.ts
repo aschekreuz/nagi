@@ -134,6 +134,15 @@ body{
         '.l-page .profile-head>.c-brief header.head{--n-art-inset:max(9.5%,calc(50% - 15vw));--n-art-x:calc(100% + min(90px,18.5vw))}}',
     )
   }
+  // Keep the cat legible beyond the name. On narrower screens the name
+  // reaches into the moon, so retain the softer standard fade there.
+  if (!cover && s.horizon && scene === 'nekoNet') {
+    rules.push(
+      '@media(min-width:360px) and (max-width:767px){' +
+        profile +
+        '.l-page .profile-head>.c-brief header.head::before{--n-light:linear-gradient(to right,transparent 58%,black 79%);opacity:.68}}',
+    )
+  }
   if (cover && s.motion && s.coverMotion) {
     rule(
       profile + '.l-page .profile-head>.c-brief header.head',

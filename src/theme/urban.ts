@@ -59,34 +59,67 @@ ${stroke('M244 201h119m-48 6h58m276-98h103m-39 5h88')}</g>
 const crest = (x: number, y: number, s: number) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="disc"><circle cx="24" cy="24" r="20"/></clipPath><g clip-path="url(#disc)"><path d="M0 0H48V21H34L25 12L12 25H0ZM0 30H14L25 19L32 26H48V33H29L25 29L17 37H0ZM0 42H19L25 36L27 38H48V48H0Z"/></g></g>`
 
-// Nagi at the terminal. The locks, headset, ahoge and scarf share the
-// mascot's silhouette. Negative shapes leave the profile colour visible.
-const neko = `<g transform="translate(412 10) scale(.8)" stroke-linejoin="round" stroke-linecap="round">
-<path mask="url(#face)" fill-rule="evenodd" d="M40 95Q15 35 26 25Q33 18 89 34Q107 25 126 26Q105-3 72 16C84-9 141-10 139 27L148 29Q187-5 193 9Q210 39 212 70L233 91L232 126L225 119L216 147L208 139L196 151L224 156L215 177L208 178L212 199L183 187L174 197H59L65 181L55 161L70 156Q53 157 45 147L48 172Q23 169 19 145L10 159Q-3 139 23 119L4 117L29 98ZM36 87Q22 28 31 29Q44 26 81 39L52 62ZM155 32Q185 5 188 14Q201 38 205 63L181 45ZM132 31Q127 12 96 10Q125-2 132 31Z"/>
-<path opacity=".36" d="M34 38L72 43L53 64L45 80ZM164 33L186 22L199 57Z"/>
-<mask id="face"><path fill="white" d="M0 0H240V207H0Z"/><path d="M22 114L38 102L57 65L92 39Q118 25 144 36Q182 46 226 94L227 112L207 88L218 109L213 131L205 121L191 139L201 112L196 89L181 84L163 57L177 96L163 89Q163 102 146 117Q151 73 137 60Q130 84 99 108L102 88L82 121L80 96L64 127L68 108Q44 122 22 114ZM14 145Q13 131 48 119L65 110L62 136L80 150L44 138L40 164L26 135ZM71 131L77 112L84 137L97 149ZM103 149L89 127L130 83L119 97L141 77L140 125Q168 105 165 96L178 104L183 93L195 99L183 128L164 145L135 147ZM60 165L143 150L131 170L120 171L125 160L80 165ZM185 151L182 133L193 126L207 141L196 156ZM177 155L156 151L143 157L166 168L178 167ZM179 171L166 178L171 193L185 180ZM194 163L203 173L214 159L201 158ZM186 155L181 162L188 169L194 161Z"/></mask>
-<path d="M88 118L141 106L138 113L130 114L130 130Q116 138 110 119L96 122L102 130ZM159 103L201 91L194 104L190 102L187 115Q176 121 173 105L156 111ZM152 134L158 132L155 136ZM102 106Q112 90 132 93ZM167 86Q174 77 186 84Z"/>
-${stroke('M109 138L106 142M115 137L112 141M186 121L183 125M191 119L188 123', 2)}
-<path opacity=".23" d="M64 108L94 56L80 97L67 128ZM112 95L136 50L124 87ZM201 111L198 137L188 141ZM89 126L105 143L122 146L102 149ZM133 165L165 155L174 165L150 164Z"/>
-<g transform="rotate(-31 185 72)">${cut('pin', rect(175, 69, 23, 6), rect(172, 66, 29, 12))}</g>
-<path mask="url(#phones)" d="M35 83L44 86L61 62L46 90L59 115L36 122L24 96Z"/>
-${cut('phones', '<circle cx="41" cy="101" r="10"/>', '<circle cx="41" cy="101" r="15"/>')}
-</g>`
-const terminal = `<path d="M390 52Q391 35 411 35H620Q637 35 637 52V168Q637 184 620 184H410Q390 184 390 163Z"/>`
+// Neko Net. Only the cat and parapet use full ink. Three receding planes
+// of buildings leave a quiet area behind the profile name on the left.
+const cat =
+  'M474 201Q473 195 480 193L487 192Q492 178 487 152Q483 144 485 131L480 137Q480 121 489 104L493 93L477 89L473 82L466 75Q465 73 468 72L476 68L480 57L488 50L486 29Q486 25 490 28L506 43L515 44Q528 26 536 24L534 54Q545 67 538 86L545 79L540 99C566 117 609 132 609 178Q608 209 580 207L491 205L490 201Z'
+const tail =
+  'M578 192C646 212 688 171 660 142C642 123 606 126 606 91C605 65 628 49 651 55C662 58 658 70 649 68C626 64 615 91 635 104C650 114 675 117 685 141C706 191 658 234 577 207Z'
+const windows = (x: number, y: number, cols: number, rows: number, dx: number, dy: number) =>
+  boxes(cols * rows, (i) =>
+    (i * 13 + x) % 7 < 3
+      ? ''
+      : box(x + (i % cols) * dx, y + Math.floor(i / cols) * dy, dx * 0.54, dy * 0.43),
+  )
+const skyline = (n: number, step: number, top: number) =>
+  boxes(n, (i) => box(28 + i * step, top + ((i * 19 + i * i * 31) % 49), step + 1, 120))
+const roofs = `<g opacity=".16">${skyline(48, 17, 134)}</g>
+<g opacity=".28">${skyline(32, 26, 159)}</g>
+<g opacity=".46">${cut(
+  'windows',
+  windows(283, 154, 5, 8, 7, 9) +
+    windows(345, 180, 4, 7, 11, 8) +
+    windows(410, 163, 4, 7, 7, 12) +
+    windows(677, 170, 7, 8, 8, 10) +
+    windows(798, 141, 3, 7, 8, 10),
+  '<path d="M239 240V183H275V142H286V134H309V142H319V215H340V172H390V198H405V154H438V240ZM668 240V165H680V156H712V165H731V209H789V132H820V240Z"/>',
+)}
+${stroke('M298 140V85M284 97H310M289 103H307M291 91H312M418 160V121M411 128H429M688 163V138M710 162V138M679 141H730M693 141V163M781 152H808V122', 2)}</g>`
+// Hand-cut katakana ネコ on a narrow shop sign.
+const shop = `<g transform="translate(736 80)">${stroke('M-4 0H43M-4 81H43M3 73V160M35 73V160', 3, 0.55)}
+${cut('neon', '<path d="M16 7L26 11L24 15L14 11ZM7 16H31V20L23 27L23 40H18V30L8 36L5 32L24 21H7ZM26 27L35 33L32 37L24 31ZM7 48H31V70H7V65H26V53H7Z"/>', rect(0, 0, 39, 80, 2))}</g>`
+const wire =
+  'M-10 30Q245 171 398 42M84-8Q260 143 398 60M398 42Q607 143 855 23M398 58Q571 161 856 46'
+const glow = '<circle cx="488" cy="104" r="95"/>'
 export const nekoNet = frame(`
-<g opacity=".36">${stroke('M100-15Q264 99 374 9M199-6Q300 73 399-16M590-5Q750 78 850-5M632-7Q730 31 795-5M0 185H820M140 205H388M234 211H370M648 200H813M286 197H404M310 186L207 240M744 186L818 240', 1.8)}${use('cloud', 265, 82, 0.85)}${use('cloud', 719, 72, 0.72)}</g>
-${stroke('M156 167Q187 191 235 173C292 153 300 227 357 201C393 185 320 147 405 154M613 137C708 137 675 222 749 207C789 197 733 154 806 159', 3, 0.63)}
-<path opacity=".45" d="M624 35L667 59V162L625 184Z"/>${stroke('M643 64v31m7-27v30m7-26v30', 3)}
-${cut('display', rect(402, 46, 222, 116, 8) + rect(404, 171, 45, 3, 1) + rect(601, 170, 15, 5, 2) + '<circle cx="591" cy="172" r="2.6"/><path d="M412 49L460 24L596 16L618 97L596 146V164H422V126Z"/>', terminal)}
-${neko}
-${use('star', 428, 77, 1.05)}${use('pixel', 598, 112, 0.7)}${use('star', 604, 67, 0.7)}${use('star', 419, 95, 0.5)}
-<path d="M477 187H552L559 196H470ZM425 199H603L633 217H395Z" opacity=".58"/>
-${repeat(3, (i) => boxes(13, (j) => box(426 - i * 6 + j * (13 + i), 200 + 6 * i, 10 + i, 4)))}${rect(395, 220, 238, 5, 2)}
-<g transform="translate(282 101) rotate(-5)">${stroke('M0 0H90V48H77L79 62L59 48H0ZM0 10H90', 3)}${rect(6, 4, 10, 3)}${rect(19, 4, 4, 3)}<path d="M31 19H42V23H47V19H58V23H62V31L46 44L28 31V23H31Z"/></g>
-<g transform="translate(671 98) rotate(9)">${cut('tag', crest(5, 2, 0.97) + rect(8, 55, 42, 2), '<path d="M0 8L12 0H44L57 8V64H0Z"/>')}${stroke('M18 5Q-6-88 30-67T38 4', 2.2)}</g>
-<g transform="translate(746 108) scale(.68)">${nagi}</g>
-${use('pixel', 367, 83, 0.7)}${use('star', 359, 48, 1.15)}${use('star', 706, 183, 1.2)}${use('pixel', 272, 136, 0.75)}
-${stroke('M262 52V72M260 61H180M255 66H221M719 83H811M197 133H270M241 140H267', 1.3, 0.55)}`)
+<g opacity=".33">${glow}</g>
+<g opacity=".29">${crest(374, -10, 4.75)}</g>
+${cut(
+  'roofline',
+  glow + '<path d="' + cat + tail + '" stroke="black" stroke-width="10"/>',
+  roofs +
+    '<g opacity=".64">' +
+    stroke(wire, 2) +
+    stroke('M384 87L387 26M398 124V12M410 67V37M370 37H427M370 55H420', 3) +
+    '</g>' +
+    shop,
+)}
+<path d="M382 28H391V240H382ZM395 18H400V240H395ZM372 37H421V42H372ZM369 54H421V58H369ZM714 181L820 165V240H714Z" opacity=".52"/>
+${stroke('M236-12Q328 90 393 42M312-15Q353 47 393 42M689 9L711 9L720 18H815M688 16H701L712 27H784', 1.8, 0.4)}
+<path opacity=".7" d="M269 239L462 198H626L787 233V240Z"/>
+${cut(
+  'fur',
+  '<path d="M484 61L497 57Q489 71 484 61ZM517 48L532 31L527 53L526 44ZM495 92Q506 92 520 80Q511 96 492 99ZM505 135Q513 154 505 181L505 194L516 195L520 199L493 198Q493 193 500 192Q504 158 505 135ZM596 155Q554 126 541 167Q532 185 549 197Q519 182 551 147Q572 129 596 155ZM519 196Q532 185 541 197Q530 194 519 196ZM539 106Q563 125 576 132Q550 125 539 106Z"/>' +
+    stroke('M651 117L644 127M662 122L656 133M674 132L666 138M618 74L627 81M614 80L623 88', 3, 0.64),
+  '<path d="' + tail + '"/><path d="' + cat + '"/>',
+)}
+${stroke('M485 78Q462 72 445 80M485 81Q467 80 451 90M484 82L463 95', 1.8)}
+<path d="M488 59L491 59L489 65Z"/>
+${stroke('M337 213H680V224H339M669 224V240M344 231H591M623 231H685', 3)}
+${cut('edge', rect(439, 207, 128, 2), '<path d="M331 201H628L657 207H691V217H331Z"/>')}
+${use('star', 316, 52, 0.9)}${use('star', 701, 82, 0.95)}${use('star', 583, 31, 0.7)}
+${use('star', 449, 42, 0.75)}${use('pixel', 339, 127, 0.56)}${use('pixel', 688, 47, 0.65)}
+<g opacity=".62">${rect(663, 81, 4, 4)}${rect(571, 55, 3, 3)}${rect(635, 25, 4, 4)}${rect(280, 62, 4, 4)}${rect(715, 111, 4, 4)}${rect(332, 40, 4, 4)}</g>`)
 
 // Late train, a hand-lettered ヨル sign and a moon behind utility wires.
 const city = boxes(38, (i) => box(i * 23, 99 + ((i * 43) % 64), 24, 141))

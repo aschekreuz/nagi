@@ -37,6 +37,14 @@ try {
     defaults,
     {
       ...defaults,
+      iconSet: 'Kiriko',
+      landscape: 'Нэко-сеть',
+      textFace: 'Nagi Nami',
+      titleFace: 'Nagi Tsuki',
+      accent: '#aacfdb',
+    },
+    {
+      ...defaults,
       iconSet: 'Yomi',
       landscape: 'Нэко-сеть',
       textFace: 'Nagi Kairo',

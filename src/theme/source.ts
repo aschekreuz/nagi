@@ -30,6 +30,7 @@ const backgrounds = (css: string) =>
   )
 const sets = {
   Shio: backgrounds(core),
+  Kiriko: backgrounds(sheets['kiriko.css']),
   Yomi: backgrounds(sheets['yomi.css']),
   Matsuri: backgrounds(sheets['matsuri.css']),
 }

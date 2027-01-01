@@ -5,6 +5,7 @@ import { landscapes } from './landscapes.ts'
 import { defaults, normalizeURL, sumiEnabled, type Settings } from './model.ts'
 import { settingRules } from './compile.ts'
 import { expanded, profileRows } from './rows.ts'
+import { kiriko } from './kiriko.ts'
 import { yomi } from './yomi.ts'
 import { matsuri } from './matsuri.ts'
 import { iconSheet, shioCSS } from './shio.ts'
@@ -93,6 +94,7 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
     'shio.css': theme,
     'matsuri.css': iconSheet(matsuri),
     'yomi.css': iconSheet(yomi),
+    'kiriko.css': iconSheet(kiriko),
     'fude.css': fontFaces(binary, ['Fude']),
     'kairo.css': fontFaces(binary, ['Kairo']),
     'mochi.css': fontFaces(binary, ['Mochi']),
@@ -117,6 +119,7 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
 export type Stylesheets = ReturnType<typeof assets>
 export function plan(s: Settings) {
   const files: (keyof Stylesheets)[] = ['shio.css']
+  if (s.iconSet === 'Kiriko') files.push('kiriko.css')
   if (s.iconSet === 'Yomi') files.push('yomi.css')
   if (s.textFace === 'Nagi Kairo' || s.titleFace === 'Nagi Kairo') files.push('kairo.css')
   if (s.titleFace === 'Nagi Fude') files.push('fude.css')

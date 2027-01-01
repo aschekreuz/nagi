@@ -1,3 +1,4 @@
+import { kiriko } from '../theme/kiriko'
 import { yomi } from '../theme/yomi'
 import { matsuri } from '../theme/matsuri'
 import { shio, render } from '../theme/shio'
@@ -28,11 +29,124 @@ import { contrast } from '../theme/compile'
 import { tools, type Tool } from './tools'
 import type { Editor } from './useEditor'
 
-const iconSets = { Shio: shio, Matsuri: matsuri, Yomi: yomi }
+const iconSets = { Shio: shio, Kiriko: kiriko, Matsuri: matsuri, Yomi: yomi }
 const samples = {
   Shio: ['Лунный прилив', 'У берега тихо. На воде дрожит свет.'],
+  Kiriko: ['Грани света', 'Луна дробится в стекле Эдо.'],
   Matsuri: ['Ночной фестиваль', 'Вдоль реки зажигают фонарики.'],
   Yomi: ['Ночная процессия', 'За воротами мелькнул лисий огонь.'],
+}
+const iconGroups = {
+  Сдержанные: ['Shio', 'Kiriko'],
+  Сюжетные: ['Matsuri', 'Yomi'],
+} as const
+const pairs = {
+  Shio: ['Nagi Sora', 'Nagi Kaku', defaults.titleWeight],
+  Kiriko: ['Nagi Nami', 'Nagi Tsuki', 610],
+  Matsuri: ['Nagi Mochi', 'Nagi Raijin', 650],
+  Yomi: ['Nagi Kairo', 'Nagi Fude', 600],
+} as const
+const fontGroups = {
+  Нейтральные: ['Nagi Sora', 'Nagi Nami', 'Manrope'],
+  Геометрические: ['Nagi Kaku', 'Nagi Kairo'],
+  'С засечками': ['Nagi Tsuki'],
+  Рукописные: ['Nagi Mochi', 'Nagi Fude'],
+  Акцентные: ['Nagi Raijin'],
+} as const
+const proofIcons = ['shiki-gate', 'grid', 'book', 'user', 'heart', 'bell', 'search'] as const
+const glyphSample = (set: Settings['iconSet'], key: (typeof proofIcons)[number]) =>
+  'url("data:image/svg+xml;base64,' +
+  btoa(render(iconSets[set], key)) +
+  '") center/contain no-repeat'
+const proofs = options.iconSet.map((set) => ({
+  set,
+  images: proofIcons.map((key) => glyphSample(set, key)),
+}))
+
+function TypePanel({ s, change }: Editor) {
+  const [textFace, titleFace, titleWeight] = pairs[s.iconSet]
+  const font = (key: 'textFace' | 'titleFace', label: string) => (
+    <label className="row" data-option={key}>
+      {label}
+      <select aria-label={label} value={s[key]} onChange={(e) => change({ [key]: e.target.value })}>
+        {Object.entries(fontGroups).map(([group, names]) => {
+          const allowed = names.filter((name) => options[key].some((option) => option === name))
+          return (
+            allowed.length > 0 && (
+              <optgroup key={group} label={group}>
+                {allowed.map((name) => (
+                  <option key={name} value={name} style={{ fontFamily: name }}>
+                    {name}
+                  </option>
+                ))}
+              </optgroup>
+            )
+          )
+        })}
+      </select>
+    </label>
+  )
+  return (
+    <>
+      <div className="font-proof" style={{ color: s.text, background: s.card }}>
+        <div className="glyph-proof" style={{ color: s.accent }} aria-hidden="true">
+          {proofs
+            .find((p) => p.set === s.iconSet)!
+            .images.map((mask, i) => (
+              <i key={i} style={{ mask }} />
+            ))}
+        </div>
+        <strong style={{ fontFamily: s.titleFace, fontWeight: s.titleWeight }}>
+          {samples[s.iconSet][0]}
+        </strong>
+        <div style={{ fontFamily: s.textFace }}>{samples[s.iconSet][1]}</div>
+        <small style={{ fontFamily: s.textFace, color: s.muted }}>
+          Nagi · Аа Бб Ёё · 0123456789
+        </small>
+      </div>
+      <div
+        className="collection-picker"
+        data-option="iconSet"
+        role="group"
+        aria-label="Набор иконок"
+      >
+        {Object.entries(iconGroups).map(([group, names]) => (
+          <div key={group}>
+            <h3>{group}</h3>
+            <div className="icon-choices">
+              {names.map((set) => (
+                <button
+                  type="button"
+                  key={set}
+                  aria-pressed={s.iconSet === set}
+                  onClick={() => change({ iconSet: set })}
+                >
+                  <span>{set}</span>
+                  <span className="glyph-proof" aria-hidden="true">
+                    {proofs
+                      .find((p) => p.set === set)!
+                      .images.filter((_, i) => [0, 2, 3, 4].includes(i))
+                      .map((mask, i) => (
+                        <i key={i} style={{ mask }} />
+                      ))}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <h3 className="legend-title">Шрифты</h3>
+      {font('textFace', 'Основной текст')}
+      {font('titleFace', 'Заголовки и имя')}
+      <button className="type-pair" onClick={() => change({ textFace, titleFace, titleWeight })}>
+        <span>Шрифты для {s.iconSet}</span>
+        <span>
+          {textFace.slice(5)} + {titleFace.slice(5)}
+        </span>
+      </button>
+    </>
+  )
 }
 
 type Props = {
@@ -435,72 +549,8 @@ export function Controls({
                   )}
                   {id === 'typography' && (
                     <>
-                      <div className="font-proof" style={{ color: s.text, background: s.card }}>
-                        <div className="glyph-proof" style={{ color: s.accent }} aria-hidden="true">
-                          {(
-                            [
-                              'grid',
-                              'screen',
-                              'book',
-                              'user',
-                              'character',
-                              'club',
-                              'search',
-                            ] as const
-                          ).map((key) => (
-                            <i
-                              key={key}
-                              style={{
-                                mask:
-                                  'url("data:image/svg+xml;base64,' +
-                                  btoa(render(iconSets[s.iconSet], key)) +
-                                  '") center/contain no-repeat',
-                              }}
-                            />
-                          ))}
-                        </div>
-                        <strong style={{ fontFamily: s.titleFace, fontWeight: s.titleWeight }}>
-                          {samples[s.iconSet][0]}
-                        </strong>
-                        <div style={{ fontFamily: s.textFace }}>{samples[s.iconSet][1]}</div>
-                        <small style={{ fontFamily: s.textFace, color: s.muted }}>
-                          Nagi · Аа Бб Ёё · 0123456789
-                        </small>
-                      </div>
-                      {choice('iconSet', 'Набор иконок')}
-                      {choice('textFace', 'Основной текст')}
-                      {choice('titleFace', 'Заголовки и имя')}
+                      <TypePanel {...editor} />
                       {slider('titleWeight', 'Насыщенность заголовков', '')}
-                      <p>
-                        В Shio лунные серпы и волны, в Matsuri фонарики и сакура, в Yomi маски и
-                        духи. Кисть Fude подходит для имени и заголовков, а Kairo для текста и цифр.
-                      </p>
-                      <button
-                        className="link"
-                        onClick={() =>
-                          change({
-                            iconSet: 'Matsuri',
-                            textFace: 'Nagi Mochi',
-                            titleFace: 'Nagi Raijin',
-                            titleWeight: 650,
-                          })
-                        }
-                      >
-                        Примерить комплект Matsuri
-                      </button>
-                      <button
-                        className="link"
-                        onClick={() =>
-                          change({
-                            iconSet: 'Yomi',
-                            textFace: 'Nagi Kairo',
-                            titleFace: 'Nagi Fude',
-                            titleWeight: 600,
-                          })
-                        }
-                      >
-                        Примерить комплект Yomi
-                      </button>
                     </>
                   )}
                   {id === 'appearance' && (

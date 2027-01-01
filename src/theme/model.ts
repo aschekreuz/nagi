@@ -60,7 +60,7 @@ export const sceneGroups = {
   'Город и сеть': ['Ночной эфир', 'Нэко-сеть', 'Линия ночи', 'Кои'],
 } as const
 export const options = {
-  iconSet: ['Shio', 'Matsuri', 'Yomi'],
+  iconSet: ['Shio', 'Kiriko', 'Matsuri', 'Yomi'],
   textFace: ['Nagi Sora', 'Nagi Kairo', 'Nagi Mochi', 'Nagi Nami', 'Nagi Kaku', 'Manrope'],
   titleFace: [
     'Nagi Kaku',

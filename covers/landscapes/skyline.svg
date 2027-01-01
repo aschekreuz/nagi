@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240">
+<defs>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/></linearGradient>
+  <path id="cedar" d="M0 0v-18l-14 3 8-8-5 2 7-10-5 3 7-14-4 3 7-23 5 24-3-3 7 14-5-3 9 10-7-2 9 8-13-4V0Z"/>
+  <g id="roof">
+    <path d="M-62-9Q-45 1-17-13L0-24 17-13Q45 1 62-9l-7 9-18 4-5 4h-64l-5-4-18-4Z"/>
+    <path d="M-30 7h5v19h-5zm55 0h5v19h-5zm-46 0h3v16h-3zm39 0h3v16h-3zm-32 0h22v15h-22zM-41 21h82v3h-82zm1-6h80v2h-80z"/>
+    <path stroke="black" stroke-width="2" stroke-dasharray="2 5" d="M-39 18h78M-39 20h78"/>
+  </g>
+  <path id="star" d="m0-6 1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/>
+</defs>
+<path opacity=".5" d="M355 69Q482-30 748 60 537-11 355 69Z"/>
+<g opacity=".65">
+ <use href="#star" x="420" y="50"/><use href="#star" x="573" y="31"/><use href="#star" x="658" y="84"/>
+ <path d="M372 53l-49 41 41-37zm250 9 67-44-57 42z"/>
+ <circle cx="583" cy="65" r="1.7"/><circle cx="408" cy="26" r="1.6"/><circle cx="602" cy="91" r="1.5"/><circle cx="553" cy="17" r="1.1"/><circle cx="376" cy="104" r="2"/>
+</g>
+<path fill="url(#mist)" d="M30 175q71-89 140-55l69-23 39 10 42-11 61 23 116 4 77-24 48 14 52-30 20 4 71-55 55 40v126H0Z"/>
+<path fill="url(#mist)" d="M0 206q153-96 308-75l69-14 96 30 66-10 37 7 55-22 22 2 90-47 77 20v113H0Z"/>
+<path d="M500 62l2-53 2 53h-4zM497 23h10v2h-10zm-1 5h12v2h-12zm-1 5h14v2h-14zm-1 5h16v2h-16z"/>
+<use href="#roof" transform="translate(502 62) scale(.72)"/>
+<use href="#roof" transform="translate(502 89) scale(.83)"/>
+<use href="#roof" transform="translate(502 119) scale(.94)"/>
+<use href="#roof" transform="translate(502 153) scale(1.06)"/>
+<path d="M309 239q34-11 67-39l42-9 29-18 89-4 39 23 81 7 66 41Z"/>
+<g opacity=".65">
+<use href="#cedar" transform="translate(379 211) scale(.95)"/>
+<use href="#cedar" transform="translate(395 212) scale(1.46)"/>
+<use href="#cedar" transform="translate(418 200) scale(.8)"/>
+<use href="#cedar" transform="translate(580 202) scale(1.3)"/>
+<use href="#cedar" transform="translate(595 212) scale(1.7)"/>
+<use href="#cedar" transform="translate(616 220) scale(1.3)"/>
+</g>
+<path fill="url(#mist)" d="M45 236Q168 174 325 160l128 67 111-6 147-99 109-20v138H45Z"/>
+<path opacity=".8" d="M102 240q103-52 171-33l23-8 48 21 118 20zm459 0 72-43 66-9 121-72v124z"/>
+<path opacity=".26" d="M223 155h159l-89 3zm-64 16 149-5-26 5zm401-63 178-4-151 7zm78 26 123-3-66 5z"/>
+</svg>

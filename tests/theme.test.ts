@@ -688,6 +688,31 @@ test('Matsuri is independent from text and heading faces and has no fallback to 
 })
 
 import { yomi } from '../src/theme/yomi.ts'
+import { kiriko } from '../src/theme/kiriko.ts'
+test('Kiriko has a unique cut for each symbol and ships as a separate module', () => {
+  const styles = assets(
+    (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
+    (file) => readFileSync('public/' + file).toString('base64'),
+  )
+  const keys = Object.keys(shio) as Glyph[]
+  assert.deepEqual(Object.keys(kiriko).sort(), keys.slice().sort())
+  assert.equal(
+    new Set([shio, matsuri, yomi, kiriko].flatMap((pack) => Object.values(pack))).size,
+    360,
+  )
+  assert.ok(!plan(defaults).files.includes('kiriko.css'))
+  assert.ok(plan({ ...defaults, iconSet: 'Kiriko' }).files.includes('kiriko.css'))
+  for (const key of keys) {
+    const data = render(kiriko, key)
+    assert.doesNotMatch(data, /<script|<image|undefined|NaN/)
+    assert.ok(
+      styles['kiriko.css'].includes(
+        '--pg-i-' + key + ':url("data:image/svg+xml;base64,' + btoa(data),
+      ),
+    )
+  }
+})
+
 test('Yomi has distinct mask artwork and both new faces are opt-in', () => {
   const styles = assets(
     (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
@@ -752,6 +777,8 @@ test('All eight banner masks are standalone SVG with independent motion', () => 
   for (const landscape of Object.keys(sceneNames) as (keyof typeof sceneNames)[]) {
     const id = sceneNames[landscape]
     const vector = scenes[id]
+    const group = ['torii', 'fuji', 'coast', 'skyline'].includes(id) ? 'landscapes' : 'urban'
+    assert.equal(readFileSync('covers/' + group + '/' + id + '.svg', 'utf8'), vector + '\n')
     assert.match(vector, /^<svg /)
     assert.doesNotMatch(vector, /<image|<text|data:image|href="(?!#)/)
     assert.ok(

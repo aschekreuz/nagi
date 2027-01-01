@@ -96,20 +96,17 @@
     scale: 1;
   }
 }
-@keyframes nagi-scan {
+@keyframes nagi-signal {
   0%,
-  57%,
+  38%,
   100% {
-    translate: 0 0;
-    opacity: 0;
+    opacity: 0.04;
   }
-  15%,
-  38% {
-    opacity: 0.38;
+  21% {
+    opacity: 0.52;
   }
-  54% {
-    translate: 0 30%;
-    opacity: 0;
+  68% {
+    opacity: 0.28;
   }
 }
 @keyframes nagi-night {

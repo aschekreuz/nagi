@@ -54,7 +54,17 @@ const effects: Record<Scene, [string, number, string]> = {
     6,
     '<path stroke="black" stroke-width="4" d="M281 114v42m17-44v46m17-61v76m17-54v32m340-43v48m17-36v30m17-41v51m17-39v29m17-37v43"/>',
   ],
-  nekoNet: ['nagi-scan', 14, '<path d="M404 62H622V64H404ZM404 66H622V67H404Z"/>'],
+  nekoNet: [
+    'nagi-signal',
+    16,
+    points(shimmer, [
+      [684, 99, 0.9],
+      [676, 71, 0.52],
+      [604, 38, 0.85],
+      [340, 102, 0.6],
+      [446, 62, 0.64],
+    ]) + '<path d="M291 181h5v4h-5zM411 176h8v4h-8zM718 192h4v5h-4zM809 149h6v4h-6z"/>',
+  ],
   yoru: [
     'nagi-night',
     15,
