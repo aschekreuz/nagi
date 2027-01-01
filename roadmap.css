@@ -1,0 +1,325 @@
+.nagi-roadmap {
+  --ng-paper: var(--m-card, #201d25);
+  --ng-text: var(--m-text, #faf3f2);
+  --ng-rose: var(--m-accent, #efa9b8);
+  --ng-muted: var(--m-muted, #beb9c4);
+  --ng-blue: color-mix(in srgb, var(--ng-text) 42%, #599cd3);
+  --ng-gold: color-mix(in srgb, var(--ng-text) 44%, #bd8544);
+  --ng-sage: color-mix(in srgb, var(--ng-text) 38%, #44997e);
+  --ng-line: color-mix(in srgb, var(--ng-text) 11%, transparent);
+  --ng-wash: color-mix(in srgb, var(--ng-rose) 8%, transparent);
+  container-type: inline-size;
+  background: var(--ng-paper);
+  color: var(--ng-text);
+  font: 500 14px/1.42 var(--font-main, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--m-radius, 16px);
+  overflow: hidden;
+  text-align: left;
+  isolation: isolate;
+  min-width: 0;
+}
+.nagi-roadmap * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.nagi-roadmap br {
+  display: none !important;
+}
+.nagi-roadmap .ng-head {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(154px, 1fr) minmax(215px, 1.2fr);
+  align-items: center;
+  gap: 16px;
+  padding: 26px 192px 26px 26px;
+  min-height: 155px;
+  background:
+    linear-gradient(110deg, var(--ng-wash), transparent 70%),
+    radial-gradient(
+      circle at calc(100% - 96px) 60%,
+      var(--ng-wash) 0 74px,
+      transparent 75px 81px,
+      var(--ng-line) 82px,
+      transparent 83px
+    );
+}
+.nagi-roadmap .ng-mascot {
+  position: absolute;
+  bottom: -22px;
+  right: 2px;
+  width: 182px;
+  height: 185px;
+  background: url('https://raw.githubusercontent.com/aschekreuz/nagi-assets/main/mascot/NagiMascot.svg')
+    center bottom / contain no-repeat;
+  pointer-events: none;
+}
+.nagi-roadmap .ng-brand,
+.nagi-roadmap .ng-total-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nagi-roadmap .ng-logo {
+  flex: 0 0 clamp(26px, 7cqi, 38px);
+  aspect-ratio: 1;
+  background: var(--ng-rose);
+  mask: url('https://raw.githubusercontent.com/aschekreuz/nagi-assets/main/logos/NagiLogoLight.svg')
+    center / contain no-repeat;
+}
+.nagi-roadmap .ng-name {
+  font: 720 28px/1.05 var(--n-heading, system-ui, sans-serif);
+  font-size: 28px;
+  line-height: 1.08;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+}
+.nagi-roadmap .ng-meta {
+  font-size: 0;
+}
+.nagi-roadmap .ng-meta::after,
+.nagi-roadmap .ng-segments::after {
+  display: block;
+  font: 500 11.5px/1.42 var(--font-main, system-ui, sans-serif);
+  color: var(--ng-muted);
+  margin-top: 5px;
+}
+.nagi-roadmap .ng-total-top {
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+}
+.nagi-roadmap .ng-total-value {
+  font-size: 29px;
+  color: var(--ng-rose);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.nagi-roadmap .ng-segment {
+  height: 6px;
+  border-radius: 5px;
+  background: var(--ng-line);
+  margin: 9px 0;
+  overflow: hidden;
+}
+.nagi-roadmap .ng-segment::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--ng-progress);
+  background: var(--ng-rose);
+  border-radius: inherit;
+}
+.nagi-roadmap .ng-main-spoiler .user-defined {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100% !important;
+  cursor: pointer;
+  background: transparent !important;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+  margin: 0 !important;
+  padding: 12px 18px !important;
+  text-align: left;
+  white-space: normal;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  border: 0 !important;
+  border-top: 1px solid var(--ng-line) !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+.nagi-roadmap .ng-main-spoiler .user-defined:hover {
+  background: var(--ng-wash) !important;
+}
+.nagi-roadmap .user-defined:focus-visible {
+  outline: 2px solid var(--ng-rose);
+  outline-offset: -3px;
+}
+.nagi-roadmap .ng-main-spoiler .user-defined::before {
+  content: '' !important;
+  display: block !important;
+  position: static !important;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: none;
+  mask: none;
+  border: solid var(--ng-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  margin: 0 3px 0 0;
+}
+.nagi-roadmap .ng-main-spoiler .user-defined.active::before {
+  transform: rotate(45deg);
+  border-color: var(--ng-rose);
+}
+.nagi-roadmap .ng-main-spoiler .user-defined::after {
+  position: static !important;
+  content: var(--ng-score, '') !important;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ng-rose);
+  flex: none;
+}
+.nagi-roadmap .ng-main-spoiler .ng-toggle::after {
+  content: 'Обзор' !important;
+}
+.nagi-roadmap .ng-main-spoiler .ng-category-title {
+  font-size: 14px !important;
+}
+.nagi-roadmap .ng-main-spoiler .ng-heading {
+  font-size: 13px !important;
+  font-weight: 520;
+  color: var(--ng-muted);
+  padding-left: 32px !important;
+}
+.nagi-roadmap .ng-main-spoiler .ng-heading::after {
+  color: var(--ng-muted);
+}
+.nagi-roadmap :is(.ng-groups, .ng-group, .ng-pages) {
+  display: none !important;
+}
+.nagi-roadmap .ng-toggle.active ~ .ng-groups,
+.nagi-roadmap .ng-category-title.active ~ .ng-group,
+.nagi-roadmap .ng-heading.active ~ .ng-pages {
+  display: block !important;
+}
+.nagi-roadmap .ng-pages {
+  padding: 1px 18px 12px 36px;
+}
+.nagi-roadmap .ng-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 12px;
+  align-items: center;
+  border-left: 1px solid var(--ng-line);
+  padding: 6px 0 6px 15px;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.nagi-roadmap .ng-page::after {
+  content: var(--ng-label, 'Нет оценки');
+  color: var(--ng-color, var(--ng-muted));
+  font-size: 11px;
+  max-width: 16ch;
+  text-align: right;
+  justify-self: end;
+}
+@container (max-width:650px) {
+  .nagi-roadmap .ng-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 41% 18px 18px;
+  }
+  .nagi-roadmap .ng-mascot {
+    width: min(42%, 186px);
+    height: 100%;
+    bottom: -10px;
+  }
+  .nagi-roadmap .ng-name {
+    font-size: 24px;
+  }
+  .nagi-roadmap .ng-total-value {
+    font-size: 23px;
+  }
+  .nagi-roadmap .ng-segments::after,
+  .nagi-roadmap .ng-meta::after {
+    font-size: 11px;
+  }
+  .nagi-roadmap .ng-main-spoiler .ng-heading {
+    padding-left: 23px !important;
+  }
+  .nagi-roadmap .ng-pages {
+    padding: 0 13px 12px 25px;
+  }
+}
+@container (max-width:370px) {
+  .nagi-roadmap .ng-head {
+    padding: 16px 12px;
+    gap: 10px;
+    background: linear-gradient(115deg, var(--ng-wash), transparent);
+  }
+  .nagi-roadmap .ng-brand {
+    padding-right: 32%;
+  }
+  .nagi-roadmap .ng-mascot {
+    width: 32%;
+    top: 0;
+    height: 84px;
+    bottom: auto;
+    mask-image: linear-gradient(black 66%, transparent);
+  }
+  .nagi-roadmap .ng-total-top {
+    justify-content: flex-start;
+  }
+  .nagi-roadmap .ng-segment {
+    margin: 6px 0;
+  }
+  .nagi-roadmap .ng-page {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding-left: 10px;
+  }
+  .nagi-roadmap .ng-page::after {
+    justify-self: start;
+    max-width: none;
+    text-align: left;
+  }
+}
+
+.nagi-roadmap{--ng-progress:25%}
+.nagi-roadmap .ng-total-value::after{content:"25%"}
+.nagi-roadmap .ng-meta::after{content:"2.26.0  /  Разработка темы"}
+.nagi-roadmap .ng-segments::after{content:"160 задач  ·  принято 2  ·  44 без оценки"}
+.nagi-roadmap .ng-page:is(.ng-t00-009,.ng-t00-011,.ng-t03-006,.ng-t03-012,.ng-t04-004,.ng-t04-005,.ng-t05-004,.ng-t05-005,.ng-t06-003,.ng-t06-004,.ng-t08-003,.ng-t08-005,.ng-t09-002,.ng-t09-004,.ng-t10-002,.ng-t10-004,.ng-t11-003,.ng-t11-004,.ng-t12-004,.ng-t12-006,.ng-t12-007,.ng-t12-008,.ng-t12-009,.ng-t13-002,.ng-t13-003,.ng-t13-004,.ng-t13-005,.ng-t13-006,.ng-t15-007,.ng-t15-008,.ng-t17-004,.ng-t17-005,.ng-t18-003,.ng-t18-006,.ng-t18-007,.ng-t20-001,.ng-t20-002,.ng-t20-003,.ng-t21-005,.ng-t21-007,.ng-t21-009,.ng-t21-010,.ng-t23-001,.ng-t23-003){--ng-label:"Нет оценки";--ng-color:var(--ng-muted)}
+.nagi-roadmap .ng-page:is(.ng-t11-002,.ng-t21-006){--ng-label:"В планах";--ng-color:var(--ng-muted)}
+.nagi-roadmap .ng-page:is(.ng-t22-002,.ng-t22-003,.ng-t22-004,.ng-t22-005,.ng-t22-006,.ng-t22-007,.ng-t22-008,.ng-t22-009){--ng-label:"Нужен доступ";--ng-color:var(--ng-muted)}
+.nagi-roadmap .ng-page:is(.ng-t00-002,.ng-t00-010,.ng-t00-012,.ng-t01-003,.ng-t01-005,.ng-t02-002,.ng-t03-004,.ng-t03-005,.ng-t03-007,.ng-t03-011,.ng-t04-003,.ng-t05-003,.ng-t14-002,.ng-t14-003,.ng-t07-004,.ng-t08-002,.ng-t08-004,.ng-t09-003,.ng-t10-003,.ng-t11-001,.ng-t12-002,.ng-t12-003,.ng-t12-005,.ng-t13-001,.ng-t16-005,.ng-t18-001,.ng-t18-002,.ng-t18-005,.ng-t19-002,.ng-t21-002,.ng-t21-003,.ng-t21-004,.ng-t22-001,.ng-t23-004){--ng-label:"Основа";--ng-color:var(--ng-blue)}
+.nagi-roadmap .ng-page:is(.ng-t00-004,.ng-t00-008,.ng-t01-002,.ng-t01-004,.ng-t02-001,.ng-t02-004,.ng-t02-006,.ng-t03-001,.ng-t03-002,.ng-t03-003,.ng-t03-008,.ng-t03-009,.ng-t03-010,.ng-t04-001,.ng-t04-002,.ng-t05-001,.ng-t05-002,.ng-t06-001,.ng-t06-002,.ng-t14-001,.ng-t14-004,.ng-t07-002,.ng-t07-003,.ng-t08-001,.ng-t09-001,.ng-t10-001,.ng-t12-001,.ng-t15-001,.ng-t15-004,.ng-t15-005,.ng-t15-006,.ng-t16-003,.ng-t16-004,.ng-t17-002,.ng-t17-003,.ng-t18-004,.ng-t19-003,.ng-t21-001,.ng-t23-002,.ng-t24-004,.ng-t24-007,.ng-t25-002,.ng-t25-003,.ng-t25-004,.ng-t25-005,.ng-t25-006){--ng-label:"В работе";--ng-color:var(--ng-blue)}
+.nagi-roadmap .ng-page:is(.ng-t00-005,.ng-t01-001,.ng-t02-003,.ng-t07-001,.ng-t15-002,.ng-t15-010,.ng-t15-011,.ng-t16-001,.ng-t17-001,.ng-t19-001,.ng-t21-008,.ng-t24-001,.ng-t24-002,.ng-t25-001){--ng-label:"Доработка";--ng-color:var(--ng-gold)}
+.nagi-roadmap .ng-page:is(.ng-t25-007){--ng-label:"Нужен тест на устройстве";--ng-color:var(--ng-gold)}
+.nagi-roadmap .ng-page:is(.ng-t00-006){--ng-label:"На проверке";--ng-color:var(--ng-gold)}
+.nagi-roadmap .ng-page:is(.ng-t00-001,.ng-t00-003,.ng-t00-007,.ng-t15-003,.ng-t15-009,.ng-t16-002,.ng-t19-004,.ng-t24-003){--ng-label:"Тесты прошли";--ng-color:var(--ng-sage)}
+.nagi-roadmap .ng-page:is(.ng-t24-005,.ng-t24-006){--ng-label:"Принято";--ng-color:var(--ng-sage)}
+.nagi-roadmap .ng-category-block:has(.ng-g00){--ng-score:"39%"}
+.nagi-roadmap .ng-g00{--ng-score:"42%"}
+.nagi-roadmap .ng-g01{--ng-score:"32%"}
+.nagi-roadmap .ng-category-block:has(.ng-g02){--ng-score:"23%"}
+.nagi-roadmap .ng-g02{--ng-score:"36%"}
+.nagi-roadmap .ng-g03{--ng-score:"23%"}
+.nagi-roadmap .ng-g04{--ng-score:"17%"}
+.nagi-roadmap .ng-g05{--ng-score:"17%"}
+.nagi-roadmap .ng-g06{--ng-score:"18%"}
+.nagi-roadmap .ng-g14{--ng-score:"25%"}
+.nagi-roadmap .ng-category-block:has(.ng-g07){--ng-score:"12%"}
+.nagi-roadmap .ng-g07{--ng-score:"36%"}
+.nagi-roadmap .ng-g08{--ng-score:"13%"}
+.nagi-roadmap .ng-g09{--ng-score:"13%"}
+.nagi-roadmap .ng-g10{--ng-score:"13%"}
+.nagi-roadmap .ng-g11{--ng-score:"4%"}
+.nagi-roadmap .ng-g12{--ng-score:"9%"}
+.nagi-roadmap .ng-g13{--ng-score:"3%"}
+.nagi-roadmap .ng-category-block:has(.ng-g15){--ng-score:"32%"}
+.nagi-roadmap .ng-g15{--ng-score:"45%"}
+.nagi-roadmap .ng-g16{--ng-score:"46%"}
+.nagi-roadmap .ng-g17{--ng-score:"26%"}
+.nagi-roadmap .ng-g18{--ng-score:"11%"}
+.nagi-roadmap .ng-g19{--ng-score:"49%"}
+.nagi-roadmap .ng-g20{--ng-score:"0%"}
+.nagi-roadmap .ng-category-block:has(.ng-g21){--ng-score:"9%"}
+.nagi-roadmap .ng-g21{--ng-score:"14%"}
+.nagi-roadmap .ng-g22{--ng-score:"2%"}
+.nagi-roadmap .ng-g23{--ng-score:"13%"}
+.nagi-roadmap .ng-category-block:has(.ng-g24){--ng-score:"55%"}
+.nagi-roadmap .ng-g24{--ng-score:"68%"}
+.nagi-roadmap .ng-g25{--ng-score:"43%"}
