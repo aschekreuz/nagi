@@ -1,9 +1,11 @@
+import { Roadmap } from './ui/Roadmap'
 import graphic from './nagi.svg?raw'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpen,
   Puzzle,
+  Milestone,
   Check,
   ChevronDown,
   Copy,
@@ -93,7 +95,9 @@ function App() {
   const editor = useEditor()
   const { s, change } = editor
   const [menu, setMenu] = useState(false)
-  const [dialog, setDialog] = useState<'help' | 'scripts' | 'reset' | 'directory' | null>(null)
+  const [dialog, setDialog] = useState<
+    'help' | 'scripts' | 'reset' | 'directory' | 'roadmap' | null
+  >(location.hash === '#roadmap' ? 'roadmap' : null)
   const [message, setMessage] = useState('')
   const [frost, setFrost] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -296,6 +300,15 @@ function App() {
                   <FileUp />
                   Импорт CSS или JSON
                 </button>
+                <button
+                  onClick={() => {
+                    setMenu(false)
+                    setDialog('roadmap')
+                  }}
+                >
+                  <Milestone />
+                  Трекер разработки
+                </button>
               </div>
             )}
             <input
@@ -426,6 +439,11 @@ function App() {
               }
             }}
           />
+        </Modal>
+      )}
+      {dialog === 'roadmap' && (
+        <Modal title="Трекер разработки" close={() => setDialog(null)}>
+          <Roadmap />
         </Modal>
       )}
       {dialog === 'help' && (

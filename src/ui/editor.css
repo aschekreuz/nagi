@@ -2038,3 +2038,41 @@ dialog:has(.directory) {
   color: var(--muted);
   font-size: 11px;
 }
+dialog:has(.roadmap-tool) {
+  width: min(760px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+}
+.roadmap-tool {
+  --font-main: Inter, system-ui, sans-serif;
+  --n-heading: 'Nagi Kaku', sans-serif;
+  line-height: 1.5;
+}
+.roadmap-tool p {
+  font-weight: 450;
+  color: var(--muted);
+  margin: 12px 0 18px;
+}
+.roadmap-tool summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.roadmap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.roadmap-actions button {
+  flex: 1 1 auto;
+  background: var(--tint);
+  color: var(--accent);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.roadmap-tool textarea {
+  width: 100%;
+}

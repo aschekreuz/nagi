@@ -14,6 +14,8 @@ const addons = readdirSync('dist/userscripts').filter((file) => file.endsWith('.
 const files = [
   'index.html',
   'assets.html',
+  'roadmap.css',
+  'roadmap.txt',
   'matsuri.html',
   ...addons.map((file) => 'userscripts/' + file),
   '.nojekyll',
