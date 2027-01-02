@@ -7,11 +7,14 @@ const sources = import.meta.glob<string>('./*.css', {
   query: '?raw',
   import: 'default',
 })
-const resources = import.meta.glob<string>('../../public/nagi-*.woff*', {
-  eager: true,
-  query: '?inline',
-  import: 'default',
-})
+const resources = import.meta.glob<string>(
+  ['../../public/nagi-*.woff*', '../../public/nagi-mascot.png'],
+  {
+    eager: true,
+    query: '?inline',
+    import: 'default',
+  },
+)
 const binary = (file: string) => resources['../../public/' + file].split(',')[1]
 const sheets = assets((name) => sources['./' + name + '.css'], binary)
 const core = sheets['theme.css']

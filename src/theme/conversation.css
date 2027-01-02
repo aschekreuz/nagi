@@ -689,8 +689,16 @@ body#profiles_show
   display: none !important;
 }
 
-/* Profile comment archive, separate from the profile feed and forum. */
-body#profiles_comments.p-profiles-comments .l-page {
+/* Profile archive navigation. */
+body:is(
+    #profiles_comments,
+    #user_histories_index,
+    #profiles_favorites,
+    #profiles_reviews,
+    #profiles_moderation,
+    #profiles_versions
+  )
+  .l-page {
   max-width: 930px;
   margin-inline: auto;
   padding-inline: clamp(12px, 3vw, 32px);
@@ -731,6 +739,8 @@ body#profiles_comments.p-profiles-comments .l-page {
     color: var(--m-muted);
     font: 500 12px/1.5 var(--font-main);
   }
+}
+body#profiles_comments.p-profiles-comments .l-page {
   & .block:has(> .comments-search) {
     display: grid;
     grid-template-columns: 1fr minmax(190px, 42%);

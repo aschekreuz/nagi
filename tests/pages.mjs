@@ -86,10 +86,14 @@ try {
         .filter((s) => s.animationName === 'nagi-firefly')
         .map((s) => parseFloat(s.animationDelay)),
     )
+  const firstPoint = frame.locator('.activity .graph .bar-container').first()
+  const intro = () => firstPoint.evaluate((el) => getComputedStyle(el).animationName)
+  assert.equal(await intro(), 'nagi-point-in')
   const delays = await fireflies()
   assert.ok(delays.length > 1 && delays.every((t, i) => !i || t > delays[i - 1]))
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.deepEqual(await fireflies(), [])
+  assert.equal(await intro(), 'none')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   assert.deepEqual(await fireflies(), delays)
   await page.locator('[data-tool=typography] .section').click()
@@ -112,15 +116,19 @@ try {
   await page.locator('[data-tool=blocks] .section').click()
   const activityMode = page.locator('[data-option=activityMode] select')
   assert.equal(await activityMode.inputValue(), 'Орбитальная траектория')
-  const mirror = () =>
+  const pointLayer = () =>
     frame
       .locator('.activity .bar-container > .bar')
       .first()
-      .evaluate((bar) => getComputedStyle(bar, '::before').content)
-  assert.equal(await mirror(), 'none')
+      .evaluate((bar) => {
+        const layer = getComputedStyle(bar, '::before')
+        return [layer.backgroundImage.includes('radial-gradient'), layer.transform !== 'none']
+      })
+  assert.deepEqual(await pointLayer(), [true, false])
   await activityMode.selectOption('Двойной контур')
-  assert.equal(await mirror(), '""')
+  assert.deepEqual(await pointLayer(), [false, true])
   await activityMode.selectOption('Орбитальная траектория')
+  assert.deepEqual(await pointLayer(), [true, false])
   await click('Макет и отступы')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')
@@ -198,8 +206,11 @@ try {
   await open()
   const query = page.getByLabel('Найти раздел')
   await query.fill('моДер')
-  assert.deepEqual(await page.locator('.directory button').allTextContents(), ['Модерация'])
-  await query.press('Enter')
+  assert.deepEqual(await page.locator('.directory button').allTextContents(), [
+    'Модерация профиля',
+    'Модерация',
+  ])
+  await page.locator('.directory').getByRole('button', { name: 'Модерация', exact: true }).click()
   await frame.locator('.fc-3').waitFor()
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 844 })
@@ -371,7 +382,23 @@ try {
             .locator('img')
             .evaluate((img) => img.clientWidth > 80 && img.clientHeight > 100),
         )
-        const editRect = await card.locator('.edit-user_rate').boundingBox()
+        const seal = card.locator('.edit-user_rate')
+        const editRect = await seal.boundingBox()
+        assert.ok(editRect.width >= 40 && editRect.height >= 40)
+        assert.ok(
+          await seal.evaluate((el) =>
+            ['::before', '::after'].every((part) => {
+              const style = getComputedStyle(el, part)
+              return (
+                style.gridRowStart === '1' &&
+                style.gridColumnStart === '1' &&
+                style.width === style.height &&
+                style.paddingLeft === '0px' &&
+                style.transform === 'none'
+              )
+            }),
+          ),
+        )
         const artwork = await card.locator('.image-cutter').boundingBox()
         const caption = await card.locator('.title').boundingBox()
         assert.ok(
@@ -405,11 +432,28 @@ try {
           await popup.locator('> .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
         )
         await fields.locator('textarea').focus()
-        const vignette = fields.locator('.user_rate_text')
+        const scene = popup.locator('.b-user_rate-extended > .cc')
+        await fields.locator('textarea').evaluate((el) => (el.style.height = '185px'))
         assert.match(
-          await vignette.evaluate((el) => getComputedStyle(el, '::after').maskImage),
+          await scene.evaluate((el) => getComputedStyle(el, '::before').maskImage),
           /image\/svg/,
         )
+        assert.match(
+          await scene.evaluate((el) => getComputedStyle(el, '::after').backgroundImage),
+          /image\/png/,
+        )
+        assert.equal(
+          await scene.evaluate((el) => getComputedStyle(el, '::after').gridArea.split(' ')[0]),
+          'scene',
+        )
+        assert.equal(
+          await fields
+            .locator('.user_rate_text')
+            .evaluate((el) => getComputedStyle(el, '::after').maskImage),
+          'none',
+        )
+        await fields.locator('textarea').fill('Смотреть дальше')
+        assert.equal(await fields.locator('textarea').inputValue(), 'Смотреть дальше')
         await fields.locator('textarea').press('Escape')
         await popup.waitFor({ state: 'detached' })
         await card.locator('.sample-edit').click()
@@ -642,6 +686,58 @@ try {
                 el.ownerDocument.querySelector('.members-block').getBoundingClientRect().top,
             ),
         )
+      }
+      if (name === 'Избранное') {
+        const gallery = frame.locator('body#profiles_favorites .cc-favourites')
+        assert.equal(await gallery.count(), 5)
+        for (const [kind, ratio] of [
+          ['c-anime', 160 / 226],
+          ['c-manga', 160 / 226],
+          ['c-character', 1],
+          ['c-person', 1],
+        ]) {
+          const box = await gallery
+            .locator('.' + kind + ' .image-cutter')
+            .first()
+            .boundingBox()
+          assert.ok(Math.abs(box.width / box.height - ratio) < 0.02, kind)
+        }
+        assert.ok(
+          await gallery.evaluateAll((lists) =>
+            lists.every((el) => el.scrollWidth <= el.clientWidth + 1),
+          ),
+        )
+      }
+      if (name === 'Отзывы') {
+        const entries = frame.locator('body#profiles_reviews .b-forum .b-review-topic')
+        assert.equal(await entries.count(), 3)
+        assert.ok(
+          await entries.evaluateAll((nodes) =>
+            nodes.every(
+              (el) =>
+                el.scrollWidth <= el.clientWidth + 1 &&
+                el.querySelector('header').getBoundingClientRect().bottom <=
+                  el.querySelector('.body').getBoundingClientRect().top,
+            ),
+          ),
+        )
+        const badge = entries.first().locator('.review-positive')
+        assert.match(
+          await badge.evaluate((el) => getComputedStyle(el, '::before').content),
+          /положительный/,
+        )
+      }
+      if (name === 'История') {
+        const rows = frame.locator(
+          'body#user_histories_index .history-interval .b-user_history-line',
+        )
+        assert.equal(await rows.count(), 9)
+        assert.equal(await rows.first().evaluate((el) => getComputedStyle(el).display), 'grid')
+      }
+      if (name === 'Правки контента' || name === 'Модерация профиля') {
+        const id = name === 'Правки контента' ? 'profiles_versions' : 'profiles_moderation'
+        const empty = frame.locator('body#' + id + ' .b-nothing_here')
+        assert.equal(await empty.evaluate((el) => getComputedStyle(el).display), 'flex')
       }
       if (name === 'Модерация') {
         assert.equal(await frame.locator('.fc-3 > .f-column').count(), 3)

@@ -32,6 +32,7 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
     surfaces(read('core')),
     shioCSS,
     fontFaces(binary),
+    `:root{--n-companion:url("data:image/png;base64,${binary('nagi-mascot.png')}")}`,
     landscapes,
     `:root{--n-signature:"Nagi  ${release}"}`,
     ...[
@@ -55,6 +56,7 @@ export function assets(read: (name: string) => string, binary: (file: string) =>
       'site',
       'recommendations',
       'conversation',
+      'archives',
       'mail',
       'achievements',
       'characters',

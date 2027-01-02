@@ -58,10 +58,17 @@ export const pages = {
   mangaList: section('Список манги', 'profiles p-user_rates-index', 'user_rates_index'),
   mangaTitle: section('Тайтл манги', 'db_entries-show p-mangas-show', 'mangas_show'),
   novelTitle: section('Тайтл ранобэ', 'db_entries-show p-ranobe-show', 'ranobe_show'),
-  favourites: section('Избранное', 'profiles-favourites'),
+  favourites: section('Избранное', 'profiles-favorites'),
+  reviews: section('Отзывы', 'profiles p-profiles-reviews', 'profiles_reviews'),
   achievements: section('Достижения', 'profiles-achievements'),
   comments: section('Комментарии', 'profiles-comments'),
-  history: section('История', 'profiles-history'),
+  history: section('История', 'user_histories p-user_histories-index', 'user_histories_index'),
+  profileModeration: section(
+    'Модерация профиля',
+    'profiles p-profiles-moderation',
+    'profiles_moderation',
+  ),
+  versions: section('Правки контента', 'profiles p-profiles-versions', 'profiles_versions'),
   friends: section('Друзья', 'profiles-friends'),
   myClubs: section('Мои клубы', 'profiles-clubs'),
   mail: section('Почта', 'messages-index'),
@@ -96,7 +103,16 @@ export const account: Page[] = [
   'settings',
 ]
 export const directory: [string, Page[]][] = [
-  ['Профиль', [...account.filter((id) => !['collections', 'critiques'].includes(id)), 'comments']],
+  [
+    'Профиль',
+    [
+      ...account.filter((id) => !['collections', 'critiques'].includes(id)),
+      'comments',
+      'reviews',
+      'profileModeration',
+      'versions',
+    ],
+  ],
   ['Каталог', ['home', 'anime', 'top', 'manga', 'ranobe', 'reco', 'calendar', 'contests']],
   [
     'Тайтл',

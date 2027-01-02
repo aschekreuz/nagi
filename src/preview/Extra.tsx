@@ -1,6 +1,6 @@
 import { Achievements } from './Achievements'
 import { Mail } from './Conversation'
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { pageLabel, type Page } from '../ui/tools'
 import { ClubDirectory, Forum, RailButton } from './Community'
 import { Entries, Hot, Home } from './Home'
@@ -438,46 +438,15 @@ function Section({ page }: { page: Page }) {
   if (['related', 'staff', 'chronology'].includes(page)) return <Related page={page} />
   if (page === 'myClubs') return <ClubDirectory mine />
   if (page === 'settings') return <SettingsPage />
-  if (page === 'history')
-    return (
-      <div className="block">
-        <div className="subheadline">История изменений</div>
-        <div className="history-page">
-          <div className="mischeadline">Сегодня</div>
-          <div className="history-interval">
-            {titles.map(([id, name]) => (
-              <div key={id} className="b-user_history-line">
-                <a className="id">{id}</a>
-                <span>
-                  <a className="bubbled db-entry" data-jump="title">
-                    {name}
-                  </a>{' '}
-                  · {id % 2 ? 'Просмотрено' : 'В планах'}
-                </span>
-                <time className="date">{10 + id}:30</time>
-              </div>
-            ))}
-          </div>
+  if (page === 'calendar')
+    return ['Сегодня', 'Завтра', 'В пятницу'].map((name, i) => (
+      <div key={name} className="block m0">
+        <div className="headline m10">{name}</div>
+        <div className="cc-entries">
+          <Entries count={5} shift={i} calendar />
         </div>
       </div>
-    )
-  if (page === 'calendar' || page === 'favourites')
-    return (page === 'calendar' ? ['Сегодня', 'Завтра', 'В пятницу'] : ['Аниме', 'Манга']).map(
-      (name, i) => (
-        <div key={name} className="block m0">
-          <div className={page === 'calendar' ? 'headline m10' : 'subheadline'}>{name}</div>
-          <div className={page === 'calendar' ? 'cc-entries' : 'cc-favourites'}>
-            <Entries
-              count={5}
-              destination={name === 'Манга' ? 'mangaTitle' : 'title'}
-              shift={i}
-              kind={name === 'Манга' ? 'Манга' : 'Сериал'}
-              calendar={page === 'calendar'}
-            />
-          </div>
-        </div>
-      ),
-    )
+    ))
   if (page === 'contests')
     return (
       <div className="contests">
@@ -580,7 +549,226 @@ function CommentArchive() {
     </div>
   )
 }
+function Favorites() {
+  return (
+    <>
+      <div className="subheadline">Аниме</div>
+      <div className="cc-favourites">
+        <Entries count={7} kind="Сериал" />
+      </div>
+      <div className="subheadline">Манга</div>
+      <div className="cc-favourites">
+        <Entries count={5} destination="mangaTitle" kind="Манга" shift={3} />
+      </div>
+      {[
+        ['Персонажи', 'Мидори', 'Сора', 'Аой', 'Рин', 'Мио', 'Нацу', 'Хару', 'Саки', 'Юки'],
+        ['Режиссёры', 'Юта Аоки'],
+        ['Мангаки', 'Каору Такахаси', 'Кэй Асахи', 'Томоэ Сато'],
+      ].map(([label, ...names], i) => {
+        const destination = i ? 'people' : 'characters'
+        return (
+          <Fragment key={label}>
+            <div className="subheadline">{label}</div>
+            <div className="cc-favourites">
+              {names.map((name, j) => (
+                <article
+                  className={'c-column b-catalog_entry ' + (i ? 'c-person' : 'c-character')}
+                  key={name}
+                >
+                  <a className="cover" href={'#' + destination} data-jump={destination}>
+                    <span className="image-decor">
+                      <span className="image-cutter">
+                        <picture>
+                          <img src={portrait(j + i)} alt="" />
+                        </picture>
+                      </span>
+                    </span>
+                    <span className="title left_aligned">{name}</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </Fragment>
+        )
+      })}
+    </>
+  )
+}
+
+function ProfileReviews() {
+  const examples = [
+    [
+      'positive',
+      'положительный',
+      'Трамвай до моря',
+      'Люблю, как здесь передано лето. Пока герои молчат на остановке, слышно цикад, скрип тормозов и чей-то смех за окном. Именно эту сцену хочется пересмотреть.',
+    ],
+    [
+      'neutral',
+      'нейтральный',
+      'Записки из старого книжного магазина',
+      'В первых главах у каждой книги своя история. Потом внимание переключается на владельца магазина. Мне немного не хватило его разговоров с посетителями.',
+    ],
+    [
+      'negative',
+      'отрицательный',
+      'Шестой поезд',
+      'Весь сезон я ждал, когда сестры встретятся на станции. Их разговор уместился в две реплики после титров.',
+    ],
+  ]
+  return (
+    <>
+      <h2 className="subheadline">Отзывы</h2>
+      <div className="b-forum">
+        {examples.map(([tone, label, name, text], i) => (
+          <article className="b-topic b-topic-preview b-review-topic" key={tone}>
+            <div className="inner">
+              <header>
+                <span className="linkeable poster" data-jump="title">
+                  <picture>
+                    <img src={poster(i + 1, false)} alt="" />
+                  </picture>
+                </span>
+                <div className="name-date">
+                  <div className="status-tags">
+                    <div className="b-anime_status_tag review" data-text="отзыв" />
+                    <div className={'b-anime_status_tag review-' + tone} data-text={label} />
+                  </div>
+                  <a className="name" href="#title" data-jump="title">
+                    {name}
+                  </a>
+                </div>
+              </header>
+              <div className="b-status-line">
+                <div className="section about">
+                  <span>от </span>
+                  <span className="author">
+                    <span className="b-user16">
+                      <a data-jump="profile" href="#profile">
+                        <img src={avatar} alt="" />
+                        <span>Пользователь</span>
+                      </a>
+                    </span>
+                  </span>
+                </div>
+                <div className="section main">
+                  <span className="comments">{6 - i}</span>
+                </div>
+                <div className="section created_at">
+                  <time>{15 - i} марта</time>
+                </div>
+              </div>
+              <div className="body b-text_with_paragraphs">
+                <div className="body-inner">{text}</div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  )
+}
+function ProfileArchive({
+  page,
+}: {
+  page: 'history' | 'profileModeration' | 'versions' | 'favourites' | 'reviews'
+}) {
+  return (
+    <div data-edit="interface">
+      <header className="head misc">
+        <h1>
+          <a className="back" data-jump="profile" href="#profile" aria-label="Назад к профилю" />
+          Пользователь
+        </h1>
+      </header>
+      <div className="block">
+        {page === 'favourites' && <Favorites />}
+        {page === 'reviews' && <ProfileReviews />}
+        {page === 'history' && (
+          <>
+            <div className="b-options-floated">
+              <a>Журнал действий</a>
+            </div>
+            <h2 className="subheadline">История</h2>
+            <div className="block">
+              {['сегодня', 'вчера', 'в течение недели'].map((group, i) => (
+                <div className="history-page" key={group}>
+                  <div className="mischeadline">{group}</div>
+                  <div className="history-interval">
+                    {titles.slice(3 * i, 3 * i + 3).map(([id, name], j) => (
+                      <div className="b-user_history-line" key={id} id={'history-' + id}>
+                        <a className="id" href={'#history-' + id}>
+                          #
+                        </a>
+                        <span>
+                          <a className="bubbled db-entry" data-jump="title" href="#title">
+                            {name}
+                          </a>{' '}
+                          {
+                            [
+                              'просмотрены 1-й, 2-й и 3-й эпизоды',
+                              'добавлено в запланированное',
+                              'выставлена оценка 9',
+                            ][j]
+                          }
+                        </span>
+                        <time className="date">{15 - i} марта</time>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {page === 'profileModeration' && (
+          <>
+            <div className="block2">
+              <div className="subheadline m5">История банов</div>
+              <div className="bans">
+                <p className="b-nothing_here">Нет</p>
+              </div>
+            </div>
+            <div className="cc-3 block">
+              <div className="c-column">
+                <div className="subheadline">
+                  <a data-jump="comments" href="#comments">
+                    Комментарии
+                  </a>
+                </div>
+                <div className="b-entry-info">
+                  <div className="line-container">
+                    <div className="line">
+                      <div className="key">Количество:</div>
+                      <div className="value">3</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+        {page === 'versions' && (
+          <>
+            <h2 className="subheadline m5">Правки контента</h2>
+            <div className="block">
+              <p className="b-nothing_here">Нет правок контента</p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
 export function Extra({ page, signed }: { page: Page; signed: boolean }) {
+  if (
+    page === 'history' ||
+    page === 'profileModeration' ||
+    page === 'versions' ||
+    page === 'favourites' ||
+    page === 'reviews'
+  )
+    return <ProfileArchive page={page} />
   if (page === 'comments') return <CommentArchive />
   if (page === 'mail') return <Mail />
   if (page === 'achievements') return <Achievements />

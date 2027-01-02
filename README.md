@@ -12,15 +12,15 @@
 
 **Start with a cover.** Pick one of eight [vector scenes](covers/) that follow your palette, or sample colors from your own image. Cover animation, glass highlights and page motion have separate controls.
 
-**Arrange your profile.** Move a section up on mobile while keeping it in a side column on desktop. Switch between phone, tablet and desktop previews to check the result.
+**Arrange your profile.** Move a section up on mobile while keeping it in a side column on desktop. Check the result on phone, tablet and desktop layouts. The page picker also includes favorites, reviews and activity history.
 
 **Try your name in different fonts.** Choose separate faces for headings and body text. The [asset library](https://github.com/aschekreuz/nagi-assets) includes eight variable fonts and four sets of 90 icons.
 
-**Check the details.** Open a list in poster view, select the seal on a cover and expand the notes field. The illustration adapts to the available space and shrinks when you start typing.
+**Check the details.** Open a list in poster view, select the seal on a cover and expand the notes field. Nagi appears below the title details, leaving the full notes field available for writing.
 
 <br clear="right">
 
-![List editor with a rating scale and an expanded note showing a cat, waves and a paper boat](docs/list-editor.png)
+![List editor with Nagi below the title details and the expanded notes field on the right](docs/list-editor.png)
 
 ## Install on Shikimori
 

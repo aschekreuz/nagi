@@ -20,7 +20,12 @@ export function Entries({
   return Array.from({ length: count }, (_, i) => {
     const [id, name, , , score] = titles[(i + shift) % titles.length]
     return (
-      <article key={i} className="c-column b-catalog_entry c-anime">
+      <article
+        key={i}
+        className={
+          'c-column b-catalog_entry ' + (destination === 'mangaTitle' ? 'c-manga' : 'c-anime')
+        }
+      >
         <div className="cover linkeable" data-jump={destination}>
           {ranked && <div className="b-top_place">#{i + 1}</div>}
           <span className="image-decor">

@@ -321,9 +321,20 @@ async function check(engine, executablePath) {
         .locator('.category')
         .evaluateAll((nodes) => nodes.map((el) => parseFloat(getComputedStyle(el).fontSize)))
       assert.ok(ranks[0] > ranks[2] && ranks[2] > ranks[1])
-      assert.equal(categories[0].y, categories[1].y)
-      assert.equal(categories[0].x, categories[2].x)
-      assert.ok(categories[2].width > categories[0].width * 2)
+      const cloud = await page.locator('.stat-categories').boundingBox()
+      for (const [index, tag] of categories.entries()) {
+        assert.ok(
+          tag.width > 0 && tag.left >= cloud.x - 1 && tag.right <= cloud.x + cloud.width + 1,
+        )
+        for (const other of categories.slice(index + 1)) {
+          assert.ok(
+            tag.right <= other.left ||
+              other.right <= tag.left ||
+              tag.bottom <= other.top ||
+              other.bottom <= tag.top,
+          )
+        }
+      }
       const setCharts = (html) =>
         page.locator('.mini-charts').evaluate((e, h) => {
           e.innerHTML = h

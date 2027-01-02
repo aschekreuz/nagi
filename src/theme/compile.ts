@@ -212,7 +212,7 @@ body{
   if (s.activityMode === 'Двойной контур') {
     rule(
       'body#profiles_show.p-profiles-show .activity .graph',
-      '--n-orbit:none;--n-guide:var(--n-baseline) center / 100% 1px no-repeat;--n-mirror:"";--n-lift:-215%;',
+      '--n-orbit:none;--n-guide:var(--n-baseline) center / 100% 1px no-repeat;--n-mirror:"";--n-lift:-215%;--n-glow-inset:0;--n-glow-fill:var(--m-accent);--n-reflect:translateY(430%) scale(.66);',
     )
   }
   const info = profile + '.l-page .profile-head > .c-info'

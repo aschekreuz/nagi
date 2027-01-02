@@ -348,10 +348,17 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         pointer-events: none;
         background: inherit;
       }
+      /* A soft field grows with each measured dot. Adjacent peaks overlap
+         naturally. The alternate layout uses this same layer as a reflection. */
       &::before {
-        inset: 0;
+        content: '';
+        inset: var(--n-glow-inset, -125% -170%);
+        background: var(
+          --n-glow-fill,
+          radial-gradient(ellipse, var(--m-accent) 0%, transparent 71%)
+        );
         border-radius: inherit;
-        transform: translateY(430%) scale(0.66);
+        transform: var(--n-reflect, none);
         opacity: 0.14;
       }
       &::after {
@@ -394,6 +401,9 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
         height: 4px !important;
         min-height: 4px;
         opacity: 0.25;
+        &::before {
+          content: var(--n-mirror, none);
+        }
       }
     }
     & .line .bar-container:hover > .bar {
