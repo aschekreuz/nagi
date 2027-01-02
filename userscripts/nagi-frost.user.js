@@ -4,7 +4,7 @@
 // @namespace    https://aschekreuz.github.io/nagi/
 // @updateURL    https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
 // @downloadURL  https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js
-// @version      2.26.0
+// @version      2.27.0
 // @match        https://shikimori.io/*
 // @match        https://shikimori.one/*
 // @grant        none

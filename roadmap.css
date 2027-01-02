@@ -279,7 +279,7 @@
 
 .nagi-roadmap{--ng-progress:25%}
 .nagi-roadmap .ng-total-value::after{content:"25%"}
-.nagi-roadmap .ng-meta::after{content:"2.26.0  /  Разработка темы"}
+.nagi-roadmap .ng-meta::after{content:"2.27.0  /  Разработка темы"}
 .nagi-roadmap .ng-segments::after{content:"160 задач  ·  принято 2  ·  44 без оценки"}
 .nagi-roadmap .ng-page:is(.ng-t00-009,.ng-t00-011,.ng-t03-006,.ng-t03-012,.ng-t04-004,.ng-t04-005,.ng-t05-004,.ng-t05-005,.ng-t06-003,.ng-t06-004,.ng-t08-003,.ng-t08-005,.ng-t09-002,.ng-t09-004,.ng-t10-002,.ng-t10-004,.ng-t11-003,.ng-t11-004,.ng-t12-004,.ng-t12-006,.ng-t12-007,.ng-t12-008,.ng-t12-009,.ng-t13-002,.ng-t13-003,.ng-t13-004,.ng-t13-005,.ng-t13-006,.ng-t15-007,.ng-t15-008,.ng-t17-004,.ng-t17-005,.ng-t18-003,.ng-t18-006,.ng-t18-007,.ng-t20-001,.ng-t20-002,.ng-t20-003,.ng-t21-005,.ng-t21-007,.ng-t21-009,.ng-t21-010,.ng-t23-001,.ng-t23-003){--ng-label:"Нет оценки";--ng-color:var(--ng-muted)}
 .nagi-roadmap .ng-page:is(.ng-t11-002,.ng-t21-006){--ng-label:"В планах";--ng-color:var(--ng-muted)}
