@@ -277,14 +277,14 @@
   }
 }
 
-.nagi-roadmap{--ng-progress:25%}
-.nagi-roadmap .ng-total-value::after{content:"25%"}
-.nagi-roadmap .ng-meta::after{content:"2.28.0  /  Разработка темы"}
-.nagi-roadmap .ng-segments::after{content:"160 задач  ·  принято 2  ·  44 без оценки"}
-.nagi-roadmap .ng-page:is(.ng-t00-009,.ng-t00-011,.ng-t03-006,.ng-t03-012,.ng-t04-004,.ng-t04-005,.ng-t05-004,.ng-t05-005,.ng-t06-003,.ng-t06-004,.ng-t08-003,.ng-t08-005,.ng-t09-002,.ng-t09-004,.ng-t10-002,.ng-t10-004,.ng-t11-003,.ng-t11-004,.ng-t12-004,.ng-t12-006,.ng-t12-007,.ng-t12-008,.ng-t12-009,.ng-t13-002,.ng-t13-003,.ng-t13-004,.ng-t13-005,.ng-t13-006,.ng-t15-007,.ng-t15-008,.ng-t17-004,.ng-t17-005,.ng-t18-003,.ng-t18-006,.ng-t18-007,.ng-t20-001,.ng-t20-002,.ng-t20-003,.ng-t21-005,.ng-t21-007,.ng-t21-009,.ng-t21-010,.ng-t23-001,.ng-t23-003){--ng-label:"Нет оценки";--ng-color:var(--ng-muted)}
+.nagi-roadmap{--ng-progress:26%}
+.nagi-roadmap .ng-total-value::after{content:"26%"}
+.nagi-roadmap .ng-meta::after{content:"2.29.0  /  Разработка темы"}
+.nagi-roadmap .ng-segments::after{content:"160 задач  ·  принято 2  ·  42 без оценки"}
+.nagi-roadmap .ng-page:is(.ng-t00-009,.ng-t00-011,.ng-t03-006,.ng-t03-012,.ng-t04-004,.ng-t04-005,.ng-t05-004,.ng-t05-005,.ng-t06-003,.ng-t06-004,.ng-t08-003,.ng-t08-005,.ng-t09-002,.ng-t09-004,.ng-t10-002,.ng-t10-004,.ng-t11-003,.ng-t11-004,.ng-t12-004,.ng-t12-006,.ng-t12-007,.ng-t12-008,.ng-t12-009,.ng-t13-002,.ng-t13-003,.ng-t13-004,.ng-t13-005,.ng-t13-006,.ng-t17-004,.ng-t17-005,.ng-t18-003,.ng-t18-006,.ng-t18-007,.ng-t20-001,.ng-t20-002,.ng-t20-003,.ng-t21-005,.ng-t21-007,.ng-t21-009,.ng-t21-010,.ng-t23-001,.ng-t23-003){--ng-label:"Нет оценки";--ng-color:var(--ng-muted)}
 .nagi-roadmap .ng-page:is(.ng-t11-002,.ng-t21-006){--ng-label:"В планах";--ng-color:var(--ng-muted)}
 .nagi-roadmap .ng-page:is(.ng-t22-002,.ng-t22-003,.ng-t22-004,.ng-t22-005,.ng-t22-006,.ng-t22-007,.ng-t22-008,.ng-t22-009){--ng-label:"Нужен доступ";--ng-color:var(--ng-muted)}
-.nagi-roadmap .ng-page:is(.ng-t00-002,.ng-t00-010,.ng-t00-012,.ng-t01-003,.ng-t01-005,.ng-t02-002,.ng-t03-004,.ng-t03-005,.ng-t03-007,.ng-t03-011,.ng-t04-003,.ng-t05-003,.ng-t14-002,.ng-t14-003,.ng-t07-004,.ng-t08-002,.ng-t08-004,.ng-t09-003,.ng-t10-003,.ng-t11-001,.ng-t12-002,.ng-t12-003,.ng-t12-005,.ng-t13-001,.ng-t16-005,.ng-t18-001,.ng-t18-002,.ng-t18-005,.ng-t19-002,.ng-t21-002,.ng-t21-003,.ng-t21-004,.ng-t22-001,.ng-t23-004){--ng-label:"Основа";--ng-color:var(--ng-blue)}
+.nagi-roadmap .ng-page:is(.ng-t00-002,.ng-t00-010,.ng-t00-012,.ng-t01-003,.ng-t01-005,.ng-t02-002,.ng-t03-004,.ng-t03-005,.ng-t03-007,.ng-t03-011,.ng-t04-003,.ng-t05-003,.ng-t14-002,.ng-t14-003,.ng-t07-004,.ng-t08-002,.ng-t08-004,.ng-t09-003,.ng-t10-003,.ng-t11-001,.ng-t12-002,.ng-t12-003,.ng-t12-005,.ng-t13-001,.ng-t15-007,.ng-t15-008,.ng-t16-005,.ng-t18-001,.ng-t18-002,.ng-t18-005,.ng-t19-002,.ng-t21-002,.ng-t21-003,.ng-t21-004,.ng-t22-001,.ng-t23-004){--ng-label:"Основа";--ng-color:var(--ng-blue)}
 .nagi-roadmap .ng-page:is(.ng-t00-004,.ng-t00-008,.ng-t01-002,.ng-t01-004,.ng-t02-001,.ng-t02-004,.ng-t02-006,.ng-t03-001,.ng-t03-002,.ng-t03-003,.ng-t03-008,.ng-t03-009,.ng-t03-010,.ng-t04-001,.ng-t04-002,.ng-t05-001,.ng-t05-002,.ng-t06-001,.ng-t06-002,.ng-t14-001,.ng-t14-004,.ng-t07-002,.ng-t07-003,.ng-t08-001,.ng-t09-001,.ng-t10-001,.ng-t12-001,.ng-t15-001,.ng-t15-004,.ng-t15-005,.ng-t17-002,.ng-t17-003,.ng-t18-004,.ng-t19-003,.ng-t21-001,.ng-t23-002,.ng-t24-004,.ng-t24-007,.ng-t25-002,.ng-t25-003,.ng-t25-004,.ng-t25-005,.ng-t25-006){--ng-label:"В работе";--ng-color:var(--ng-blue)}
 .nagi-roadmap .ng-page:is(.ng-t00-005,.ng-t01-001,.ng-t02-003,.ng-t07-001,.ng-t15-002,.ng-t15-006,.ng-t15-010,.ng-t15-011,.ng-t16-001,.ng-t16-003,.ng-t16-004,.ng-t17-001,.ng-t19-001,.ng-t21-008,.ng-t24-001,.ng-t24-002,.ng-t25-001){--ng-label:"Доработка";--ng-color:var(--ng-gold)}
 .nagi-roadmap .ng-page:is(.ng-t25-007){--ng-label:"Нужен тест на устройстве";--ng-color:var(--ng-gold)}
@@ -309,8 +309,8 @@
 .nagi-roadmap .ng-g11{--ng-score:"4%"}
 .nagi-roadmap .ng-g12{--ng-score:"9%"}
 .nagi-roadmap .ng-g13{--ng-score:"3%"}
-.nagi-roadmap .ng-category-block:has(.ng-g15){--ng-score:"34%"}
-.nagi-roadmap .ng-g15{--ng-score:"47%"}
+.nagi-roadmap .ng-category-block:has(.ng-g15){--ng-score:"35%"}
+.nagi-roadmap .ng-g15{--ng-score:"50%"}
 .nagi-roadmap .ng-g16{--ng-score:"56%"}
 .nagi-roadmap .ng-g17{--ng-score:"26%"}
 .nagi-roadmap .ng-g18{--ng-score:"11%"}
