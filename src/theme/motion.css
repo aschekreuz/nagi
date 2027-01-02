@@ -188,7 +188,7 @@
       scale: 1.065;
       box-shadow:
         inset 0 0 3px #ffffff42,
-        0 0 6px color-mix(in srgb, var(--m-accent) 32%, transparent);
+        var(--n-firefly-halo, 0 0 4px color-mix(in srgb, var(--m-accent) 14%, transparent));
     }
     55% {
       scale: 1.026;

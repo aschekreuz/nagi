@@ -122,13 +122,17 @@ try {
       .first()
       .evaluate((bar) => {
         const layer = getComputedStyle(bar, '::before')
-        return [layer.backgroundImage.includes('radial-gradient'), layer.transform !== 'none']
+        return [
+          layer.backgroundImage.includes('radial-gradient'),
+          layer.transform !== 'none',
+          parseFloat(layer.opacity),
+        ]
       })
-  assert.deepEqual(await pointLayer(), [true, false])
+  assert.deepEqual(await pointLayer(), [true, false, 0.055])
   await activityMode.selectOption('Двойной контур')
-  assert.deepEqual(await pointLayer(), [false, true])
+  assert.deepEqual(await pointLayer(), [false, true, 0.14])
   await activityMode.selectOption('Орбитальная траектория')
-  assert.deepEqual(await pointLayer(), [true, false])
+  assert.deepEqual(await pointLayer(), [true, false, 0.055])
   await click('Макет и отступы')
   assert.equal(await current(), 'classic')
   assert.equal(await second(), '.profile-head>.c-info')

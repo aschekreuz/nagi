@@ -95,6 +95,7 @@ const links = await refresh(
     .filter((file) => file.endsWith('.css') && existing.includes(file))
     .flatMap((file) => [
       file,
+      file + '?v=2.29.0',
       file + '?v=2.28.0',
       file + '?v=2.8',
       file + '?v=2.8.0',

@@ -352,14 +352,14 @@ body#profiles_show.p-profiles-show .l-page .profile-content .cc-2 > .c-left {
          naturally. The alternate layout uses this same layer as a reflection. */
       &::before {
         content: '';
-        inset: var(--n-glow-inset, -125% -170%);
+        inset: var(--n-glow-inset, -88% -130%);
         background: var(
           --n-glow-fill,
           radial-gradient(ellipse, var(--m-accent) 0%, transparent 71%)
         );
         border-radius: inherit;
         transform: var(--n-reflect, none);
-        opacity: 0.14;
+        opacity: var(--n-glow-opacity, 0.055);
       }
       &::after {
         top: 100%;
