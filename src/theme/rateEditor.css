@@ -958,6 +958,7 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         color: var(--m-muted);
       }
       &:focus,
+      &[style*='height'],
       &[placeholder]:not(:placeholder-shown),
       &:not([placeholder]):not(:empty) {
         padding-right: 14px;
@@ -965,7 +966,51 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
         min-height: 90px;
       }
     }
-    &:has(textarea:is(:focus, :not(:placeholder-shown))) .user-rate-note-limit {
+    /* The empty editor gives the vignette room to grow. As soon as
+       text is present, keep the drawing inside a reserved footer. */
+    &:has(textarea:is(:focus, [placeholder]:not(:placeholder-shown), [style*='height'])) {
+      --kitten: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggNjQiPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTI1IDQyUTIxIDM0IDI1IDI1TDI0IDZRMjQgMyAyNyA1TDQzIDE1UTUyIDEyIDYxIDE1TDc3IDRRODEgMiA4MCA3TDc5IDI1UTgzIDM0IDc4IDQyUTY0IDQxIDU0IDQ2UTM5IDQwIDI1IDQyWk0zMCAxM0wzMSAyM0wzOCAxOVpNNzQgMTNMNjcgMTlMNzMgMjNaTTM4IDI5YTIgMy41IDAgMSAwIC4xIDBNNjUgMjlhMiAzLjUgMCAxIDAgLjEgME00NyAzNFE0OCA0MCA1MiAzN1E1NiA0MCA1NyAzNFE1MyAzNyA1MiAzM1E1MCAzNyA0NyAzNFoiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNCA0N1ExOSA0MCAzOCA0NlQ3NSA0NlQxMDQgNDdNMjAgNTNRMzUgNTEgNDYgNTVUODUgNTNNNDQgNjFINjNNMTggMzJMMjkgMzVNODUgMzVMOTcgMzEiLz48L2c+PHBhdGggZD0iTTEwIDE1bDIgNSA1IDItNSAyLTIgNS0yLTUtNS0yIDUtMnpNOTQgM2wyIDYgNiAyLTYgMi0yIDYtMi02LTYtMiA2LTJ6Ii8+PC9zdmc+');
+      --boat: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggNjQiPjxwYXRoIGQ9Ik02IDIyTDM3IDMyIDQxIDEwIDU0IDMwIDc3IDE3IDYxIDQxIDI0IDQxWk00MyAxNUw1MSAzMSA0MCAzM1pNMTA4IDFhMTcgMTcgMCAxIDAgMTcgMjNRMTAwIDMwIDEwOCAxTTgxIDJsMiA2IDYgMi02IDItMiA2LTItNi02LTIgNi0yWiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PHBhdGggZD0iTTEgNDhRMjQgNDMgNDEgNDhUODQgNDhUMTI3IDQ4TTIzIDU2UTQwIDUzIDUzIDU3VDEwNCA1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48L3N2Zz4=');
+      --ripples: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNjQiPjxwYXRoIGQ9Ik0wIDQ4UTIyIDQyIDM5IDQ4VDc2IDQ4VDExMyA0OFQxNTAgNDhNMzIgNTdRNDUgNTQgNjAgNTdUMTA2IDU1TTE4IDI4bDEwIDQgMTEtOE01OCAxNGw5IDMgMTAtNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNCIvPjxwYXRoIGQ9Ik0xMTIgMTNsMiA3IDYgMi02IDItMiA3LTItNy02LTIgNi0yeiIvPjwvc3ZnPg==');
+      &::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        inset: auto auto 6px 12px;
+        height: clamp(21px, 30%, 64px);
+        width: calc(100% - 150px);
+        background: var(--m-accent);
+        opacity: 0.42;
+        mask: var(--kitten) left bottom / contain no-repeat;
+      }
+      @container frost (min-width:380px) {
+        &::after {
+          width: min(224px, 100% - 150px);
+          mask:
+            var(--kitten) left bottom / 44% 100% no-repeat,
+            var(--boat) right bottom / 54% 100% no-repeat;
+        }
+      }
+      @container frost (min-width:530px) {
+        &::after {
+          width: min(370px, 100% - 150px);
+          mask:
+            var(--kitten) left bottom / 28% 100% no-repeat,
+            var(--ripples) 44% bottom / 38% 100% no-repeat,
+            var(--boat) right bottom / 33% 100% no-repeat;
+        }
+      }
+      &:has(textarea:not(:placeholder-shown)) {
+        & textarea {
+          padding-bottom: 35px;
+        }
+        &::after {
+          height: 23px;
+          width: min(144px, 100% - 150px);
+        }
+      }
+    }
+    &:has(textarea:is(:focus, :not(:placeholder-shown), [style*='height'])) .user-rate-note-limit {
       top: auto;
       bottom: 7px;
       right: 17px;
@@ -1177,10 +1222,10 @@ body:is(#user_rates_index, .p-animes-show, .p-mangas-show, .p-ranobe-show)
     & > .delete-button.top > a.remove::after {
       content: none !important;
     }
-    & > .user_rate_text textarea:placeholder-shown:not(:focus)::placeholder {
+    & > .user_rate_text textarea:placeholder-shown:not(:focus, [style*='height'])::placeholder {
       color: transparent;
     }
-    & > .user_rate_text:has(textarea:placeholder-shown:not(:focus))::after {
+    & > .user_rate_text:has(textarea:placeholder-shown:not(:focus, [style*='height']))::after {
       content: 'Ваши впечатления…';
       position: absolute;
       inset: 0 68px 0 34px;

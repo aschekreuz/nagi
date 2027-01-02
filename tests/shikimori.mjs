@@ -33,7 +33,7 @@ const list = `<div class="l-content"><div class="mylist">${counts.map((n, i) => 
       ${chart('ratings', ['G', 'PG', 'PG-13', 'R-17', 'R+', 'Rx'], [6, 1, 424, 177, 99, 1])}
     </div>
     <div class="block"><div class="stat-categories">
-      <a class="category">Экшен</a><a class="category">Взрослые персонажи</a><a class="category">Триллер</a>
+      <a class="category t4">Экшен</a><a class="category t0">Взрослые персонажи</a><a class="category t2">Триллер</a>
     </div></div>
   </div></div>`
 const labels = {
@@ -317,6 +317,10 @@ async function check(engine, executablePath) {
       const categories = await page
         .locator('.category')
         .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().toJSON()))
+      const ranks = await page
+        .locator('.category')
+        .evaluateAll((nodes) => nodes.map((el) => parseFloat(getComputedStyle(el).fontSize)))
+      assert.ok(ranks[0] > ranks[2] && ranks[2] > ranks[1])
       assert.equal(categories[0].y, categories[1].y)
       assert.equal(categories[0].x, categories[2].x)
       assert.ok(categories[2].width > categories[0].width * 2)

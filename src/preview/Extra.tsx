@@ -514,7 +514,74 @@ function Section({ page }: { page: Page }) {
     </div>
   )
 }
+function CommentArchive() {
+  const [query, search] = useState('')
+  const entries = [
+    [
+      'в профиле пользователя',
+      'Haru',
+      'В последнем кадре на столе остался второй стакан. Заметил только при пересмотре.',
+    ],
+    [
+      'в обсуждении',
+      'Саундтреки сезона',
+      'Для прогулки под дождём идеально подходит музыка из седьмой серии.',
+    ],
+    [
+      'в профиле пользователя',
+      'Мидори',
+      'Спасибо за подборку короткометражек! С чего посоветуешь начать?',
+    ],
+  ].filter(([, , text]) => text.toLowerCase().includes(query.trim().toLowerCase()))
+  return (
+    <div data-edit="interface">
+      <header className="head misc">
+        <h1>
+          <a className="back" data-jump="profile" href="#profile" aria-label="Назад к профилю" />
+          Пользователь
+        </h1>
+      </header>
+      <div className="block">
+        <form className="comments-search" onSubmit={(e) => e.preventDefault()}>
+          <input
+            className="subheadline-input search"
+            placeholder="Поиск по тексту..."
+            aria-label="Поиск по комментариям"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        </form>
+        <h2 className="subheadline">Комментарии</h2>
+        <div className="b-comments">
+          {entries.map(([prefix, title, text]) => (
+            <div key={title} className="b-comment">
+              <div className="inner">
+                <header>
+                  <span className="linkeable">
+                    <img src={avatar} alt="" />
+                  </span>
+                  <div className="name-date">
+                    <a className="name" data-jump={prefix === 'в обсуждении' ? 'forum' : 'profile'}>
+                      <span className="normal">{prefix} </span>
+                      {title}
+                    </a>
+                    <span className="time">
+                      <time>вчера</time>
+                    </span>
+                  </div>
+                </header>
+                <div className="body">{text}</div>
+              </div>
+            </div>
+          ))}
+          {!entries.length && <div className="b-nothing_here">Комментарии не найдены</div>}
+        </div>
+      </div>
+    </div>
+  )
+}
 export function Extra({ page, signed }: { page: Page; signed: boolean }) {
+  if (page === 'comments') return <CommentArchive />
   if (page === 'mail') return <Mail />
   if (page === 'achievements') return <Achievements />
   if (page === 'home') return <Home signed={signed} />

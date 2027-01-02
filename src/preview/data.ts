@@ -25,9 +25,9 @@ const prints = [
   '<path d="M-5 63Q44 66 64 6v84H0z"/><path d="M0 49Q30 49 58 0H0z" opacity=".4"/><circle cx="25" cy="41" r="13"/>',
   '<path d="M0 60 22 21l8 13L46 8l24 36v46H0z"/><path d="M3 90Q60 46 64 46v44Z" opacity=".5"/><path stroke="#fff9" stroke-width="1.5" d="M-5 63Q35 63 69 44M-5 71Q35 71 69 50M-5 80Q35 80 69 56"/>',
 ]
-export const poster = (n: number) =>
+export const poster = (n: number, numbered = true) =>
   icon(
-    `<g stroke="none" fill="#302c3f">${prints[(n - 1) % prints.length]}<text x="7" y="81" fill="white" font-family="sans-serif" font-weight="bold" font-size="12">${String(n).padStart(2, '0')}</text></g>`,
+    `<g stroke="none" fill="#302c3f">${prints[(n - 1) % prints.length]}${numbered ? `<text x="7" y="81" fill="white" font-family="sans-serif" font-weight="bold" font-size="12">${String(n).padStart(2, '0')}</text>` : ''}</g>`,
     true,
   )
 export const titles = Array.from(

@@ -637,37 +637,46 @@ body#user_rates_index.p-user_rates-index .l-page {
     }
     & .list-posters {
       grid-auto-rows: auto;
-      gap: clamp(10px, 1.4vw, 16px);
+      gap: 16px clamp(8px, 0.85vw, 11px);
+      @media (min-width: 621px) {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+      }
       &::after,
       &::before {
         content: none;
       }
       & > .user_rate {
-        --tile-inset: clamp(8px, 1vw, 12px);
-        --tile-tool: 36px;
-        position: relative;
-        container-type: inline-size;
-        background: var(--m-card);
-        border: 0;
-        border-radius: var(--n-lib-radius);
-        padding: 0 0 var(--tile-inset);
-        &:is(:hover, :focus-within) {
-          background: color-mix(in srgb, var(--m-card) 96%, var(--m-accent));
-        }
+        --tile-tool: 40px;
         @media (pointer: coarse) {
           --tile-tool: 44px;
         }
+        position: relative;
+        container-type: inline-size;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        &,
+        &:is(:hover, :focus-within) {
+          background: transparent;
+          box-shadow: none;
+        }
+        & > .text:not(:empty, .hidden, [hidden]) {
+          margin-inline: 3px;
+        }
       }
       & .user_rate .cover {
-        & .image-decor {
+        & .image-decor,
+        &:not(:has(.collection_score_marker:not(:empty, .hidden, [hidden]))) .image-decor {
+          position: relative;
           padding: 0;
-          border-radius: 0;
+          border-radius: var(--n-lib-radius);
+          overflow: hidden;
         }
         & .image-decor .image-cutter,
         & .image-cutter img {
           width: 100%;
           aspect-ratio: 5/7;
-          border-radius: 0;
+          border-radius: inherit;
           background: var(--m-raised);
           object-fit: cover;
         }
@@ -675,22 +684,30 @@ body#user_rates_index.p-user_rates-index .l-page {
           height: 100%;
         }
         & .collection_score:not(:empty, .hidden, [hidden]) {
-          padding: 0 var(--tile-inset);
-          min-height: var(--tile-tool);
+          position: absolute !important;
+          inset: auto auto 8px 8px !important;
+          min-height: 0;
           height: auto;
-          justify-content: start;
-          align-items: center;
+          padding: 0;
+          max-width: calc(100% - var(--tile-tool) - 14px);
+          border-radius: 6px;
+          color: #fff9f3;
+          background: rgb(18 16 24 / 83%);
           font-variant-numeric: tabular-nums;
+          pointer-events: none;
         }
         & .collection_score .collection_score_marker:not(:empty) {
-          color: var(--m-score);
+          color: inherit;
           background: transparent;
-          padding: 0;
+          padding: 4px 7px;
           border: 0;
-          gap: 5px;
-          font: 650 12px/1.2 var(--font-main);
+          gap: 4px;
+          font: 650 11.5px/1.2 var(--font-main);
           &::before {
             content: none;
+          }
+          & .score_marker_star {
+            color: #ffd39e;
           }
         }
         & .title {
@@ -699,22 +716,25 @@ body#user_rates_index.p-user_rates-index .l-page {
           max-width: 100%;
           color: var(--m-text);
           font-size: 13.5px;
-          line-height: 1.4;
+          line-height: 1.32;
           height: auto;
-          min-height: 1.4em;
-          max-height: 2.8em;
-          padding: 0 var(--tile-inset);
-          margin: 0 0 9px;
+          min-height: 1.32em;
+          max-height: 2.64em;
+          padding: 0 3px;
+          margin: 7px 0 4px;
           text-align: start;
+          &:hover {
+            color: var(--m-accent);
+          }
         }
         & .misc,
         & .misc:has(> span:nth-child(2)) {
           display: flex;
           gap: 6px;
           min-height: 1.4em;
-          margin-top: auto;
+          margin-top: 0;
           width: 100%;
-          padding: 0 var(--tile-inset);
+          padding: 0 3px;
           justify-content: space-between;
           align-items: center;
           color: var(--m-muted);
@@ -737,40 +757,43 @@ body#user_rates_index.p-user_rates-index .l-page {
           }
         }
       }
-      & .user_rate:has(.edit-user_rate) .cover {
-        & .collection_score:not(:empty, .hidden, [hidden]) {
-          padding-right: calc(var(--tile-tool) + 6px);
-        }
-        &:not(:has(.collection_score_marker:not(:empty, .hidden, [hidden]))) .image-decor {
-          padding-bottom: var(--tile-tool);
-        }
-      }
-      /* Same 5:7 image geometry as the frame above. Leave the poster itself unobstructed. */
+      /* A framed ink seal at the foot of the 5:7 cover. The hit area stays square. */
       & .user_rate .edit-user_rate {
         position: absolute;
-        inset: 140cqi 3px auto auto;
+        inset: calc(140cqi - var(--tile-tool) - 1px) 2px auto auto;
         z-index: 2;
         isolation: isolate;
         width: var(--tile-tool);
         height: var(--tile-tool);
+        padding: 0;
+        display: grid;
+        place-items: center;
         background: transparent;
         border: none;
-        border-radius: 50%;
+        border-radius: 9px;
         color: var(--m-accent);
         cursor: pointer;
         &::before {
-          width: 17px;
-          height: 17px;
+          content: '';
+          width: 18px;
+          height: 18px;
           background: currentColor;
           mask: var(--pg-i-pencil) center/contain no-repeat;
+          rotate: -7deg;
         }
         &::after {
           content: '';
           position: absolute;
-          inset: 5px;
+          inset: calc(50% - 15px);
           z-index: -1;
-          border-radius: 50%;
-          background: var(--n-tint);
+          rotate: -7deg;
+          border-radius: 6px 5px 7px 4px;
+          background: var(--m-card);
+          border: 1.5px solid currentColor;
+          box-shadow:
+            inset 0 0 0 2px var(--m-card),
+            inset 0 0 0 3px currentColor,
+            0 1px 5px #0005;
           pointer-events: none;
         }
         &:is(:hover, :focus-visible, :active) {
@@ -779,10 +802,14 @@ body#user_rates_index.p-user_rates-index .l-page {
         }
         &:is(:hover, :focus-visible, :active)::after {
           background: var(--m-accent);
+          box-shadow:
+            inset 0 0 0 2px var(--m-accent),
+            inset 0 0 0 3px currentColor,
+            0 1px 5px #0005;
         }
         &:focus-visible {
           outline: 2px solid var(--m-accent);
-          outline-offset: -3px;
+          outline-offset: -2px;
         }
       }
     }

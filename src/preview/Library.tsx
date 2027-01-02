@@ -468,8 +468,8 @@ export const List = memo(function List({
         tab,
         id: i + 1,
         name: 'Тайтл ' + String(i + 1).padStart(2, '0'),
-        category,
-        studio: companies[i % companies.length],
+        category: i % 4 === 1 ? genres[0] : category,
+        studio: companies[i % 5 === 1 ? 0 : i % companies.length],
         type: kinds[episodes === 1 ? 1 : i % 5 === 0 ? 2 : 0],
         total,
         current: tab === 2 ? total : tab === 0 ? 0 : Math.ceil(total / 2),
@@ -481,6 +481,15 @@ export const List = memo(function List({
       }
     })
     .filter((row) => edits[row.id] !== null)
+  // Simulate the five relative frequency bands supplied by Shikimori.
+  function bands(key: 'studio' | 'category', labels: string[]) {
+    const totals = labels.map((label) => rows.filter((row) => row[key] === label).length)
+    const min = Math.min(...totals)
+    const span = Math.max(...totals) - min
+    return totals.map((count) => (span ? Math.round((4 * (count - min)) / span) : 0))
+  }
+  const genreRanks = bands('category', genres)
+  const companyRanks = bands('studio', companies)
   const results = rows
     .filter(
       (row) =>
@@ -839,9 +848,11 @@ export const List = memo(function List({
               <div className="block">
                 <div className="subheadline">Жанры</div>
                 <div className="stat-categories">
-                  {genres.map((g) => (
+                  {genres.map((g, index) => (
                     <a
-                      className={'category' + (genre === g ? ' selected' : '')}
+                      className={
+                        'category t' + genreRanks[index] + (genre === g ? ' selected' : '')
+                      }
                       href="#genre"
                       key={g}
                       onClick={(e) => {
@@ -859,11 +870,13 @@ export const List = memo(function List({
               <div className="block">
                 <div className="subheadline">{manga ? 'Издательства' : 'Студии'}</div>
                 <div className="stat-categories">
-                  {companies.map((c) => (
+                  {companies.map((c, index) => (
                     <a
                       key={c}
                       href="#company"
-                      className={'category' + (c === studio ? ' selected' : '')}
+                      className={
+                        'category t' + companyRanks[index] + (c === studio ? ' selected' : '')
+                      }
                       onClick={(e) => {
                         e.preventDefault()
                         e.stopPropagation()

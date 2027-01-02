@@ -2038,10 +2038,110 @@ dialog:has(.directory) {
   color: var(--muted);
   font-size: 11px;
 }
-dialog:has(.roadmap-tool) {
-  width: min(760px, 94vw);
-  max-width: 94vw;
-  max-height: 90dvh;
+
+.brand .progress-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 6px;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 9px;
+}
+.brand .progress-tab:hover,
+.brand .progress-tab:focus-visible {
+  color: var(--accent);
+  background: var(--tint);
+}
+.brand .progress-tab span {
+  color: inherit;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 1060px) and (min-width: 861px), (max-width: 550px) {
+  .brand .build-number {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .top {
+    padding-inline: 9px;
+  }
+  .brand .progress-tab {
+    padding-inline: 4px;
+  }
+}
+@media (min-width: 1260px), (min-width: 565px) and (max-width: 860px) {
+  .brand .progress-tab span {
+    display: inline;
+  }
+  .brand .progress-tab {
+    font-size: 13px;
+    letter-spacing: normal;
+    color: var(--accent);
+    background: var(--tint);
+    padding-inline: 10px;
+    margin-left: 5px;
+  }
+}
+.progress-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 60%
+    ),
+    #16161b;
+}
+.progress-page > :is(header, section) {
+  width: min(820px, 100% - 32px);
+  margin: auto;
+}
+.progress-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.progress-page a {
+  color: var(--accent);
+  text-decoration: none;
+  padding-block: 6px;
+}
+.progress-page a:hover {
+  text-decoration: underline;
+}
+.progress-page h1 {
+  font:
+    720 clamp(23px, 4vw, 34px)/1.2 'Nagi Kaku',
+    sans-serif;
+  margin: clamp(24px, 4vw, 48px) 0 22px;
+}
+.progress-page .nagi-roadmap {
+  --m-accent: var(--accent);
+  --m-card: #212027;
+}
+.progress-page > section {
+  padding-bottom: 64px;
+}
+.progress-page details {
+  border-bottom: 1px solid var(--border);
+  padding-block: 14px;
+  font-size: 14px;
+}
+.progress-page details:first-of-type {
+  margin-top: 20px;
+}
+.progress-page summary:hover {
+  color: var(--accent);
 }
 .roadmap-tool {
   --font-main: Inter, system-ui, sans-serif;

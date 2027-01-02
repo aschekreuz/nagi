@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { clipboard } from './files'
 import type { buildRoadmap } from '../../roadmap/build'
@@ -10,6 +10,11 @@ export function Roadmap() {
   const [copied, setCopied] = useState(-1)
   const [manual, setManual] = useState('')
   const content = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const toggle = content.current?.querySelector('.ng-toggle')
+    toggle?.classList.add('active')
+    toggle?.setAttribute('aria-expanded', 'true')
+  }, [])
   async function copy(i: number) {
     const ok = await clipboard(links[i])
     setCopied(ok ? i : -1)
@@ -18,26 +23,6 @@ export function Roadmap() {
   return (
     <section className="roadmap-tool">
       <style>{model.css}</style>
-      <div className="roadmap-actions">
-        {['Импорт CSS', 'BBCode для «Обо мне»'].map((title, i) => (
-          <button key={title} onClick={() => copy(i)}>
-            {copied === i ? <Check size={16} /> : <Copy size={16} />}
-            {copied === i ? 'Скопировано' : title}
-          </button>
-        ))}
-      </div>
-      {manual && (
-        <textarea
-          aria-label="Скопируйте вручную"
-          readOnly
-          value={manual}
-          onFocus={(e) => e.target.select()}
-        />
-      )}
-      <p>
-        Добавьте импорт в начало стилей профиля и замените им прежний CSS трекера. Если разметка в
-        «Обо мне» уже есть, оставьте её. Для первой установки скопируйте и BBCode.
-      </p>
       <div
         ref={content}
         onClick={(e) => {
@@ -47,6 +32,29 @@ export function Roadmap() {
         }}
         dangerouslySetInnerHTML={data}
       />
+      <details>
+        <summary>Добавить трекер в профиль</summary>
+        <div className="roadmap-actions">
+          {['Импорт CSS', 'BBCode для «Обо мне»'].map((title, i) => (
+            <button key={title} onClick={() => copy(i)}>
+              {copied === i ? <Check size={16} /> : <Copy size={16} />}
+              {copied === i ? 'Скопировано' : title}
+            </button>
+          ))}
+        </div>
+        {manual && (
+          <textarea
+            aria-label="Скопируйте вручную"
+            readOnly
+            value={manual}
+            onFocus={(e) => e.target.select()}
+          />
+        )}
+        <p>
+          Добавьте импорт в начало стилей профиля и замените им прежний CSS трекера. Если разметка в
+          «Обо мне» уже есть, оставьте её. Для первой установки скопируйте и BBCode.
+        </p>
+      </details>
       <details>
         <summary>Как считается готовность</summary>
         <p>

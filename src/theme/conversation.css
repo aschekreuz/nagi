@@ -688,3 +688,171 @@ body#profiles_show
   > .item-edit {
   display: none !important;
 }
+
+/* Profile comment archive, separate from the profile feed and forum. */
+body#profiles_comments.p-profiles-comments .l-page {
+  max-width: 930px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 3vw, 32px);
+  & header.head h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  & header.head h1 a.back {
+    display: grid;
+    place-items: center;
+    position: static;
+    float: none;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    background: var(--m-card);
+    border-radius: 11px;
+    &::before {
+      content: '';
+      width: 17px;
+      height: 17px;
+      display: block;
+      margin: 0;
+      position: static;
+      transform: none;
+      mask: var(--pg-i-back) center/contain no-repeat;
+      background: var(--m-accent);
+    }
+    &::after {
+      content: none;
+    }
+  }
+  & header.head h1 .misc {
+    margin: 0;
+    color: var(--m-muted);
+    font: 500 12px/1.5 var(--font-main);
+  }
+  & .block:has(> .comments-search) {
+    display: grid;
+    grid-template-columns: 1fr minmax(190px, 42%);
+    align-items: center;
+    gap: 16px;
+    &::before,
+    &::after {
+      content: none;
+    }
+    & > .subheadline {
+      grid-area: 1/1;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      text-transform: none;
+      color: var(--m-text);
+      font: 700 19px/1.35 var(--font-main);
+      &::before {
+        content: '';
+        width: 19px;
+        height: 19px;
+        background: var(--m-accent);
+        mask: var(--pg-i-chat) center/contain no-repeat;
+      }
+    }
+    & > .comments-search {
+      grid-area: 1/2;
+      position: relative;
+      float: none;
+      width: 100%;
+      margin: 0;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 12px auto auto 14px;
+        width: 16px;
+        height: 16px;
+        pointer-events: none;
+        background: var(--m-muted);
+        mask: var(--pg-i-search) center/contain no-repeat;
+      }
+      & input.search {
+        box-sizing: border-box;
+        position: static;
+        float: none;
+        display: block;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        height: 40px;
+        padding: 0 12px 0 40px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--m-card);
+        color: var(--m-text);
+        font: 500 14px/1.3 var(--font-main);
+        &::placeholder {
+          color: var(--m-muted);
+        }
+        &:focus {
+          outline: 2px solid var(--m-accent);
+          outline-offset: 1px;
+        }
+      }
+    }
+    & > .b-comments {
+      grid-column: 1/-1;
+      min-width: 0;
+      background: var(--m-card);
+      border-radius: var(--pg-card-radius);
+      padding: 0 clamp(12px, 2vw, 24px);
+      & > .b-comment {
+        padding: 20px 0;
+        &::before {
+          content: none !important;
+        }
+        margin: 0;
+        border: 0;
+        border-bottom: 1px solid var(--m-line);
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        &:last-child {
+          border-bottom: 0;
+        }
+        & > .inner > header .name-date .name {
+          color: var(--m-accent);
+        }
+        & .name-date .name .normal {
+          font-weight: 500;
+          color: var(--m-muted);
+        }
+        & > .inner > .body {
+          overflow-wrap: anywhere;
+          line-height: 1.6;
+        }
+      }
+    }
+    @media (max-width: 560px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      & > .comments-search {
+        grid-area: 2/1;
+      }
+      & > .comments-search input.search {
+        font-size: 16px;
+      }
+      & > .b-comments > .b-comment {
+        padding-block: 15px;
+        & > .inner > header .name-date .name .normal {
+          display: block;
+          font-size: 11px;
+        }
+        & > .inner:not(.is-editing) > .body {
+          clear: both;
+          margin: 10px 0 0 !important;
+        }
+      }
+    }
+  }
+}

@@ -76,25 +76,43 @@ body#user_rates_index.p-user_rates-index .l-page .menu-slide-inner > .l-menu {
       &::after {
         content: none;
       }
-      color: var(--m-text);
-      font: 570 12px/1.35 var(--font-main) !important;
+      /* Native frequency bands. The short line measures rank, not a percent. */
+      --rank: 0;
+      &.t1 {
+        --rank: 1;
+      }
+      &.t2 {
+        --rank: 2;
+      }
+      &.t3 {
+        --rank: 3;
+      }
+      &.t4 {
+        --rank: 4;
+      }
+      position: relative;
+      color: color-mix(in srgb, var(--m-text), var(--m-accent) calc(var(--rank) * 9%));
+      font: calc(510 + var(--rank) * 60) calc(11.5px + var(--rank) * 0.85px)/1.32 var(--font-main) !important;
       overflow-wrap: anywhere;
       max-width: 100%;
       background: var(--m-raised);
       border-radius: 7px;
-      padding: 7px 9px;
+      padding: 7px 9px 10px;
       margin: 0;
       text-decoration: none;
       &::before {
-        content: none;
-      }
-      &:is(.active, .selected)::before {
         content: '';
-        width: 5px;
-        flex: none;
-        height: 5px;
-        border-radius: 50%;
+        position: absolute;
+        bottom: 5px;
+        left: 9px;
+        width: calc(6px + 7px * var(--rank));
+        height: 2px;
+        border-radius: 4px;
         background: var(--m-accent);
+        opacity: calc(0.26 + var(--rank) * 0.15);
+      }
+      &:is(.active, .selected) {
+        box-shadow: inset 0 0 0 1px var(--m-accent);
       }
       &:is(:hover, :focus-visible, .active, .selected) {
         color: var(--m-accent);

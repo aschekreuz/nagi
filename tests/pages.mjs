@@ -16,6 +16,12 @@ try {
       : r.abort(),
   )
   await page.goto('https://mori.test/')
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+  await page.locator('a[href="#roadmap"]').click()
+  await page.locator('.progress-page .ng-category-title').first().waitFor()
+  assert.equal(await page.locator('dialog[open]').count(), 0)
+  await page.reload()
+  await page.locator('.progress-page a[href="#builder"]').click()
   const frame = page.frameLocator('iframe')
   await frame.locator('.c-brief').waitFor()
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
@@ -73,16 +79,19 @@ try {
   assert.ok(new Set(dots.map((d) => Math.round(d.y))).size > 3)
   dots.sort((a, b) => a.percent - b.percent)
   assert.ok(dots.at(-1).width > dots[0].width)
-  const spark = () =>
-    frame
-      .locator('.activity .graph')
-      .first()
-      .evaluate((el) => getComputedStyle(el, '::after').animationName)
-  assert.equal(await spark(), 'nagi-spark')
+  const fireflies = () =>
+    frame.locator('.activity .graph .bar').evaluateAll((nodes) =>
+      nodes
+        .map((el) => getComputedStyle(el))
+        .filter((s) => s.animationName === 'nagi-firefly')
+        .map((s) => parseFloat(s.animationDelay)),
+    )
+  const delays = await fireflies()
+  assert.ok(delays.length > 1 && delays.every((t, i) => !i || t > delays[i - 1]))
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  assert.equal(await spark(), 'none')
+  assert.deepEqual(await fireflies(), [])
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  assert.equal(await spark(), 'nagi-spark')
+  assert.deepEqual(await fireflies(), delays)
   await page.locator('[data-tool=typography] .section').click()
   for (const [key, count] of [
     ['titleFace', 9],
@@ -204,6 +213,13 @@ try {
         .nth(index)
         .evaluate((el) => el.click())
       await page.waitForTimeout(70)
+      if (name === 'Комментарии') {
+        const input = frame.getByLabel('Поиск по комментариям')
+        await input.fill('дождём')
+        assert.equal(await frame.locator('.b-comments .b-comment').count(), 1)
+        await input.fill('')
+        assert.equal(await frame.locator('.b-comments .b-comment').count(), 3)
+      }
       if (width === 320 && ['Тайтл аниме', 'Тайтл манги', 'Тайтл ранобэ'].includes(name)) {
         const poster = frame.locator('.c-poster')
         // Simulate an entry whose archived poster URL is unavailable.
@@ -359,8 +375,10 @@ try {
         const artwork = await card.locator('.image-cutter').boundingBox()
         const caption = await card.locator('.title').boundingBox()
         assert.ok(
-          editRect.y >= artwork.y + artwork.height - 1 &&
-            editRect.y + editRect.height <= caption.y + 1,
+          editRect.y >= artwork.y + artwork.height - 48 &&
+            editRect.y + editRect.height <= artwork.y + artwork.height + 1 &&
+            editRect.x + editRect.width <= artwork.x + artwork.width + 1 &&
+            caption.y > artwork.y + artwork.height,
         )
         assert.ok(editRect.width >= 36 && caption.width >= artwork.width - 1)
         await card.locator('.sample-edit').click()
@@ -385,6 +403,12 @@ try {
         )
         assert.ok(
           await popup.locator('> .inner').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+        )
+        await fields.locator('textarea').focus()
+        const vignette = fields.locator('.user_rate_text')
+        assert.match(
+          await vignette.evaluate((el) => getComputedStyle(el, '::after').maskImage),
+          /image\/svg/,
         )
         await fields.locator('textarea').press('Escape')
         await popup.waitFor({ state: 'detached' })

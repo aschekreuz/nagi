@@ -26,7 +26,7 @@ export function Entries({
           <span className="image-decor">
             <span className="image-cutter">
               <picture>
-                <img src={poster(number ?? id)} alt="" />
+                <img src={poster(number ?? id, number === undefined)} alt="" />
               </picture>
             </span>
             <span className="collection_score">

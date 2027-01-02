@@ -60,6 +60,7 @@ export const pages = {
   novelTitle: section('Тайтл ранобэ', 'db_entries-show p-ranobe-show', 'ranobe_show'),
   favourites: section('Избранное', 'profiles-favourites'),
   achievements: section('Достижения', 'profiles-achievements'),
+  comments: section('Комментарии', 'profiles-comments'),
   history: section('История', 'profiles-history'),
   friends: section('Друзья', 'profiles-friends'),
   myClubs: section('Мои клубы', 'profiles-clubs'),
@@ -95,7 +96,7 @@ export const account: Page[] = [
   'settings',
 ]
 export const directory: [string, Page[]][] = [
-  ['Профиль', account.filter((id) => !['collections', 'critiques'].includes(id))],
+  ['Профиль', [...account.filter((id) => !['collections', 'critiques'].includes(id)), 'comments']],
   ['Каталог', ['home', 'anime', 'top', 'manga', 'ranobe', 'reco', 'calendar', 'contests']],
   [
     'Тайтл',

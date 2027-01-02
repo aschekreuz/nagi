@@ -53,7 +53,15 @@ function Brand({ disc, glint }: { disc: string; glint: string }) {
     <div className="brand">
       <img src={brand} width="35" height="35" alt="" />
       Nagi<small className="build-number">{release}</small>
-      <span>Конструктор тем</span>
+      <a
+        className="progress-tab"
+        href="#roadmap"
+        title="Прогресс разработки"
+        aria-label="Прогресс разработки"
+      >
+        <Milestone size={17} />
+        <span>Прогресс</span>
+      </a>
     </div>
   )
 }
@@ -95,9 +103,17 @@ function App() {
   const editor = useEditor()
   const { s, change } = editor
   const [menu, setMenu] = useState(false)
-  const [dialog, setDialog] = useState<
-    'help' | 'scripts' | 'reset' | 'directory' | 'roadmap' | null
-  >(location.hash === '#roadmap' ? 'roadmap' : null)
+  const [dialog, setDialog] = useState<'help' | 'scripts' | 'reset' | 'directory' | null>(null)
+  const [progress, setProgress] = useState(location.hash === '#roadmap')
+  useEffect(() => {
+    const route = () => {
+      setMenu(false)
+      setDialog(null)
+      setProgress(location.hash === '#roadmap')
+    }
+    window.addEventListener('hashchange', route)
+    return () => window.removeEventListener('hashchange', route)
+  }, [])
   const [message, setMessage] = useState('')
   const [frost, setFrost] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -187,6 +203,19 @@ function App() {
     }
   }
   const accent = luminance(s.accent) > 0.39 ? s.accent : mix(s.accent, '#ffffff', 0.66)
+  if (progress)
+    return (
+      <div className="progress-page" style={{ '--accent': accent } as React.CSSProperties}>
+        <header>
+          <a href="#builder">← К сборщику</a>
+          <span>Nagi · {release}</span>
+        </header>
+        <section aria-label="Прогресс разработки">
+          <h1>Прогресс разработки</h1>
+          <Roadmap />
+        </section>
+      </div>
+    )
   return (
     <div
       className="app"
@@ -299,15 +328,6 @@ function App() {
                 >
                   <FileUp />
                   Импорт CSS или JSON
-                </button>
-                <button
-                  onClick={() => {
-                    setMenu(false)
-                    setDialog('roadmap')
-                  }}
-                >
-                  <Milestone />
-                  Трекер разработки
                 </button>
               </div>
             )}
@@ -439,11 +459,6 @@ function App() {
               }
             }}
           />
-        </Modal>
-      )}
-      {dialog === 'roadmap' && (
-        <Modal title="Трекер разработки" close={() => setDialog(null)}>
-          <Roadmap />
         </Modal>
       )}
       {dialog === 'help' && (
