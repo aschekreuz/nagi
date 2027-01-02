@@ -9,6 +9,8 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       display: flex;
       flex-flow: column nowrap;
       align-items: stretch;
+      flex: 1 1 auto;
+      container-type: inline-size;
       justify-content: center;
       overflow: visible;
       & > .misc {
@@ -32,7 +34,19 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
         padding: 0;
         line-height: 1.1;
         min-height: 0;
-        white-space: normal;
+        /* Fit wide display faces to the space left by the avatar and actions.
+           Exceptionally long names remain horizontally scrollable on touch. */
+        font-size: min(clamp(25px, 3.25vw, 42px), var(--n-name-fit));
+        white-space: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        padding-block: 0.08em;
+        padding-inline-end: 0.12em;
+        box-sizing: border-box;
+        @media (max-width: 767px) {
+          font-size: min(clamp(19px, 5.6vw, 29px), var(--n-name-fit));
+        }
       }
       & > .notice {
         margin: 4px 0 0;
@@ -68,18 +82,12 @@ body#profiles_show.p-profiles-show .l-page .profile-head {
       & > header.head {
         max-width: calc(var(--n-tags-x) - var(--profile-avatar-size) - 46px);
         padding-inline: 0;
-        & h1 {
-          font-size: clamp(25px, 3.25vw, 42px);
-        }
       }
     }
     @media (max-width: 767px) {
       padding-block: 43px 30px;
       & > header.head {
         padding-block: 0;
-      }
-      & > header.head h1 {
-        font-size: clamp(19px, 5.6vw, 29px);
       }
     }
   }

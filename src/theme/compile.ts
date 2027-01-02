@@ -71,6 +71,7 @@ export function settingRules(s: Settings) {
 body{
  --font-main:${font};
  --n-heading:"${s.titleFace}",var(--font-main);
+ --n-name-fit:${['Nagi Fude', 'Nagi Raijin', 'Nagi Mochi', 'Nagi Kairo', 'Manrope'].includes(s.titleFace) ? '12.35cqi' : '13.7cqi'};
  --n-heading-weight:${s.titleWeight};
  --n-tracking:${['Nagi Kairo', 'Nagi Fude', 'Nagi Raijin', 'Nagi Mochi', 'Nagi Tsuki'].includes(s.titleFace) ? '0em' : s.titleFace === 'Nagi Kaku' ? '-0.01em' : '-0.02em'};
  --editor-scheme:${luminance(s.card) > 0.35 ? 'light' : 'dark'};
@@ -211,7 +212,7 @@ body{
   if (s.activityMode === 'Двойной контур') {
     rule(
       'body#profiles_show.p-profiles-show .activity .graph',
-      '--n-orbit:none;--n-guide:var(--n-baseline) center / 100% 1px no-repeat;--n-mirror:"";--n-lift:-215%;',
+      '--n-orbit:none;--n-wave:0px;--n-guide:var(--n-baseline) center / 100% 1px no-repeat;--n-mirror:"";--n-lift:-215%;',
     )
   }
   const info = profile + '.l-page .profile-head > .c-info'

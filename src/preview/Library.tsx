@@ -684,7 +684,7 @@ export const List = memo(function List({
                               >
                                 <button
                                   type="button"
-                                  className="sample-edit"
+                                  className="edit-user_rate sample-edit"
                                   aria-haspopup="dialog"
                                   aria-label={'Редактировать ' + row.name}
                                 />

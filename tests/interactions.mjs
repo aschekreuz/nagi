@@ -2,7 +2,7 @@ import { chromium, firefox, webkit } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { assets, plan } from '../src/theme/publish.ts'
-import { defaults } from '../src/theme/model.ts'
+import { defaults, options } from '../src/theme/model.ts'
 
 const styles = assets(
   (name) => readFileSync('src/theme/' + name + '.css', 'utf8'),
@@ -42,6 +42,47 @@ async function check(engine, executablePath) {
     const sheet = await page.addStyleTag({ content: '/* theme */' })
     const at = (selector) => page.locator(selector).first()
     const rect = (selector) => at(selector).boundingBox()
+    // A wide face must fit the actual column, including the repro at tablet width.
+    const bannerName = at('.c-brief header.head h1')
+    await sheet.evaluate(
+      (e, css) => {
+        e.textContent = css
+      },
+      ['shio', 'mochi', 'fude', 'kairo', 'raijin']
+        .map((key) => styles[key + '.css'])
+        .join('\n')
+        .replace(/^@font-face[^\n]*https:\/\/fonts\.gstatic\.com[^\n]*/gm, '') +
+        '@font-face{font-family:Manrope;font-weight:200 900;src:url("data:font/woff2;base64,' +
+        readFileSync('src/fonts/manrope-cyrillic.woff2').toString('base64') +
+        '")}',
+    )
+    const settings = await page.addStyleTag({ content: '/* selected face */' })
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 820 })
+      for (const titleFace of options.titleFace) {
+        await settings.evaluate(
+          (el, css) => {
+            el.textContent = css
+          },
+          plan({ ...defaults, titleFace, titleWeight: 800 }).custom,
+        )
+        const name = await bannerName.evaluate(async (h) => {
+          const style = getComputedStyle(h)
+          await document.fonts.load('800 24px ' + style.fontFamily.split(',')[0], h.textContent)
+          return {
+            width: h.clientWidth,
+            rendered: h.scrollWidth,
+            height: h.clientHeight,
+            size: parseFloat(style.fontSize),
+          }
+        })
+        assert.ok(
+          name.rendered <= name.width + 1 && name.height < name.size * 1.6 && name.size >= 15,
+          JSON.stringify({ titleFace, width, name }),
+        )
+      }
+    }
+    await settings.evaluate((e) => e.remove())
     for (const [profileActions, stats, fallback] of [
       ['Тандзаку', true, false],
       ['Ханко', false, false],

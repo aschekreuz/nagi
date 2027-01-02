@@ -73,6 +73,33 @@ try {
   assert.ok(new Set(dots.map((d) => Math.round(d.y))).size > 3)
   dots.sort((a, b) => a.percent - b.percent)
   assert.ok(dots.at(-1).width > dots[0].width)
+  const spark = () =>
+    frame
+      .locator('.activity .graph')
+      .first()
+      .evaluate((el) => getComputedStyle(el, '::after').animationName)
+  assert.equal(await spark(), 'nagi-spark')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(await spark(), 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  assert.equal(await spark(), 'nagi-spark')
+  await page.locator('[data-tool=typography] .section').click()
+  for (const [key, count] of [
+    ['titleFace', 9],
+    ['textFace', 6],
+  ]) {
+    const picker = page.locator('[data-option=' + key + ']')
+    await picker.click()
+    const overlay = page.locator('.font-gallery[open]')
+    assert.equal(await overlay.locator('.font-tiles button').count(), count)
+    await overlay.locator('input').fill('Сумерки')
+    assert.equal(await overlay.locator('.font-tiles button span').first().textContent(), 'Сумерки')
+    await overlay.locator('[aria-pressed=true]').click()
+    assert.equal(await overlay.count(), 0)
+    await picker.click()
+    await page.keyboard.press('Escape')
+    assert.equal(await overlay.count(), 0)
+  }
   await page.locator('[data-tool=blocks] .section').click()
   const activityMode = page.locator('[data-option=activityMode] select')
   assert.equal(await activityMode.inputValue(), 'Орбитальная траектория')
@@ -328,6 +355,14 @@ try {
             .locator('img')
             .evaluate((img) => img.clientWidth > 80 && img.clientHeight > 100),
         )
+        const editRect = await card.locator('.edit-user_rate').boundingBox()
+        const artwork = await card.locator('.image-cutter').boundingBox()
+        const caption = await card.locator('.title').boundingBox()
+        assert.ok(
+          editRect.y >= artwork.y + artwork.height - 1 &&
+            editRect.y + editRect.height <= caption.y + 1,
+        )
+        assert.ok(editRect.width >= 36 && caption.width >= artwork.width - 1)
         await card.locator('.sample-edit').click()
         const popup = frame.locator('dialog.b-modal')
         const details = popup.locator('.cc > .c-column:nth-child(2)').first()

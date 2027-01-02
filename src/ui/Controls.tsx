@@ -8,7 +8,7 @@ import { Cover } from './Cover'
 import { Palette } from './Palette'
 import { FromCover } from './FromCover'
 import { useEffect, useRef, useState } from 'react'
-import { CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
+import { Check, CloudCheck, CloudOff, RotateCcw, ChevronDown, X } from 'lucide-react'
 import {
   avatarShapes,
   sceneGroups,
@@ -63,29 +63,108 @@ const proofs = options.iconSet.map((set) => ({
   images: proofIcons.map((key) => glyphSample(set, key)),
 }))
 
+type FontRole = 'textFace' | 'titleFace'
+function FontPicker({
+  role,
+  label,
+  s,
+  change,
+}: { role: FontRole; label: string } & Pick<Editor, 's' | 'change'>) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const [sample, setSample] = useState('')
+  const weight = role === 'textFace' ? 500 : s.titleWeight
+  const placeholder = role === 'textFace' ? 'Луна над Киото' : 'Наги'
+  return (
+    <>
+      <button
+        type="button"
+        data-option={role}
+        className="font-trigger"
+        aria-haspopup="dialog"
+        aria-label={label + ', ' + s[role]}
+        onClick={() => {
+          ref.current?.showModal()
+          ref.current?.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus()
+        }}
+      >
+        <span>
+          {label}
+          <strong>{s[role]}</strong>
+        </span>
+        <span style={{ fontFamily: s[role], fontWeight: weight }} aria-hidden="true">
+          Аа
+        </span>
+        <ChevronDown size={16} />
+      </button>
+      <dialog
+        ref={ref}
+        className="font-gallery"
+        aria-label={label}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) ref.current?.close()
+        }}
+      >
+        <div className="font-inner">
+          <div className="font-bar">
+            <div className="dialog-title">
+              <h2>{label}</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Закрыть выбор шрифта"
+                onClick={() => ref.current?.close()}
+              >
+                <X size={19} />
+              </button>
+            </div>
+            <input
+              type="text"
+              placeholder="Примерить свой текст"
+              aria-label="Текст для сравнения"
+              value={sample}
+              maxLength={36}
+              onChange={(e) => setSample(e.target.value)}
+            />
+          </div>
+          {Object.entries(fontGroups).map(([group, names]) => {
+            const allowed = names.filter((name) => options[role].some((option) => name === option))
+            return (
+              allowed.length > 0 && (
+                <div key={group} role="group" aria-label={group} className="font-section">
+                  <h3>{group}</h3>
+                  <div className="font-tiles" data-comparing={sample.trim().length > 8}>
+                    {allowed.map((name) => (
+                      <button
+                        type="button"
+                        key={name}
+                        aria-label={name}
+                        aria-pressed={s[role] === name}
+                        onClick={() => {
+                          change({ [role]: name })
+                          ref.current?.close()
+                        }}
+                      >
+                        <span style={{ fontFamily: name, fontWeight: weight }}>
+                          {sample.trim() || placeholder}
+                        </span>
+                        <small>
+                          {name}
+                          {s[role] === name && <Check size={14} />}
+                        </small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
+            )
+          })}
+        </div>
+      </dialog>
+    </>
+  )
+}
 function TypePanel({ s, change }: Editor) {
   const [textFace, titleFace, titleWeight] = pairs[s.iconSet]
-  const font = (key: 'textFace' | 'titleFace', label: string) => (
-    <label className="row" data-option={key}>
-      {label}
-      <select aria-label={label} value={s[key]} onChange={(e) => change({ [key]: e.target.value })}>
-        {Object.entries(fontGroups).map(([group, names]) => {
-          const allowed = names.filter((name) => options[key].some((option) => option === name))
-          return (
-            allowed.length > 0 && (
-              <optgroup key={group} label={group}>
-                {allowed.map((name) => (
-                  <option key={name} value={name} style={{ fontFamily: name }}>
-                    {name}
-                  </option>
-                ))}
-              </optgroup>
-            )
-          )
-        })}
-      </select>
-    </label>
-  )
   return (
     <>
       <div className="font-proof" style={{ color: s.text, background: s.card }}>
@@ -137,8 +216,8 @@ function TypePanel({ s, change }: Editor) {
         ))}
       </div>
       <h3 className="legend-title">Шрифты</h3>
-      {font('textFace', 'Основной текст')}
-      {font('titleFace', 'Заголовки и имя')}
+      <FontPicker role="textFace" label="Основной текст" s={s} change={change} />
+      <FontPicker role="titleFace" label="Заголовки и имя" s={s} change={change} />
       <button className="type-pair" onClick={() => change({ textFace, titleFace, titleWeight })}>
         <span>Шрифты для {s.iconSet}</span>
         <span>

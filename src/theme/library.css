@@ -636,48 +636,154 @@ body#user_rates_index.p-user_rates-index .l-page {
       }
     }
     & .list-posters {
-      gap: 14px;
+      grid-auto-rows: auto;
+      gap: clamp(10px, 1.4vw, 16px);
       &::after,
       &::before {
         content: none;
       }
       & > .user_rate {
+        --tile-inset: clamp(8px, 1vw, 12px);
+        --tile-tool: 36px;
+        position: relative;
+        container-type: inline-size;
         background: var(--m-card);
         border: 0;
         border-radius: var(--n-lib-radius);
+        padding: 0 0 var(--tile-inset);
+        &:is(:hover, :focus-within) {
+          background: color-mix(in srgb, var(--m-card) 96%, var(--m-accent));
+        }
+        @media (pointer: coarse) {
+          --tile-tool: 44px;
+        }
       }
-      & > .user_rate:hover {
-        border-color: var(--n-stroke);
+      & .user_rate .cover {
+        & .image-decor {
+          padding: 0;
+          border-radius: 0;
+        }
+        & .image-decor .image-cutter,
+        & .image-cutter img {
+          width: 100%;
+          aspect-ratio: 5/7;
+          border-radius: 0;
+          background: var(--m-raised);
+          object-fit: cover;
+        }
+        & .image-cutter img {
+          height: 100%;
+        }
+        & .collection_score:not(:empty, .hidden, [hidden]) {
+          padding: 0 var(--tile-inset);
+          min-height: var(--tile-tool);
+          height: auto;
+          justify-content: start;
+          align-items: center;
+          font-variant-numeric: tabular-nums;
+        }
+        & .collection_score .collection_score_marker:not(:empty) {
+          color: var(--m-score);
+          background: transparent;
+          padding: 0;
+          border: 0;
+          gap: 5px;
+          font: 650 12px/1.2 var(--font-main);
+          &::before {
+            content: none;
+          }
+        }
+        & .title {
+          align-self: stretch;
+          width: 100%;
+          max-width: 100%;
+          color: var(--m-text);
+          font-size: 13.5px;
+          line-height: 1.4;
+          height: auto;
+          min-height: 1.4em;
+          max-height: 2.8em;
+          padding: 0 var(--tile-inset);
+          margin: 0 0 9px;
+          text-align: start;
+        }
+        & .misc,
+        & .misc:has(> span:nth-child(2)) {
+          display: flex;
+          gap: 6px;
+          min-height: 1.4em;
+          margin-top: auto;
+          width: 100%;
+          padding: 0 var(--tile-inset);
+          justify-content: space-between;
+          align-items: center;
+          color: var(--m-muted);
+          font-size: 11px;
+          & > span {
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+          }
+          & > span:first-child {
+            color: var(--m-accent);
+          }
+          & > span:last-child {
+            flex: none;
+            font-variant-numeric: tabular-nums;
+          }
+        }
       }
-      & .cover .image-decor {
-        padding-bottom: 0;
+      & .user_rate:has(.edit-user_rate) .cover {
+        & .collection_score:not(:empty, .hidden, [hidden]) {
+          padding-right: calc(var(--tile-tool) + 6px);
+        }
+        &:not(:has(.collection_score_marker:not(:empty, .hidden, [hidden]))) .image-decor {
+          padding-bottom: var(--tile-tool);
+        }
       }
-      & .cover .image-decor .image-cutter {
-        aspect-ratio: 5/7;
-      }
-      & .image-cutter img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-        background: var(--m-raised);
-      }
-      & .user_rate .cover .title {
-        text-align: left;
-        color: var(--m-text);
-      }
-      & .cover .misc {
-        display: flex;
-        align-self: stretch;
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: space-between;
-        color: var(--m-muted);
-      }
-      & .cover .collection_score .collection_score_marker:not(:empty) {
-        color: var(--m-score);
+      /* Same 5:7 image geometry as the frame above. Leave the poster itself unobstructed. */
+      & .user_rate .edit-user_rate {
+        position: absolute;
+        inset: 140cqi 3px auto auto;
+        z-index: 2;
+        isolation: isolate;
+        width: var(--tile-tool);
+        height: var(--tile-tool);
         background: transparent;
-        border: 0;
-        padding: 0;
+        border: none;
+        border-radius: 50%;
+        color: var(--m-accent);
+        cursor: pointer;
+        &::before {
+          width: 17px;
+          height: 17px;
+          background: currentColor;
+          mask: var(--pg-i-pencil) center/contain no-repeat;
+        }
+        &::after {
+          content: '';
+          position: absolute;
+          inset: 5px;
+          z-index: -1;
+          border-radius: 50%;
+          background: var(--n-tint);
+          pointer-events: none;
+        }
+        &:is(:hover, :focus-visible, :active) {
+          background: transparent;
+          color: var(--m-on);
+        }
+        &:is(:hover, :focus-visible, :active)::after {
+          background: var(--m-accent);
+        }
+        &:focus-visible {
+          outline: 2px solid var(--m-accent);
+          outline-offset: -3px;
+        }
       }
     }
   }

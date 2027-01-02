@@ -160,7 +160,7 @@ function App() {
       if (!menuRef.current?.contains(e.target as Node)) setMenu(false)
     }
     function escape(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !dialog) {
+      if (e.key === 'Escape' && !dialog && !document.querySelector('dialog[open]')) {
         if (menu) setMenu(false)
         else if (full) setFull(false)
         else if (isOriginal) setCompare(false)

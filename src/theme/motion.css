@@ -119,3 +119,85 @@
       scale 0.15s;
   }
 }
+
+/* One small moving layer. No timers or animation of individual data points. */
+@media (prefers-reduced-motion: no-preference) {
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left
+    > .activity
+    .graph:has(> .line + .line)::after {
+    --arc: var(--n-wave, min(6.7cqi, 29px));
+    --run: calc(100cqi - 14px);
+    content: '' !important;
+    position: absolute;
+    pointer-events: none;
+    top: calc(50% - 16px);
+    left: 5px;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    background: color-mix(in srgb, var(--m-accent) 55%, var(--m-text));
+    clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 37%);
+    animation: nagi-spark 14s linear infinite;
+  }
+  body#profiles_show.p-profiles-show
+    .l-page
+    .profile-content
+    .cc-2
+    > .c-left
+    > .activity
+    .graph:is(:hover, :focus-within)::after {
+    visibility: hidden;
+    animation-play-state: paused;
+  }
+  @keyframes nagi-spark {
+    0%,
+    58% {
+      opacity: 0;
+      transform: translate(0);
+    }
+    61.5% {
+      opacity: 0.63;
+      transform: translate(calc(var(--run) * 0.08333), calc(var(--arc) * -0.707));
+    }
+    65% {
+      transform: translate(calc(var(--run) * 0.16667), calc(-1 * var(--arc)));
+    }
+    68.5% {
+      transform: translate(calc(var(--run) * 0.25), calc(var(--arc) * -0.707));
+    }
+    72% {
+      transform: translate(calc(var(--run) * 0.33333), 0);
+    }
+    75.5% {
+      transform: translate(calc(var(--run) * 0.41667), calc(var(--arc) * 0.707));
+    }
+    79% {
+      opacity: 0.42;
+      transform: translate(calc(var(--run) * 0.5), var(--arc));
+    }
+    82.5% {
+      transform: translate(calc(var(--run) * 0.58333), calc(var(--arc) * 0.707));
+    }
+    86% {
+      transform: translate(calc(var(--run) * 0.66667), 0);
+    }
+    89.5% {
+      transform: translate(calc(var(--run) * 0.75), calc(var(--arc) * -0.707));
+    }
+    93% {
+      transform: translate(calc(var(--run) * 0.83333), calc(-1 * var(--arc)));
+    }
+    96.5% {
+      opacity: 0.6;
+      transform: translate(calc(var(--run) * 0.91667), calc(var(--arc) * -0.707));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--run), 0);
+    }
+  }
+}
