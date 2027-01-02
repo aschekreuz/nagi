@@ -16,7 +16,6 @@ const files = [
   'assets.html',
   'roadmap.css',
   'roadmap.txt',
-  'matsuri.html',
   ...addons.map((file) => 'userscripts/' + file),
   '.nojekyll',
   'nagi-axis.woff',

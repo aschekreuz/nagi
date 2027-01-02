@@ -1,19 +1,19 @@
-# Трекер разработки
+# Development tracker
 
-[Открыть в сборщике](https://aschekreuz.github.io/nagi/#roadmap) · [Разметка для профиля](https://aschekreuz.github.io/nagi/roadmap.txt)
+[View progress](https://aschekreuz.github.io/nagi/#roadmap) · [Get the BBCode](https://aschekreuz.github.io/nagi/roadmap.txt)
 
-Для «Обо мне» оставьте прежний BBCode с идентификаторами `ng-t00-001` и т. д. Удалите старый CSS трекера, затем вставьте строку в начале стилей профиля, вместе с остальными импортами.
+Put the BBCode in the **About me** section of your Shikimori profile. If your existing markup uses identifiers such as `ng-t00-001`, keep it. Replace the old tracker styles with this import at the top of your profile CSS.
 
 ```css
 @import url("https://aschekreuz.github.io/nagi/roadmap.css");
 ```
 
-Номер версии, статусы и доли готовности приходят из одной таблицы стилей. Shikimori может показывать сохранённую копию. При изменении состава задач понадобится обновить разметку. В сборщике её можно скопировать через меню скачивания → «Трекер разработки».
+The version, stage labels and progress bars update with each release. Shikimori may cache the stylesheet. Replace the BBCode only when the task list changes.
 
-## Как обновляется сводка
+## How progress works
 
-[Список задач](tasks.txt) задаёт идентификаторы, названия и стадии. При выпуске `npm run deploy` проверяет код, пересобирает приложение и публикует стили для профиля. Локально используйте `npm run verify`. Для тестов нужны браузеры Playwright и переменные окружения CHROMIUM и WEBKIT с путями к установленным движкам.
+[The task list](tasks.txt) preserves the Russian labels used in the live profile. Each task contributes equally to its group and the overall score. [Stage weights](build.ts) range from zero for unassessed work to 100 for accepted work.
 
-- Записи `check:unit`, `check:browser` и `check:engines` следуют за результатами соответствующих наборов тестов. При изменении исходников до повторной проверки показывается «На проверке». Результаты хранятся локально в .checks.
-- Стадии без автотестов задаются в tasks.txt. Код не может оценить внешний вид на реальном телефоне или доступ к закрытому разделу. При изменении стадии достаточно поправить одно поле.
-- Веса перечислены в [build.ts](build.ts). Сводка по каждой группе и по всему проекту — среднее по задачам. Статус «Тесты прошли» оценивает покрытые сценарии. Только принятой задаче назначается полный балл. Две ранее принятые задачи экспорта и импорта сохраняют этот статус после успешной проверки.
+The release build reads local test results from `.checks/`. A source change invalidates earlier results. An item marked `check:unit`, `check:browser` or `check:engines` earns 85% when its suite passes. An explicitly accepted item such as `accepted:browser` earns 100% after a passing run. Review design and device-specific tasks manually in the task list.
+
+Run `npm run verify` to rebuild the tracker with fresh results.

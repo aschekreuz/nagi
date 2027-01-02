@@ -1,13 +1,8 @@
-# Надстройки Nagi
+# Optional userscripts
 
-Основная тема работает без пользовательских скриптов. Скопируйте CSS из [сборщика](https://aschekreuz.github.io/nagi/) и сохраните его на Shikimori. Надстройки устанавливаются отдельно через менеджер пользовательских скриптов.
+Install a userscript manager, then open the link for the feature you want. Keep one copy of each script enabled.
 
-## [Nagi Frost](https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js)
+- [Frost](https://aschekreuz.github.io/nagi/userscripts/nagi-frost.user.js) shows viewing or reading progress in the list editor. When a title has no known episode, chapter or volume count, the scale shows your rating.
+- [Friends](https://aschekreuz.github.io/nagi/userscripts/nagi-friends.user.js) adds links to the full friends and clubs lists on a profile.
 
-В обычной теме десять сегментов показывают выбранную оценку. Если известно число серий, глав или томов, Frost показывает прогресс, а цвет шкалы учитывает оценку, долю пройденного и повторы. При неизвестном объёме остаётся шкала оценки. В сборщике обе версии можно сравнить кнопкой «Frost» под списком.
-
-Если вы установили Frost до переноса в папку `userscripts`, откройте ссылку выше и обновите существующий скрипт. Оставьте включённой одну копию.
-
-## Сборка
-
-Каждая надстройка хранится в отдельной папке. У Frost модуль `frost/editor.ts` содержит общую для предпросмотра и сайта логику, а `frost/build.ts` добавляет метаданные и подключение к формам Shikimori. Команда `npm run build` собирает подключённые в `vite.config.ts` скрипты. Публикация включает файлы `dist/userscripts/*.user.js`.
+The builder and Frost share [the same progress logic](frost/editor.ts). Run `npm run build` from the repository root to generate both scripts in `dist/userscripts/`.

@@ -1,23 +1,17 @@
-# Обложки Nagi
+# Profile covers
 
-[Открыть сборщик](https://aschekreuz.github.io/nagi/)
+The builder tints each SVG mask with the selected accent. Motion follows the cover settings and the system preference for reduced motion.
 
-Сборщик окрашивает векторные маски в цвета выбранной схемы. Образцы ниже показывают их на разных фонах. Движение можно отключить в настройках темы. Системное ограничение анимации тоже учитывается.
+## City and signal
 
-## Город и сеть
+![Night Radio, Neko Net, Night Line and Koi](urban.png)
 
-![Четыре городские сцены](urban.png)
+[Night Radio](urban/radio.svg) · [Neko Net](urban/nekoNet.svg) · [Night Line](urban/yoru.svg) · [Koi](urban/koi.svg)
 
-[Ночной эфир](urban/radio.svg) · [Нэко-сеть](urban/nekoNet.svg) · [Линия ночи](urban/yoru.svg) · [Кои](urban/koi.svg)
+## Landscapes
 
-В «Нэко-сети» кошка сидит на крыше между проводами. Вдали мерцают окна, а луна над городом повторяет знак Nagi.
+![Torii, Mount Fuji, Wave and Pagoda](landscapes.png)
 
-## Пейзажи
+[Torii](landscapes/torii.svg) · [Mount Fuji](landscapes/fuji.svg) · [Wave](landscapes/coast.svg) · [Pagoda](landscapes/skyline.svg)
 
-![Четыре пейзажа](landscapes.png)
-
-[Тории](landscapes/torii.svg) · [Фудзи](landscapes/fuji.svg) · [Волна](landscapes/coast.svg) · [Пагода](landscapes/skyline.svg)
-
-## Экспорт
-
-Исходники подключаются в [landscapes.ts](../src/theme/landscapes.ts). После изменения рисунков запустите из корня проекта `node scripts/export-covers.mjs`, затем `npm test`. Тесты сверяют SVG с масками темы.
+The [scene registry](../src/theme/landscapes.ts) supplies both the builder and the exported masks. After editing a scene, run `node scripts/export-covers.mjs` and `npm test` from the repository root.
